@@ -56,11 +56,9 @@ No packages to install, no account, no API key. You only need Node 18 or newer.
 
 **Three complete examples are included: 45 rounds, 225 working options.** Each one is made for phone, tablet and desktop, light and dark, LTR and RTL.
 
-| Example | Rounds | Covers |
-|---|---|---|
-| 🌐 `saas-landing` | 27 | mood, type, shape, icons, buttons, inputs, toggles, badges, nav, tabs, search, cards, dialogs, toasts, empty states, charts, hero, logos, testimonials, pricing, FAQ, CTA, footer, sign-in, motion, backgrounds, final page |
-| 🧱 `admin-dashboard` | 9 | shell, KPIs, tables, feedback, sign-in + 2FA, edit forms, analytics, team & roles, settings |
-| 📱 `persian-wallet-app` | 9 | bottom nav, onboarding, sign-in, home, transactions, transfer, notifications, settings, empty and error states |
+- 🌐 **Landing page** (27 rounds): mood, type, shape, icons, buttons, inputs, toggles, badges, nav, tabs, search, cards, dialogs, toasts, empty states, charts, hero, logos, testimonials, pricing, FAQ, CTA, footer, sign-in, motion, backgrounds, final page
+- 🧱 **Admin panel** (9 rounds): shell, KPIs, tables, feedback, sign-in + 2FA, edit forms, analytics, team & roles, settings
+- 📱 **Persian wallet app** (9 rounds): bottom nav, onboarding, sign-in, home, transactions, transfer, notifications, settings, empty and error states
 
 To open the other two:
 
@@ -248,17 +246,15 @@ Every text field can carry translations: `title_fa`, `name_ar`, `why_de`…
 
 ## ⌨️ CLI
 
-| Command | What it does |
-|---|---|
-| `ai-ui-picker [--dir design-picks] [--port 4477] [--open]` | start the picker on `127.0.0.1` |
-| `ai-ui-picker init [--name "App"] [--platform flutter] [--rtl]` | create `design-picks/` |
-| `ai-ui-picker validate` | check every round file (exit 1 on problems) |
-| `ai-ui-picker wait [round] [--timeout 1800]` | block until you pick in the browser, print the pick (at once if already picked; exit 2 on timeout) |
-| `ai-ui-picker summary` | all picks as Markdown for your AI |
-| `ai-ui-picker install <agent…>` | add instructions for claude, cursor, codex, gemini, copilot, windsurf, cline or all |
-| `ai-ui-picker donate` | ways to support the project |
-| `ai-ui-picker mcp` | run as an MCP server over stdio |
-| `ai-ui-picker --help`, `ai-ui-picker --version` | usage, version |
+- `ai-ui-picker [--dir design-picks] [--port 4477] [--open]`<br>start the picker on `127.0.0.1`
+- `ai-ui-picker init [--name "App"] [--platform flutter] [--rtl]`<br>create `design-picks/`
+- `ai-ui-picker validate`<br>check every round file (exit 1 on problems)
+- `ai-ui-picker wait [round] [--timeout 1800]`<br>block until you pick in the browser, print the pick (at once if already picked; exit 2 on timeout)
+- `ai-ui-picker summary`<br>all picks as Markdown for your AI
+- `ai-ui-picker install <agent…>`<br>add instructions for claude, cursor, codex, gemini, copilot, windsurf, cline or all
+- `ai-ui-picker donate`<br>ways to support the project
+- `ai-ui-picker mcp`<br>run as an MCP server over stdio
+- `ai-ui-picker --help`, `ai-ui-picker --version`<br>usage, version
 
 Every command takes `--dir <folder>` (default `design-picks`), except `install`, which writes to the current folder, `donate` and `mcp`.
 
