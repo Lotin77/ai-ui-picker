@@ -31,7 +31,7 @@
 | **چطور تصمیم می‌گیری** | دوباره توضیح می‌دهی | نگاه می‌کنی و انتخاب می‌کنی |
 | **از کجا آمده** | سلیقه‌ی متوسط مدل | سایت‌های واقعی، با نام و دلیل |
 | **موبایل، تیره، راست‌به‌چپ** | بعداً معلوم می‌شود | قبل از انتخاب می‌بینی |
-| **چه می‌ماند** | یک گفت‌وگو | <bdi>`DESIGN.md`</bdi>، <bdi>`tokens.json`</bdi> و کد |
+| **چه می‌ماند** | یک گفت‌وگو | <code dir="ltr">DESIGN.md</code>، <code dir="ltr">tokens.json</code> و کد |
 
 ## ✨ امکانات
 
@@ -43,8 +43,8 @@
 - ⚡ **بارگذاری زنده**: مرحله‌ی جدید همان لحظه‌ای که ساخته شود ظاهر می‌شود.
 - 🤖 **برای همه‌ی هوش‌های مصنوعی**: Claude Code، Cursor، OpenAI Codex، Gemini CLI، GitHub Copilot، Windsurf، Cline، Aider و… با فایل دستورالعمل یا سرور MCP.
 - 🌍 **صفحه‌ی انتخاب دوزبانه**: انگلیسی و **فارسی**، با راست‌به‌چپ کامل، فونت وزیرمتن و عددهای فارسی.
-- 📦 **بدون هیچ وابستگی**: فقط Node نسخه‌ی ۱۸ به بالا. فقط روی `127.0.0.1`. بدون ردیابی و بدون حساب کاربری.
-- ✅ **خروجی‌اش کد است، نه فقط عکس**: `DESIGN.md` و `tokens.json`، بعد پیاده‌سازی مرحله‌به‌مرحله با اسکرین‌شات برای وب (CSS، Tailwind، React، Vue)، Flutter، SwiftUI، Compose و React Native.
+- 📦 **بدون هیچ وابستگی**: فقط Node نسخه‌ی ۱۸ به بالا. فقط روی <code dir="ltr">127.0.0.1</code>. بدون ردیابی و بدون حساب کاربری.
+- ✅ **خروجی‌اش کد است، نه فقط عکس**: <code dir="ltr">DESIGN.md</code> و <code dir="ltr">tokens.json</code>، بعد پیاده‌سازی مرحله‌به‌مرحله با اسکرین‌شات برای وب (با CSS یا Tailwind یا React یا Vue) و برای موبایل با Flutter یا SwiftUI یا Compose یا React Native.
 
 ## 🖼️ تصویرها
 
@@ -73,15 +73,15 @@ node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open    
 
 <div dir="rtl" align="right">
 
-> هنوز روی npm نیست. بیرون از پوشه‌ی کلون‌شده <bdi>`npx -y github:Lotin77/ai-ui-picker`</bdi> بنویس (به git نیاز دارد).
+> هنوز روی npm نیست. بیرون از پوشه‌ی کلون‌شده <code dir="ltr">npx -y github:Lotin77/ai-ui-picker</code> بنویس (به git نیاز دارد).
 >
-> برای فارسی‌شدن صفحه‌ی انتخاب، دکمه‌ی «فا» بالای صفحه را بزن یا آخر آدرس `?lang=fa` بگذار.
+> برای فارسی‌شدن صفحه‌ی انتخاب، دکمه‌ی «فا» بالای صفحه را بزن یا آخر آدرس <code dir="ltr">?lang=fa</code> بگذار.
 
 ## 🤖 استفاده با هوش مصنوعی خودت
 
 ### روش اول: فایل دستورالعمل (برای هر ایجنتی)
 
-این دستور را داخل **پروژه‌ی خودت** اجرا کن. روال کار در پوشه‌ی `.ai-ui-picker/` کپی می‌شود و یک اشاره‌ی کوچک همان جایی گذاشته می‌شود که ایجنتت دنبال دستورالعمل می‌گردد:
+این دستور را داخل **پروژه‌ی خودت** اجرا کن. روال کار در پوشه‌ی <code dir="ltr">.ai-ui-picker/</code> کپی می‌شود و یک اشاره‌ی کوچک همان جایی گذاشته می‌شود که ایجنتت دنبال دستورالعمل می‌گردد:
 
 </div>
 
@@ -93,15 +93,15 @@ npx -y github:Lotin77/ai-ui-picker install cursor      # یا: claude codex gemi
 
 | ایجنت | فایلی که اضافه می‌شود |
 |---|---|
-| Claude Code | <bdi>`.claude/skills/ai-ui-picker/SKILL.md`</bdi> |
-| Cursor | <bdi>`.cursor/rules/ai-ui-picker.mdc`</bdi> |
-| OpenAI Codex، Roo Code، Jules، Amp، Zed (<bdi>`codex`</bdi>) | بخشی در <bdi>`AGENTS.md`</bdi> |
-| Gemini CLI | بخشی در <bdi>`GEMINI.md`</bdi> |
-| GitHub Copilot | بخشی در <bdi>`.github/copilot-instructions.md`</bdi> و دستور <bdi>`/ai-ui-picker`</bdi> در <bdi>`.github/prompts/ai-ui-picker.prompt.md`</bdi> |
-| Windsurf | <bdi>`.windsurf/rules/ai-ui-picker.md`</bdi> |
-| Cline | <bdi>`.clinerules/ai-ui-picker.md`</bdi> |
+| Claude Code | <code dir="ltr">.claude/skills/ai-ui-picker/SKILL.md</code> |
+| Cursor | <code dir="ltr">.cursor/rules/ai-ui-picker.mdc</code> |
+| OpenAI Codex، Roo Code، Jules، Amp، Zed (<code dir="ltr">codex</code>) | بخشی در <code dir="ltr">AGENTS.md</code> |
+| Gemini CLI | بخشی در <code dir="ltr">GEMINI.md</code> |
+| GitHub Copilot | بخشی در <code dir="ltr">.github/copilot-instructions.md</code> و دستور <code dir="ltr">/ai-ui-picker</code> در <code dir="ltr">.github/prompts/ai-ui-picker.prompt.md</code> |
+| Windsurf | <code dir="ltr">.windsurf/rules/ai-ui-picker.md</code> |
+| Cline | <code dir="ltr">.clinerules/ai-ui-picker.md</code> |
 
-متن قبلی این فایل‌ها دست نمی‌خورد و فقط یک بخش علامت‌دار اضافه می‌شود. Aider خودش <bdi>`AGENTS.md`</bdi> را نمی‌خواند: <bdi>`codex`</bdi> را نصب کن و <bdi>`read: AGENTS.md`</bdi> را در <bdi>`.aider.conf.yml`</bdi> بگذار.
+متن قبلی این فایل‌ها دست نمی‌خورد و فقط یک بخش علامت‌دار اضافه می‌شود. Aider خودش <code dir="ltr">AGENTS.md</code> را نمی‌خواند: <code dir="ltr">codex</code> را نصب کن و <code dir="ltr">read: AGENTS.md</code> را در <code dir="ltr">.aider.conf.yml</code> بگذار.
 
 بعد فقط بگو:
 
@@ -109,7 +109,7 @@ npx -y github:Lotin77/ai-ui-picker install cursor      # یا: claude codex gemi
 
 ### روش دوم: سرور MCP (برای هر کلاینت MCP)
 
-این ابزار را می‌توانی به‌عنوان سرور MCP هم وصل کنی. دستورهایش: <bdi>`ui_picker_guide`</bdi>، <bdi>`ui_picker_open`</bdi>، <bdi>`ui_picker_add_round`</bdi>، <bdi>`ui_picker_wait_for_pick`</bdi>، <bdi>`ui_picker_status`</bdi>، <bdi>`ui_picker_summary`</bdi>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b--mcp-server-every-mcp-client) آمده است. نمونه برای Claude Code:
+این ابزار را می‌توانی به‌عنوان سرور MCP هم وصل کنی. دستورهایش: <code dir="ltr">ui_picker_guide</code>، <code dir="ltr">ui_picker_open</code>، <code dir="ltr">ui_picker_add_round</code>، <code dir="ltr">ui_picker_wait_for_pick</code>، <code dir="ltr">ui_picker_status</code>، <code dir="ltr">ui_picker_summary</code>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b--mcp-server-every-mcp-client) آمده است. نمونه برای Claude Code:
 
 </div>
 
@@ -122,13 +122,13 @@ claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 ## 🧭 روند کار
 
 ۱. 🔗 تو سایت‌های مرجع و توضیح محصولت را می‌دهی.<br>
-۲. 🔍 هوش مصنوعی هر سایت را بررسی می‌کند و در <bdi>`references.md`</bdi> می‌نویسد از هر کدام چه ایده‌ای می‌شود گرفت.<br>
+۲. 🔍 هوش مصنوعی هر سایت را بررسی می‌کند و در <code dir="ltr">references.md</code> می‌نویسد از هر کدام چه ایده‌ای می‌شود گرفت.<br>
 ۳. 🗺️ فهرست مرحله‌ها را می‌چیند (از روی [فهرست مرحله‌ها](workflow/references/round-catalog.md)).<br>
 ۴. 🎨 برای هر مرحله پنج گزینه می‌سازد.<br>
 ۵. 👀 تو در صفحه‌ی انتخاب مقایسه می‌کنی، انتخاب می‌کنی و اگر خواستی یادداشت می‌گذاری.<br>
 ۶. ↻ مرحله‌ی بعدی بر پایه‌ی انتخاب‌های قبلی ساخته می‌شود.<br>
 ۷. ✅ یک ترکیب نهایی از کل صفحه برای تأیید.<br>
-۸. 🛠️ <bdi>`DESIGN.md`</bdi> و <bdi>`tokens.json`</bdi>، بعد پیاده‌سازی مرحله‌به‌مرحله در کد، با اسکرین‌شات.
+۸. 🛠️ <code dir="ltr">DESIGN.md</code> و <code dir="ltr">tokens.json</code>، بعد پیاده‌سازی مرحله‌به‌مرحله در کد، با اسکرین‌شات.
 
 همه‌ی این روند در یک فایل نوشته شده است: [<bdi>workflow/AI-UI-PICKER.md</bdi>](workflow/AI-UI-PICKER.md)
 
@@ -137,7 +137,7 @@ claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 این ابزار هنگام بازطراحی یک محصول فارسی ساخته شد، برای همین فارسی را از اول درست پشتیبانی می‌کند:
 
 - خود صفحه‌ی انتخاب **فارسی و انگلیسی** دارد، با وزیرمتن و عددهای فارسی؛
-- هر پیش‌نمایش را می‌شود **راست‌به‌چپ یا چپ‌به‌راست** کرد، و فایل‌های مرحله عنوان و توضیح فارسی دارند (<bdi>`title_fa`</bdi>، <bdi>`why_fa`</bdi>…)؛
+- هر پیش‌نمایش را می‌شود **راست‌به‌چپ یا چپ‌به‌راست** کرد، و فایل‌های مرحله عنوان و توضیح فارسی دارند (<code dir="ltr">title_fa</code>، <code dir="ltr">why_fa</code>…)؛
 - روال کار رعایت این‌ها را از هوش مصنوعی می‌خواهد: CSS منطقی، فاصله‌ی حروف صفر برای فارسی، نیم‌فاصله، «تومان» بعد از عدد، و جدا نگه‌داشتن آدرس، ایمیل و شماره‌کارت به‌صورت چپ‌به‌راست. جزئیات در [<bdi>rtl-i18n.md</bdi>](workflow/references/rtl-i18n.md).
 
 ## 🔒 حریم خصوصی و امنیت
@@ -157,8 +157,8 @@ claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 
 | شبکه | آدرس | بارکد |
 |---|---|---|
-| <bdi>USDT · TRC20 (Tron)</bdi> | <bdi>`TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc`</bdi> | <img src="picker/qr-trc20.svg" width="130" alt="بارکد USDT · TRC20 (Tron)"> |
-| <bdi>USDT · BEP20 (BNB Smart Chain)</bdi> | <bdi>`0x4a3b6719365aee7e408923d3b2e252ae07efc06a`</bdi> | <img src="picker/qr-bep20.svg" width="130" alt="بارکد USDT · BEP20 (BNB Smart Chain)"> |
+| <bdi>USDT · TRC20 (Tron)</bdi> | <code dir="ltr">TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc</code> | <img src="picker/qr-trc20.svg" width="130" alt="بارکد USDT · TRC20 (Tron)"> |
+| <bdi>USDT · BEP20 (BNB Smart Chain)</bdi> | <code dir="ltr">0x4a3b6719365aee7e408923d3b2e252ae07efc06a</code> | <img src="picker/qr-bep20.svg" width="130" alt="بارکد USDT · BEP20 (BNB Smart Chain)"> |
 
 
 ## 🪐 سازنده
