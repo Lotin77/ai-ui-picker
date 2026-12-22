@@ -24,7 +24,8 @@
         {
           "ref": "Stripe Dashboard",
           "url": "https://dashboard.stripe.com",
-          "what": "sparkline KPIs"
+          "what": "sparkline KPIs",
+          "what_fa": "شاخص‌ها با نمودار ریز"
         }
       ]
     },
@@ -41,7 +42,8 @@
         {
           "ref": "shadcn/ui charts",
           "url": "https://ui.shadcn.com/charts",
-          "what": "interactive area chart"
+          "what": "interactive area chart",
+          "what_fa": "نمودار سطحی تعاملی"
         }
       ]
     },
@@ -58,7 +60,8 @@
         {
           "ref": "Apple Fitness",
           "url": "https://www.apple.com/apple-fitness-plus/",
-          "what": "activity rings"
+          "what": "activity rings",
+          "what_fa": "حلقه‌های فعالیت"
         }
       ]
     },
@@ -75,7 +78,8 @@
         {
           "ref": "Dribbble",
           "url": "https://dribbble.com/search/dashboard",
-          "what": "pastel stat tiles"
+          "what": "pastel stat tiles",
+          "what_fa": "کاشی‌های آمار پاستلی"
         }
       ]
     },
@@ -92,7 +96,8 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/docs/projects",
-          "what": "analytics strip"
+          "what": "analytics strip",
+          "what_fa": "نوار آمار"
         }
       ]
     }

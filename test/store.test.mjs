@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { validateRound, loadRounds, saveChoice, loadChoices, summary, scaffold, stamp, waitForPick } from '../src/store.mjs';
 
 async function tempPicks() {
-  const dir = await mkdtemp(join(tmpdir(), 'pickui-'));
+  const dir = await mkdtemp(join(tmpdir(), 'ai-ui-picker-'));
   await scaffold(dir, { name: 'Test' });
   return dir;
 }

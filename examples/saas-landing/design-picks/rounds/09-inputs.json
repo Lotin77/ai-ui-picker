@@ -24,12 +24,14 @@
         {
           "ref": "Radix Themes — Text Field",
           "url": "https://www.radix-ui.com/themes/docs/components/text-field",
-          "what": "compact 1px field with slot icons and focus ring"
+          "what": "compact 1px field with slot icons and focus ring",
+          "what_fa": "فیلد فشرده‌ی ۱ پیکسلی با جای آیکون و حلقه‌ی فوکوس"
         },
         {
           "ref": "GitHub Primer — Text input",
           "url": "https://primer.style/components/text-input",
-          "what": "label above, validation message with icon below"
+          "what": "label above, validation message with icon below",
+          "what_fa": "برچسب بالا، پیام خطا با آیکون در پایین"
         }
       ],
       "tokens": {
@@ -53,7 +55,8 @@
         {
           "ref": "Material 3 — Text fields",
           "url": "https://m3.material.io/components/text-fields/overview",
-          "what": "filled variant: 56px, active indicator, floating label, supporting text"
+          "what": "filled variant: 56px, active indicator, floating label, supporting text",
+          "what_fa": "مدل توپر: ۵۶ پیکسل، خط فعال، برچسب شناور، متن راهنما"
         }
       ],
       "tokens": {
@@ -76,12 +79,14 @@
         {
           "ref": "MUI — Outlined TextField",
           "url": "https://mui.com/material-ui/react-text-field/",
-          "what": "notched outline with floating label"
+          "what": "notched outline with floating label",
+          "what_fa": "قاب بریده با برچسب شناور"
         },
         {
           "ref": "Bootstrap — Floating labels",
           "url": "https://getbootstrap.com/docs/5.3/forms/floating-labels/",
-          "what": ":placeholder-shown CSS-only float technique"
+          "what": ":placeholder-shown CSS-only float technique",
+          "what_fa": "برچسب شناور فقط با CSS"
         }
       ],
       "tokens": {
@@ -103,12 +108,14 @@
         {
           "ref": "Tailwind Plus — Input groups (inset label)",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/input-groups",
-          "what": "label inset inside the field"
+          "what": "label inset inside the field",
+          "what_fa": "برچسب داخل خود فیلد"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "soft grey wells that lift to white on focus"
+          "what": "soft grey wells that lift to white on focus",
+          "what_fa": "زمینه‌ی خاکستری نرم که با فوکوس سفید می‌شود"
         }
       ],
       "tokens": {
@@ -131,12 +138,14 @@
         {
           "ref": "Airbnb",
           "url": "https://www.airbnb.com",
-          "what": "pill search field and large rounded inputs"
+          "what": "pill search field and large rounded inputs",
+          "what_fa": "جست‌وجوی کپسولی و ورودی‌های بزرگ گرد"
         },
         {
           "ref": "Typeform",
           "url": "https://www.typeform.com",
-          "what": "big type, generous spacing for one-thing-at-a-time forms"
+          "what": "big type, generous spacing for one-thing-at-a-time forms",
+          "what_fa": "حروف بزرگ و فاصله‌ی زیاد برای فرم‌های تک‌سؤالی"
         }
       ],
       "tokens": {

@@ -23,12 +23,14 @@
         {
           "ref": "shadcn/ui Skeleton",
           "url": "https://ui.shadcn.com/docs/components/skeleton",
-          "what": "skeleton rows that mirror the real layout"
+          "what": "skeleton rows that mirror the real layout",
+          "what_fa": "ردیف‌های اسکلتی هم‌شکل چیدمان واقعی"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "quiet icon-tile empty states"
+          "what": "quiet icon-tile empty states",
+          "what_fa": "حالت خالی آرام با کاشی آیکون"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "Atlassian — Empty state",
           "url": "https://atlassian.design/components/empty-state",
-          "what": "illustration + headline + primary action"
+          "what": "illustration + headline + primary action",
+          "what_fa": "تصویر + تیتر + کار اصلی"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "soft gradient spot illustrations"
+          "what": "soft gradient spot illustrations",
+          "what_fa": "تصویرهای کوچک با گرادیان نرم"
         }
       ],
       "tokens": {
@@ -77,12 +81,14 @@
         {
           "ref": "GitHub Primer — Blankslate",
           "url": "https://primer.style/components/blankslate",
-          "what": "text-first empty state with one action"
+          "what": "text-first empty state with one action",
+          "what_fa": "حالت خالی متنی با یک کار"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "hairline progress and terse status copy"
+          "what": "hairline progress and terse status copy",
+          "what_fa": "نوار پیشرفت مویی و متن کوتاه وضعیت"
         }
       ],
       "tokens": {
@@ -104,12 +110,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "emoji-led empty states and warm tone"
+          "what": "emoji-led empty states and warm tone",
+          "what_fa": "حالت خالی با ایموجی و لحن گرم"
         },
         {
           "ref": "Slack",
           "url": "https://slack.com",
-          "what": "rotating playful loading messages"
+          "what": "rotating playful loading messages",
+          "what_fa": "پیام‌های بامزه‌ی چرخشی هنگام بارگذاری"
         }
       ],
       "tokens": {
@@ -131,12 +139,14 @@
         {
           "ref": "Vercel — Build logs",
           "url": "https://vercel.com/docs/deployments/logs",
-          "what": "monospace build output and status lines"
+          "what": "monospace build output and status lines",
+          "what_fa": "خروجی ساخت با حروف هم‌عرض و خط‌های وضعیت"
         },
         {
           "ref": "Warp",
           "url": "https://www.warp.dev",
-          "what": "modern terminal blocks and colours"
+          "what": "modern terminal blocks and colours",
+          "what_fa": "بلوک‌ها و رنگ‌های ترمینال مدرن"
         }
       ],
       "tokens": {

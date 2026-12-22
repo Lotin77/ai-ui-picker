@@ -23,12 +23,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "centered hero with product shot beneath"
+          "what": "centered hero with product shot beneath",
+          "what_fa": "هیروی وسط‌چین با تصویر محصول در زیر آن"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com/pricing",
-          "what": "three-tier pricing with raised plan"
+          "what": "three-tier pricing with raised plan",
+          "what_fa": "سه پلن قیمت با پلن برجسته‌ی وسط"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "PlanetScale",
           "url": "https://planetscale.com",
-          "what": "hairline grids and dense developer layout"
+          "what": "hairline grids and dense developer layout",
+          "what_fa": "شبکه‌ی مویی و چیدمان فشرده‌ی توسعه‌دهنده"
         },
         {
           "ref": "Sentry",
           "url": "https://sentry.io/pricing/",
-          "what": "pricing tiers joined in one bordered table"
+          "what": "pricing tiers joined in one bordered table",
+          "what_fa": "پلن‌ها در یک جدول قاب‌دار به‌هم‌پیوسته"
         }
       ],
       "tokens": {
@@ -80,12 +84,14 @@
         {
           "ref": "Stripe Press",
           "url": "https://press.stripe.com",
-          "what": "serif display type and generous rhythm"
+          "what": "serif display type and generous rhythm",
+          "what_fa": "حروف نمایشی سریف و ریتم باز"
         },
         {
           "ref": "The Browser Company",
           "url": "https://browsercompany.com",
-          "what": "editorial serif headlines with calm spacing"
+          "what": "editorial serif headlines with calm spacing",
+          "what_fa": "تیترهای سریف مجله‌ای با فاصله‌ی آرام"
         }
       ],
       "tokens": {
@@ -108,12 +114,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "dark canvas, glow behind product, gradient type"
+          "what": "dark canvas, glow behind product, gradient type",
+          "what_fa": "بوم تیره، درخشش پشت محصول، متن گرادیانی"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app/features",
-          "what": "bento feature grid with one hero tile"
+          "what": "bento feature grid with one hero tile",
+          "what_fa": "شبکه‌ی بنتوی ویژگی‌ها با یک کاشی اصلی"
         }
       ],
       "tokens": {
@@ -136,12 +144,14 @@
         {
           "ref": "Gumroad",
           "url": "https://gumroad.com",
-          "what": "neo-brutalist outlines and offset shadows"
+          "what": "neo-brutalist outlines and offset shadows",
+          "what_fa": "قاب‌های نئوبروتالیستی و سایه‌ی سفت"
         },
         {
           "ref": "Pitch",
           "url": "https://pitch.com",
-          "what": "pastel colour blocks per section"
+          "what": "pastel colour blocks per section",
+          "what_fa": "بلوک‌های رنگ پاستلی برای هر بخش"
         }
       ],
       "tokens": {

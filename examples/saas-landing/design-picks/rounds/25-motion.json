@@ -23,12 +23,14 @@
         {
           "ref": "Apple HIG — Motion",
           "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
-          "what": "spring curves, interruptible feedback"
+          "what": "spring curves, interruptible feedback",
+          "what_fa": "منحنی‌های فنری، بازخورد قطع‌شدنی"
         },
         {
           "ref": "Framer Motion",
           "url": "https://motion.dev/docs/spring",
-          "what": "spring easing via CSS linear()"
+          "what": "spring easing via CSS linear()",
+          "what_fa": "حرکت فنری با CSS linear()"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Material 3 — Easing",
           "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs",
-          "what": "emphasized decelerate curve, 400–500 ms"
+          "what": "emphasized decelerate curve, 400–500 ms",
+          "what_fa": "منحنی کندشونده‌ی تأکیدی، ۴۰۰ تا ۵۰۰ میلی‌ثانیه"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "gentle fades on content entry"
+          "what": "gentle fades on content entry",
+          "what_fa": "محوشدن ملایم هنگام ورود محتوا"
         }
       ],
       "tokens": {
@@ -79,12 +83,14 @@
         {
           "ref": "Duolingo",
           "url": "https://www.duolingo.com",
-          "what": "chunky outlined buttons that squash on press"
+          "what": "chunky outlined buttons that squash on press",
+          "what_fa": "دکمه‌های درشت خط‌دار که با فشردن له می‌شوند"
         },
         {
           "ref": "Disney’s 12 principles",
           "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
-          "what": "squash & stretch, overshoot"
+          "what": "squash & stretch, overshoot",
+          "what_fa": "له‌شدن و کش‌آمدن، عبور از هدف و برگشت"
         }
       ],
       "tokens": {
@@ -106,12 +112,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "short linear transitions, technical grid aesthetic"
+          "what": "short linear transitions, technical grid aesthetic",
+          "what_fa": "گذارهای کوتاه خطی، زیبایی شبکه‌ای فنی"
         },
         {
           "ref": "Teenage Engineering",
           "url": "https://teenage.engineering",
-          "what": "mechanical, stepped UI feedback"
+          "what": "mechanical, stepped UI feedback",
+          "what_fa": "بازخورد مکانیکی و پله‌ای"
         }
       ],
       "tokens": {
@@ -138,12 +146,14 @@
         {
           "ref": "WCAG 2.3.3",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
-          "what": "animation from interactions can be disabled"
+          "what": "animation from interactions can be disabled",
+          "what_fa": "امکان خاموش‌کردن انیمیشن‌ها"
         },
         {
           "ref": "GOV.UK Design System",
           "url": "https://design-system.service.gov.uk",
-          "what": "state shown with text and colour, not motion"
+          "what": "state shown with text and colour, not motion",
+          "what_fa": "نمایش حالت با متن و رنگ، نه با حرکت"
         }
       ],
       "tokens": {

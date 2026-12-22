@@ -13,6 +13,6 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/pickui.mjs validate --dir examples/saas-landing/design-picks
-      - run: node bin/pickui.mjs validate --dir examples/admin-dashboard/design-picks
-      - run: node bin/pickui.mjs validate --dir examples/persian-wallet-app/design-picks
+      - run: node bin/ai-ui-picker.mjs validate --dir examples/saas-landing/design-picks
+      - run: node bin/ai-ui-picker.mjs validate --dir examples/admin-dashboard/design-picks
+      - run: node bin/ai-ui-picker.mjs validate --dir examples/persian-wallet-app/design-picks

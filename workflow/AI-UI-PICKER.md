@@ -1,4 +1,4 @@
-# pickui workflow — for any AI coding agent
+# AI UI Picker workflow — for any AI coding agent
 
 You are helping a person choose their product's UI **one piece at a time**, from real reference
 sites, in a local visual picker. Then you apply their picks to their codebase.
@@ -35,22 +35,22 @@ GitHub Copilot, Windsurf, Cline, Aider or any agent that can edit files and run 
 
 ### Commands
 
-`pickui` below stands for whichever of these works, run from the project's root folder:
+`ai-ui-picker` below stands for whichever of these works, run from the project's root folder:
 
-- `node <pickui folder>/bin/pickui.mjs` when you have the pickui files on disk (clone or plugin);
-- `npx -y github:Lotin77/pickui` otherwise (needs Node 18+, git and network).
+- `node <ai-ui-picker folder>/bin/ai-ui-picker.mjs` when you have the AI UI Picker files on disk (clone or plugin);
+- `npx -y github:Lotin77/ai-ui-picker` otherwise (needs Node 18+, git and network).
 
-If you have the pickui MCP tools instead, use them and pass `dir` as the absolute path of the
+If you have the AI UI Picker MCP tools instead, use them and pass `dir` as the absolute path of the
 project's `design-picks` folder every time:
 
 | Step | Command | MCP tool |
 |---|---|---|
-| Create the folder | `pickui init --name "App" [--rtl]` | `pickui_open` (creates it too) |
-| Read a reference file | open `references/<topic>.md` | `pickui_guide` with `topic` |
-| Save and check a round | write `rounds/NN-slug.json`, then `pickui validate` | `pickui_add_round` |
-| Start the picker | `pickui --open` | `pickui_open`, then give the person the URL |
-| Wait for a pick | `pickui wait NN-slug` | `pickui_wait_for_pick`; call again on "No pick yet" |
-| All picks | `pickui summary` | `pickui_summary` |
+| Create the folder | `ai-ui-picker init --name "App" [--rtl]` | `ui_picker_open` (creates it too) |
+| Read a reference file | open `references/<topic>.md` | `ui_picker_guide` with `topic` |
+| Save and check a round | write `rounds/NN-slug.json`, then `ai-ui-picker validate` | `ui_picker_add_round` |
+| Start the picker | `ai-ui-picker --open` | `ui_picker_open`, then give the person the URL |
+| Wait for a pick | `ai-ui-picker wait NN-slug` | `ui_picker_wait_for_pick`; call again on "No pick yet" |
+| All picks | `ai-ui-picker summary` | `ui_picker_summary` |
 
 ## 1. Intake (one short message)
 
@@ -73,7 +73,7 @@ plan to offer, write down concrete evidence: hex colors, font families and weigh
 spacing, hover/press behaviour, animation timing. Save screenshots to `design-picks/refs/` when you
 can; option cards show them as thumbnails via `inspiredBy[].shot`.
 
-Run `pickui init` first if `design-picks/` does not exist (`--rtl` for a right-to-left product), and fill
+Run `ai-ui-picker init` first if `design-picks/` does not exist (`--rtl` for a right-to-left product), and fill
 `references` in `project.json`. Then write `design-picks/references.md`: one section per site, the patterns you found, and which round
 will use them. If a site blocks you, say so and use its public screenshots or another reference.
 
@@ -96,11 +96,11 @@ need) and start round 1 at once.
    small `<script>` for interaction). See [`references/authoring.md`](references/authoring.md) for the
    quality bar and the file format.
 2. **Write the round file** `design-picks/rounds/NN-slug.json` (schema in `authoring.md`).
-3. **Validate:** `pickui validate`. Fix every problem it lists.
-4. **Start the picker once**, before round 1: `pickui --open`. It is a server that keeps running, so
+3. **Validate:** `ai-ui-picker validate`. Fix every problem it lists.
+4. **Start the picker once**, before round 1: `ai-ui-picker --open`. It is a server that keeps running, so
    start it **in the background** and read the URL it prints (the port changes if 4477 is busy). It
    live-reloads new rounds. Tell the person in one line which round is ready.
-5. **Wait for the pick:** `pickui wait NN-slug` blocks until they click "Pick" and prints
+5. **Wait for the pick:** `ai-ui-picker wait NN-slug` blocks until they click "Pick" and prints
    `{ round, option, name, note, at }`. If they already picked, it returns at once, so when your shell
    cuts it off or it exits with code 2 (timeout), just run it again. Rewriting a round's files asks for a
    fresh pick. If your agent cannot run a blocking command, ask the person to tell you when they have
@@ -125,10 +125,10 @@ After approval write:
 - `design-picks/DESIGN.md` — the picks, the reasoning, the tokens and the component rules in plain words.
 - `design-picks/tokens.json` — color, type, radius, spacing, shadow, motion tokens (light and dark).
 
-Run `pickui summary` and paste its output into DESIGN.md so the trail from pick → token is visible.
-Keep its last line, the pickui credit, in DESIGN.md.
+Run `ai-ui-picker summary` and paste its output into DESIGN.md so the trail from pick → token is visible.
+Keep its last line, the AI UI Picker credit, in DESIGN.md.
 
-Then ask the person once whether they want a small "Designed with pickui" credit in their README or site
+Then ask the person once whether they want a small "Designed with AI UI Picker" credit in their README or site
 footer. Add it only on a clear yes, and never put it into their product silently.
 
 ## 7. Apply to the project

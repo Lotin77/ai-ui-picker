@@ -23,12 +23,14 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "four link columns + legal row"
+          "what": "four link columns + legal row",
+          "what_fa": "چهار ستون لینک + ردیف حقوقی"
         },
         {
           "ref": "Laws of UX",
           "url": "https://lawsofux.com/jakobs-law/",
-          "what": "Jakob's law: familiar footer structure"
+          "what": "Jakob's law: familiar footer structure",
+          "what_fa": "قانون جاکوب: ساختار آشنای پاورقی"
         }
       ],
       "tokens": {
@@ -49,12 +51,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "oversized wordmark closing the page"
+          "what": "oversized wordmark closing the page",
+          "what_fa": "نام بزرگ برند در انتهای صفحه"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "compact link columns above the brand"
+          "what": "compact link columns above the brand",
+          "what_fa": "ستون‌های فشرده‌ی لینک بالای نام برند"
         }
       ],
       "tokens": {
@@ -75,12 +79,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "slim single-row footer"
+          "what": "slim single-row footer",
+          "what_fa": "پاورقی باریک یک‌ردیفه"
         },
         {
           "ref": "GitHub Docs",
           "url": "https://docs.github.com",
-          "what": "status + legal in one line"
+          "what": "status + legal in one line",
+          "what_fa": "وضعیت + حقوقی در یک خط"
         }
       ],
       "tokens": {
@@ -100,12 +106,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "dark multi-column sitemap"
+          "what": "dark multi-column sitemap",
+          "what_fa": "نقشه‌ی سایت چندستونه‌ی تیره"
         },
         {
           "ref": "Cloudflare",
           "url": "https://www.cloudflare.com",
-          "what": "trust & compliance column in the footer"
+          "what": "trust & compliance column in the footer",
+          "what_fa": "ستون اعتماد و انطباق در پاورقی"
         }
       ],
       "tokens": {
@@ -126,12 +134,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "rounded, inset footer surface"
+          "what": "rounded, inset footer surface",
+          "what_fa": "سطح گرد و تورفته‌ی پاورقی"
         },
         {
           "ref": "Framer",
           "url": "https://www.framer.com",
-          "what": "newsletter block inside the footer card"
+          "what": "newsletter block inside the footer card",
+          "what_fa": "خبرنامه داخل کارت پاورقی"
         }
       ],
       "tokens": {

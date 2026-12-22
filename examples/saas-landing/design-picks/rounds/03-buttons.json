@@ -23,7 +23,8 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "pill CTA + subtle glow"
+          "what": "pill CTA + subtle glow",
+          "what_fa": "دکمه‌ی کپسولی + درخشش ملایم"
         }
       ],
       "tokens": {
@@ -44,7 +45,8 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "hover-arrow buttons"
+          "what": "hover-arrow buttons",
+          "what_fa": "دکمه‌هایی با فلش هنگام هاور"
         }
       ],
       "tokens": {
@@ -65,7 +67,8 @@
         {
           "ref": "Gumroad",
           "url": "https://gumroad.com",
-          "what": "neo-brutalist buttons"
+          "what": "neo-brutalist buttons",
+          "what_fa": "دکمه‌های نئوبروتالیستی"
         }
       ],
       "tokens": {
@@ -86,7 +89,8 @@
         {
           "ref": "Magic UI",
           "url": "https://magicui.design/docs/components/shiny-button",
-          "what": "shiny / border beam buttons"
+          "what": "shiny / border beam buttons",
+          "what_fa": "دکمه‌های براق با نور دور قاب"
         }
       ],
       "tokens": {
@@ -107,7 +111,8 @@
         {
           "ref": "Apple visionOS",
           "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
-          "what": "glass buttons"
+          "what": "glass buttons",
+          "what_fa": "دکمه‌های شیشه‌ای"
         }
       ],
       "tokens": {

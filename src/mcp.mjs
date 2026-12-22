@@ -8,23 +8,23 @@ import { createInterface } from 'node:readline';
 import { loadRounds, loadChoices, validateRound, summary, scaffold, waitForPick } from './store.mjs';
 import { createPickerServer, listen } from './server.mjs';
 
-const WORKFLOW = fileURLToPath(new URL('../workflow/PICKUI.md', import.meta.url));
+const WORKFLOW = fileURLToPath(new URL('../workflow/AI-UI-PICKER.md', import.meta.url));
 const REFS = fileURLToPath(new URL('../workflow/references/', import.meta.url));
 const { version: VERSION } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 
-const dirArg = { type: 'string', description: 'Absolute path of the design-picks folder inside the project. Always pass it: many clients start this server outside the project. Default: $PICKUI_DIR or ./design-picks.' };
+const dirArg = { type: 'string', description: 'Absolute path of the design-picks folder inside the project. Always pass it: many clients start this server outside the project. Default: $AI_UI_PICKER_DIR or ./design-picks.' };
 const TOOLS = [
   {
-    name: 'pickui_guide',
-    description: 'Read the pickui workflow (how to run design rounds) or one of its references. Call this first.',
+    name: 'ui_picker_guide',
+    description: 'Read the ai-ui-picker workflow (how to run design rounds) or one of its references. Call this first.',
     inputSchema: {
       type: 'object',
       properties: { topic: { type: 'string', enum: ['workflow', 'authoring', 'round-catalog', 'library', 'applying', 'rtl-i18n'], default: 'workflow' } },
     },
   },
   {
-    name: 'pickui_open',
+    name: 'ui_picker_open',
     description: 'Create design-picks/ if needed and start the local picker. Returns the URL to show the person.',
     inputSchema: {
       type: 'object',
@@ -38,7 +38,7 @@ const TOOLS = [
     },
   },
   {
-    name: 'pickui_add_round',
+    name: 'ui_picker_add_round',
     description: 'Write or replace one round (a piece of UI with 4–5 options A–E). Options carry self-contained HTML in "html". Returns validation problems, if any.',
     inputSchema: {
       type: 'object',
@@ -51,7 +51,7 @@ const TOOLS = [
     },
   },
   {
-    name: 'pickui_wait_for_pick',
+    name: 'ui_picker_wait_for_pick',
     description: 'Wait until the person picks an option for a round in the browser picker, then return the pick and note. Returns at once if they already picked. If it says there is no pick yet, call it again.',
     inputSchema: {
       type: 'object',
@@ -59,28 +59,28 @@ const TOOLS = [
     },
   },
   {
-    name: 'pickui_status',
+    name: 'ui_picker_status',
     description: 'List rounds, which are picked, and any file problems.',
     inputSchema: { type: 'object', properties: { dir: dirArg } },
   },
   {
-    name: 'pickui_summary',
+    name: 'ui_picker_summary',
     description: 'All picks as Markdown (with tokens and notes), ready to apply to the codebase.',
     inputSchema: { type: 'object', properties: { dir: dirArg } },
   },
 ];
 
-const picksDir = (args) => resolve(args?.dir || process.env.PICKUI_DIR || 'design-picks');
+const picksDir = (args) => resolve(args?.dir || process.env.AI_UI_PICKER_DIR || 'design-picks');
 let picker = null;
 let closed = false;
 
 const handlers = {
-  async pickui_guide({ topic = 'workflow' }) {
+  async ui_picker_guide({ topic = 'workflow' }) {
     if (!/^[\w-]+$/.test(topic)) throw new Error(`Unknown topic "${topic}"`);
     const file = topic === 'workflow' ? WORKFLOW : join(REFS, `${topic}.md`);
     return readFile(file, 'utf8');
   },
-  async pickui_open(args) {
+  async ui_picker_open(args) {
     const dir = picksDir(args);
     await scaffold(dir, { name: args.name, platform: args.platform, direction: args.direction });
     if (picker && picker.dir !== dir) {
@@ -95,26 +95,26 @@ const handlers = {
     }
     return `Picker running at ${picker.url} (folder: ${picker.dir}). Ask the person to open it; new rounds appear live.`;
   },
-  async pickui_add_round({ id, round, ...args }) {
+  async ui_picker_add_round({ id, round, ...args }) {
     if (!/^[\w.-]+$/.test(id || '')) throw new Error('id must be letters, digits, dot, dash or underscore');
     if (typeof round === 'string') round = JSON.parse(round); // some models send the object as text
     const dir = picksDir(args);
     const problems = validateRound(round, `rounds/${id}.json`);
     if (!round || typeof round !== 'object' || Array.isArray(round)) throw new Error('round must be an object');
-    delete round.id; // the file name is the id, so pickui_wait_for_pick finds it
+    delete round.id; // the file name is the id, so ui_picker_wait_for_pick finds it
     if ((round.options || []).length < 4) problems.push('quality: offer 5 options (at least 4) per round, unless this is a small follow-up round');
     await mkdir(join(dir, 'rounds'), { recursive: true });
     await writeFile(join(dir, 'rounds', `${id}.json`), JSON.stringify(round, null, 2) + '\n', 'utf8');
     return problems.length ? `Saved with problems:\n- ${problems.join('\n- ')}` : `Saved rounds/${id}.json (${round.options.length} options). It is live in the picker.`;
   },
-  async pickui_wait_for_pick(args) {
+  async ui_picker_wait_for_pick(args) {
     const seconds = Math.min(Number(args.timeoutSeconds) || 50, 3600);
     const { round, pick, done } = await waitForPick(picksDir(args), args.round, seconds * 1000, { stopped: () => closed });
     if (done) return 'Every round is already picked.';
     if (pick) return JSON.stringify({ round, ...pick }, null, 2);
     return `No pick for "${round}" yet. Ask the person to pick in the browser, then call this again.`;
   },
-  async pickui_status(args) {
+  async ui_picker_status(args) {
     const dir = picksDir(args);
     const { rounds, problems } = await loadRounds(dir);
     const { picks = {} } = await loadChoices(dir);
@@ -122,7 +122,7 @@ const handlers = {
     if (problems.length) lines.push('', 'Problems:', ...problems.map((p) => `- ${p}`));
     return lines.join('\n') || 'No rounds yet.';
   },
-  async pickui_summary(args) {
+  async ui_picker_summary(args) {
     return summary(picksDir(args));
   },
 };
@@ -152,8 +152,8 @@ export function startMcp() {
         result = {
           protocolVersion: PROTOCOLS.includes(params?.protocolVersion) ? params.protocolVersion : PROTOCOLS[0],
           capabilities: { tools: {} },
-          serverInfo: { name: 'pickui', version: VERSION },
-          instructions: 'pickui lets a person pick UI pieces one round at a time in a local browser picker. Call pickui_guide first and follow the workflow.',
+          serverInfo: { name: 'ai-ui-picker', version: VERSION },
+          instructions: 'ai-ui-picker lets a person pick UI pieces one round at a time in a local browser picker. Call ui_picker_guide first and follow the workflow.',
         };
       } else if (method === 'ping') result = {};
       else if (method === 'tools/list') result = { tools: TOOLS };

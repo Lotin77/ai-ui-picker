@@ -23,12 +23,14 @@
         {
           "ref": "Aceternity UI",
           "url": "https://ui.aceternity.com/components/floating-navbar",
-          "what": "floating rounded navbar over the hero"
+          "what": "floating rounded navbar over the hero",
+          "what_fa": "نوار گرد شناور روی هیرو"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "Product dropdown with icon rows and a featured tile"
+          "what": "Product dropdown with icon rows and a featured tile",
+          "what_fa": "منوی محصول با ردیف‌های آیکون‌دار و یک کاشی ویژه"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "sticky translucent header with hairline border and full-width menu panel"
+          "what": "sticky translucent header with hairline border and full-width menu panel",
+          "what_fa": "سربرگ نیمه‌شفاف چسبان با خط مویی و منوی تمام‌عرض"
         },
         {
           "ref": "Apple",
           "url": "https://www.apple.com",
-          "what": "backdrop blur + saturate on the global nav"
+          "what": "backdrop blur + saturate on the global nav",
+          "what_fa": "تاری و اشباع پس‌زمینه در نوار اصلی"
         }
       ],
       "tokens": {
@@ -78,12 +82,14 @@
         {
           "ref": "Tailwind Plus — Headers",
           "url": "https://tailwindcss.com/plus/ui-blocks/marketing/elements/headers",
-          "what": "split navigation around the logo + flyout menu"
+          "what": "split navigation around the logo + flyout menu",
+          "what_fa": "منوی دوطرفه دور لوگو + منوی بازشو"
         },
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "warm editorial tone and soft menu card"
+          "what": "warm editorial tone and soft menu card",
+          "what_fa": "لحن گرم مجله‌ای و کارت منوی نرم"
         }
       ],
       "tokens": {
@@ -105,12 +111,14 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "mega-menu with colored product icons, columns and pointer arrow"
+          "what": "mega-menu with colored product icons, columns and pointer arrow",
+          "what_fa": "مگامنو با آیکون‌های رنگی، ستون‌ها و نوک فلش"
         },
         {
           "ref": "Radix Navigation Menu",
           "url": "https://www.radix-ui.com/primitives/docs/components/navigation-menu",
-          "what": "hover/click/keyboard behaviour of the menu"
+          "what": "hover/click/keyboard behaviour of the menu",
+          "what_fa": "رفتار منو با هاور، کلیک و صفحه‌کلید"
         }
       ],
       "tokens": {
@@ -132,12 +140,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "minimal dark-accent nav and command palette feel"
+          "what": "minimal dark-accent nav and command palette feel",
+          "what_fa": "نوار ساده با تأکید تیره و حس پالت فرمان"
         },
         {
           "ref": "cmdk",
           "url": "https://cmdk.paco.me",
-          "what": "⌘K palette: grouped results, arrow-key selection"
+          "what": "⌘K palette: grouped results, arrow-key selection",
+          "what_fa": "پالت ⌘K با نتیجه‌های گروه‌بندی‌شده و انتخاب با کلیدهای جهت"
         }
       ],
       "tokens": {

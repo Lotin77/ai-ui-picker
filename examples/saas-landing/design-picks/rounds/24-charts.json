@@ -23,12 +23,14 @@
         {
           "ref": "Linear Insights",
           "url": "https://linear.app/docs/insights",
-          "what": "quiet single-hue charts with headline number"
+          "what": "quiet single-hue charts with headline number",
+          "what_fa": "نمودارهای آرام تک‌رنگ با عدد اصلی"
         },
         {
           "ref": "Tremor",
           "url": "https://www.tremor.so/docs/visualizations/area-chart",
-          "what": "KPI + sparkline cards"
+          "what": "KPI + sparkline cards",
+          "what_fa": "کارت شاخص + نمودار ریز"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "Grafana",
           "url": "https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/",
-          "what": "panel chrome, full grid, legend in header"
+          "what": "panel chrome, full grid, legend in header",
+          "what_fa": "قاب پنل، شبکه‌ی کامل، راهنما در سربرگ"
         },
         {
           "ref": "Datadog",
           "url": "https://docs.datadoghq.com/dashboards/widgets/timeseries/",
-          "what": "dense widget grid, monospace numbers"
+          "what": "dense widget grid, monospace numbers",
+          "what_fa": "شبکه‌ی فشرده‌ی ویجت‌ها، عددهای هم‌عرض"
         }
       ],
       "tokens": {
@@ -77,12 +81,14 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com/payments",
-          "what": "gradient strokes and glassy dashboard cards"
+          "what": "gradient strokes and glassy dashboard cards",
+          "what_fa": "خط‌های گرادیانی و کارت‌های شیشه‌ای"
         },
         {
           "ref": "Vercel Analytics",
           "url": "https://vercel.com/docs/analytics",
-          "what": "hero metric + area chart layout"
+          "what": "hero metric + area chart layout",
+          "what_fa": "آمار اصلی + نمودار سطحی"
         }
       ],
       "tokens": {
@@ -104,12 +110,14 @@
         {
           "ref": "Vercel Observability",
           "url": "https://vercel.com/docs/observability",
-          "what": "dark charts with luminous strokes"
+          "what": "dark charts with luminous strokes",
+          "what_fa": "نمودارهای تیره با خط‌های درخشان"
         },
         {
           "ref": "Apple Fitness rings",
           "url": "https://www.apple.com/apple-fitness-plus/",
-          "what": "concentric radial breakdown"
+          "what": "concentric radial breakdown",
+          "what_fa": "تفکیک حلقه‌ای هم‌مرکز"
         }
       ],
       "tokens": {
@@ -132,12 +140,14 @@
         {
           "ref": "Financial Times",
           "url": "https://www.ft.com/chart-doctor",
-          "what": "paper colour, ink + red palette, direct labels, source line"
+          "what": "paper colour, ink + red palette, direct labels, source line",
+          "what_fa": "رنگ کاغذ، پالت جوهری و قرمز، برچسب مستقیم، خط منبع"
         },
         {
           "ref": "The Economist",
           "url": "https://www.economist.com/graphic-detail",
-          "what": "headline-as-finding chart titles"
+          "what": "headline-as-finding chart titles",
+          "what_fa": "تیتر نمودار که خودِ یافته را می‌گوید"
         }
       ],
       "tokens": {

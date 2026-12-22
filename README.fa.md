@@ -2,12 +2,12 @@
 
 <div align="center">
 
-<img src="docs/img/banner-fa.png" alt="pickui: توضیح نده، انتخاب کن" width="100%">
+<img src="docs/img/banner-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%">
 
 <a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/ui/fa-try.png" width="152" alt="امتحان کن"></a>
 <a href="#️-تصویرها"><img src="docs/img/ui/fa-gallery.png" width="136" alt="تصویرها"></a>
 <a href="#-استفاده-با-هوش-مصنوعی-خودت"><img src="docs/img/ui/fa-ai.png" width="254" alt="استفاده با هوش مصنوعی"></a>
-<a href="#-حمایت-از-pickui"><img src="docs/img/ui/fa-support.png" width="127" alt="حمایت"></a>
+<a href="#-حمایت-از-ai-ui-picker"><img src="docs/img/ui/fa-support.png" width="127" alt="حمایت"></a>
 <a href="README.md"><img src="docs/img/ui/fa-en.png" width="136" alt="English"></a>
 
 <img src="docs/img/steps-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%">
@@ -21,11 +21,11 @@
 > **تو:** «اپم را شبیه Linear و Stripe کن.»<br>
 > **هوش مصنوعی:** *یک حدس، یک گرادیان بنفش، و کارتی داخل کارتی دیگر.*
 
-نمی‌توانی بگویی چه چیزی اشتباه است، چون گزینه‌های دیگر را ندیده‌ای. **pickui گزینه‌های دیگر را نشانت می‌دهد.**
+نمی‌توانی بگویی چه چیزی اشتباه است، چون گزینه‌های دیگر را ندیده‌ای. **AI UI Picker گزینه‌های دیگر را نشانت می‌دهد.**
 
 هوش مصنوعی سایت‌هایی را که دوست داری بررسی می‌کند و ظاهر محصولت را تیکه‌به‌تیکه با تو جلو می‌برد. برای هر تیکه **پنج گزینه‌ی متفاوت و قابل‌استفاده** می‌سازد. تو با چشم انتخاب می‌کنی و همان در کدت پیاده می‌شود.
 
-| | 🎲 توضیح دادن | ✅ pickui |
+| | 🎲 توضیح دادن | ✅ AI UI Picker |
 |---|---|---|
 | **چه می‌بینی** | یک نتیجه | پنج گزینه‌ی زنده برای هر تیکه |
 | **چطور تصمیم می‌گیری** | دوباره توضیح می‌دهی | نگاه می‌کنی و انتخاب می‌کنی |
@@ -65,15 +65,15 @@
 </div>
 
 ```bash
-git clone https://github.com/Lotin77/pickui && cd pickui
-node bin/pickui.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 اپ کیف پول فارسی
+git clone https://github.com/Lotin77/ai-ui-picker && cd ai-ui-picker
+node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 اپ کیف پول فارسی
 npm run demo                                                       # 🌐 لندینگ SaaS
-node bin/pickui.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 پنل ادمین
+node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 پنل ادمین
 ```
 
 <div dir="rtl" align="right">
 
-> هنوز روی npm نیست. بیرون از پوشه‌ی کلون‌شده <bdi>`npx -y github:Lotin77/pickui`</bdi> بنویس (به git نیاز دارد).
+> هنوز روی npm نیست. بیرون از پوشه‌ی کلون‌شده <bdi>`npx -y github:Lotin77/ai-ui-picker`</bdi> بنویس (به git نیاز دارد).
 >
 > برای فارسی‌شدن صفحه‌ی انتخاب، دکمه‌ی «فا» بالای صفحه را بزن یا آخر آدرس `?lang=fa` بگذار.
 
@@ -81,40 +81,40 @@ node bin/pickui.mjs --dir examples/admin-dashboard/design-picks --open      # �
 
 ### روش اول: فایل دستورالعمل (برای هر ایجنتی)
 
-این دستور را داخل **پروژه‌ی خودت** اجرا کن. روال کار در پوشه‌ی `.pickui/` کپی می‌شود و یک اشاره‌ی کوچک همان جایی گذاشته می‌شود که ایجنتت دنبال دستورالعمل می‌گردد:
+این دستور را داخل **پروژه‌ی خودت** اجرا کن. روال کار در پوشه‌ی `.ai-ui-picker/` کپی می‌شود و یک اشاره‌ی کوچک همان جایی گذاشته می‌شود که ایجنتت دنبال دستورالعمل می‌گردد:
 
 </div>
 
 ```bash
-npx -y github:Lotin77/pickui install cursor      # یا: claude codex gemini copilot windsurf cline all
+npx -y github:Lotin77/ai-ui-picker install cursor      # یا: claude codex gemini copilot windsurf cline all
 ```
 
 <div dir="rtl" align="right">
 
 | ایجنت | فایلی که اضافه می‌شود |
 |---|---|
-| Claude Code | <bdi>`.claude/skills/pickui/SKILL.md`</bdi> |
-| Cursor | <bdi>`.cursor/rules/pickui.mdc`</bdi> |
+| Claude Code | <bdi>`.claude/skills/ai-ui-picker/SKILL.md`</bdi> |
+| Cursor | <bdi>`.cursor/rules/ai-ui-picker.mdc`</bdi> |
 | OpenAI Codex، Roo Code، Jules، Amp، Zed (<bdi>`codex`</bdi>) | بخشی در <bdi>`AGENTS.md`</bdi> |
 | Gemini CLI | بخشی در <bdi>`GEMINI.md`</bdi> |
-| GitHub Copilot | بخشی در <bdi>`.github/copilot-instructions.md`</bdi> و دستور <bdi>`/pickui`</bdi> در <bdi>`.github/prompts/pickui.prompt.md`</bdi> |
-| Windsurf | <bdi>`.windsurf/rules/pickui.md`</bdi> |
-| Cline | <bdi>`.clinerules/pickui.md`</bdi> |
+| GitHub Copilot | بخشی در <bdi>`.github/copilot-instructions.md`</bdi> و دستور <bdi>`/ai-ui-picker`</bdi> در <bdi>`.github/prompts/ai-ui-picker.prompt.md`</bdi> |
+| Windsurf | <bdi>`.windsurf/rules/ai-ui-picker.md`</bdi> |
+| Cline | <bdi>`.clinerules/ai-ui-picker.md`</bdi> |
 
 متن قبلی این فایل‌ها دست نمی‌خورد و فقط یک بخش علامت‌دار اضافه می‌شود. Aider خودش <bdi>`AGENTS.md`</bdi> را نمی‌خواند: <bdi>`codex`</bdi> را نصب کن و <bdi>`read: AGENTS.md`</bdi> را در <bdi>`.aider.conf.yml`</bdi> بگذار.
 
 بعد فقط بگو:
 
-> **«با pickui صفحه‌ی تنظیمات و قیمت‌گذاری‌مان را دوباره طراحی کن. از linear.app و stripe.com و raycast.com خوشم می‌آید.»**
+> **«با AI UI Picker صفحه‌ی تنظیمات و قیمت‌گذاری‌مان را دوباره طراحی کن. از linear.app و stripe.com و raycast.com خوشم می‌آید.»**
 
 ### روش دوم: سرور MCP (برای هر کلاینت MCP)
 
-pickui یک سرور MCP بدون وابستگی هم هست. ابزارهایش: <bdi>`pickui_guide`</bdi>، <bdi>`pickui_open`</bdi>، <bdi>`pickui_add_round`</bdi>، <bdi>`pickui_wait_for_pick`</bdi>، <bdi>`pickui_status`</bdi>، <bdi>`pickui_summary`</bdi>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b--mcp-server-every-mcp-client) آمده است. نمونه برای Claude Code:
+AI UI Picker یک سرور MCP بدون وابستگی هم هست. ابزارهایش: <bdi>`ui_picker_guide`</bdi>، <bdi>`ui_picker_open`</bdi>، <bdi>`ui_picker_add_round`</bdi>، <bdi>`ui_picker_wait_for_pick`</bdi>، <bdi>`ui_picker_status`</bdi>، <bdi>`ui_picker_summary`</bdi>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b--mcp-server-every-mcp-client) آمده است. نمونه برای Claude Code:
 
 </div>
 
 ```bash
-claude mcp add pickui -- npx -y github:Lotin77/pickui mcp
+claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 ```
 
 <div dir="rtl" align="right">
@@ -130,11 +130,11 @@ claude mcp add pickui -- npx -y github:Lotin77/pickui mcp
 ۷. ✅ یک ترکیب نهایی از کل صفحه برای تأیید.<br>
 ۸. 🛠️ <bdi>`DESIGN.md`</bdi> و <bdi>`tokens.json`</bdi>، بعد پیاده‌سازی مرحله‌به‌مرحله در کد، با اسکرین‌شات.
 
-کل روال در یک فایل خوانا است: [<bdi>workflow/PICKUI.md</bdi>](workflow/PICKUI.md)
+کل روال در یک فایل خوانا است: [<bdi>workflow/AI-UI-PICKER.md</bdi>](workflow/AI-UI-PICKER.md)
 
 ## 🌍 فارسی و راست‌به‌چپ، از روز اول
 
-pickui از دل بازطراحی یک محصول فارسی‌زبان بیرون آمده، برای همین راست‌به‌چپ در آن فکر بعدی نیست:
+AI UI Picker از دل بازطراحی یک محصول فارسی‌زبان بیرون آمده، برای همین راست‌به‌چپ در آن فکر بعدی نیست:
 
 - خود صفحه‌ی انتخاب **فارسی و انگلیسی** دارد، با وزیرمتن و عددهای فارسی؛
 - هر پیش‌نمایش را می‌شود **راست‌به‌چپ یا چپ‌به‌راست** کرد، و فایل‌های مرحله عنوان و توضیح فارسی دارند (<bdi>`title_fa`</bdi>، <bdi>`why_fa`</bdi>…)؛
@@ -147,27 +147,25 @@ pickui از دل بازطراحی یک محصول فارسی‌زبان بیرو
 - هیچ ردیابی‌ای نیست. تنها درخواست بیرونی خود صفحه‌ی انتخاب، گرفتن دو فونت (Inter و وزیرمتن) از Google Fonts است و بدون آن‌ها با فونت‌های سیستم کار می‌کند.
 - روال کار از ایجنت می‌خواهد کلیدها، داده‌ی واقعی مشتری و IPها را وارد مرحله‌ها و اسکرین‌شات‌ها نکند.
 
-## 💜 حمایت از pickui
+## 💜 حمایت از AI UI Picker
 
-pickui رایگان است و رایگان می‌ماند. اگر یک شب «نه، این‌طوری نه» گفتن را از دوشت برداشت:
+AI UI Picker رایگان است و رایگان می‌ماند. اگر یک شب «نه، این‌طوری نه» گفتن را از دوشت برداشت:
 
 - ⭐ **به ریپو ستاره بده.** بزرگ‌ترین کمک است و یک ثانیه طول می‌کشد.
 - 🗣️ **نشان بده چه ساختی**، در یک issue یا شبکه‌های اجتماعی.
-- 💸 **دونیت با تتر** (یا دکمه‌ی «حمایت از pickui» در صفحه‌ی انتخاب):
+- 💸 **دونیت با تتر** (یا دکمه‌ی «حمایت از AI UI Picker» در صفحه‌ی انتخاب):
 
-| شبکه | آدرس |
-|---|---|
-| <bdi>USDT · TRC20 (Tron)</bdi> | <bdi>`TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc`</bdi> |
-| <bdi>USDT · BEP20 (BNB Smart Chain)</bdi> | <bdi>`0x4a3b6719365aee7e408923d3b2e252ae07efc06a`</bdi> |
-
-انتقال رمزارز برگشت ندارد: فقط تتر، روی همان شبکه بفرست و کل آدرس را چک کن.
+| شبکه | آدرس | بارکد |
+|---|---|---|
+| <bdi>USDT · TRC20 (Tron)</bdi> | <bdi>`TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc`</bdi> | <img src="picker/qr-trc20.svg" width="130" alt="بارکد USDT · TRC20 (Tron)"> |
+| <bdi>USDT · BEP20 (BNB Smart Chain)</bdi> | <bdi>`0x4a3b6719365aee7e408923d3b2e252ae07efc06a`</bdi> | <img src="picker/qr-bep20.svg" width="130" alt="بارکد USDT · BEP20 (BNB Smart Chain)"> |
 
 
 ## 🪐 ساخته‌ی تیم Nebula
 
 <a href="https://irnebula.com"><img src="picker/nebula.webp" width="90" alt="NebulaVPN"></a>
 
-pickui را تیم Nebula ساخته. محصول اصلی ما **[NebulaVPN](https://irnebula.com)** است: آی‌پی ثابت ایران از هر جای دنیا، برای ایرانیان خارج از کشور که همراه‌بانک و سامانه‌های دولتی را لازم دارند.
+AI UI Picker را تیم Nebula ساخته. محصول اصلی ما **[NebulaVPN](https://irnebula.com)** است: آی‌پی ثابت ایران از هر جای دنیا، برای ایرانیان خارج از کشور که همراه‌بانک و سامانه‌های دولتی را لازم دارند.
 
 [<bdi>irnebula.com</bdi>](https://irnebula.com) · [کانال تلگرام](https://t.me/irnebulavpn)
 

@@ -24,12 +24,14 @@
         {
           "ref": "Shopify Polaris",
           "url": "https://polaris.shopify.com/components/selection-and-input/text-field",
-          "what": "two-column product page with sidebar cards"
+          "what": "two-column product page with sidebar cards",
+          "what_fa": "صفحه‌ی محصول دوستونه با کارت‌های کناری"
         },
         {
           "ref": "Shopify contextual save bar",
           "url": "https://shopify.dev/docs/api/app-bridge-library/apis/save-bar",
-          "what": "save bar that replaces the top bar when dirty"
+          "what": "save bar that replaces the top bar when dirty",
+          "what_fa": "نوار ذخیره که هنگام تغییر جای نوار بالا را می‌گیرد"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Stripe Dashboard",
           "url": "https://docs.stripe.com/products-prices/manage-prices",
-          "what": "single-column product form with clear sections"
+          "what": "single-column product form with clear sections",
+          "what_fa": "فرم تک‌ستونه‌ی محصول با بخش‌های روشن"
         },
         {
           "ref": "GitHub Primer",
           "url": "https://primer.style/components/timeline",
-          "what": "vertical outline with status markers"
+          "what": "vertical outline with status markers",
+          "what_fa": "فهرست عمودی بخش‌ها با نشان وضعیت"
         }
       ],
       "tokens": {
@@ -79,12 +83,14 @@
         {
           "ref": "Atlassian Design System",
           "url": "https://atlassian.design/components/tabs/examples",
-          "what": "tabs with status indicators"
+          "what": "tabs with status indicators",
+          "what_fa": "زبانه‌ها با نشانگر وضعیت"
         },
         {
           "ref": "WooCommerce",
           "url": "https://woocommerce.com/document/managing-products/",
-          "what": "product data split into tabs, SEO preview"
+          "what": "product data split into tabs, SEO preview",
+          "what_fa": "اطلاعات محصول در چند زبانه، پیش‌نمایش سئو"
         }
       ],
       "tokens": {
@@ -106,12 +112,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.com/help/database-properties",
-          "what": "property rows and click-to-edit values"
+          "what": "property rows and click-to-edit values",
+          "what_fa": "ردیف ویژگی‌ها و ویرایش با کلیک"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app/docs/editor",
-          "what": "toolbar that appears only while editing"
+          "what": "toolbar that appears only while editing",
+          "what_fa": "نوار ابزاری که فقط هنگام ویرایش دیده می‌شود"
         }
       ],
       "tokens": {
@@ -133,12 +141,14 @@
         {
           "ref": "Carbon Design System",
           "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
-          "what": "progress indicator with error and complete states"
+          "what": "progress indicator with error and complete states",
+          "what_fa": "نشانگر پیشرفت با حالت خطا و کامل"
         },
         {
           "ref": "Gumroad",
           "url": "https://gumroad.com",
-          "what": "guided product setup with a live preview"
+          "what": "guided product setup with a live preview",
+          "what_fa": "ساخت مرحله‌ای محصول با پیش‌نمایش زنده"
         }
       ],
       "tokens": {

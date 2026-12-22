@@ -24,12 +24,14 @@
         {
           "ref": "GitHub",
           "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization",
-          "what": "members table with role column and pending invitations"
+          "what": "members table with role column and pending invitations",
+          "what_fa": "جدول اعضا با ستون نقش و دعوت‌های در انتظار"
         },
         {
           "ref": "Tailwind UI",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/lists/tables",
-          "what": "clean settings tables"
+          "what": "clean settings tables",
+          "what_fa": "جدول‌های تمیز تنظیمات"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app/docs/members-roles",
-          "what": "members list beside role details"
+          "what": "members list beside role details",
+          "what_fa": "فهرست اعضا کنار جزئیات نقش"
         },
         {
           "ref": "Discord",
           "url": "https://support.discord.com/hc/en-us/articles/214836687-Discord-Roles-and-Permissions",
-          "what": "per-role permission switches"
+          "what": "per-role permission switches",
+          "what_fa": "کلید دسترسی‌ها برای هر نقش"
         }
       ],
       "tokens": {
@@ -78,12 +82,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.com/help/add-members-admins-guests-and-groups",
-          "what": "member cards and seat usage"
+          "what": "member cards and seat usage",
+          "what_fa": "کارت اعضا و مصرف جایگاه‌ها"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com/docs/rbac/managing-team-members",
-          "what": "activity feed of team changes"
+          "what": "activity feed of team changes",
+          "what_fa": "فهرست فعالیت و تغییرهای تیم"
         }
       ],
       "tokens": {
@@ -105,12 +111,14 @@
         {
           "ref": "Stripe Dashboard",
           "url": "https://docs.stripe.com/get-started/account/teams",
-          "what": "dense team table and side-sheet forms"
+          "what": "dense team table and side-sheet forms",
+          "what_fa": "جدول فشرده‌ی تیم و فرم در برگه‌ی کناری"
         },
         {
           "ref": "Atlassian admin",
           "url": "https://support.atlassian.com/user-management/docs/give-users-admin-permissions/",
-          "what": "bulk role changes and audit log tab"
+          "what": "bulk role changes and audit log tab",
+          "what_fa": "تغییر گروهی نقش و زبانه‌ی گزارش رویدادها"
         }
       ],
       "tokens": {
@@ -132,12 +140,14 @@
         {
           "ref": "Retool",
           "url": "https://docs.retool.com/org-users/guides/user-management/permission-groups",
-          "what": "permission groups as columns"
+          "what": "permission groups as columns",
+          "what_fa": "گروه‌های دسترسی به‌شکل ستون"
         },
         {
           "ref": "Figma",
           "url": "https://help.figma.com/hc/en-us/articles/360039970673-Manage-team-members",
-          "what": "audit log drawer and member stacks"
+          "what": "audit log drawer and member stacks",
+          "what_fa": "کشوی گزارش رویدادها و آواتارهای روی‌هم"
         }
       ],
       "tokens": {

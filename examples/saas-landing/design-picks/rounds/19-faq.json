@@ -23,12 +23,14 @@
         {
           "ref": "Radix Accordion",
           "url": "https://www.radix-ui.com/primitives/docs/components/accordion",
-          "what": "single-open behaviour + aria-expanded"
+          "what": "single-open behaviour + aria-expanded",
+          "what_fa": "هر بار فقط یکی باز می‌ماند + aria-expanded"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com/pricing",
-          "what": "boxed FAQ list under pricing"
+          "what": "boxed FAQ list under pricing",
+          "what_fa": "فهرست پرسش‌ها در کادر، زیر قیمت‌ها"
         }
       ],
       "tokens": {
@@ -49,12 +51,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/pricing",
-          "what": "FAQ laid out as an open grid"
+          "what": "FAQ laid out as an open grid",
+          "what_fa": "پرسش‌ها در یک شبکه‌ی باز"
         },
         {
           "ref": "Nielsen Norman Group",
           "url": "https://www.nngroup.com/articles/accordions-on-desktop/",
-          "what": "show content when users need most of it"
+          "what": "show content when users need most of it",
+          "what_fa": "نمایش محتوا وقتی کاربر به بیشترش نیاز دارد"
         }
       ],
       "tokens": {
@@ -75,12 +79,14 @@
         {
           "ref": "Notion Help Center",
           "url": "https://www.notion.so/help",
-          "what": "category tabs + search-first help"
+          "what": "category tabs + search-first help",
+          "what_fa": "زبانه‌های دسته‌بندی + راهنمای جست‌وجومحور"
         },
         {
           "ref": "Algolia DocSearch",
           "url": "https://docsearch.algolia.com",
-          "what": "highlighted matches in results"
+          "what": "highlighted matches in results",
+          "what_fa": "پررنگ‌شدن کلمه‌ی پیداشده در نتیجه‌ها"
         }
       ],
       "tokens": {
@@ -101,12 +107,14 @@
         {
           "ref": "Intercom Messenger",
           "url": "https://www.intercom.com/",
-          "what": "suggested-question chips + typing indicator"
+          "what": "suggested-question chips + typing indicator",
+          "what_fa": "چیپ پرسش‌های پیشنهادی + نشانگر نوشتن"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app/contact",
-          "what": "promise of a fast human reply"
+          "what": "promise of a fast human reply",
+          "what_fa": "قول پاسخ سریع از یک آدم واقعی"
         }
       ],
       "tokens": {
@@ -127,12 +135,14 @@
         {
           "ref": "Raycast Pro",
           "url": "https://www.raycast.com/pro",
-          "what": "hairline FAQ with plus/minus toggles"
+          "what": "hairline FAQ with plus/minus toggles",
+          "what_fa": "پرسش‌ها با خط مویی و دکمه‌ی + و −"
         },
         {
           "ref": "Apple",
           "url": "https://www.apple.com/apple-one/",
-          "what": "big-type FAQ heading beside the list"
+          "what": "big-type FAQ heading beside the list",
+          "what_fa": "تیتر بزرگ کنار فهرست"
         }
       ],
       "tokens": {

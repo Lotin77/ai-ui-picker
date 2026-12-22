@@ -23,12 +23,14 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "soft multi-colour gradient hero"
+          "what": "soft multi-colour gradient hero",
+          "what_fa": "هیرو با گرادیان نرم چندرنگ"
         },
         {
           "ref": "MeshGradient (CSS)",
           "url": "https://csshero.org/mesher/",
-          "what": "stacked radial-gradient mesh technique"
+          "what": "stacked radial-gradient mesh technique",
+          "what_fa": "ساخت مش با چند گرادیان شعاعی روی‌هم"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "grid lines with crosshair corners"
+          "what": "grid lines with crosshair corners",
+          "what_fa": "خط‌های شبکه با گوشه‌های صلیبی"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "radially masked dot texture and headline fade"
+          "what": "radially masked dot texture and headline fade",
+          "what_fa": "بافت نقطه‌ای با ماسک دایره‌ای و محوشدن تیتر"
         }
       ],
       "tokens": {
@@ -77,12 +81,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "dark hero with glowing colour fields"
+          "what": "dark hero with glowing colour fields",
+          "what_fa": "هیروی تیره با لکه‌های رنگی درخشان"
         },
         {
           "ref": "fffuel nnnoise",
           "url": "https://www.fffuel.co/nnnoise/",
-          "what": "SVG feTurbulence grain overlay"
+          "what": "SVG feTurbulence grain overlay",
+          "what_fa": "لایه‌ی دانه‌دار با SVG feTurbulence"
         }
       ],
       "tokens": {
@@ -104,12 +110,14 @@
         {
           "ref": "Stripe Sessions",
           "url": "https://stripe.com/sessions",
-          "what": "geometric line illustration around the headline"
+          "what": "geometric line illustration around the headline",
+          "what_fa": "تصویرسازی خطی هندسی دور تیتر"
         },
         {
           "ref": "Supabase",
           "url": "https://supabase.com",
-          "what": "product events as floating chips"
+          "what": "product events as floating chips",
+          "what_fa": "رویدادهای محصول به‌شکل چیپ شناور"
         }
       ],
       "tokens": {
@@ -131,12 +139,14 @@
         {
           "ref": "Arc browser",
           "url": "https://arc.net",
-          "what": "illustrated landscape hero with soft light"
+          "what": "illustrated landscape hero with soft light",
+          "what_fa": "هیرو با منظره‌ی تصویرسازی‌شده و نور نرم"
         },
         {
           "ref": "Headspace",
           "url": "https://www.headspace.com",
-          "what": "calm sunset palette for a calm product"
+          "what": "calm sunset palette for a calm product",
+          "what_fa": "پالت آرام غروب برای محصولی آرام"
         }
       ],
       "tokens": {

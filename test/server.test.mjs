@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { request } from 'node:http';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createPickerServer, listen } from '../src/server.mjs';
 import { scaffold } from '../src/store.mjs';
 
 async function start() {
-  const dir = await mkdtemp(join(tmpdir(), 'pickui-srv-'));
+  const dir = await mkdtemp(join(tmpdir(), 'ai-ui-picker-srv-'));
   await scaffold(dir, { name: 'Srv' });
   await writeFile(join(dir, 'rounds', '01-btn.json'), JSON.stringify({
     title: 'Buttons',
@@ -24,7 +24,7 @@ test('serves the picker and state', async (t) => {
   const { server, base } = await start();
   t.after(() => server.close());
   const html = await fetch(base + '/').then((r) => r.text());
-  assert.match(html, /pickui/);
+  assert.match(html, /AI UI Picker/);
   const state = await fetch(base + '/api/state').then((r) => r.json());
   assert.equal(state.project.name, 'Srv');
   assert.equal(state.rounds[0].options.length, 2);
@@ -121,7 +121,10 @@ test('serves the maker and credits it in the summary', async (t) => {
   const { brand, donateText } = await import('../src/brand.mjs');
   const { summary } = await import('../src/store.mjs');
   assert.ok(brand.team && brand.url.startsWith('https://'));
-  for (const d of brand.donate) assert.ok(d.label && (d.address || d.url), 'every donate entry needs a label and an address or url');
+  for (const d of brand.donate) {
+    assert.ok(d.label && (d.address || d.url), 'every donate entry needs a label and an address or url');
+    if (d.qr) assert.match(await readFile(new URL('../picker/' + d.qr, import.meta.url), 'utf8'), /<svg/);
+  }
   assert.ok(donateText().includes(brand.repo));
   assert.ok((await summary('examples/persian-wallet-app/design-picks')).trimEnd().endsWith(`made by [${brand.team}](${brand.url})._`));
 });

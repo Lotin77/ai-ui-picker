@@ -1,9 +1,9 @@
 {
-  "name": "pickui",
+  "name": "ai-ui-picker",
   "owner": { "name": "Nebula", "url": "https://irnebula.com" },
   "plugins": [
     {
-      "name": "pickui",
+      "name": "ai-ui-picker",
       "source": "./",
       "description": "Pick your UI one component at a time from real reference sites, then apply the picks to your project."
     }

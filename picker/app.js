@@ -1,14 +1,14 @@
-/* pickui picker — plain browser script, no build step. */
+/* ai-ui-picker picker — plain browser script, no build step. */
 (() => {
   'use strict';
-  const I18N = window.PICKUI_I18N;
+  const I18N = window.PICKER_I18N;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const VIEWPORTS = { desktop: 1280, tablet: 820, mobile: 390 };
   const HEIGHTS = { desktop: 760, tablet: 980, mobile: 800 };
   const FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
 
-  const saved = JSON.parse(localStorage.getItem('pickui:prefs') || '{}');
+  const saved = JSON.parse(localStorage.getItem('ai-ui-picker:prefs') || '{}');
   const ui = {
     lang: saved.lang || ((navigator.language || '').startsWith('fa') ? 'fa' : 'en'),
     viewport: saved.viewport || 'auto',
@@ -40,7 +40,7 @@
   /** Round files may link to websites only, never to javascript: or data: URLs. */
   const webUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
   const picks = () => data.choices.picks || {};
-  const savePrefs = () => localStorage.setItem('pickui:prefs', JSON.stringify(ui));
+  const savePrefs = () => localStorage.setItem('ai-ui-picker:prefs', JSON.stringify(ui));
   const roundIndex = (id) => data.rounds.findIndex((r) => r.id === id);
   const curRound = () => data.rounds.find((r) => r.id === current);
   const vpOf = (round) => (ui.viewport === 'auto' ? round?.viewport || 'desktop' : ui.viewport);
@@ -80,13 +80,13 @@
 
   // ---------- preview documents ----------
   // Runs inside each preview: passes Esc to the picker, and keeps "#" links from opening a new tab.
-  const BRIDGE = `<script>addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('pickui:esc','*')});
+  const BRIDGE = `<script>addEventListener('keydown',function(e){if(e.key==='Escape')parent.postMessage('picker:esc','*')});
 addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a){e.preventDefault();var t=a.hash.length>1&&document.getElementById(a.hash.slice(1));if(t)t.scrollIntoView()}});<\/script>`;
   // Previews are sandboxed (no same-origin access), so each one reports its own content height.
-  const MEASURE = `<script>(()=>{let last=0;const send=()=>{const h=Math.ceil(document.body?Math.max(document.body.scrollHeight,document.body.getBoundingClientRect().bottom+scrollY):0);if(h&&h!==last){last=h;parent.postMessage({pickuiHeight:h},'*')}};new ResizeObserver(send).observe(document.body);addEventListener('load',send);setTimeout(send,600)})()<\/script>`;
+  const MEASURE = `<script>(()=>{let last=0;const send=()=>{const h=Math.ceil(document.body?Math.max(document.body.scrollHeight,document.body.getBoundingClientRect().bottom+scrollY):0);if(h&&h!==last){last=h;parent.postMessage({pickerHeight:h},'*')}};new ResizeObserver(send).observe(document.body);addEventListener('load',send);setTimeout(send,600)})()<\/script>`;
   const frames = new Map(); // contentWindow -> callback
   addEventListener('message', (e) => {
-    const h = Number(e.data && e.data.pickuiHeight);
+    const h = Number(e.data && e.data.pickerHeight);
     const fn = h > 0 && frames.get(e.source);
     if (fn) fn(h);
   });
@@ -179,7 +179,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     renderBrand();
   }
 
-  // ---------- who makes pickui, and how to support it (brand.json) ----------
+  // ---------- who makes AI UI Picker, and how to support it (brand.json) ----------
   let brand = null;
   function renderBrand() {
     if (!brand) return;
@@ -197,12 +197,12 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     const dlg = $('#support');
     const methods = brand.donate
       .map((d, i) => d.address
-        ? `<li><b>${esc(d.label)}</b><code dir="ltr">${esc(d.address)}</code><button class="ghost" type="button" data-copy="${i}">${t('support.copy')}</button></li>`
+        ? `<li>${d.qr ? `<img src="${esc(d.qr)}" width="116" height="116" alt="${esc(t('support.qr', { label: d.label }))}">` : ''}<b>${esc(d.label)}</b><code dir="ltr">${esc(d.address)}</code><button class="ghost" type="button" data-copy="${i}">${t('support.copy')}</button></li>`
         : webUrl(d.url) ? `<li><a class="ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a></li>` : '')
       .join('');
     dlg.innerHTML = `<h2 id="support-title">${t('support.title')}</h2><p>${esc(t('support.body', { team: brand.team }))}</p>
       <a class="primary" href="${esc(brand.repo)}" target="_blank" rel="noopener">${ICON.star}${t('support.star')}</a>
-      ${methods ? `<ul>${methods}</ul>` : ''}${brand.donate.some((d) => d.address) ? `<p class="hint">${t('support.warn')}</p>` : ''}
+      ${methods ? `<ul>${methods}</ul>` : ''}
       <button class="ghost" type="button" data-close>${t('overlay.close')}</button>`;
     dlg.onclick = async (e) => {
       if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
@@ -489,7 +489,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
   });
 
   window.addEventListener('message', (e) => {
-    if (e.data === 'pickui:esc' && e.source === $('#overlay-stage iframe')?.contentWindow) closeOverlay();
+    if (e.data === 'picker:esc' && e.source === $('#overlay-stage iframe')?.contentWindow) closeOverlay();
   });
 
   document.addEventListener('keydown', (e) => {

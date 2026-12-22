@@ -7,4 +7,4 @@ Thumbs.db
 # your own picks while trying the examples
 examples/*/design-picks/choices.json
 /design-picks/
-/.pickui/
+/.ai-ui-picker/

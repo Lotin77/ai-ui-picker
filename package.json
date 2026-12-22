@@ -1,10 +1,10 @@
 {
-  "name": "pickui",
+  "name": "ai-ui-picker",
   "version": "0.1.0",
-  "description": "Pick your UI one piece at a time from real reference sites: 5 live options per piece in a local picker, for any AI coding agent (Claude Code, Cursor, Codex, Gemini, Copilot…). Zero dependencies.",
+  "description": "AI UI Picker: pick your UI from five live options per component, taken from real reference sites, then let any AI agent build it. Works with Claude Code, Cursor, Codex, Gemini, Copilot and MCP.",
   "type": "module",
   "bin": {
-    "pickui": "bin/pickui.mjs"
+    "ai-ui-picker": "bin/ai-ui-picker.mjs"
   },
   "files": [
     "bin",
@@ -22,42 +22,41 @@
   ],
   "scripts": {
     "test": "node --test",
-    "start": "node bin/pickui.mjs",
-    "demo": "node bin/pickui.mjs --dir examples/saas-landing/design-picks --open"
+    "start": "node bin/ai-ui-picker.mjs",
+    "demo": "node bin/ai-ui-picker.mjs --dir examples/saas-landing/design-picks --open"
   },
   "engines": {
     "node": ">=18"
   },
   "keywords": [
     "ai",
-    "ai-agents",
-    "mcp",
-    "mcp-server",
+    "ui",
+    "ai-ui",
+    "ui-picker",
+    "ui-design",
+    "ai-design",
+    "design-system",
+    "design-tokens",
+    "ui-components",
     "claude-code",
     "cursor",
     "codex",
     "gemini-cli",
     "copilot",
-    "design",
-    "ui",
-    "ux",
-    "design-system",
-    "design-tokens",
-    "picker",
+    "mcp",
+    "mcp-server",
+    "vibe-coding",
     "rtl",
-    "persian",
-    "i18n",
-    "tailwind",
-    "flutter"
+    "persian"
   ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Lotin77/pickui.git"
+    "url": "git+https://github.com/Lotin77/ai-ui-picker.git"
   },
-  "homepage": "https://github.com/Lotin77/pickui#readme",
+  "homepage": "https://github.com/Lotin77/ai-ui-picker#readme",
   "bugs": {
-    "url": "https://github.com/Lotin77/pickui/issues"
+    "url": "https://github.com/Lotin77/ai-ui-picker/issues"
   },
   "author": "Nebula (https://irnebula.com)"
 }

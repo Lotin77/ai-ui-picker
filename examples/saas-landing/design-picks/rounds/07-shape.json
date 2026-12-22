@@ -24,12 +24,14 @@
         {
           "ref": "Stripe Elements Appearance API",
           "url": "https://docs.stripe.com/elements/appearance-api",
-          "what": "rounded inputs with a soft focus halo and layered shadow tokens"
+          "what": "rounded inputs with a soft focus halo and layered shadow tokens",
+          "what_fa": "ورودی‌های گرد با هاله‌ی فوکوس نرم و سایه‌ی لایه‌ای"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "borderless raised cards on a white page"
+          "what": "borderless raised cards on a white page",
+          "what_fa": "کارت‌های برجسته‌ی بی‌قاب روی صفحه‌ی سفید"
         }
       ],
       "tokens": {
@@ -58,12 +60,14 @@
         {
           "ref": "Vercel Geist — Materials",
           "url": "https://vercel.com/geist/materials",
-          "what": "radius per surface, 1px borders, shadow reserved for menus and modals"
+          "what": "radius per surface, 1px borders, shadow reserved for menus and modals",
+          "what_fa": "گردی گوشه برای هر سطح، قاب ۱ پیکسلی، سایه فقط برای منو و پنجره"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "hairline-divided panels and monochrome primary buttons"
+          "what": "hairline-divided panels and monochrome primary buttons",
+          "what_fa": "پنل‌هایی با خط جداکننده‌ی مویی و دکمه‌ی اصلی تک‌رنگ"
         }
       ],
       "tokens": {
@@ -92,12 +96,14 @@
         {
           "ref": "Apple HIG — Materials",
           "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
-          "what": "clear / regular / thick blur levels and inner highlight edge"
+          "what": "clear / regular / thick blur levels and inner highlight edge",
+          "what_fa": "سه درجه تاری و لبه‌ی روشن داخلی"
         },
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "glass panels floating over a colour glow"
+          "what": "glass panels floating over a colour glow",
+          "what_fa": "پنل‌های شیشه‌ای شناور روی درخشش رنگی"
         }
       ],
       "tokens": {
@@ -127,12 +133,14 @@
         {
           "ref": "Gumroad",
           "url": "https://gumroad.com",
-          "what": "ink borders, flat pastel fills and hard offset shadows"
+          "what": "ink borders, flat pastel fills and hard offset shadows",
+          "what_fa": "قاب جوهری، رنگ‌های پاستلی تخت و سایه‌ی سفت"
         },
         {
           "ref": "neobrutalism components",
           "url": "https://www.neobrutalism.dev",
-          "what": "pressed-down button and input focus shadow"
+          "what": "pressed-down button and input focus shadow",
+          "what_fa": "دکمه‌ی فرورونده و سایه‌ی فوکوس ورودی"
         }
       ],
       "tokens": {
@@ -161,12 +169,14 @@
         {
           "ref": "Material 3 — Shape",
           "url": "https://m3.material.io/styles/shape/overview-principles",
-          "what": "corner scale 8/12/16/28/full"
+          "what": "corner scale 8/12/16/28/full",
+          "what_fa": "مقیاس گوشه‌ی ۸/۱۲/۱۶/۲۸/کامل"
         },
         {
           "ref": "Material 3 — Elevation",
           "url": "https://m3.material.io/styles/elevation/overview",
-          "what": "tonal surface containers instead of shadows"
+          "what": "tonal surface containers instead of shadows",
+          "what_fa": "سطح‌های رنگی به‌جای سایه"
         }
       ],
       "tokens": {

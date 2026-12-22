@@ -24,7 +24,8 @@
         {
           "ref": "TailAdmin",
           "url": "https://tailadmin.com",
-          "what": "dark sidebar admin"
+          "what": "dark sidebar admin",
+          "what_fa": "پنل ادمین با نوار کناری تیره"
         }
       ]
     },
@@ -41,7 +42,8 @@
         {
           "ref": "Catalyst",
           "url": "https://catalyst.tailwindui.com",
-          "what": "inset sidebar layout"
+          "what": "inset sidebar layout",
+          "what_fa": "چیدمان با نوار کناری تورفته"
         }
       ]
     },
@@ -58,12 +60,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/docs/projects",
-          "what": "top tabs"
+          "what": "top tabs",
+          "what_fa": "زبانه‌های بالای صفحه"
         },
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "command palette"
+          "what": "command palette",
+          "what_fa": "پالت فرمان"
         }
       ]
     },
@@ -80,12 +84,14 @@
         {
           "ref": "Discord",
           "url": "https://discord.com",
-          "what": "server rail + channel list"
+          "what": "server rail + channel list",
+          "what_fa": "ستون سرورها + فهرست کانال‌ها"
         },
         {
           "ref": "Slack",
           "url": "https://slack.com",
-          "what": "saved views"
+          "what": "saved views",
+          "what_fa": "نماهای ذخیره‌شده"
         }
       ]
     },
@@ -102,7 +108,8 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "page icon + sidebar"
+          "what": "page icon + sidebar",
+          "what_fa": "آیکون صفحه + نوار کناری"
         }
       ]
     }

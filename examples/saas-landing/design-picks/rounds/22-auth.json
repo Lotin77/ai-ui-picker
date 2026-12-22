@@ -23,12 +23,14 @@
         {
           "ref": "Clerk",
           "url": "https://clerk.com/docs/components/authentication/sign-in",
-          "what": "card layout, social buttons above an «or» divider, footer switch to sign up"
+          "what": "card layout, social buttons above an «or» divider, footer switch to sign up",
+          "what_fa": "چیدمان کارتی، دکمه‌های اجتماعی بالای «یا»، لینک ثبت‌نام در پایین"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com/login",
-          "what": "provider-first ordering for developer tools"
+          "what": "provider-first ordering for developer tools",
+          "what_fa": "ورود با سرویس‌ها در اولویت برای ابزار توسعه‌دهنده"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Supabase",
           "url": "https://supabase.com/dashboard/sign-in",
-          "what": "form left, testimonial panel right"
+          "what": "form left, testimonial panel right",
+          "what_fa": "فرم در چپ، نظر مشتری در راست"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app/login",
-          "what": "calm form column with dark solid primary button"
+          "what": "calm form column with dark solid primary button",
+          "what_fa": "ستون آرام فرم با دکمه‌ی اصلی تیره"
         }
       ],
       "tokens": {
@@ -78,12 +82,14 @@
         {
           "ref": "Stripe Dashboard",
           "url": "https://dashboard.stripe.com/login",
-          "what": "white card over an animated gradient, shadowed inputs, email first then providers"
+          "what": "white card over an animated gradient, shadowed inputs, email first then providers",
+          "what_fa": "کارت سفید روی گرادیان متحرک، اول ایمیل و بعد سرویس‌ها"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "gradient mesh colours"
+          "what": "gradient mesh colours",
+          "what_fa": "رنگ‌های گرادیان مش"
         }
       ],
       "tokens": {
@@ -105,12 +111,14 @@
         {
           "ref": "Slack",
           "url": "https://slack.com/signin",
-          "what": "email-first sign-in with an emailed code/link"
+          "what": "email-first sign-in with an emailed code/link",
+          "what_fa": "ورود با ایمیل و کد یا لینک ایمیلی"
         },
         {
           "ref": "Notion",
           "url": "https://www.notion.so/login",
-          "what": "single email field, password as a fallback"
+          "what": "single email field, password as a fallback",
+          "what_fa": "یک فیلد ایمیل، رمز به‌عنوان راه دوم"
         }
       ],
       "tokens": {
@@ -131,12 +139,14 @@
         {
           "ref": "Warp",
           "url": "https://www.warp.dev",
-          "what": "terminal window chrome, block-style prompts"
+          "what": "terminal window chrome, block-style prompts",
+          "what_fa": "پنجره‌ی ترمینال و ورودی‌های بلوکی"
         },
         {
           "ref": "Railway CLI",
           "url": "https://docs.railway.com/guides/cli",
-          "what": "«railway login» browserless auth flow copy"
+          "what": "«railway login» browserless auth flow copy",
+          "what_fa": "متن روند ورود بدون مرورگر با «railway login»"
         }
       ],
       "tokens": {

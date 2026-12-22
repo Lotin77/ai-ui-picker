@@ -23,7 +23,8 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "Geist-style tight sans"
+          "what": "Geist-style tight sans",
+          "what_fa": "فونت بدون سریف فشرده به سبک Geist"
         }
       ],
       "tokens": {
@@ -44,7 +45,8 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "serif marketing headlines"
+          "what": "serif marketing headlines",
+          "what_fa": "تیترهای سریف تبلیغاتی"
         }
       ],
       "tokens": {
@@ -65,7 +67,8 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "technical labels + grotesk"
+          "what": "technical labels + grotesk",
+          "what_fa": "برچسب‌های فنی + گروتسک"
         }
       ],
       "tokens": {
@@ -86,7 +89,8 @@
         {
           "ref": "Google Fonts",
           "url": "https://fonts.google.com/specimen/Plus+Jakarta+Sans",
-          "what": "Plus Jakarta Sans"
+          "what": "Plus Jakarta Sans",
+          "what_fa": "فونت Plus Jakarta Sans"
         }
       ],
       "tokens": {
@@ -107,12 +111,14 @@
         {
           "ref": "Godly",
           "url": "https://godly.website",
-          "what": "expressive display type"
+          "what": "expressive display type",
+          "what_fa": "حروف نمایشی پرشخصیت"
         },
         {
           "ref": "Fontshare",
           "url": "https://www.fontshare.com",
-          "what": "display pairing idea"
+          "what": "display pairing idea",
+          "what_fa": "ایده‌ی ترکیب فونت‌های نمایشی"
         }
       ],
       "tokens": {

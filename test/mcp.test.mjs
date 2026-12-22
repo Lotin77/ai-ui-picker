@@ -6,20 +6,20 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BIN = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'pickui.mjs');
+const BIN = join(dirname(fileURLToPath(import.meta.url)), '..', 'bin', 'ai-ui-picker.mjs');
 
 test('mcp: exits when the client closes stdin, even with the picker open', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'pickui-mcp-'));
+  const dir = await mkdtemp(join(tmpdir(), 'ai-ui-picker-mcp-'));
   const child = spawn(process.execPath, [BIN, 'mcp'], { stdio: ['pipe', 'pipe', 'inherit'] });
   const call = (id, name, args) => child.stdin.write(JSON.stringify({ jsonrpc: '2.0', id, method: 'tools/call', params: { name, arguments: { dir, ...args } } }) + '\n');
   try {
-    call(1, 'pickui_open', { port: 41000 + Math.floor(Math.random() * 20000) });
+    call(1, 'ui_picker_open', { port: 41000 + Math.floor(Math.random() * 20000) });
     await new Promise((r) => child.stdout.once('data', r));
     const options = ['A', 'B', 'C', 'D'].map((id) => ({ id, name: id, html: id }));
-    call(2, 'pickui_add_round', { id: '01-x', round: JSON.stringify({ id: 'other', title: 'X', options }) });
+    call(2, 'ui_picker_add_round', { id: '01-x', round: JSON.stringify({ id: 'other', title: 'X', options }) });
     await new Promise((r) => child.stdout.once('data', r));
     assert.equal(JSON.parse(await readFile(join(dir, 'rounds', '01-x.json'), 'utf8')).id, undefined);
-    call(3, 'pickui_wait_for_pick', { round: '01-x', timeoutSeconds: 600 });
+    call(3, 'ui_picker_wait_for_pick', { round: '01-x', timeoutSeconds: 600 });
     const code = new Promise((r) => child.on('exit', r));
     child.stdin.end();
     assert.equal(await Promise.race([code, new Promise((r) => setTimeout(r, 5000, 'still running').unref())]), 0);
@@ -56,19 +56,19 @@ function rpc(requests) {
 }
 
 test('mcp: initialize, list tools, add a round, status, guide', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'pickui-mcp-'));
+  const dir = await mkdtemp(join(tmpdir(), 'ai-ui-picker-mcp-'));
   try {
     const opts = ['A', 'B', 'C', 'D', 'E'].map((id) => ({ id, name: 'Option ' + id, why: 'because', html: `<button>${id}</button>` }));
     const r = await rpc([
       { method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } },
       { method: 'tools/list' },
-      { method: 'tools/call', params: { name: 'pickui_add_round', arguments: { dir, id: '01-buttons', round: { order: 1, title: 'Buttons', viewport: 'desktop', options: opts } } } },
-      { method: 'tools/call', params: { name: 'pickui_guide', arguments: { topic: 'round-catalog' } } },
+      { method: 'tools/call', params: { name: 'ui_picker_add_round', arguments: { dir, id: '01-buttons', round: { order: 1, title: 'Buttons', viewport: 'desktop', options: opts } } } },
+      { method: 'tools/call', params: { name: 'ui_picker_guide', arguments: { topic: 'round-catalog' } } },
       { method: 'nope/nothing' },
     ]);
-    assert.equal(r.get(1).result.serverInfo.name, 'pickui');
+    assert.equal(r.get(1).result.serverInfo.name, 'ai-ui-picker');
     const names = r.get(2).result.tools.map((t) => t.name);
-    for (const n of ['pickui_guide', 'pickui_open', 'pickui_add_round', 'pickui_wait_for_pick', 'pickui_status', 'pickui_summary']) assert.ok(names.includes(n), n);
+    for (const n of ['ui_picker_guide', 'ui_picker_open', 'ui_picker_add_round', 'ui_picker_wait_for_pick', 'ui_picker_status', 'ui_picker_summary']) assert.ok(names.includes(n), n);
     assert.ok(!r.get(3).result.isError, r.get(3).result.content[0].text);
     const saved = JSON.parse(await readFile(join(dir, 'rounds', '01-buttons.json'), 'utf8'));
     assert.equal(saved.options.length, 5);

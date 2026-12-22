@@ -23,7 +23,8 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "perspective product screenshot"
+          "what": "perspective product screenshot",
+          "what_fa": "اسکرین‌شات محصول با زاویه‌ی پرسپکتیو"
         }
       ]
     },
@@ -40,7 +41,8 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "split hero with live card"
+          "what": "split hero with live card",
+          "what_fa": "هیروی دوستونه با کارت زنده"
         }
       ]
     },
@@ -57,12 +59,14 @@
         {
           "ref": "Apple",
           "url": "https://www.apple.com",
-          "what": "bento feature grids"
+          "what": "bento feature grids",
+          "what_fa": "شبکه‌ی بنتو برای ویژگی‌ها"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "tile borders"
+          "what": "tile borders",
+          "what_fa": "خط دور کاشی‌ها"
         }
       ]
     },
@@ -79,12 +83,14 @@
         {
           "ref": "Aceternity UI",
           "url": "https://ui.aceternity.com/components/spotlight",
-          "what": "spotlight beam"
+          "what": "spotlight beam",
+          "what_fa": "پرتو نورافکن"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "black stage + logo strip"
+          "what": "black stage + logo strip",
+          "what_fa": "صحنه‌ی مشکی + ردیف لوگوها"
         }
       ]
     },
@@ -101,12 +107,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "hand-made, friendly hero"
+          "what": "hand-made, friendly hero",
+          "what_fa": "هیروی دوستانه و دست‌ساز"
         },
         {
           "ref": "Gumroad",
           "url": "https://gumroad.com",
-          "what": "hard shadows"
+          "what": "hard shadows",
+          "what_fa": "سایه‌های سفت"
         }
       ]
     }

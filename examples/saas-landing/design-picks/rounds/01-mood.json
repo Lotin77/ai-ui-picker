@@ -23,7 +23,8 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "dark canvas + soft violet glow"
+          "what": "dark canvas + soft violet glow",
+          "what_fa": "بوم تیره + درخشش ملایم بنفش"
         }
       ],
       "tokens": {
@@ -47,7 +48,8 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "animated mesh gradient header"
+          "what": "animated mesh gradient header",
+          "what_fa": "سربرگ با گرادیان مشِ متحرک"
         }
       ],
       "tokens": {
@@ -71,7 +73,8 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "paper tone + hand-drawn feel"
+          "what": "paper tone + hand-drawn feel",
+          "what_fa": "رنگ کاغذ + حس دست‌ساز"
         }
       ],
       "tokens": {
@@ -95,12 +98,14 @@
         {
           "ref": "Warp",
           "url": "https://www.warp.dev",
-          "what": "terminal aesthetic"
+          "what": "terminal aesthetic",
+          "what_fa": "حال‌وهوای ترمینال"
         },
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "grid glow background"
+          "what": "grid glow background",
+          "what_fa": "پس‌زمینه‌ی شبکه‌ای درخشان"
         }
       ],
       "tokens": {
@@ -123,7 +128,8 @@
         {
           "ref": "Apple visionOS",
           "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
-          "what": "glass materials"
+          "what": "glass materials",
+          "what_fa": "جنس شیشه"
         }
       ],
       "tokens": {

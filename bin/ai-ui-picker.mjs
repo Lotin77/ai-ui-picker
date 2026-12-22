@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// pickui — pick your UI one component at a time, from real reference sites.
+// ai-ui-picker — pick your UI one component at a time, from real reference sites.
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { spawn } from 'node:child_process';
@@ -9,24 +9,24 @@ import { install, AGENTS } from '../src/install.mjs';
 import { startMcp } from '../src/mcp.mjs';
 import { brand, donateText } from '../src/brand.mjs';
 
-const HELP = `pickui — pick your UI one component at a time
+const HELP = `ai-ui-picker — pick your UI one component at a time
 
 Usage
-  pickui [serve] [--dir design-picks] [--port 4477] [--open]
+  ai-ui-picker [serve] [--dir design-picks] [--port 4477] [--open]
                                start the local picker (127.0.0.1 only)
-  pickui init [--dir design-picks] [--name "App"] [--platform web|flutter|react-native|ios|android]
+  ai-ui-picker init [--dir design-picks] [--name "App"] [--platform web|flutter|react-native|ios|android]
               [--rtl]          create design-picks/ with project.json
-  pickui validate [--dir ...]  check every round file, exit 1 on problems
-  pickui wait [round] [--timeout 1800] [--dir ...]
+  ai-ui-picker validate [--dir ...]  check every round file, exit 1 on problems
+  ai-ui-picker wait [round] [--timeout 1800] [--dir ...]
                                block until the user picks in the browser,
                                then print the pick (default: first open round);
                                returns at once if that round is already picked,
                                exits 2 on timeout
-  pickui summary [--dir ...]   print all picks as Markdown for your agent
-  pickui install <agent...>    add pickui instructions for your AI to this project:
+  ai-ui-picker summary [--dir ...]   print all picks as Markdown for your agent
+  ai-ui-picker install <agent...>    add ai-ui-picker instructions for your AI to this project:
                                claude, cursor, codex, gemini, copilot, windsurf, cline, all
-  pickui mcp                   run as an MCP server (stdio) for any MCP-capable AI
-  pickui donate                ways to support the project
+  ai-ui-picker mcp                   run as an MCP server (stdio) for any MCP-capable AI
+  ai-ui-picker donate                ways to support the project
 
 Made by ${brand.team} · ${brand.url}
 Docs: ${brand.repo}`;
@@ -90,8 +90,8 @@ async function main() {
       return;
     }
     const written = await install(process.cwd(), names);
-    console.log('pickui installed:\n' + written.map((w) => '  ✓ ' + w).join('\n'));
-    console.log('\nNow ask your AI: "Use pickui to redesign my UI from these sites: …"');
+    console.log('ai-ui-picker installed:\n' + written.map((w) => '  ✓ ' + w).join('\n'));
+    console.log('\nNow ask your AI: "Use ai-ui-picker to redesign my UI from these sites: …"');
     return;
   }
 
@@ -140,11 +140,11 @@ async function main() {
     const port = await listen(server, wanted);
     const url = `http://127.0.0.1:${port}/`;
     const { rounds, problems } = await loadRounds(dir);
-    console.log(`pickui → ${url}`);
+    console.log(`ai-ui-picker → ${url}`);
     console.log(`  folder: ${dir}${existsSync(dir) ? '' : ' (not created yet: run "init")'}`);
-    console.log(`  ${rounds.length} round(s)${problems.length ? `, ${problems.length} problem(s) — run "pickui validate"` : ''}`);
+    console.log(`  ${rounds.length} round(s)${problems.length ? `, ${problems.length} problem(s) — run "ai-ui-picker validate"` : ''}`);
     if (port !== wanted && wanted) console.log(`  port ${wanted} was busy, using ${port}`);
-    console.log(`  made by ${brand.team} · ${brand.url} · support it: pickui donate`);
+    console.log(`  made by ${brand.team} · ${brand.url} · support it: ai-ui-picker donate`);
     if (args.open) openBrowser(url);
     return;
   }

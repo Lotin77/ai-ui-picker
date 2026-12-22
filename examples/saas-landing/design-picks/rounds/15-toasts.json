@@ -23,12 +23,14 @@
         {
           "ref": "Sonner",
           "url": "https://sonner.emilkowal.ski",
-          "what": "stacked deck that expands on hover, pause on hover"
+          "what": "stacked deck that expands on hover, pause on hover",
+          "what_fa": "اعلان‌های روی‌هم که با هاور باز می‌شوند و مکث می‌کنند"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "quiet bordered inline alerts"
+          "what": "quiet bordered inline alerts",
+          "what_fa": "هشدارهای آرام قاب‌دار داخل صفحه"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "Material Design 3 — Snackbar",
           "url": "https://m3.material.io/components/snackbar/overview",
-          "what": "inverse-surface snackbar, one at a time, text action"
+          "what": "inverse-surface snackbar, one at a time, text action",
+          "what_fa": "اسنک‌بار با رنگ معکوس، یکی در هر لحظه، با دکمه‌ی متنی"
         },
         {
           "ref": "Material Design — Banners",
           "url": "https://m2.material.io/components/banners",
-          "what": "banner with icon and two text buttons"
+          "what": "banner with icon and two text buttons",
+          "what_fa": "بنر با آیکون و دو دکمه‌ی متنی"
         }
       ],
       "tokens": {
@@ -77,12 +81,14 @@
         {
           "ref": "IBM Carbon — Notifications",
           "url": "https://carbondesignsystem.com/components/notification/usage/",
-          "what": "toast and inline notifications with left border and timestamp"
+          "what": "toast and inline notifications with left border and timestamp",
+          "what_fa": "اعلان با خط کناری و ساعت"
         },
         {
           "ref": "Atlassian — Flag",
           "url": "https://atlassian.design/components/flag/examples",
-          "what": "action inside the notification"
+          "what": "action inside the notification",
+          "what_fa": "دکمه‌ی کار داخل اعلان"
         }
       ],
       "tokens": {
@@ -104,12 +110,14 @@
         {
           "ref": "react-hot-toast",
           "url": "https://react-hot-toast.com",
-          "what": "top-centre pill toasts with spring animation"
+          "what": "top-centre pill toasts with spring animation",
+          "what_fa": "اعلان کپسولی بالا و وسط با حرکت فنری"
         },
         {
           "ref": "Apple — Dynamic Island",
           "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
-          "what": "dark floating pill banner"
+          "what": "dark floating pill banner",
+          "what_fa": "بنر کپسولی تیره و شناور"
         }
       ],
       "tokens": {
@@ -131,12 +139,14 @@
         {
           "ref": "Tailwind Plus — Notifications",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/overlays/notifications",
-          "what": "notification with avatar and buttons"
+          "what": "notification with avatar and buttons",
+          "what_fa": "اعلان با آواتار و دکمه"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "activity toasts naming the teammate"
+          "what": "activity toasts naming the teammate",
+          "what_fa": "اعلان فعالیت با نام هم‌تیمی"
         }
       ],
       "tokens": {

@@ -1,20 +1,20 @@
-// `pickui install <agent>`: copies the workflow into .pickui/ and adds a small pointer file in the
+// `ai-ui-picker install <agent>`: copies the workflow into .ai-ui-picker/ and adds a small pointer file in the
 // place each agent reads instructions from. Never overwrites a user's file: it appends a marked block.
 import { readFile, writeFile, mkdir, cp, stat } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WORKFLOW_DIR = fileURLToPath(new URL('../workflow/', import.meta.url));
-const START = '<!-- pickui:start -->';
-const END = '<!-- pickui:end -->';
+const START = '<!-- ai-ui-picker:start -->';
+const END = '<!-- ai-ui-picker:end -->';
 
 // The GitHub form works whether or not the npm package exists.
-const RUN = 'npx -y github:Lotin77/pickui';
+const RUN = 'npx -y github:Lotin77/ai-ui-picker';
 
-const POINTER = `## pickui — pick the UI one piece at a time
+const POINTER = `## ai-ui-picker — pick the UI one piece at a time
 
 When the user asks to design, redesign, restyle or "pick" UI (website, admin panel, app screens,
-components), or mentions pickui / design rounds / reference sites: read \`.pickui/PICKUI.md\` and
+components), or mentions ai-ui-picker / design rounds / reference sites: read \`.ai-ui-picker/AI-UI-PICKER.md\` and
 follow it exactly. Offer **5 options per round**, built from real reference sites, in the local
 picker (\`${RUN} --open\`, a server: run it in the background), and wait for the
 user's pick (\`${RUN} wait <round>\`) before the next round. Reply in the user's language.`;
@@ -26,11 +26,11 @@ const DESCRIPTION =
 export const AGENTS = {
   claude: {
     label: 'Claude Code',
-    files: [{ path: '.claude/skills/pickui/SKILL.md', whole: `---\nname: pickui\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` }],
+    files: [{ path: '.claude/skills/ai-ui-picker/SKILL.md', whole: `---\nname: ai-ui-picker\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` }],
   },
   cursor: {
     label: 'Cursor',
-    files: [{ path: '.cursor/rules/pickui.mdc', whole: `---\ndescription: ${DESCRIPTION}\nalwaysApply: false\n---\n\n${POINTER}\n` }],
+    files: [{ path: '.cursor/rules/ai-ui-picker.mdc', whole: `---\ndescription: ${DESCRIPTION}\nalwaysApply: false\n---\n\n${POINTER}\n` }],
   },
   codex: { label: 'OpenAI Codex / AGENTS.md agents (Roo Code, Jules, Amp, Zed…)', files: [{ path: 'AGENTS.md', block: true }] },
   gemini: { label: 'Gemini CLI', files: [{ path: 'GEMINI.md', block: true }] },
@@ -38,14 +38,14 @@ export const AGENTS = {
     label: 'GitHub Copilot',
     files: [
       { path: '.github/copilot-instructions.md', block: true },
-      { path: '.github/prompts/pickui.prompt.md', whole: `---\nagent: agent\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` },
+      { path: '.github/prompts/ai-ui-picker.prompt.md', whole: `---\nagent: agent\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` },
     ],
   },
   windsurf: {
     label: 'Windsurf',
-    files: [{ path: '.windsurf/rules/pickui.md', whole: `---\ntrigger: model_decision\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` }],
+    files: [{ path: '.windsurf/rules/ai-ui-picker.md', whole: `---\ntrigger: model_decision\ndescription: ${DESCRIPTION}\n---\n\n${POINTER}\n` }],
   },
-  cline: { label: 'Cline', files: [{ path: '.clinerules/pickui.md', whole: `${POINTER}\n` }] },
+  cline: { label: 'Cline', files: [{ path: '.clinerules/ai-ui-picker.md', whole: `${POINTER}\n` }] },
 };
 
 async function readOr(file, fallback = '') {
@@ -61,8 +61,8 @@ export async function install(projectDir, names) {
   const unknown = list.filter((n) => !AGENTS[n]);
   if (unknown.length) throw new Error(`Unknown agent(s): ${unknown.join(', ')}. Choose from: ${Object.keys(AGENTS).join(', ')}, all`);
   const written = [];
-  await cp(WORKFLOW_DIR, join(projectDir, '.pickui'), { recursive: true });
-  written.push('.pickui/ (workflow + references)');
+  await cp(WORKFLOW_DIR, join(projectDir, '.ai-ui-picker'), { recursive: true });
+  written.push('.ai-ui-picker/ (workflow + references)');
   for (const name of list) {
     for (let f of AGENTS[name].files) {
       // Older Cline projects have one .clinerules file instead of a folder: add to it.

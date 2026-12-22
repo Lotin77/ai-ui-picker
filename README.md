@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="#-try-it-in-30-seconds"><img src="docs/img/banner.png" alt="pickui: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
+<a href="#-try-it-in-30-seconds"><img src="docs/img/banner.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
 
 <br>
 
 <a href="#-try-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="123" alt="Try it"></a>
 <a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="139" alt="Gallery"></a>
 <a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="230" alt="Use it with your AI"></a>
-<a href="#-support-pickui"><img src="docs/img/ui/en-support.png" width="147" alt="Support"></a>
+<a href="#-support-ai-ui-picker"><img src="docs/img/ui/en-support.png" width="147" alt="Support"></a>
 <a href="README.fa.md"><img src="docs/img/ui/en-fa.png" width="122" alt="فارسی"></a>
 
 <sub>Works with any AI agent · MCP server included · zero dependencies · <a href="LICENSE">MIT</a></sub>
@@ -19,19 +19,19 @@
 > **You:** "Make my app look like Linear and Stripe."<br>
 > **Your AI:** *one guess, a purple gradient, and a card inside a card.*
 
-You can't say what's wrong with it, because you never saw the alternatives. **pickui shows you the alternatives.**
+You can't say what's wrong with it, because you never saw the alternatives. **AI UI Picker shows you the alternatives.**
 
 Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and it codes exactly what you picked.
 
 <div align="center">
-<img src="docs/demo.gif" alt="pickui demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900">
+<img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900">
 </div>
 
 <img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%">
 
 ## ⚡ One guess vs. five options
 
-| | 🎲 Prompting | ✅ pickui |
+| | 🎲 Prompting | ✅ AI UI Picker |
 |---|---|---|
 | **What you see** | one result | five working options per piece |
 | **How you decide** | describe it in words, again | look, click, pick |
@@ -42,7 +42,7 @@ Your AI studies the sites you love, then walks you through your UI one piece at 
 ## 🚀 Try it in 30 seconds
 
 ```bash
-git clone https://github.com/Lotin77/pickui && cd pickui
+git clone https://github.com/Lotin77/ai-ui-picker && cd ai-ui-picker
 npm run demo
 ```
 
@@ -58,8 +58,8 @@ No install step, no account, no API key. You only need Node 18 or newer.
 
 
 ```bash
-node bin/pickui.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 admin panel
-node bin/pickui.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 Persian RTL app
+node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 admin panel
+node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 Persian RTL app
 ```
 
 ## 🖼️ Gallery
@@ -91,42 +91,42 @@ node bin/pickui.mjs --dir examples/persian-wallet-app/design-picks --open   # �
 
 ### Option A — instruction files (any agent)
 
-Run this in **your** project. It copies the workflow to `.pickui/` and adds a tiny pointer where your
+Run this in **your** project. It copies the workflow to `.ai-ui-picker/` and adds a tiny pointer where your
 agent looks for instructions:
 
 ```bash
-npx -y github:Lotin77/pickui install cursor      # or: claude codex gemini copilot windsurf cline all
+npx -y github:Lotin77/ai-ui-picker install cursor      # or: claude codex gemini copilot windsurf cline all
 ```
 
 | Agent | File it adds |
 |---|---|
-| Claude Code | `.claude/skills/pickui/SKILL.md` |
-| Cursor | `.cursor/rules/pickui.mdc` |
+| Claude Code | `.claude/skills/ai-ui-picker/SKILL.md` |
+| Cursor | `.cursor/rules/ai-ui-picker.mdc` |
 | OpenAI Codex, Roo Code, Jules, Amp, Zed… (`codex`) | block in `AGENTS.md` |
 | Gemini CLI | block in `GEMINI.md` |
-| GitHub Copilot | block in `.github/copilot-instructions.md`, plus the `/pickui` prompt in `.github/prompts/pickui.prompt.md` |
-| Windsurf | `.windsurf/rules/pickui.md` |
-| Cline | `.clinerules/pickui.md` (a block, if `.clinerules` is a file) |
+| GitHub Copilot | block in `.github/copilot-instructions.md`, plus the `/ai-ui-picker` prompt in `.github/prompts/ai-ui-picker.prompt.md` |
+| Windsurf | `.windsurf/rules/ai-ui-picker.md` |
+| Cline | `.clinerules/ai-ui-picker.md` (a block, if `.clinerules` is a file) |
 
-Existing `AGENTS.md`, `GEMINI.md` and `copilot-instructions.md` content is kept; pickui only adds a marked block.
+Existing `AGENTS.md`, `GEMINI.md` and `copilot-instructions.md` content is kept; AI UI Picker only adds a marked block.
 Aider does not read `AGENTS.md` by itself: install `codex`, then add `read: AGENTS.md` to `.aider.conf.yml`.
 
 Then just ask:
 
-> **"Use pickui to redesign our settings and pricing pages. I like linear.app, stripe.com and raycast.com."**
+> **"Use AI UI Picker to redesign our settings and pricing pages. I like linear.app, stripe.com and raycast.com."**
 
 ### Option B — MCP server (every MCP client)
 
-pickui is also a zero-dependency MCP server with these tools: `pickui_guide`, `pickui_open`,
-`pickui_add_round`, `pickui_wait_for_pick`, `pickui_status`, `pickui_summary`.
+AI UI Picker is also a zero-dependency MCP server with these tools: `ui_picker_guide`, `ui_picker_open`,
+`ui_picker_add_round`, `ui_picker_wait_for_pick`, `ui_picker_status`, `ui_picker_summary`.
 
 <details>
 <summary><b>Claude Code</b></summary>
 
 ```bash
-claude mcp add pickui -- npx -y github:Lotin77/pickui mcp
+claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 ```
-Or install as a plugin: `/plugin marketplace add Lotin77/pickui` then `/plugin install pickui@pickui`.
+Or install as a plugin: `/plugin marketplace add Lotin77/ai-ui-picker` then `/plugin install ai-ui-picker@ai-ui-picker`.
 </details>
 
 <details>
@@ -137,7 +137,7 @@ Add to `.cursor/mcp.json`, `~/.gemini/settings.json`, Windsurf's `mcp_config.jso
 ```json
 {
   "mcpServers": {
-    "pickui": { "command": "npx", "args": ["-y", "github:Lotin77/pickui", "mcp"] }
+    "ai-ui-picker": { "command": "npx", "args": ["-y", "github:Lotin77/ai-ui-picker", "mcp"] }
   }
 }
 ```
@@ -149,10 +149,10 @@ Add to `.cursor/mcp.json`, `~/.gemini/settings.json`, Windsurf's `mcp_config.jso
 `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.pickui]
+[mcp_servers.ai-ui-picker]
 command = "npx"
-args = ["-y", "github:Lotin77/pickui", "mcp"]
-startup_timeout_sec = 60   # the first run downloads pickui; the default is 10
+args = ["-y", "github:Lotin77/ai-ui-picker", "mcp"]
+startup_timeout_sec = 60   # the first run downloads ai-ui-picker; the default is 10
 ```
 </details>
 
@@ -162,7 +162,7 @@ startup_timeout_sec = 60   # the first run downloads pickui; the default is 10
 `.vscode/mcp.json`:
 
 ```json
-{ "servers": { "pickui": { "type": "stdio", "command": "npx", "args": ["-y", "github:Lotin77/pickui", "mcp"] } } }
+{ "servers": { "ai-ui-picker": { "type": "stdio", "command": "npx", "args": ["-y", "github:Lotin77/ai-ui-picker", "mcp"] } } }
 ```
 </details>
 
@@ -175,13 +175,13 @@ startup_timeout_sec = 60   # the first run downloads pickui; the default is 10
                                             3. 🗺️ plans the rounds
                                             4. 🎨 writes 5 options (A–E)  ──▶  5. 👀 compare in the picker
                                                                                  ✓ pick + ✍️ note
-                                            6. ⏳ `pickui wait` returns   ◀──
+                                            6. ⏳ `ai-ui-picker wait` returns   ◀──
                                                ↻ next round uses your picks
                                             7. ✅ final composition       ──▶  8. 👍 approve
                                             9. 🛠️ DESIGN.md + tokens.json → code, batch by batch, with screenshots
 ```
 
-The whole protocol is one readable file: [`workflow/PICKUI.md`](workflow/PICKUI.md). The references
+The whole protocol is one readable file: [`workflow/AI-UI-PICKER.md`](workflow/AI-UI-PICKER.md). The references
 your AI uses are in [`workflow/references/`](workflow/references):
 
 | File | What's inside |
@@ -230,15 +230,15 @@ Every text field can carry translations: `title_fa`, `name_ar`, `why_de`…
 
 | Command | What it does |
 |---|---|
-| `pickui [--dir design-picks] [--port 4477] [--open]` | start the picker on `127.0.0.1` |
-| `pickui init [--name "App"] [--platform flutter] [--rtl]` | create `design-picks/` |
-| `pickui validate` | check every round file (exit 1 on problems) |
-| `pickui wait [round] [--timeout 1800]` | block until you pick in the browser, print the pick (at once if already picked; exit 2 on timeout) |
-| `pickui summary` | all picks as Markdown for your AI |
-| `pickui install <agent…>` | add instructions for claude, cursor, codex, gemini, copilot, windsurf, cline or all |
-| `pickui donate` | ways to support the project |
-| `pickui mcp` | run as an MCP server over stdio |
-| `pickui --help`, `pickui --version` | usage, version |
+| `ai-ui-picker [--dir design-picks] [--port 4477] [--open]` | start the picker on `127.0.0.1` |
+| `ai-ui-picker init [--name "App"] [--platform flutter] [--rtl]` | create `design-picks/` |
+| `ai-ui-picker validate` | check every round file (exit 1 on problems) |
+| `ai-ui-picker wait [round] [--timeout 1800]` | block until you pick in the browser, print the pick (at once if already picked; exit 2 on timeout) |
+| `ai-ui-picker summary` | all picks as Markdown for your AI |
+| `ai-ui-picker install <agent…>` | add instructions for claude, cursor, codex, gemini, copilot, windsurf, cline or all |
+| `ai-ui-picker donate` | ways to support the project |
+| `ai-ui-picker mcp` | run as an MCP server over stdio |
+| `ai-ui-picker --help`, `ai-ui-picker --version` | usage, version |
 
 Every command takes `--dir <folder>` (default `design-picks`), except `install`, which writes to the current folder, `donate` and `mcp`.
 
@@ -247,7 +247,7 @@ Every command takes `--dir <folder>` (default `design-picks`), except `install`,
 
 ## 🌍 RTL and Persian, first-class
 
-pickui started life redesigning a Persian-language product, so right-to-left isn't an afterthought:
+AI UI Picker started life redesigning a Persian-language product, so right-to-left isn't an afterthought:
 
 - the picker UI itself switches between **English and فارسی**, with Vazirmatn and Persian digits;
 - every preview can flip **LTR ↔ RTL**, and round files carry translated titles, names and reasons;
@@ -271,41 +271,39 @@ Project layout: `bin/` CLI · `src/` server, store, MCP, installer · `picker/` 
 
 ## 🗺️ Roadmap
 
-- [ ] `pickui capture <url>`: grab reference screenshots + computed styles automatically (optional Playwright)
+- [ ] `ai-ui-picker capture <url>`: grab reference screenshots + computed styles automatically (optional Playwright)
 - [ ] side-by-side **compare two options** view
 - [ ] export picks to Figma variables / Style Dictionary
 - [ ] more examples: e-commerce, docs site, email templates
 - [ ] publish to npm
 
-## 💜 Support pickui
+## 💜 Support AI UI Picker
 
-pickui is free and always will be. If it saved you an evening of "no, not like that":
+AI UI Picker is free and always will be. If it saved you an evening of "no, not like that":
 
 - ⭐ **Star the repo.** It is the biggest help, and it takes one second.
 - 🗣️ **Show what you picked** in an issue or on social media.
-- 💸 **Donate in USDT** (or press **Support pickui** in the picker):
+- 💸 **Donate in USDT** (or press **Support AI UI Picker** in the picker):
 
-| Network | Address |
-|---|---|
-| USDT · TRC20 (Tron) | `TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc` |
-| USDT · BEP20 (BNB Smart Chain) | `0x4a3b6719365aee7e408923d3b2e252ae07efc06a` |
-
-Crypto transfers cannot be undone: send only USDT, on the matching network, and check the whole address.
+| Network | Address | QR |
+|---|---|---|
+| USDT · TRC20 (Tron) | `TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc` | <img src="picker/qr-trc20.svg" width="130" alt="QR code: USDT · TRC20 (Tron)"> |
+| USDT · BEP20 (BNB Smart Chain) | `0x4a3b6719365aee7e408923d3b2e252ae07efc06a` | <img src="picker/qr-bep20.svg" width="130" alt="QR code: USDT · BEP20 (BNB Smart Chain)"> |
 
 
 **Built something with it?** Add the badge to your README:
 
-[![Designed with pickui](https://img.shields.io/badge/designed_with-pickui_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/pickui)
+[![Designed with AI UI Picker](https://img.shields.io/badge/designed_with-AI_UI_Picker_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/ai-ui-picker)
 
 ```md
-[![Designed with pickui](https://img.shields.io/badge/designed_with-pickui_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/pickui)
+[![Designed with AI UI Picker](https://img.shields.io/badge/designed_with-AI_UI_Picker_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/ai-ui-picker)
 ```
 
 ## 🪐 Made by Nebula
 
 <table><tr>
 <td width="110"><a href="https://irnebula.com"><img src="picker/nebula.webp" width="90" alt="NebulaVPN"></a></td>
-<td><b>pickui is made by the Nebula team.</b><br>
+<td><b>AI UI Picker is made by the Nebula team.</b><br>
 We also build <a href="https://irnebula.com"><b>NebulaVPN</b></a>: a static Iranian IP from anywhere in the world, for Iranians abroad who need their bank and government apps.<br>
 <a href="https://irnebula.com">irnebula.com</a> · <a href="https://t.me/irnebulavpn">Telegram</a></td>
 </tr></table>

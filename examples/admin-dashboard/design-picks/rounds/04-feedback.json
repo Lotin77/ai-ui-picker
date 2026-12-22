@@ -24,7 +24,8 @@
         {
           "ref": "Tailwind UI",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/overlays/modal-dialogs",
-          "what": "alert modal"
+          "what": "alert modal",
+          "what_fa": "پنجره‌ی هشدار"
         }
       ]
     },
@@ -41,12 +42,14 @@
         {
           "ref": "Radix",
           "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
-          "what": "accessible sheet"
+          "what": "accessible sheet",
+          "what_fa": "برگه‌ی کناری دسترس‌پذیر"
         },
         {
           "ref": "Gmail",
           "url": "https://mail.google.com",
-          "what": "undo toast"
+          "what": "undo toast",
+          "what_fa": "اعلان با «واگرد»"
         }
       ]
     },
@@ -63,12 +66,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "illustrated empty states"
+          "what": "illustrated empty states",
+          "what_fa": "حالت خالی تصویرسازی‌شده"
         },
         {
           "ref": "Sonner",
           "url": "https://sonner.emilkowal.ski",
-          "what": "stacked toasts"
+          "what": "stacked toasts",
+          "what_fa": "اعلان‌های روی‌هم"
         }
       ]
     },
@@ -85,7 +90,8 @@
         {
           "ref": "GitHub Primer",
           "url": "https://primer.style",
-          "what": "flash banners"
+          "what": "flash banners",
+          "what_fa": "بنرهای پیام"
         }
       ]
     },
@@ -102,7 +108,8 @@
         {
           "ref": "GitHub",
           "url": "https://github.com",
-          "what": "repo danger zone"
+          "what": "repo danger zone",
+          "what_fa": "ناحیه‌ی خطر مخزن"
         }
       ]
     }

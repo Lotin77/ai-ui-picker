@@ -23,12 +23,14 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "mesh gradient and white-on-color CTA"
+          "what": "mesh gradient and white-on-color CTA",
+          "what_fa": "گرادیان مش و دکمه‌ی سفید روی رنگ"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "short closing headline + two buttons"
+          "what": "short closing headline + two buttons",
+          "what_fa": "تیتر پایانی کوتاه + دو دکمه"
         }
       ],
       "tokens": {
@@ -49,12 +51,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "dark CTA with install command"
+          "what": "dark CTA with install command",
+          "what_fa": "بخش تیره با دستور نصب"
         },
         {
           "ref": "Supabase",
           "url": "https://supabase.com/docs",
-          "what": "tabbed install snippets with copy"
+          "what": "tabbed install snippets with copy",
+          "what_fa": "دستورهای نصب زبانه‌دار با کپی"
         }
       ],
       "tokens": {
@@ -75,12 +79,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so/product",
-          "what": "split CTA with email field"
+          "what": "split CTA with email field",
+          "what_fa": "بخش دوستونه با فیلد ایمیل"
         },
         {
           "ref": "GOV.UK Design System",
           "url": "https://design-system.service.gov.uk/components/error-message/",
-          "what": "specific inline error messages"
+          "what": "specific inline error messages",
+          "what_fa": "پیام خطای دقیق داخل فرم"
         }
       ],
       "tokens": {
@@ -102,12 +108,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "oversized closing type"
+          "what": "oversized closing type",
+          "what_fa": "حروف پایانی خیلی بزرگ"
         },
         {
           "ref": "Awwwards",
           "url": "https://www.awwwards.com/websites/typography/",
-          "what": "outlined headline word + circular arrow button"
+          "what": "outlined headline word + circular arrow button",
+          "what_fa": "کلمه‌ی خطی در تیتر + دکمه‌ی گرد فلش"
         }
       ],
       "tokens": {
@@ -128,12 +136,14 @@
         {
           "ref": "Basecamp",
           "url": "https://basecamp.com/pricing",
-          "what": "one-plan card with plain guarantee"
+          "what": "one-plan card with plain guarantee",
+          "what_fa": "کارت تک‌پلنی با ضمانت ساده"
         },
         {
           "ref": "Baymard Institute",
           "url": "https://baymard.com/blog/perceived-security-of-payment-form",
-          "what": "trust signal next to the button"
+          "what": "trust signal next to the button",
+          "what_fa": "نشانه‌ی اعتماد کنار دکمه"
         }
       ],
       "tokens": {

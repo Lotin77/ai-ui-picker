@@ -23,7 +23,8 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "root search layout, icon tiles, type accessory, bottom action bar with ↵ / ⌘K"
+          "what": "root search layout, icon tiles, type accessory, bottom action bar with ↵ / ⌘K",
+          "what_fa": "چیدمان جست‌وجو، کاشی آیکون، نوع نتیجه، نوار پایین با ↵ و ⌘K"
         }
       ],
       "tokens": {
@@ -46,12 +47,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app/docs/conceptual-model",
-          "what": "⌘K command menu with breadcrumb chip, inline shortcuts and nested pages"
+          "what": "⌘K command menu with breadcrumb chip, inline shortcuts and nested pages",
+          "what_fa": "منوی ⌘K با چیپ مسیر، میان‌برها و صفحه‌های تودرتو"
         },
         {
           "ref": "cmdk",
           "url": "https://cmdk.paco.me",
-          "what": "nested pages + Backspace to go back"
+          "what": "nested pages + Backspace to go back",
+          "what_fa": "صفحه‌های تودرتو + برگشت با Backspace"
         }
       ],
       "tokens": {
@@ -74,12 +77,14 @@
         {
           "ref": "macOS Spotlight",
           "url": "https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac",
-          "what": "large field, two-pane results with preview"
+          "what": "large field, two-pane results with preview",
+          "what_fa": "فیلد بزرگ، نتیجه در دو ستون با پیش‌نمایش"
         },
         {
           "ref": "Alfred",
           "url": "https://www.alfredapp.com",
-          "what": "solid selected row in accent colour"
+          "what": "solid selected row in accent colour",
+          "what_fa": "ردیف انتخاب‌شده‌ی توپر با رنگ تأکید"
         }
       ],
       "tokens": {
@@ -102,7 +107,8 @@
         {
           "ref": "VS Code",
           "url": "https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette",
-          "what": "Quick Open prefixes (>, @, #), 24px rows, keybinding chips"
+          "what": "Quick Open prefixes (>, @, #), 24px rows, keybinding chips",
+          "what_fa": "پیشوندهای > و @ و #، ردیف ۲۴ پیکسلی، چیپ میان‌برها"
         }
       ],
       "tokens": {
@@ -125,7 +131,8 @@
         {
           "ref": "Algolia DocSearch",
           "url": "https://docsearch.algolia.com",
-          "what": "modal, hit cards with hierarchy, recent/favourite searches, footer key hints"
+          "what": "modal, hit cards with hierarchy, recent/favourite searches, footer key hints",
+          "what_fa": "پنجره، کارت نتیجه، جست‌وجوهای اخیر و محبوب، راهنمای کلیدها"
         }
       ],
       "tokens": {

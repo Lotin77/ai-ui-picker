@@ -1,6 +1,6 @@
 ---
 name: 🧩 New round or example
-about: Suggest a UI piece or product type pickui should cover
+about: Suggest a UI piece or product type AI UI Picker should cover
 labels: round
 ---
 

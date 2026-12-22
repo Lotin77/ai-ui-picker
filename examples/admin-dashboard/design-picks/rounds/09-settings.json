@@ -24,12 +24,14 @@
         {
           "ref": "Shopify admin settings",
           "url": "https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings",
-          "what": "icon nav and card-per-section layout"
+          "what": "icon nav and card-per-section layout",
+          "what_fa": "منوی آیکون‌دار و یک کارت برای هر بخش"
         },
         {
           "ref": "Tailwind UI",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/page-examples/settings-screens",
-          "what": "card footer with save actions"
+          "what": "card footer with save actions",
+          "what_fa": "پاورقی کارت با دکمه‌ی ذخیره"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Stripe Dashboard settings",
           "url": "https://dashboard.stripe.com/settings",
-          "what": "read-only value rows with inline Edit"
+          "what": "read-only value rows with inline Edit",
+          "what_fa": "ردیف‌های فقط‌خواندنی با «ویرایش» در همان‌جا"
         },
         {
           "ref": "Apple ID account page",
           "url": "https://account.apple.com",
-          "what": "calm label / value list"
+          "what": "calm label / value list",
+          "what_fa": "فهرست آرام برچسب و مقدار"
         }
       ],
       "tokens": {
@@ -78,12 +82,14 @@
         {
           "ref": "GitHub repository settings",
           "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features",
-          "what": "tabbed settings sections"
+          "what": "tabbed settings sections",
+          "what_fa": "بخش‌های تنظیمات در زبانه‌ها"
         },
         {
           "ref": "Shopify Polaris contextual save bar",
           "url": "https://polaris-react.shopify.com/components/deprecated/contextual-save-bar",
-          "what": "one sticky save bar for unsaved changes"
+          "what": "one sticky save bar for unsaved changes",
+          "what_fa": "یک نوار ذخیره‌ی چسبان برای تغییرهای ذخیره‌نشده"
         }
       ],
       "tokens": {
@@ -105,12 +111,14 @@
         {
           "ref": "Vercel project settings",
           "url": "https://vercel.com/docs/projects/project-configuration/project-settings",
-          "what": "long settings page with anchored sections"
+          "what": "long settings page with anchored sections",
+          "what_fa": "صفحه‌ی بلند تنظیمات با پرش به بخش‌ها"
         },
         {
           "ref": "MDN docs",
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
-          "what": "“On this page” scroll-spy table of contents"
+          "what": "“On this page” scroll-spy table of contents",
+          "what_fa": "فهرست «در این صفحه» که با اسکرول همراه می‌شود"
         }
       ],
       "tokens": {
@@ -132,12 +140,14 @@
         {
           "ref": "macOS System Settings",
           "url": "https://support.apple.com/guide/mac-help/change-system-settings-mh15217/mac",
-          "what": "search that filters and highlights settings"
+          "what": "search that filters and highlights settings",
+          "what_fa": "جست‌وجویی که تنظیمات را فیلتر و پررنگ می‌کند"
         },
         {
           "ref": "VS Code settings editor",
           "url": "https://code.visualstudio.com/docs/getstarted/settings",
-          "what": "search-first list with “Modified” filter"
+          "what": "search-first list with “Modified” filter",
+          "what_fa": "فهرست جست‌وجومحور با فیلتر «تغییرکرده»"
         }
       ],
       "tokens": {

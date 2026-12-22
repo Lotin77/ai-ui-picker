@@ -24,12 +24,14 @@
         {
           "ref": "Lucide",
           "url": "https://lucide.dev/icons/",
-          "what": "1.5–2px round strokes, 24px grid, icon shapes"
+          "what": "1.5–2px round strokes, 24px grid, icon shapes",
+          "what_fa": "خط‌های گرد ۱٫۵ تا ۲ پیکسلی روی شبکه‌ی ۲۴ پیکسلی"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "monochrome outline icons in a dense toolbar"
+          "what": "monochrome outline icons in a dense toolbar",
+          "what_fa": "آیکون‌های خطی تک‌رنگ در نوار ابزار فشرده"
         }
       ],
       "tokens": {
@@ -57,12 +59,14 @@
         {
           "ref": "Material Symbols (Fill axis)",
           "url": "https://fonts.google.com/icons?icon.style=Rounded&icon.set=Material+Symbols",
-          "what": "FILL=1 solid icons with knock-out details"
+          "what": "FILL=1 solid icons with knock-out details",
+          "what_fa": "آیکون‌های توپر با جزئیات خالی"
         },
         {
           "ref": "Material 3 — Icon buttons",
           "url": "https://m3.material.io/components/icon-buttons/overview",
-          "what": "filled tonal icon buttons"
+          "what": "filled tonal icon buttons",
+          "what_fa": "دکمه‌های آیکونی توپر رنگ‌مایه‌دار"
         }
       ],
       "tokens": {
@@ -84,7 +88,8 @@
         {
           "ref": "Phosphor Icons",
           "url": "https://phosphoricons.com",
-          "what": "duotone weight: stroke plus ~20–30% fill layer"
+          "what": "duotone weight: stroke plus ~20–30% fill layer",
+          "what_fa": "وزن دورنگ: خط + لایه‌ی پرشده‌ی ۲۰ تا ۳۰ درصد"
         }
       ],
       "tokens": {
@@ -107,12 +112,14 @@
         {
           "ref": "Apple SF Symbols",
           "url": "https://developer.apple.com/sf-symbols/",
-          "what": "bold rounded weight and hierarchical colour"
+          "what": "bold rounded weight and hierarchical colour",
+          "what_fa": "وزن ضخیم گرد و رنگ سلسله‌مراتبی"
         },
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "tinted rounded icon tiles in command lists"
+          "what": "tinted rounded icon tiles in command lists",
+          "what_fa": "کاشی‌های گرد رنگی آیکون در فهرست فرمان‌ها"
         }
       ],
       "tokens": {
@@ -142,12 +149,14 @@
         {
           "ref": "Notion",
           "url": "https://www.notion.so",
-          "what": "emoji as page and action icons"
+          "what": "emoji as page and action icons",
+          "what_fa": "ایموجی به‌جای آیکون صفحه و کارها"
         },
         {
           "ref": "Microsoft Fluent Emoji",
           "url": "https://github.com/microsoft/fluentui-emoji",
-          "what": "3D-style emoji on soft glossy tiles"
+          "what": "3D-style emoji on soft glossy tiles",
+          "what_fa": "ایموجی سه‌بعدی روی کاشی‌های نرم و براق"
         }
       ],
       "tokens": {

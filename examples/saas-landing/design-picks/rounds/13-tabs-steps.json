@@ -24,12 +24,14 @@
         {
           "ref": "GitHub Primer — UnderlineNav",
           "url": "https://primer.style/components/underline-nav",
-          "what": "underline tabs with counters"
+          "what": "underline tabs with counters",
+          "what_fa": "زبانه‌های زیرخط‌دار با شمارنده"
         },
         {
           "ref": "Material Design — Steppers",
           "url": "https://m2.material.io/components/steppers",
-          "what": "numbered horizontal stepper with check on completed steps"
+          "what": "numbered horizontal stepper with check on completed steps",
+          "what_fa": "مراحل افقی شماره‌دار با تیک برای مرحله‌های تمام‌شده"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/geist/tabs",
-          "what": "pill tabs and breadcrumb with project switcher"
+          "what": "pill tabs and breadcrumb with project switcher",
+          "what_fa": "زبانه‌های کپسولی و مسیر صفحه با تغییر پروژه"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "compact onboarding progress"
+          "what": "compact onboarding progress",
+          "what_fa": "پیشرفت فشرده‌ی راه‌اندازی"
         }
       ],
       "tokens": {
@@ -77,12 +81,14 @@
         {
           "ref": "Atlassian — Progress tracker",
           "url": "https://atlassian.design/components/progress-tracker",
-          "what": "completed / current / upcoming step styling"
+          "what": "completed / current / upcoming step styling",
+          "what_fa": "ظاهر مرحله‌ی تمام‌شده، فعلی و بعدی"
         },
         {
           "ref": "Material Design — Vertical stepper",
           "url": "https://m2.material.io/components/steppers",
-          "what": "content expands inside the current step"
+          "what": "content expands inside the current step",
+          "what_fa": "محتوا داخل مرحله‌ی فعلی باز می‌شود"
         }
       ],
       "tokens": {
@@ -103,12 +109,14 @@
         {
           "ref": "Radix Tabs (vertical)",
           "url": "https://www.radix-ui.com/primitives/docs/components/tabs",
-          "what": "vertical orientation with ↑ ↓ keyboard"
+          "what": "vertical orientation with ↑ ↓ keyboard",
+          "what_fa": "چیدمان عمودی با کلیدهای ↑ ↓"
         },
         {
           "ref": "Salesforce Lightning — Path",
           "url": "https://www.lightningdesignsystem.com/components/path/",
-          "what": "chevron-shaped step path"
+          "what": "chevron-shaped step path",
+          "what_fa": "مسیر مراحل با شکل پیکان"
         }
       ],
       "tokens": {
@@ -129,12 +137,14 @@
         {
           "ref": "Apple HIG — Segmented controls",
           "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
-          "what": "segmented control with sliding thumb"
+          "what": "segmented control with sliding thumb",
+          "what_fa": "کنترل بخش‌بندی‌شده با دایره‌ی لغزان"
         },
         {
           "ref": "Stripe Checkout",
           "url": "https://stripe.com/payments/checkout",
-          "what": "split progress bars and focused single card"
+          "what": "split progress bars and focused single card",
+          "what_fa": "نوار پیشرفت چندتکه و یک کارت متمرکز"
         }
       ],
       "tokens": {

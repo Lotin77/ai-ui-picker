@@ -24,7 +24,8 @@
         {
           "ref": "TailAdmin",
           "url": "https://tailadmin.com",
-          "what": "order tables"
+          "what": "order tables",
+          "what_fa": "جدول سفارش‌ها"
         }
       ]
     },
@@ -41,7 +42,8 @@
         {
           "ref": "shadcn/ui",
           "url": "https://ui.shadcn.com/examples/tasks",
-          "what": "data table with selection"
+          "what": "data table with selection",
+          "what_fa": "جدول داده با انتخاب ردیف"
         }
       ]
     },
@@ -58,7 +60,8 @@
         {
           "ref": "Shopify admin",
           "url": "https://www.shopify.com/admin",
-          "what": "order fulfillment rows"
+          "what": "order fulfillment rows",
+          "what_fa": "ردیف‌های ارسال سفارش"
         }
       ]
     },
@@ -75,7 +78,8 @@
         {
           "ref": "Airtable",
           "url": "https://www.airtable.com",
-          "what": "editable grid"
+          "what": "editable grid",
+          "what_fa": "شبکه‌ی قابل‌ویرایش"
         }
       ]
     },
@@ -92,12 +96,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "board view"
+          "what": "board view",
+          "what_fa": "نمای تخته‌ای"
         },
         {
           "ref": "Trello",
           "url": "https://trello.com",
-          "what": "drag cards"
+          "what": "drag cards",
+          "what_fa": "کارت‌های کشیدنی"
         }
       ]
     }

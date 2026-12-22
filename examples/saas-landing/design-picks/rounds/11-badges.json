@@ -24,12 +24,14 @@
         {
           "ref": "GitHub Primer — StateLabel",
           "url": "https://primer.style/components/state-label",
-          "what": "solid merged/open/draft/closed pills with octicons"
+          "what": "solid merged/open/draft/closed pills with octicons",
+          "what_fa": "کپسول‌های توپر وضعیت: ادغام‌شده، باز، پیش‌نویس، بسته"
         },
         {
           "ref": "GitHub Primer — CounterLabel",
           "url": "https://primer.style/components/counter-label",
-          "what": "neutral counters next to tab names"
+          "what": "neutral counters next to tab names",
+          "what_fa": "شمارنده‌ی خنثی کنار نام زبانه"
         }
       ],
       "tokens": {
@@ -58,12 +60,14 @@
         {
           "ref": "Tailwind Plus — Badges (with dot)",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/elements/badges",
-          "what": "tinted badge with leading dot"
+          "what": "tinted badge with leading dot",
+          "what_fa": "نشان رنگی با نقطه در ابتدا"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "rounded-square avatars and soft status chips"
+          "what": "rounded-square avatars and soft status chips",
+          "what_fa": "آواتارهای مربع گرد و چیپ‌های نرم وضعیت"
         }
       ],
       "tokens": {
@@ -86,12 +90,14 @@
         {
           "ref": "Vercel Geist — Badge",
           "url": "https://vercel.com/geist/badge",
-          "what": "small square badges with subtle borders"
+          "what": "small square badges with subtle borders",
+          "what_fa": "نشان‌های کوچک چهارگوش با قاب ظریف"
         },
         {
           "ref": "Vercel dashboard",
           "url": "https://vercel.com",
-          "what": "mono uppercase deployment states"
+          "what": "mono uppercase deployment states",
+          "what_fa": "وضعیت انتشار با حروف بزرگ هم‌عرض"
         }
       ],
       "tokens": {
@@ -114,12 +120,14 @@
         {
           "ref": "Discord",
           "url": "https://discord.com",
-          "what": "presence icon shapes and cut-out mention counters"
+          "what": "presence icon shapes and cut-out mention counters",
+          "what_fa": "شکل آیکون حضور و شمارنده‌ی بریده‌ی منشن"
         },
         {
           "ref": "Slack — status & presence",
           "url": "https://slack.com/help/articles/201864558-Set-your-Slack-status-and-availability",
-          "what": "presence on avatars"
+          "what": "presence on avatars",
+          "what_fa": "نشان حضور روی آواتار"
         }
       ],
       "tokens": {
@@ -142,12 +150,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "dark glass surfaces and glowing accents"
+          "what": "dark glass surfaces and glowing accents",
+          "what_fa": "سطح‌های شیشه‌ای تیره و تأکیدهای درخشان"
         },
         {
           "ref": "Magic UI — Shiny text",
           "url": "https://magicui.design/docs/components/animated-shiny-text",
-          "what": "shimmer sweep on the Pro label"
+          "what": "shimmer sweep on the Pro label",
+          "what_fa": "برق عبوری روی برچسب Pro"
         }
       ],
       "tokens": {

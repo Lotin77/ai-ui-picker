@@ -24,12 +24,14 @@
         {
           "ref": "Shopify Analytics",
           "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/overview-dashboard",
-          "what": "KPI tiles over a comparison line chart"
+          "what": "KPI tiles over a comparison line chart",
+          "what_fa": "کاشی شاخص‌ها بالای نمودار خطی مقایسه‌ای"
         },
         {
           "ref": "Stripe Dashboard",
           "url": "https://docs.stripe.com/dashboard/basics",
-          "what": "date range menu with compare-to-previous"
+          "what": "date range menu with compare-to-previous",
+          "what_fa": "منوی بازه‌ی زمانی با مقایسه با دوره‌ی قبل"
         }
       ],
       "tokens": {
@@ -51,12 +53,14 @@
         {
           "ref": "Grafana",
           "url": "https://grafana.com/grafana/dashboards/",
-          "what": "dense dark panels, stat cells with sparklines"
+          "what": "dense dark panels, stat cells with sparklines",
+          "what_fa": "پنل‌های تیره‌ی فشرده، خانه‌های آمار با نمودار ریز"
         },
         {
           "ref": "Vercel Analytics",
           "url": "https://vercel.com/docs/analytics",
-          "what": "segmented time-range control"
+          "what": "segmented time-range control",
+          "what_fa": "انتخاب بازه‌ی زمانی بخش‌بندی‌شده"
         }
       ],
       "tokens": {
@@ -79,12 +83,14 @@
         {
           "ref": "Plausible Analytics",
           "url": "https://plausible.io/plausible.io",
-          "what": "metric tabs over the chart, rows with background bars"
+          "what": "metric tabs over the chart, rows with background bars",
+          "what_fa": "زبانه‌ی شاخص‌ها بالای نمودار، ردیف‌ها با نوار پس‌زمینه"
         },
         {
           "ref": "Linear Insights",
           "url": "https://linear.app/docs/insights",
-          "what": "calm single-column report"
+          "what": "calm single-column report",
+          "what_fa": "گزارش آرام تک‌ستونه"
         }
       ],
       "tokens": {
@@ -106,12 +112,14 @@
         {
           "ref": "Apple",
           "url": "https://www.apple.com/iphone/",
-          "what": "bento grid of different tile sizes"
+          "what": "bento grid of different tile sizes",
+          "what_fa": "شبکه‌ی بنتو با کاشی‌های ناهم‌اندازه"
         },
         {
           "ref": "Airbnb date picker",
           "url": "https://www.airbnb.com",
-          "what": "start/end range calendar with in-between highlight"
+          "what": "start/end range calendar with in-between highlight",
+          "what_fa": "تقویم بازه با پررنگ‌شدن روزهای میانی"
         }
       ],
       "tokens": {
@@ -133,12 +141,14 @@
         {
           "ref": "Mixpanel",
           "url": "https://docs.mixpanel.com/docs/reports/insights",
-          "what": "filter sidebar driving a breakdown chart"
+          "what": "filter sidebar driving a breakdown chart",
+          "what_fa": "فیلترهای کناری برای نمودار تفکیکی"
         },
         {
           "ref": "Google Analytics",
           "url": "https://support.google.com/analytics/answer/9212670",
-          "what": "date range with From/To fields and comparison"
+          "what": "date range with From/To fields and comparison",
+          "what_fa": "بازه‌ی زمانی با فیلد از و تا، و مقایسه"
         }
       ],
       "tokens": {

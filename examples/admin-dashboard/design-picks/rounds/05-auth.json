@@ -24,12 +24,14 @@
         {
           "ref": "Clerk",
           "url": "https://clerk.com/docs/components/authentication/sign-in",
-          "what": "social-first centered card, OTP field split into boxes"
+          "what": "social-first centered card, OTP field split into boxes",
+          "what_fa": "کارت وسط‌چین با ورود اجتماعی، کد یک‌بارمصرف در خانه‌های جدا"
         },
         {
           "ref": "Stripe Dashboard",
           "url": "https://dashboard.stripe.com/login",
-          "what": "quiet card on a subtle pattern background"
+          "what": "quiet card on a subtle pattern background",
+          "what_fa": "کارت آرام روی پس‌زمینه‌ی طرح‌دار ملایم"
         }
       ],
       "tokens": {
@@ -52,12 +54,14 @@
         {
           "ref": "Tailwind UI",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/sign-in-forms",
-          "what": "split-screen sign-in with a brand panel"
+          "what": "split-screen sign-in with a brand panel",
+          "what_fa": "ورود دوستونه با پنل برند"
         },
         {
           "ref": "Okta Verify",
           "url": "https://help.okta.com/en-us/content/topics/mobile/okta-verify-overview.htm",
-          "what": "push approval on a trusted phone"
+          "what": "push approval on a trusted phone",
+          "what_fa": "تأیید با اعلان روی گوشی مطمئن"
         }
       ],
       "tokens": {
@@ -80,12 +84,14 @@
         {
           "ref": "Google Accounts",
           "url": "https://accounts.google.com",
-          "what": "identifier-first flow with an email chip"
+          "what": "identifier-first flow with an email chip",
+          "what_fa": "اول شناسه، بعد رمز، با چیپ ایمیل"
         },
         {
           "ref": "Slack",
           "url": "https://slack.com/signin",
-          "what": "detecting a company's SSO from the email domain"
+          "what": "detecting a company's SSO from the email domain",
+          "what_fa": "تشخیص ورود سازمانی از دامنه‌ی ایمیل"
         }
       ],
       "tokens": {
@@ -107,12 +113,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/login",
-          "what": "dark minimal login with glow and keyboard hints"
+          "what": "dark minimal login with glow and keyboard hints",
+          "what_fa": "ورود ساده‌ی تیره با درخشش و راهنمای کلیدها"
         },
         {
           "ref": "Microsoft Entra",
           "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match",
-          "what": "number matching for approvals"
+          "what": "number matching for approvals",
+          "what_fa": "تطبیق عدد برای تأیید"
         }
       ],
       "tokens": {
@@ -135,12 +143,14 @@
         {
           "ref": "GitHub",
           "url": "https://github.com/login",
-          "what": "passkey sign-in and new-device verification"
+          "what": "passkey sign-in and new-device verification",
+          "what_fa": "ورود با کلید عبور و تأیید دستگاه جدید"
         },
         {
           "ref": "Auth0",
           "url": "https://auth0.com/docs/secure/attack-protection/brute-force-protection",
-          "what": "attempt limits and lockout behaviour"
+          "what": "attempt limits and lockout behaviour",
+          "what_fa": "محدودیت تعداد تلاش و قفل‌شدن"
         }
       ],
       "tokens": {

@@ -1,10 +1,10 @@
 {
-  "name": "pickui",
+  "name": "ai-ui-picker",
   "version": "0.1.0",
   "description": "Pick your UI one component at a time from real reference sites, in a local visual picker, then let Claude apply your picks to your project.",
   "author": { "name": "Nebula", "url": "https://irnebula.com" },
-  "homepage": "https://github.com/Lotin77/pickui",
-  "repository": "https://github.com/Lotin77/pickui",
+  "homepage": "https://github.com/Lotin77/ai-ui-picker",
+  "repository": "https://github.com/Lotin77/ai-ui-picker",
   "license": "MIT",
   "keywords": ["design", "ui", "picker", "design-system", "rtl"]
 }

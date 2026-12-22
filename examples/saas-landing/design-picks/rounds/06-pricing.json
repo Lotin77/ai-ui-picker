@@ -23,12 +23,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app/pricing",
-          "what": "tier cards"
+          "what": "tier cards",
+          "what_fa": "کارت‌های پلن"
         },
         {
           "ref": "Laws of UX",
           "url": "https://lawsofux.com/von-restorff-effect/",
-          "what": "Von Restorff effect"
+          "what": "Von Restorff effect",
+          "what_fa": "اثر فون رستورف"
         }
       ]
     },
@@ -45,7 +47,8 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/pricing",
-          "what": "plan switch + comparison"
+          "what": "plan switch + comparison",
+          "what_fa": "تغییر پلن + جدول مقایسه"
         }
       ]
     },
@@ -62,7 +65,8 @@
         {
           "ref": "Intercom",
           "url": "https://www.intercom.com/pricing",
-          "what": "usage slider"
+          "what": "usage slider",
+          "what_fa": "اسلایدر میزان مصرف"
         }
       ]
     },
@@ -79,7 +83,8 @@
         {
           "ref": "Apple Store",
           "url": "https://www.apple.com/store",
-          "what": "radio-card configurator"
+          "what": "radio-card configurator",
+          "what_fa": "پیکربندی با کارت‌های انتخابی"
         }
       ]
     },
@@ -96,12 +101,14 @@
         {
           "ref": "Linear",
           "url": "https://linear.app/pricing",
-          "what": "dark tiers"
+          "what": "dark tiers",
+          "what_fa": "پلن‌های تیره"
         },
         {
           "ref": "Magic UI",
           "url": "https://magicui.design",
-          "what": "gradient border"
+          "what": "gradient border",
+          "what_fa": "قاب گرادیانی"
         }
       ]
     }

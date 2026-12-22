@@ -24,12 +24,14 @@
         {
           "ref": "Apple HIG — Toggles",
           "url": "https://developer.apple.com/design/human-interface-guidelines/toggles",
-          "what": "switch size, green on-state, thumb stretch on press"
+          "what": "switch size, green on-state, thumb stretch on press",
+          "what_fa": "اندازه‌ی کلید، حالت روشن سبز، کش‌آمدن دایره هنگام فشردن"
         },
         {
           "ref": "Apple HIG — Segmented controls",
           "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
-          "what": "sliding white thumb on a grey track"
+          "what": "sliding white thumb on a grey track",
+          "what_fa": "دایره‌ی سفید لغزان روی نوار خاکستری"
         }
       ],
       "tokens": {
@@ -56,12 +58,14 @@
         {
           "ref": "Material 3 — Switch",
           "url": "https://m3.material.io/components/switch/overview",
-          "what": "outlined off track, 24px handle with icon when on"
+          "what": "outlined off track, 24px handle with icon when on",
+          "what_fa": "نوار خط‌دار در حالت خاموش، دستگیره‌ی ۲۴ پیکسلی با آیکون در حالت روشن"
         },
         {
           "ref": "Material 3 — Chips",
           "url": "https://m3.material.io/components/chips/overview",
-          "what": "filter chips with leading checkmark; segmented buttons"
+          "what": "filter chips with leading checkmark; segmented buttons",
+          "what_fa": "چیپ‌های فیلتر با تیک و دکمه‌های بخش‌بندی‌شده"
         }
       ],
       "tokens": {
@@ -88,12 +92,14 @@
         {
           "ref": "Vercel Geist — Switch & Checkbox",
           "url": "https://vercel.com/geist/checkbox",
-          "what": "monochrome outlined controls"
+          "what": "monochrome outlined controls",
+          "what_fa": "کنترل‌های خطی تک‌رنگ"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "underline view tabs and compact filter tokens"
+          "what": "underline view tabs and compact filter tokens",
+          "what_fa": "زبانه‌های زیرخط‌دار و فیلترهای فشرده"
         }
       ],
       "tokens": {
@@ -120,12 +126,14 @@
         {
           "ref": "Airbnb — filters",
           "url": "https://www.airbnb.com",
-          "what": "full-pill filter chips and toggle rows"
+          "what": "full-pill filter chips and toggle rows",
+          "what_fa": "چیپ‌های کپسولی فیلتر و ردیف‌های کلید"
         },
         {
           "ref": "Duolingo",
           "url": "https://www.duolingo.com",
-          "what": "chunky selected pills with strong fill"
+          "what": "chunky selected pills with strong fill",
+          "what_fa": "کپسول‌های درشت انتخاب‌شده با رنگ پررنگ"
         }
       ],
       "tokens": {
@@ -152,12 +160,14 @@
         {
           "ref": "Tailwind Plus — Radio groups (cards)",
           "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/radio-groups",
-          "what": "radio cards with ring on selection"
+          "what": "radio cards with ring on selection",
+          "what_fa": "کارت‌های انتخابی با حلقه‌ی دور گزینه"
         },
         {
           "ref": "Stripe Dashboard",
           "url": "https://dashboard.stripe.com",
-          "what": "card-style option tiles with descriptions"
+          "what": "card-style option tiles with descriptions",
+          "what_fa": "کاشی‌های گزینه با توضیح"
         }
       ],
       "tokens": {

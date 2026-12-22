@@ -23,12 +23,14 @@
         {
           "ref": "Radix Dialog",
           "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
-          "what": "focus trap, Esc / overlay close, focus return to the trigger"
+          "what": "focus trap, Esc / overlay close, focus return to the trigger",
+          "what_fa": "حفظ فوکوس، بستن با Esc یا کلیک بیرون، برگشت فوکوس به دکمه"
         },
         {
           "ref": "GitHub",
           "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository",
-          "what": "type the name to confirm a destructive delete"
+          "what": "type the name to confirm a destructive delete",
+          "what_fa": "نوشتن نام برای تأیید حذف"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "shadcn/ui Sheet",
           "url": "https://ui.shadcn.com/docs/components/sheet",
-          "what": "edge sheet with header, scrolling body and pinned footer"
+          "what": "edge sheet with header, scrolling body and pinned footer",
+          "what_fa": "برگه‌ی کناری با سربرگ، بدنه‌ی اسکرول‌شو و پاورقی ثابت"
         },
         {
           "ref": "Vercel",
           "url": "https://vercel.com/geist/drawer",
-          "what": "calm drawer with radio cards"
+          "what": "calm drawer with radio cards",
+          "what_fa": "کشوی آرام با کارت‌های انتخابی"
         }
       ],
       "tokens": {
@@ -76,12 +80,14 @@
         {
           "ref": "Vaul",
           "url": "https://vaul.emilkowal.ski",
-          "what": "drag-to-dismiss bottom drawer with handle and snap back"
+          "what": "drag-to-dismiss bottom drawer with handle and snap back",
+          "what_fa": "کشوی پایین که با کشیدن بسته می‌شود"
         },
         {
           "ref": "Apple HIG — Sheets",
           "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
-          "what": "sheet and action-sheet behaviour"
+          "what": "sheet and action-sheet behaviour",
+          "what_fa": "رفتار برگه و برگه‌ی کارها"
         }
       ],
       "tokens": {
@@ -103,12 +109,14 @@
         {
           "ref": "cmdk",
           "url": "https://cmdk.paco.me",
-          "what": "top-anchored palette with filtered, keyboard-driven list"
+          "what": "top-anchored palette with filtered, keyboard-driven list",
+          "what_fa": "پالت بالای صفحه با فهرست فیلترشو و صفحه‌کلید"
         },
         {
           "ref": "Linear",
           "url": "https://linear.app",
-          "what": "invite flow and shortcut hints in the footer"
+          "what": "invite flow and shortcut hints in the footer",
+          "what_fa": "روند دعوت و راهنمای میان‌برها در پاورقی"
         }
       ],
       "tokens": {
@@ -130,12 +138,14 @@
         {
           "ref": "Stripe Apps — FocusView",
           "url": "https://docs.stripe.com/stripe-apps/components/focusview",
-          "what": "full-screen task view with close and primary action"
+          "what": "full-screen task view with close and primary action",
+          "what_fa": "نمای تمام‌صفحه‌ی کار با دکمه‌ی بستن و کار اصلی"
         },
         {
           "ref": "Mailchimp",
           "url": "https://mailchimp.com",
-          "what": "live email preview next to the form"
+          "what": "live email preview next to the form",
+          "what_fa": "پیش‌نمایش زنده‌ی ایمیل کنار فرم"
         }
       ],
       "tokens": {

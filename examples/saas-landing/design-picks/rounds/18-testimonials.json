@@ -23,12 +23,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "wall of love with fade-out and show-more"
+          "what": "wall of love with fade-out and show-more",
+          "what_fa": "دیوار نظرها با محوشدن و «بیشتر»"
         },
         {
           "ref": "Tailwind UI",
           "url": "https://tailwindui.com/components/marketing/sections/testimonials",
-          "what": "masonry grid of quote cards"
+          "what": "masonry grid of quote cards",
+          "what_fa": "شبکه‌ی آجری کارت‌های نقل‌قول"
         }
       ],
       "tokens": {
@@ -50,12 +52,14 @@
         {
           "ref": "Stripe Sessions",
           "url": "https://stripe.com/sessions",
-          "what": "oversized serif pull-quote"
+          "what": "oversized serif pull-quote",
+          "what_fa": "نقل‌قول سریف خیلی بزرگ"
         },
         {
           "ref": "WAI-ARIA Carousel",
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
-          "what": "labelled prev/next controls + live region"
+          "what": "labelled prev/next controls + live region",
+          "what_fa": "دکمه‌ی قبلی و بعدی نام‌دار + اعلام برای صفحه‌خوان"
         }
       ],
       "tokens": {
@@ -76,12 +80,14 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com/home",
-          "what": "embedded social posts as proof"
+          "what": "embedded social posts as proof",
+          "what_fa": "پست‌های شبکه‌ی اجتماعی به‌عنوان مدرک"
         },
         {
           "ref": "Supabase",
           "url": "https://supabase.com",
-          "what": "tweet-card grid with handles"
+          "what": "tweet-card grid with handles",
+          "what_fa": "شبکه‌ی کارت توییت با نام کاربری"
         }
       ],
       "tokens": {
@@ -102,12 +108,14 @@
         {
           "ref": "Notion Customers",
           "url": "https://www.notion.so/customers",
-          "what": "video testimonial tiles"
+          "what": "video testimonial tiles",
+          "what_fa": "کاشی‌های ویدیویی نظر مشتری"
         },
         {
           "ref": "MDN <dialog>",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog",
-          "what": "modal player with Esc and focus return"
+          "what": "modal player with Esc and focus return",
+          "what_fa": "پخش‌کننده در پنجره، با Esc و برگشت فوکوس"
         }
       ],
       "tokens": {
@@ -128,12 +136,14 @@
         {
           "ref": "Linear Customers",
           "url": "https://linear.app/customers",
-          "what": "result-first customer quotes"
+          "what": "result-first customer quotes",
+          "what_fa": "نقل‌قول‌هایی که با نتیجه شروع می‌شوند"
         },
         {
           "ref": "Stripe",
           "url": "https://stripe.com/customers",
-          "what": "big metric beside the quote"
+          "what": "big metric beside the quote",
+          "what_fa": "عدد بزرگ کنار نقل‌قول"
         }
       ],
       "tokens": {

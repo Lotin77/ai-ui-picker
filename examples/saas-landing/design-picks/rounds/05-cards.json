@@ -23,7 +23,8 @@
         {
           "ref": "Magic UI",
           "url": "https://magicui.design",
-          "what": "magic card spotlight"
+          "what": "magic card spotlight",
+          "what_fa": "کارت جادویی با نورافکن"
         }
       ]
     },
@@ -40,7 +41,8 @@
         {
           "ref": "Stripe",
           "url": "https://stripe.com",
-          "what": "elevated product cards"
+          "what": "elevated product cards",
+          "what_fa": "کارت‌های محصول برجسته"
         }
       ]
     },
@@ -57,12 +59,14 @@
         {
           "ref": "Raycast",
           "url": "https://www.raycast.com",
-          "what": "colorful extension tiles"
+          "what": "colorful extension tiles",
+          "what_fa": "کاشی‌های رنگی افزونه‌ها"
         },
         {
           "ref": "Atropos",
           "url": "https://atroposjs.com",
-          "what": "3D tilt"
+          "what": "3D tilt",
+          "what_fa": "کج‌شدن سه‌بعدی"
         }
       ]
     },
@@ -79,7 +83,8 @@
         {
           "ref": "Vercel",
           "url": "https://vercel.com",
-          "what": "grid with + corners"
+          "what": "grid with + corners",
+          "what_fa": "شبکه با گوشه‌های +"
         }
       ]
     },
@@ -96,7 +101,8 @@
         {
           "ref": "Apple visionOS",
           "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
-          "what": "glass panels"
+          "what": "glass panels",
+          "what_fa": "پنل‌های شیشه‌ای"
         }
       ]
     }

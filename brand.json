@@ -4,15 +4,17 @@
   "url": "https://irnebula.com",
   "tagline": "A static Iranian IP from anywhere in the world",
   "tagline_fa": "آی‌پی ثابت ایران از هر جای دنیا",
-  "repo": "https://github.com/Lotin77/pickui",
+  "repo": "https://github.com/Lotin77/ai-ui-picker",
   "donate": [
     {
       "label": "USDT · TRC20 (Tron)",
-      "address": "TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc"
+      "address": "TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc",
+      "qr": "qr-trc20.svg"
     },
     {
       "label": "USDT · BEP20 (BNB Smart Chain)",
-      "address": "0x4a3b6719365aee7e408923d3b2e252ae07efc06a"
+      "address": "0x4a3b6719365aee7e408923d3b2e252ae07efc06a",
+      "qr": "qr-bep20.svg"
     }
   ]
 }
