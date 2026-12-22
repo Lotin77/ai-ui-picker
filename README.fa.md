@@ -15,7 +15,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-steps.webp"><img src="docs/img/how-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-picking.gif"><img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-picking.gif"><img src="docs/img/desk/fa-picking.gif" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="100%"></picture>
 
 </div>
 
@@ -55,10 +55,10 @@
 
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-wallet-transfer.webp"><img src="docs/img/persian-transfer.png" width="400" alt="پنج مدل صفحه‌ی انتقال وجه"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-summary.webp"><img src="docs/img/summary-fa.png" width="400" alt="خلاصه‌ی انتخاب‌ها به فارسی"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-hero.webp"><img src="docs/img/picker-hero.png" width="400" alt="پنج مدل هیرو"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-toggles.webp"><img src="docs/img/picker-phone.png" width="400" alt="پنج مدل کلید در اندازه‌ی موبایل"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-wallet-transfer.webp"><img src="docs/img/desk/fa-wallet-transfer.webp" width="400" alt="مدل‌های صفحه‌ی انتقال وجه"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-summary.webp"><img src="docs/img/desk/fa-summary.webp" width="400" alt="خلاصه‌ی انتخاب‌ها به فارسی"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-hero.webp"><img src="docs/img/desk/fa-hero.webp" width="400" alt="پنج مدل هیرو"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-toggles.webp"><img src="docs/img/desk/fa-toggles.webp" width="400" alt="پنج مدل کلید و گزینه"></picture>
 
 </div>
 
@@ -67,10 +67,10 @@
 <br>
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-shell.webp"><img src="docs/img/admin-shell.png" width="400" alt="پنج چیدمان پنل ادمین"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-analytics.webp"><img src="docs/img/admin-analytics.png" width="400" alt="پنج مدل صفحه‌ی تحلیل"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-charts.webp"><img src="docs/img/picker-charts.png" width="400" alt="پنج سبک نمودار"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-final.webp"><img src="docs/img/picker-final.png" width="400" alt="پنج صفحه‌ی فرود کامل"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-shell.webp"><img src="docs/img/desk/fa-admin-shell.webp" width="400" alt="پنج چیدمان پنل ادمین"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-analytics.webp"><img src="docs/img/desk/fa-admin-analytics.webp" width="400" alt="پنج مدل صفحه‌ی تحلیل"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-charts.webp"><img src="docs/img/desk/fa-charts.webp" width="400" alt="پنج سبک نمودار"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-final.webp"><img src="docs/img/desk/fa-final.webp" width="400" alt="صفحه‌های کامل سایت"></picture>
 
 </div>
 </details>

@@ -136,7 +136,11 @@ main { padding: 28px clamp(16px, 3vw, 40px) 80px; min-width: 0; outline: none; }
 .grid { display: grid; gap: 22px; }
 .grid.vp-desktop { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .grid.vp-tablet { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); }
-.grid.vp-mobile { grid-template-columns: repeat(auto-fill, minmax(min(100%, 226px), 1fr)); }
+.grid.vp-mobile { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+/* All previews of a row start on the same line, however long the descriptions are. */
+@supports (grid-template-rows: subgrid) {
+  .grid > .card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}
 
 .card {
   background: var(--panel); border: 1.5px solid var(--edge); border-radius: var(--radius);
@@ -165,7 +169,8 @@ main { padding: 28px clamp(16px, 3vw, 40px) 80px; min-width: 0; outline: none; }
 .stage iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; pointer-events: none; }
 .grid.vp-mobile .stage, .grid.vp-tablet .stage { border-radius: 0; }
 
-.card > footer { padding: 12px 16px 16px; display: grid; gap: 12px; margin-top: auto; }
+.card > footer { padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.card > footer .actions { margin-top: auto; }
 .why { margin: 0; font-size: 13.5px; color: var(--muted); }
 .why b { color: var(--ink); }
 .refs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }

@@ -25,7 +25,7 @@ It is hard to say what is wrong when you only see one version. **AI UI Picker sh
 Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and your AI writes the code for what you picked.
 
 <div align="center">
-<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-picking.gif"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></picture></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-picking.gif"><img src="docs/img/desk/en-picking.gif" alt="AI UI Picker demo: five options for the hero, buttons, pricing, charts and cards, then the code" width="100%"></picture></a>
 </div>
 
 <picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-steps.webp"><img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%"></picture>
@@ -69,14 +69,14 @@ node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open 
 
 ## 🖼️ Gallery
 
-Hero sections, buttons in dark mode, toggles at phone size, and a pricing slider you can really drag:
+Hero sections, buttons, toggles and pricing. Every option is a working page, not a picture:
 
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-hero.webp"><img src="docs/img/picker-hero.png" width="400" alt="Five hero layouts side by side"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-buttons.webp"><img src="docs/img/picker-buttons-dark.png" width="400" alt="Five button families in dark mode"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-toggles.webp"><img src="docs/img/picker-phone.png" width="400" alt="Five toggle styles at phone size"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-pricing.webp"><img src="docs/img/picker-enlarge.png" width="400" alt="A working pricing slider in the enlarged view"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-hero.webp"><img src="docs/img/desk/en-hero.webp" width="400" alt="Five hero layouts side by side"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-buttons.webp"><img src="docs/img/desk/en-buttons.webp" width="400" alt="Five button families"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-toggles.webp"><img src="docs/img/desk/en-toggles.webp" width="400" alt="Five toggle styles"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-pricing.webp"><img src="docs/img/desk/en-pricing.webp" width="400" alt="Five pricing sections"></picture>
 
 </div>
 
@@ -85,12 +85,12 @@ Hero sections, buttons in dark mode, toggles at phone size, and a pricing slider
 <br>
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-charts.webp"><img src="docs/img/picker-charts.png" width="400" alt="Five chart styles"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-final.webp"><img src="docs/img/picker-final.png" width="400" alt="Five finished landing pages"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-shell.webp"><img src="docs/img/admin-shell.png" width="400" alt="Five admin layouts"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-analytics.webp"><img src="docs/img/admin-analytics.png" width="400" alt="Five analytics pages"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-persian.webp"><img src="docs/img/persian-rtl.png" width="400" alt="Persian right-to-left wallet home screens"></picture>
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-summary.webp"><img src="docs/img/summary.png" width="400" alt="Summary of all picks"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-charts.webp"><img src="docs/img/desk/en-charts.webp" width="400" alt="Five chart styles"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-final.webp"><img src="docs/img/desk/en-final.webp" width="400" alt="Finished landing pages"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-shell.webp"><img src="docs/img/desk/en-admin-shell.webp" width="400" alt="Five admin layouts"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-analytics.webp"><img src="docs/img/desk/en-admin-analytics.webp" width="400" alt="Five analytics pages"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-persian.webp"><img src="docs/img/desk/en-wallet-home.webp" width="400" alt="Persian right-to-left wallet home screens"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-summary.webp"><img src="docs/img/desk/en-summary.webp" width="400" alt="Summary of all picks"></picture>
 
 </div>
 </details>
