@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="docs/img/banner-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%">
+<img src="docs/img/header-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%">
 
 <a href="https://lotin77.github.io/ai-ui-picker/?lang=fa"><img src="docs/img/ui/fa-demo.png" width="132" alt="دموی آنلاین"></a>
 <a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/ui/fa-try.png" width="107" alt="اجرا کن"></a>
@@ -11,7 +11,7 @@
 <a href="#-حمایت-از-ai-ui-picker"><img src="docs/img/ui/fa-support.png" width="105" alt="حمایت"></a>
 <a href="README.md"><img src="docs/img/ui/fa-en.png" width="112" alt="English"></a>
 
-<img src="docs/img/steps-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%">
+<img src="docs/img/how-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%">
 
 <img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900">
 

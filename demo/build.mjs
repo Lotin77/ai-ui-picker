@@ -52,6 +52,6 @@ for (const { path, example, label } of PAGES) {
   html = swap(html, '<script src="app.js">', '<script src="demo.js"></script>\n<script src="app.js">');
   await writeFile(join(to, 'index.html'), html);
 }
-await cp(join(root, 'docs/img/banner.png'), join(out, 'banner.png'));
+await cp(join(root, 'docs/img/header-en.png'), join(out, 'banner.png'));
 await writeFile(join(out, '.nojekyll'), '');
 console.log(`Built ${PAGES.length} demos in _site/`);

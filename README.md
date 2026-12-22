@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/banner.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/header-en.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
 
 <br>
 
