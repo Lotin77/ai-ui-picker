@@ -5,5 +5,14 @@
   "tagline": "A static Iranian IP from anywhere in the world",
   "tagline_fa": "آی‌پی ثابت ایران از هر جای دنیا",
   "repo": "https://github.com/Lotin77/pickui",
-  "donate": []
+  "donate": [
+    {
+      "label": "USDT · TRC20 (Tron)",
+      "address": "TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc"
+    },
+    {
+      "label": "USDT · BEP20 (BNB Smart Chain)",
+      "address": "0x4a3b6719365aee7e408923d3b2e252ae07efc06a"
+    }
+  ]
 }

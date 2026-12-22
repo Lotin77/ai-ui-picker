@@ -283,8 +283,15 @@ pickui is free and always will be. If it saved you an evening of "no, not like t
 
 - ⭐ **Star the repo.** It is the biggest help, and it takes one second.
 - 🗣️ **Show what you picked** in an issue or on social media.
-<!-- donate:start -->
-<!-- donate:end -->
+- 💸 **Donate in USDT** (or press **Support pickui** in the picker):
+
+| Network | Address |
+|---|---|
+| USDT · TRC20 (Tron) | `TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc` |
+| USDT · BEP20 (BNB Smart Chain) | `0x4a3b6719365aee7e408923d3b2e252ae07efc06a` |
+
+Crypto transfers cannot be undone: send only USDT, on the matching network, and check the whole address.
+
 
 **Built something with it?** Add the badge to your README:
 
