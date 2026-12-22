@@ -25,7 +25,7 @@ It is hard to say what is wrong when you only see one version. **AI UI Picker sh
 Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and your AI writes the code for what you picked.
 
 <div align="center">
-<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-demo.gif"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></picture></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-picking.gif"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></picture></a>
 </div>
 
 <picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-steps.webp"><img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%"></picture>
@@ -42,7 +42,7 @@ Your AI studies the sites you love, then walks you through your UI one piece at 
 
 ## 🚀 Run it in 30 seconds
 
-**No install:** open the live demo of the [landing page](https://lotin77.github.io/ai-ui-picker/), the [admin panel](https://lotin77.github.io/ai-ui-picker/admin/) or the [Persian wallet app](https://lotin77.github.io/ai-ui-picker/wallet/).
+**No install:** open the live demo of the [landing page](https://lotin77.github.io/ai-ui-picker/landing/), the [admin panel](https://lotin77.github.io/ai-ui-picker/admin-panel/) or the [Persian wallet app](https://lotin77.github.io/ai-ui-picker/wallet-app/).
 
 **On your computer:**
 

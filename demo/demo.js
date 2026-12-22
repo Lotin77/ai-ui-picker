@@ -43,9 +43,9 @@
     }
     return json({ error: 'not found' }, 404);
   };
-  // The other examples open in the language you are reading now.
+  // The start page and the other examples open in the language you are reading now.
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('.demo-strip nav a');
+    const a = e.target.closest('.demo-strip nav a, .demo-strip .home');
     if (a) a.search = '?lang=' + document.documentElement.lang;
   });
   // Nothing changes on disk here, so there is nothing to live-reload.

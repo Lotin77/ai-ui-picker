@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- meta -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="home.css">
+<script>
+// Before first paint: ?lang= wins, then the language picked earlier, then the browser's.
+(() => {
+  let lang = new URLSearchParams(location.search).get('lang');
+  try { lang ||= JSON.parse(localStorage.getItem('ai-ui-picker:prefs') || '{}').lang; } catch {}
+  lang = (lang || navigator.language || 'en').startsWith('fa') ? 'fa' : 'en';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
+</head>
+<body>
+<header class="top">
+  <span class="brand" dir="ltr"><i class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7"/></svg></i>AI UI Picker</span>
+  <span class="langs" role="group" aria-label="Language / زبان"><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="fa" lang="fa">فا</button></span>
+</header>
+<main>
+  <section class="hero">
+    <h1><span class="en">Stop prompting.<br><em>Start picking.</em></span><span class="fa">توضیح نده.<br><em>انتخاب کن.</em></span></h1>
+    <p><span class="en">Your AI builds five real options for every part of your UI. You pick with your eyes, it writes the code.</span><span class="fa">هوش مصنوعی برای هر المان پنج مدل واقعی می‌سازه. تو با چشم انتخاب می‌کنی، اون کدش رو می‌نویسه.</span></p>
+  </section>
+  <h2><span class="en">Try one of three live examples</span><span class="fa">یکی از سه نمونه‌ی زنده رو امتحان کن</span></h2>
+  <div class="cards"><!-- cards --></div>
+  <p class="note"><span class="en">Nothing to install, no account. Your picks stay in this browser.</span><span class="fa">بدون نصب و بدون حساب. انتخاب‌هات فقط توی همین مرورگر می‌مونه.</span></p>
+  <section class="more">
+    <h2><span class="en">Use it in your own project</span><span class="fa">توی پروژه‌ی خودت استفاده کن</span></h2>
+    <p><span class="en">Free and open source. Works with Claude Code, Cursor, Codex, Gemini, Copilot and more.</span><span class="fa">رایگان و متن‌بازه و با <bdi>Claude Code</bdi>، <bdi>Cursor</bdi>، <bdi>Codex</bdi>، <bdi>Gemini</bdi>، <bdi>Copilot</bdi> و بقیه کار می‌کنه.</span></p>
+    <a class="btn" href="<!-- repo -->"><span class="en">Get it on GitHub</span><span class="fa">دریافت از گیت‌هاب</span></a>
+  </section>
+</main>
+<footer><a href="<!-- url -->"><img src="nebula.webp" width="34" height="34" alt=""><span class="en">Made by Nebula</span><span class="fa">ساخته‌ی تیم <bdi>Nebula</bdi></span></a></footer>
+<script>
+(() => {
+  const root = document.documentElement;
+  const show = () => {
+    for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === root.lang));
+    for (const a of document.querySelectorAll('.card')) a.search = '?lang=' + root.lang;
+  };
+  for (const b of document.querySelectorAll('[data-lang]')) b.addEventListener('click', () => {
+    root.lang = b.dataset.lang;
+    root.dir = root.lang === 'fa' ? 'rtl' : 'ltr';
+    try {
+      const prefs = JSON.parse(localStorage.getItem('ai-ui-picker:prefs') || '{}');
+      localStorage.setItem('ai-ui-picker:prefs', JSON.stringify({ ...prefs, lang: root.lang }));
+    } catch {}
+    history.replaceState(null, '', '?lang=' + root.lang);
+    show();
+  });
+  show();
+})();
+</script>
+</body>
+</html>

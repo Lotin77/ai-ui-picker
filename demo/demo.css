@@ -4,12 +4,19 @@
 .demo-strip a[aria-current] { color: #ff9a80; text-decoration: none; font-weight: 700; }
 .demo-strip a.get { padding: 3px 14px; border-radius: 99px; background: #ff6b4a; color: #1d1b18; font-weight: 700; text-decoration: none; }
 .demo-strip a:focus-visible { outline: 2px solid #ff9a80; outline-offset: 3px; }
+.demo-strip a.home { display: grid; place-items: center; min-width: 36px; min-height: 36px; padding: 0; }
 html:not([lang="fa"]) .demo-strip .fa, html[lang="fa"] .demo-strip .en { display: none; }
 html[lang="fa"] .demo-strip { font-family: Vazirmatn, system-ui, sans-serif; }
-@media (max-width: 640px) {
-  .demo-strip { flex-wrap: nowrap; justify-content: space-between; gap: 10px; padding: 7px 12px; font-size: 13.5px; }
+@media (max-width: 960px), (max-height: 500px) {
+  .demo-strip { flex-wrap: nowrap; justify-content: space-between; gap: 4px; padding: 5px 10px; font-size: 13.5px; }
   .demo-strip .say { display: none; }
-  .demo-strip nav { flex-wrap: nowrap; gap: 4px; }
-  .demo-strip a { white-space: nowrap; padding: 5px 9px; text-decoration: none; }
+  .demo-strip nav { flex-wrap: nowrap; gap: 2px; margin-inline-end: auto; }
+  .demo-strip a:not(.home) { display: flex; align-items: center; min-height: 36px; white-space: nowrap; padding: 4px 9px; text-decoration: none; }
+  .demo-strip a.get { padding-inline: 13px; }
   .demo-strip nav a[aria-current] { background: #3a342d; border-radius: 99px; }
+}
+@media (max-width: 374px) {
+  .demo-strip { padding-inline: 6px; font-size: 13px; }
+  .demo-strip a:not(.home) { padding-inline: 6px; }
+  .demo-strip a.get { padding-inline: 10px; }
 }

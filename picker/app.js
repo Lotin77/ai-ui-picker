@@ -43,8 +43,8 @@
   const savePrefs = () => localStorage.setItem('ai-ui-picker:prefs', JSON.stringify(ui));
   const roundIndex = (id) => data.rounds.findIndex((r) => r.id === id);
   const curRound = () => data.rounds.find((r) => r.id === current);
-  // On a phone, "Auto" shows every piece at phone size: a shrunken desktop page is unreadable there.
-  const phone = matchMedia('(max-width: 640px)');
+  // On a phone or small tablet, "Auto" shows every piece at phone size: a shrunken desktop page is unreadable there.
+  const phone = matchMedia('(max-width: 960px), (max-height: 500px)');
   const vpOf = (round) => (ui.viewport !== 'auto' ? ui.viewport : phone.matches ? 'mobile' : round?.viewport || 'desktop');
   const themeNow = () => ui.theme || data.project.theme || 'light';
   const dirNow = () => ui.dir || data.project.direction || 'ltr';

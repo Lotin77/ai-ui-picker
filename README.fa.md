@@ -15,7 +15,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-steps.webp"><img src="docs/img/how-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-demo.gif"><img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-picking.gif"><img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900"></picture>
 
 </div>
 
@@ -77,7 +77,7 @@
 
 ## 🚀 امتحان در ۳۰ ثانیه
 
-**بدون نصب:** دموی آنلاین [صفحه‌ی فرود](https://lotin77.github.io/ai-ui-picker/?lang=fa)، [پنل ادمین](https://lotin77.github.io/ai-ui-picker/admin/?lang=fa) یا [اپ کیف پول فارسی](https://lotin77.github.io/ai-ui-picker/wallet/?lang=fa) را باز کن.
+**بدون نصب:** دموی آنلاین [صفحه‌ی سایت](https://lotin77.github.io/ai-ui-picker/landing/?lang=fa)، [پنل ادمین](https://lotin77.github.io/ai-ui-picker/admin-panel/?lang=fa) یا [اپ کیف پول فارسی](https://lotin77.github.io/ai-ui-picker/wallet-app/?lang=fa) را باز کن.
 
 **روی کامپیوتر خودت:**
 

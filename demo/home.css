@@ -1,0 +1,44 @@
+/* Start page of the online demo: same "warm paper" look as the picker. */
+:root { --bg: #fbf8f3; --panel: #fff; --ink: #1d1b18; --muted: #5f5a52; --edge: #1d1b18; --hard: #1d1b18; --accent: #ff6b4a; --accent-ink: #b0371a; --mark: #ffcfc2; --sx: 1; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #1b1916; --panel: #26231f; --ink: #f8f2e7; --muted: #b9b0a2; --edge: #8d8374; --hard: #0c0b09; --accent-ink: #ff9d85; --mark: #7a3322; color-scheme: dark; }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[dir="rtl"] { --sx: -1; }
+* { box-sizing: border-box; }
+html[lang="fa"] .en, html:not([lang="fa"]) .fa { display: none; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+html[lang="fa"] body { font-family: Vazirmatn, system-ui, sans-serif; line-height: 1.85; }
+.top, main, footer { max-width: 1080px; margin-inline: auto; padding-inline: 20px; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font: 700 21px Fraunces, Georgia, serif; white-space: nowrap; }
+.logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--accent); border: 1.5px solid var(--edge); box-shadow: 2px 2px 0 var(--hard); }
+.logo svg { width: 18px; fill: none; stroke: #1d1b18; stroke-width: 2.500; stroke-linecap: round; stroke-linejoin: round; }
+.langs { display: flex; gap: 2px; padding: 2px; border: 1.5px solid var(--edge); border-radius: 12px; background: var(--panel); }
+.langs button { min-width: 42px; min-height: 38px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 600 14px Inter, Vazirmatn, sans-serif; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+h1 { font: 500 clamp(42px, 8vw, 76px)/1.05 Fraunces, Georgia, serif; letter-spacing: -.02em; margin: 26px 0 14px; }
+html[lang="fa"] h1 { font: 800 clamp(38px, 7vw, 66px)/1.4 Vazirmatn, sans-serif; letter-spacing: 0; margin: 14px 0 8px; }
+h1 em { font-style: normal; color: var(--accent-ink); }
+.hero p { max-width: 56ch; margin: 0; font-size: 18px; color: var(--muted); }
+h2 { font: 600 24px/1.35 Fraunces, Georgia, serif; margin: 38px 0 16px; }
+html[lang="fa"] h2 { font: 800 21px/1.6 Vazirmatn, sans-serif; }
+.cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.card { display: flex; flex-direction: column; overflow: hidden; border: 1.5px solid var(--edge); border-radius: 20px; background: var(--panel); color: inherit; text-decoration: none; box-shadow: calc(var(--sx) * 4px) 4px 0 var(--hard); transition: transform .15s, box-shadow .15s; }
+.card:hover { transform: translateY(-2px); box-shadow: calc(var(--sx) * 6px) 6px 0 var(--hard); }
+.card .pic { display: block; border-bottom: 1.5px solid var(--edge); background: #efe8db; padding: 22px 0 0; height: 210px; overflow: hidden; }
+.card img { display: block; width: 200px; height: auto; margin-inline: auto; border: 2px solid #1d1b18; border-bottom: 0; border-radius: 20px 20px 0 0; background: #fff; }
+.card .txt { display: grid; gap: 4px; padding: 16px 18px 18px; flex: 1; align-content: start; }
+.card b { font: 600 20px/1.4 Fraunces, Georgia, serif; }
+html[lang="fa"] .card b { font: 800 18px/1.6 Vazirmatn, sans-serif; }
+.card .sub { color: var(--muted); font-size: 14.5px; }
+.go, .btn { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border: 1.5px solid var(--edge); border-radius: 13px; background: var(--accent); color: #1d1b18; font-weight: 700; box-shadow: 0 3px 0 var(--hard); }
+.go { margin: 0 18px 20px; }
+.btn { display: inline-flex; margin-top: 16px; text-decoration: none; }
+.note { color: var(--muted); font-size: 14.5px; margin: 20px 0 0; }
+.more p { margin: 0; color: var(--muted); max-width: 60ch; }
+footer { padding-block: 40px 32px; }
+footer a { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); text-decoration: none; font-size: 14.5px; }
+footer img { border-radius: 10px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
