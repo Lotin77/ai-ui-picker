@@ -74,6 +74,6 @@ for (const [from, to] of Object.entries(OLD)) {
 <script>location.replace('../' + (location.hash.length > 1 ? '${to}' : '') + location.search + location.hash)</script>
 <noscript><meta http-equiv="refresh" content="0;url=../"></noscript><a href="../">AI UI Picker</a>`);
 }
-await cp(join(root, 'docs/img/header-en.png'), join(out, 'banner.png'));
+await cp(join(root, 'docs/img/banner-en.png'), join(out, 'banner.png'));
 await writeFile(join(out, '.nojekyll'), '');
 console.log(`Built the start page and ${PAGES.length} demos in _site/`);

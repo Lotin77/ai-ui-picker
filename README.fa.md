@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-header.webp"><img src="docs/img/header-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-header.webp"><img src="docs/img/banner-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%"></picture>
 
 <br>
 
@@ -51,7 +51,7 @@
 
 ## 🖼️ تصویرها
 
-انتقال وجه در اپ فارسی، خلاصه‌ی انتخاب‌ها، بخش هیرو سایت و کلیدها در اندازه‌ی موبایل:
+انتقال وجه در اپ فارسی، خلاصه‌ی انتخاب‌ها، بخش اول سایت و کلیدها. هر گزینه یک صفحه‌ی واقعی است، نه عکس:
 
 <div align="center">
 
