@@ -71,7 +71,7 @@ blockquote footer{display:flex;align-items:center;gap:10px;font-size:13.5px;colo
 <div class="demo" role="toolbar" aria-label="Preview a state"><span>State</span><button type="button" data-state="default" aria-pressed="true">Sign in</button><button type="button" data-state="signup">Sign up</button><button type="button" data-state="error">Error</button><button type="button" data-state="magic">Magic link</button><button type="button" data-state="2fa">2FA</button></div>
 <div class="split">
 <main class="l" data-auth>
-<div class="brand"><span class="logo" aria-hidden="true"></span>Orbit</div>
+<div class="brand"><span class="logo" aria-hidden="true"></span>Nebula</div>
 <div class="mid">
 <section class="pn" data-panel="form">
 <h1 data-t-signin="Welcome back" data-t-signup="Start your free trial">Welcome back</h1>
@@ -89,7 +89,7 @@ blockquote footer{display:flex;align-items:center;gap:10px;font-size:13.5px;colo
 <button id="submit" class="cta" type="submit"><span class="sp"></span><span class="lb" data-t-signin="Sign in" data-t-signup="Create account">Sign in</span></button>
 <button type="button" class="ml" data-magic><span class="sp"></span><span class="lb">✉ Email me a magic link instead</span></button>
 </form>
-<p class="sw"><span data-only="signin">New to Orbit? <button type="button" class="lnk" data-mode-to="signup">Create an account</button></span><span data-only="signup">Already on Orbit? <button type="button" class="lnk" data-mode-to="signin">Sign in</button></span></p>
+<p class="sw"><span data-only="signin">New to Nebula? <button type="button" class="lnk" data-mode-to="signup">Create an account</button></span><span data-only="signup">Already on Nebula? <button type="button" class="lnk" data-mode-to="signin">Sign in</button></span></p>
 </section>
 <section class="pn" data-panel="twofa" hidden aria-labelledby="h-2fa">
 <button type="button" class="back lnk" data-back><span class="arr" aria-hidden="true">←</span> Back</button>
@@ -113,14 +113,14 @@ blockquote footer{display:flex;align-items:center;gap:10px;font-size:13.5px;colo
 <p class="acts"><button type="button" class="lnk" data-reset>Start over</button></p>
 </section>
 </div>
-<p class="legal">By continuing you agree to Orbit’s Terms and Privacy Policy. SOC 2 Type II.</p>
+<p class="legal">By continuing you agree to Nebula’s Terms and Privacy Policy.</p>
 </main>
-<aside class="r" aria-label="What Orbit looks like">
+<aside class="r" aria-label="What Nebula looks like">
 <div class="stack" aria-hidden="true">
 <div class="sum s1"><small>Weekly summary · Dec 15 – 21</small><h3>Payments team shipped the new checkout 🎉</h3><div class="kp"><div>PRs merged<b>47</b></div><div>Deploys<b>12</b></div><div>Incidents<b>0</b></div></div></div>
-<div class="sum s2"><div class="li"><i class="dot" style="background:#22c1a6"></i><span><b>orbit/api</b> v2.14 deployed to prod</span></div><div class="li"><i class="dot" style="background:#635bff"></i><span>Review time down to <b>3.2h</b> (−18%)</span></div><div class="li"><i class="dot" style="background:#f5a524"></i><span>2 PRs waiting &gt; 48h</span></div></div>
+<div class="sum s2"><div class="li"><i class="dot" style="background:#22c1a6"></i><span><b>nebula/api</b> v2.14 deployed to prod</span></div><div class="li"><i class="dot" style="background:#635bff"></i><span>Review time down to <b>3.2h</b> (−18%)</span></div><div class="li"><i class="dot" style="background:#f5a524"></i><span>2 PRs waiting &gt; 48h</span></div></div>
 </div>
-<div><blockquote><p>“Monday standups went from 30 minutes to 5. Everyone just reads the Orbit summary.”</p><footer><span class="av">LF</span><span><b style="color:#fff">Lena Fischer</b> · VP Engineering, Northwind</span></footer></blockquote><div class="trust">Trusted by 2,400 engineering teams</div></div>
+<div><blockquote><p>“Monday standups went from 30 minutes to 5. Everyone just reads the Nebula summary.”</p><footer><span class="av">LF</span><span><b style="color:#fff">Lena Fischer</b> · VP Engineering, Northwind</span></footer></blockquote><div class="trust">Trusted by 2,400 engineering teams</div></div>
 </aside>
 </div>
 <style>/* responsive + RTL */
@@ -185,7 +185,7 @@ pw.addEventListener('input',()=>{if(R.dataset.mode!=='signup')return;const v=pw.
 [email,pw,nm].forEach(i=>i&&i.addEventListener('input',()=>{i.removeAttribute('aria-invalid');const e=i.closest('.fld').querySelector('.fe');e&&(e.hidden=true)}));
 const check=()=>{const v=otp.map(i=>i.value).join('');if(v.length<6)return;const box=$('.otp');box.setAttribute('aria-busy','true');otp.forEach(i=>i.disabled=true);
  setTimeout(()=>{box.removeAttribute('aria-busy');otp.forEach(i=>i.disabled=false);
-  if(v===CODE){$('[data-done]').textContent=R.dataset.mode==='signup'?'You’re in — welcome to Orbit':'Welcome back, Maya';step('done')}
+  if(v===CODE){$('[data-done]').textContent=R.dataset.mode==='signup'?'You’re in — welcome to Nebula':'Welcome back, Maya';step('done')}
   else{otp.forEach(i=>{i.setAttribute('aria-invalid','true');i.value=''});oerr.hidden=false;shake(box);otp[0].focus()}},700)};
 otp.forEach((i,k)=>{
  i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(-1);otp.forEach(x=>x.removeAttribute('aria-invalid'));if(i.value){oerr.hidden=true;if(k<5)otp[k+1].focus()}check()});

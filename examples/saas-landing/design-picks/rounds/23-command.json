@@ -5,8 +5,8 @@
   "emoji": "⌘",
   "title": "Search & command palette",
   "title_fa": "جست‌وجو و پالت فرمان",
-  "question": "Which ⌘K palette fits Orbit? Each one works: type to filter (try “api”, “maya”, “zzz”), ↑↓ to move, Enter to run, Esc to close, ⌘K / Ctrl+K to reopen.",
-  "question_fa": "کدام پالت ⌘K به اوربیت می‌خورد؟ همه کار می‌کنند: تایپ کن تا فیلتر شود («api»، «maya»، «zzz» را امتحان کن)، با ↑↓ جابه‌جا شو، Enter اجرا، Esc بستن، ⌘K یا Ctrl+K باز کردن دوباره.",
+  "question": "Which ⌘K palette fits Nebula? Each one works: type to filter (try “api”, “maya”, “zzz”), ↑↓ to move, Enter to run, Esc to close, ⌘K / Ctrl+K to reopen.",
+  "question_fa": "کدام پالت ⌘K به نبولا می‌خورد؟ همه کار می‌کنند: تایپ کن تا فیلتر شود («api»، «maya»، «zzz» را امتحان کن)، با ↑↓ جابه‌جا شو، Enter اجرا، Esc بستن، ⌘K یا Ctrl+K باز کردن دوباره.",
   "viewport": "desktop",
   "height": 720,
   "options": [

@@ -7,6 +7,7 @@ import { createPickerServer, listen } from '../src/server.mjs';
 import { loadRounds, summary, scaffold, waitForPick } from '../src/store.mjs';
 import { install, AGENTS } from '../src/install.mjs';
 import { startMcp } from '../src/mcp.mjs';
+import { brand, donateText } from '../src/brand.mjs';
 
 const HELP = `pickui — pick your UI one component at a time
 
@@ -25,8 +26,10 @@ Usage
   pickui install <agent...>    add pickui instructions for your AI to this project:
                                claude, cursor, codex, gemini, copilot, windsurf, cline, all
   pickui mcp                   run as an MCP server (stdio) for any MCP-capable AI
+  pickui donate                ways to support the project
 
-Docs: https://github.com/Lotin77/pickui`;
+Made by ${brand.team} · ${brand.url}
+Docs: ${brand.repo}`;
 
 const FLAGS = ['open', 'rtl', 'help', 'version']; // these take no value
 
@@ -67,6 +70,11 @@ async function main() {
   }
   if (args.help || cmd === 'help') {
     console.log(HELP);
+    return;
+  }
+
+  if (cmd === 'donate') {
+    console.log(donateText());
     return;
   }
 
@@ -136,6 +144,7 @@ async function main() {
     console.log(`  folder: ${dir}${existsSync(dir) ? '' : ' (not created yet: run "init")'}`);
     console.log(`  ${rounds.length} round(s)${problems.length ? `, ${problems.length} problem(s) — run "pickui validate"` : ''}`);
     if (port !== wanted && wanted) console.log(`  port ${wanted} was busy, using ${port}`);
+    console.log(`  made by ${brand.team} · ${brand.url} · support it: pickui donate`);
     if (args.open) openBrowser(url);
     return;
   }

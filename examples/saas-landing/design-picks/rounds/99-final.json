@@ -5,8 +5,8 @@
   "emoji": "✅",
   "title": "Final composition",
   "title_fa": "ترکیب نهایی",
-  "question": "The whole Orbit landing page — nav, hero, logos, features, pricing, testimonial, call to action, footer — in five densities and moods. This is the approval gate: pick the one to build.",
-  "question_fa": "کل صفحه‌ی فرود اوربیت — منو، هیرو، لوگوها، ویژگی‌ها، قیمت، نظر مشتری، دعوت به اقدام، فوتر — در پنج تراکم و حال‌وهوا. این مرحله‌ی تأیید است: همانی را انتخاب کن که ساخته شود.",
+  "question": "The whole Nebula landing page — nav, hero, logos, features, pricing, testimonial, call to action, footer — in five densities and moods. This is the approval gate: pick the one to build.",
+  "question_fa": "کل صفحه‌ی فرود نبولا — منو، هیرو، لوگوها، ویژگی‌ها، قیمت، نظر مشتری، دعوت به اقدام، فوتر — در پنج تراکم و حال‌وهوا. این مرحله‌ی تأیید است: همانی را انتخاب کن که ساخته شود.",
   "viewport": "desktop",
   "height": 3560,
   "options": [
@@ -129,8 +129,8 @@
       "name_fa": "بازیگوش",
       "summary": "Chunky outlines, offset shadows, pastel section colours, tilted cards and stickers.",
       "summary_fa": "حاشیه‌های ضخیم، سایه‌های جابه‌جا، رنگ‌های پاستلی برای بخش‌ها، کارت‌ها و برچسب‌های کج.",
-      "why": "Unforgettable and friendly — stands out in a sea of grey dev tools; best if Orbit sells to whole teams, not only CTOs.",
-      "why_fa": "فراموش‌نشدنی و دوستانه — بین ابزارهای خاکستری برنامه‌نویسی دیده می‌شود؛ بهترین اگر اوربیت به کل تیم می‌فروشد نه فقط CTO.",
+      "why": "Unforgettable and friendly — stands out in a sea of grey dev tools; best if Nebula sells to whole teams, not only CTOs.",
+      "why_fa": "فراموش‌نشدنی و دوستانه — بین ابزارهای خاکستری برنامه‌نویسی دیده می‌شود؛ بهترین اگر نبولا به کل تیم می‌فروشد نه فقط CTO.",
       "file": "options/99-final/e.html",
       "inspiredBy": [
         {

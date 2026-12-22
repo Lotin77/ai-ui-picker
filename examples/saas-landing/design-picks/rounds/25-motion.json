@@ -5,8 +5,8 @@
   "emoji": "🎬",
   "title": "Motion & micro-interactions",
   "title_fa": "حرکت و ریزتعامل‌ها",
-  "question": "How should Orbit feel when you touch it? Press, toggle, star, copy, add a deploy, bump the counter — and hit Replay. With “reduce motion” on in your system, every option calms down automatically.",
-  "question_fa": "اوربیت هنگام لمس چه حسی بدهد؟ دکمه را بزن، سوییچ را عوض کن، ستاره بده، کپی کن، دیپلوی اضافه کن، شمارنده را بالا ببر — و «Replay» را بزن. اگر «کاهش حرکت» در سیستمت روشن باشد، همه‌ی گزینه‌ها خودکار آرام می‌شوند.",
+  "question": "How should Nebula feel when you touch it? Press, toggle, star, copy, add a deploy, bump the counter — and hit Replay. With “reduce motion” on in your system, every option calms down automatically.",
+  "question_fa": "نبولا هنگام لمس چه حسی بدهد؟ دکمه را بزن، سوییچ را عوض کن، ستاره بده، کپی کن، دیپلوی اضافه کن، شمارنده را بالا ببر — و «Replay» را بزن. اگر «کاهش حرکت» در سیستمت روشن باشد، همه‌ی گزینه‌ها خودکار آرام می‌شوند.",
   "viewport": "desktop",
   "height": 730,
   "options": [

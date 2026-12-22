@@ -24,7 +24,7 @@ comments, no trailing commas.** Save them as UTF-8.
 
 ```jsonc
 {
-  "name": "Orbit", "name_fa": "اوربیت",
+  "name": "Nebula", "name_fa": "نبولا",
   "platform": "web",               // web | flutter | react-native | ios | android | desktop
   "direction": "ltr",              // default preview direction (rtl for Persian/Arabic/Hebrew)
   "lang": "en",

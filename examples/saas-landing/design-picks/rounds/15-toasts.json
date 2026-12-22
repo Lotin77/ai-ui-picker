@@ -5,8 +5,8 @@
   "emoji": "💬",
   "title": "Toasts & alerts",
   "title_fa": "اعلان‌های کوتاه و هشدارها",
-  "question": "How Orbit tells you something happened: toasts (success, info, warning, error with Undo / Retry and a timer bar), inline alerts and a top banner. Press the buttons, hover a toast to pause it.",
-  "question_fa": "اوربیت چطور خبر می‌دهد: اعلان‌های کوتاه (موفق، اطلاع، هشدار، خطا با Undo / Retry و نوار زمان)، هشدارهای داخل صفحه و نوار بالای صفحه. دکمه‌ها را بزن و نشانگر را روی اعلان ببر تا مکث کند.",
+  "question": "How Nebula tells you something happened: toasts (success, info, warning, error with Undo / Retry and a timer bar), inline alerts and a top banner. Press the buttons, hover a toast to pause it.",
+  "question_fa": "نبولا چطور خبر می‌دهد: اعلان‌های کوتاه (موفق، اطلاع، هشدار، خطا با Undo / Retry و نوار زمان)، هشدارهای داخل صفحه و نوار بالای صفحه. دکمه‌ها را بزن و نشانگر را روی اعلان ببر تا مکث کند.",
   "viewport": "desktop",
   "height": 780,
   "options": [

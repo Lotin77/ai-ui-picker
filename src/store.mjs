@@ -1,5 +1,6 @@
 // Reads and writes the design-picks/ folder: project.json, rounds/*.json, choices.json.
 // No dependencies. Every function takes the picks directory as its first argument.
+import { creditLine } from './brand.mjs';
 import { readFile, writeFile, readdir, mkdir, stat, rename } from 'node:fs/promises';
 import { join, resolve, basename, dirname, sep } from 'node:path';
 
@@ -239,6 +240,7 @@ export async function summary(dir) {
   }
   lines.push('', !rounds.length ? 'No rounds yet.' : open ? `${open} round(s) still open.` : 'All rounds picked.');
   if (problems.length) lines.push('', `⚠️ ${problems.length} problem(s), so this list may be incomplete:`, ...problems.map((p) => `- ${p}`));
+  lines.push('', creditLine());
   return lines.join('\n');
 }
 

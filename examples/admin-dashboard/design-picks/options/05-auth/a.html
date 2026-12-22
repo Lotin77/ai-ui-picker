@@ -59,7 +59,7 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
 </style>
 <div class="au" data-auth>
 <div class="cd">
- <div class="lg"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>Shopdesk</div>
+ <div class="lg"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>Nebula</div>
 
  <section data-step="signin">
   <h1>Sign in to your store</h1>
@@ -69,18 +69,18 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
   <div class="or">or with email</div>
   <form class="signin" novalidate>
    <div class="al bad" role="alert" data-err="form" hidden></div>
-   <div class="fl"><label for="a-em">Work email</label><input id="a-em" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"><div class="fe" data-err="email" hidden></div></div>
+   <div class="fl"><label for="a-em">Work email</label><input id="a-em" name="email" type="email" autocomplete="username" value="mara@nebula.example"><div class="fe" data-err="email" hidden></div></div>
    <div class="fl"><label for="a-pw">Password <a href="#" onclick="return false">Forgot password?</a></label><div class="in"><input id="a-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><button type="button" class="rv" data-reveal="a-pw" aria-pressed="false" aria-label="Show password">Show</button></div><div class="fe" data-err="pw" hidden></div></div>
    <label class="ck"><input type="checkbox" checked> Keep me signed in for 30 days</label>
    <button class="pb" type="submit"><span>Continue</span></button>
   </form>
-  <p class="ft">New to Shopdesk? <a href="#" onclick="return false">Start a 14-day trial</a></p>
+  <p class="ft">New to Nebula? <a href="#" onclick="return false">Start a 14-day trial</a></p>
  </section>
 
  <section data-step="totp" hidden>
   <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
   <h1>Two-step verification</h1>
-  <p class="sub">Enter the 6-digit code from your authenticator app for <b>mara@shopdesk.io</b>.</p>
+  <p class="sub">Enter the 6-digit code from your authenticator app for <b>mara@nebula.example</b>.</p>
   <div class="lb" id="a-otl">Authentication code</div>
   <div class="otp" role="group" aria-labelledby="a-otl"><input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" maxlength="1"><input inputmode="numeric" aria-label="Digit 2" maxlength="1"><input inputmode="numeric" aria-label="Digit 3" maxlength="1"><span class="sep"></span><input inputmode="numeric" aria-label="Digit 4" maxlength="1"><input inputmode="numeric" aria-label="Digit 5" maxlength="1"><input inputmode="numeric" aria-label="Digit 6" maxlength="1"></div>
   <div class="fe" role="alert" data-err="otp" hidden></div>
@@ -101,7 +101,7 @@ dt{color:var(--muted)}dd{margin:0;font-weight:500}
  <section data-step="locked" hidden>
   <div class="ic b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
   <h1>Sign-in temporarily locked</h1>
-  <p class="sub">Too many failed attempts for <b>mara@shopdesk.io</b>. We paused sign-in to protect your store and emailed the account owner.</p>
+  <p class="sub">Too many failed attempts for <b>mara@nebula.example</b>. We paused sign-in to protect your store and emailed the account owner.</p>
   <div class="al bad" role="status"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><div>You can try again in <b class="num" data-count>15:00</b></div></div>
   <button class="pb" type="button" disabled>Continue</button>
   <p class="ft"><a href="#" onclick="return false">Reset your password</a> · <a href="#" onclick="return false">Contact an owner</a></p>
@@ -129,7 +129,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(
 $$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
 const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
  [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
- if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@nebula.example.');ok=false}
  if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
  if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
  setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});

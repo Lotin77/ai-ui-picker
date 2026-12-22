@@ -47,9 +47,9 @@ h3{font:700 18px Fraunces,serif;margin:0 0 2px}.sub{font-size:12.5px;color:var(-
 .bl{font:700 13px Fraunces,serif;fill:var(--c2)}
 </style>
 <div class="w" data-charts data-grid="h" data-fill="flat" data-ann="label" data-radius="0" data-barw=".72" data-barlabels="1" data-gap="3">
-<header class="mast"><b>Orbit Weekly · Engineering</b><span>Monday, December 22</span></header>
+<header class="mast"><b>Nebula Weekly · Engineering</b><span>Monday, December 22</span></header>
 <article><h2>Acme’s engineers merged a record 291 pull requests last week</h2><p class="deck">Output is up 60% since September, and a code freeze in early November barely dented it.</p>
-<h3>Pull requests merged, per week</h3><p class="sub">Shaded: PRs · hover for deploys</p><div class="ch" data-chart="area" style="height:200px"></div><div class="two" style="margin-top:14px"><div><h3>Week by week</h3><p class="sub">The latest week, in red, is the highest</p><div class="ch" data-chart="bar" style="height:130px"></div></div><div><h3>Reading the chart</h3><p class="deck" style="font-size:16px;margin:6px 0 0">Every bar is one week of merged PRs across all five repositories. Hover any week to see the exact count and the change from the week before.</p></div></div><p class="src">Source: Orbit, GitHub events for 5 repositories · weeks Sep 29 – Dec 15</p></article>
+<h3>Pull requests merged, per week</h3><p class="sub">Shaded: PRs · hover for deploys</p><div class="ch" data-chart="area" style="height:200px"></div><div class="two" style="margin-top:14px"><div><h3>Week by week</h3><p class="sub">The latest week, in red, is the highest</p><div class="ch" data-chart="bar" style="height:130px"></div></div><div><h3>Reading the chart</h3><p class="deck" style="font-size:16px;margin:6px 0 0">Every bar is one week of merged PRs across all five repositories. Hover any week to see the exact count and the change from the week before.</p></div></div><p class="src">Source: Nebula, GitHub events for 5 repositories · weeks Sep 29 – Dec 15</p></article>
 <aside class="side">
 <section><h3>Where the work went</h3><p class="sub">Share of PRs by repository</p><div class="ch" data-chart="donut" style="height:170px"></div></section>
 <section><h3>Deploys kept pace</h3><p class="sub">Deploys to production per week</p><div class="ch" data-chart="line" style="height:200px"></div></section>
@@ -74,7 +74,7 @@ h3{font:700 18px Fraunces,serif;margin:0 0 2px}.sub{font-size:12.5px;color:var(-
 <script>(()=>{
 const WK=['Sep 29','Oct 6','Oct 13','Oct 20','Oct 27','Nov 3','Nov 10','Nov 17','Nov 24','Dec 1','Dec 8','Dec 15'];
 const PR=[182,196,174,210,228,205,241,236,259,248,272,291],DP=[24,27,22,29,31,28,34,33,36,35,38,41];
-const REPO=[['orbit/api',35],['orbit/web',27],['orbit/mobile',18],['orbit/infra',12],['design-system',8]];
+const REPO=[['nebula/api',35],['nebula/web',27],['nebula/mobile',18],['nebula/infra',12],['design-system',8]];
 const KPI=[['PRs merged','291','+7%',PR,1],['Deploys','41','+8%',DP,1],['Review time','3.2h','−18%',[4.6,4.4,4.5,4.1,4,3.9,3.8,3.9,3.6,3.5,3.4,3.2],1],['Change failure','2.4%','−0.2 pt',[5,4.2,4.8,3.9,3.5,3.8,3.1,2.9,3,2.7,2.6,2.4],1]];
 const ANN=[[5,'Code freeze for v2'],[8,'CI cache: builds 40% faster'],[11,'Record week']];
 const R=document.querySelector('[data-charts]'),O=R.dataset,fmt=n=>n.toLocaleString('en-US');

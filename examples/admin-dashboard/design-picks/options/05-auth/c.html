@@ -53,16 +53,16 @@ h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing
 @media (max-width:560px){.tb{padding:12px 16px}.tb a{min-height:44px;display:flex;align-items:center}.mn{padding:16px 20px 28px;place-items:start center}.col{width:100%}h1{font-size:26px}.sub{margin-bottom:22px}.otp{gap:10px}.otp input{flex:1;width:auto;min-width:0;height:56px;font-size:28px}.sm{flex-wrap:wrap;gap:4px 18px}.sm button,.chip button{min-height:44px}.chip button{padding:4px 14px}.lockb{padding:12px 16px;justify-content:flex-start}.fo{flex-wrap:wrap;gap:8px 18px;padding:14px 16px 104px}.ml .act{flex-wrap:wrap}.ml .act span{padding:11px 14px}.alt button{height:50px}}
 </style>
 <div class="au" data-auth data-after="pass">
- <div class="lockb" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Sign-in locked</b> for mara@shopdesk.io after too many attempts · unlocks in <b class="num" data-count>15:00</b></span></div>
- <header class="tb"><div class="lg"><i></i>shopdesk</div><a href="#" onclick="return false">Need help?</a></header>
+ <div class="lockb" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Sign-in locked</b> for mara@nebula.example after too many attempts · unlocks in <b class="num" data-count>15:00</b></span></div>
+ <header class="tb"><div class="lg"><i></i>nebula</div><a href="#" onclick="return false">Need help?</a></header>
  <main class="mn"><div class="col">
 
   <section data-step="signin">
-   <h1>Sign in to Shopdesk</h1>
+   <h1>Sign in to Nebula</h1>
    <p class="sub">Use your work email. We’ll check if your company uses single sign-on.</p>
    <form class="signin" novalidate>
-    <div class="fl"><label for="c-em">Work email</label><input id="c-em" class="em-in" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"><div class="fe" role="alert" data-err="email" hidden></div></div>
-    <div class="hint" data-ssohint hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg><div><b>northwind.com uses Okta SSO.</b><br>You’ll sign in with your company account — no Shopdesk password needed.</div></div>
+    <div class="fl"><label for="c-em">Work email</label><input id="c-em" class="em-in" name="email" type="email" autocomplete="username" value="mara@nebula.example"><div class="fe" role="alert" data-err="email" hidden></div></div>
+    <div class="hint" data-ssohint hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg><div><b>northwind.com uses Okta SSO.</b><br>You’ll sign in with your company account — no Nebula password needed.</div></div>
     <div class="fe" data-err="form" hidden></div>
     <button class="pb" type="submit"><span>Continue</span></button>
    </form>
@@ -74,7 +74,7 @@ h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing
 
   <section data-step="pass" hidden>
    <h1>Enter your password</h1>
-   <div class="chip"><i>M</i>mara@shopdesk.io<button type="button" data-go="signin">Change</button></div>
+   <div class="chip"><i>M</i>mara@nebula.example<button type="button" data-go="signin">Change</button></div>
    <form class="pwf" novalidate>
     <div class="fl"><label for="c-pw">Password</label><input id="c-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><div class="fe" role="alert" data-err="pw" hidden></div></div>
     <button class="pb" type="submit"><span>Sign in</span></button>
@@ -84,7 +84,7 @@ h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing
 
   <section data-step="totp" hidden>
    <h1>Check your authenticator</h1>
-   <p class="sub">Type the 6-digit code shown for <b>Shopdesk</b>. It refreshes every 30 seconds.</p>
+   <p class="sub">Type the 6-digit code shown for <b>Nebula</b>. It refreshes every 30 seconds.</p>
    <div class="otp" role="group" aria-label="6-digit code"><input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" maxlength="1"><input inputmode="numeric" aria-label="Digit 2" maxlength="1"><input inputmode="numeric" aria-label="Digit 3" maxlength="1"><input inputmode="numeric" aria-label="Digit 4" maxlength="1"><input inputmode="numeric" aria-label="Digit 5" maxlength="1"><input inputmode="numeric" aria-label="Digit 6" maxlength="1"></div>
    <div class="fe" role="alert" data-err="otp" hidden></div>
    <div class="sm"><button type="button">Use a backup code</button><button type="button" data-resend>Send code by SMS</button><button type="button" data-go="pass">Back</button></div>
@@ -93,8 +93,8 @@ h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing
   <section data-step="device" hidden>
    <div class="big" aria-hidden="true">📬</div>
    <h1>Approve this sign-in by email</h1>
-   <p class="sub">New browser detected (Chrome on Windows, near Copenhagen). We sent this to <b>mara@shopdesk.io</b> and to your store owner:</p>
-   <div class="ml"><div class="h"><span>From: Shopdesk Security</span><span>09:42</span></div><div class="b"><b>Was this you?</b>Chrome 131 · Windows 11 · 203.0.113.24 · Copenhagen, SE<div class="act"><span>Yes, approve</span><span>No, secure account</span></div></div></div>
+   <p class="sub">New browser detected (Chrome on Windows, near Copenhagen). We sent this to <b>mara@nebula.example</b> and to your store owner:</p>
+   <div class="ml"><div class="h"><span>From: Nebula Security</span><span>09:42</span></div><div class="b"><b>Was this you?</b>Chrome 131 · Windows 11 · 203.0.113.24 · Copenhagen, SE<div class="act"><span>Yes, approve</span><span>No, secure account</span></div></div></div>
    <button class="pb" type="button" data-approve><span>I’ve approved it — continue</span></button>
   </section>
 
@@ -128,7 +128,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(
 $$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
 const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
  [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
- if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@nebula.example.');ok=false}
  if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
  if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
  setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});

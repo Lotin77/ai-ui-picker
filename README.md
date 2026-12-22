@@ -1,74 +1,54 @@
 <div align="center">
 
-# ✓ pickui
+<a href="#-try-it-in-30-seconds"><img src="docs/img/banner.png" alt="pickui: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
 
-### Pick your UI one piece at a time, from real websites you love. Then let your AI build it.
+<br>
 
-**5 real options per piece · a beautiful local picker · works with any AI coding agent**
+<a href="#-try-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="123" alt="Try it"></a>
+<a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="139" alt="Gallery"></a>
+<a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="230" alt="Use it with your AI"></a>
+<a href="#-support-pickui"><img src="docs/img/ui/en-support.png" width="147" alt="Support"></a>
+<a href="README.fa.md"><img src="docs/img/ui/en-fa.png" width="122" alt="فارسی"></a>
 
-[![MIT](https://img.shields.io/badge/license-MIT-7c5cff)](LICENSE)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-0-2ad3a6)](package.json)
-[![Node ≥ 18](https://img.shields.io/badge/node-%E2%89%A518-ff7ab6)](package.json)
-[![RTL ready](https://img.shields.io/badge/RTL-ready-ffc94d)](#-rtl-and-persian-first-class)
-[![MCP](https://img.shields.io/badge/MCP-server-4db3ff)](#-option-b--mcp-server-every-mcp-client)
-
-[English](README.md) · [فارسی](README.fa.md)
-
-<img src="docs/demo.gif" alt="pickui demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900">
+<sub>Works with any AI agent · MCP server included · zero dependencies · <a href="LICENSE">MIT</a></sub>
 
 </div>
 
 ---
 
-## 🤔 Why
+> **You:** "Make my app look like Linear and Stripe."<br>
+> **Your AI:** *one guess, a purple gradient, and a card inside a card.*
 
-Ask an AI to "make my app look like Linear and Stripe" and you get **one guess**: a mash-up of
-generic components that looks like neither. You can't say *why* it's wrong because you never saw
-the alternatives.
+You can't say what's wrong with it, because you never saw the alternatives. **pickui shows you the alternatives.**
 
-**pickui flips that.** Your AI studies the sites you like, then walks you through your UI **one piece
-at a time** (palette → type → buttons → cards → navigation → screens). For every piece it builds
-**five genuinely different, working options** from real references, and you pick with your eyes in
-a local picker. Every pick feeds the next round. At the end your AI applies exactly what you
-chose to your codebase.
+Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and it codes exactly what you picked.
 
-> Made for people who **aren't designers**, and for designers who want to move fast.
+<div align="center">
+<img src="docs/demo.gif" alt="pickui demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900">
+</div>
 
-## ✨ Features
+<img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%">
 
-- 🎯 **One piece per round.** No "whole page" guessing. Palette, typography, buttons, inputs, cards, tables, nav, dialogs, hero, pricing, settings…
-- 🖐️ **Five options, A–E**, each traced to a real site ("hover-arrow buttons from Stripe") with a one-line *why*.
-- 🖼️ **Live, interactive previews.** Enlarge an option to hover the buttons, flip the toggles and drag the pricing slider. Every option renders in a sandboxed iframe at its real width.
-- 📱 **Desktop / tablet / phone** viewports, ☀️ light / 🌙 dark, ↔️ LTR / RTL, all switchable per preview.
-- 🧩 **Mix and tweak.** Pick B and write "but with C's corners" in the note; your AI reads it.
-- ⚡ **Live reload.** New rounds appear the moment your AI writes them; no refresh.
-- 🤖 **Any AI agent.** Claude Code, Cursor, OpenAI Codex, Gemini CLI, GitHub Copilot, Windsurf, Cline, Aider… through instruction files *or* an MCP server.
-- 🌍 **Bilingual picker**: English and **فارسی** (Persian), with full RTL support and Persian digits.
-- 📦 **Zero dependencies.** Pure Node ≥ 18. Listens on `127.0.0.1` only. No telemetry, no account.
-- ✅ **Ends in code, not a mood board.** `DESIGN.md` + `tokens.json`, then batch-by-batch implementation with screenshots for Web (CSS/Tailwind/React/Vue), Flutter, SwiftUI, Compose and React Native.
+## ⚡ One guess vs. five options
 
-## 🖼️ Screenshots
-
-| Pick a hero section 🦸 | Buttons in dark mode 🌙 |
-|---|---|
-| <img src="docs/img/picker-hero.png" alt="Five hero layouts side by side"> | <img src="docs/img/picker-buttons-dark.png" alt="Five button families in dark mode"> |
-| **Every option at phone size 📱** | **Enlarge and really use it 🔍** |
-| <img src="docs/img/picker-phone.png" alt="Five toggle styles at 390 px"> | <img src="docs/img/picker-enlarge.png" alt="A working pricing slider in the enlarged view"> |
-| **Charts 📈** | **Whole-page approval ✅** |
-| <img src="docs/img/picker-charts.png" alt="Five chart styles"> | <img src="docs/img/picker-final.png" alt="Five finished landing pages"> |
-| **Admin shell & navigation 🧱** | **Admin analytics 📊** |
-| <img src="docs/img/admin-shell.png" alt="Five admin layouts"> | <img src="docs/img/admin-analytics.png" alt="Five analytics pages"> |
-| **Persian RTL app 🇮🇷** | **Your picks, ready for your AI 📋** |
-| <img src="docs/img/persian-rtl.png" alt="Persian right-to-left wallet home screens"> | <img src="docs/img/summary.png" alt="Summary of all picks"> |
+| | 🎲 Prompting | ✅ pickui |
+|---|---|---|
+| **What you see** | one result | five working options per piece |
+| **How you decide** | describe it in words, again | look, click, pick |
+| **Where it comes from** | the model's average taste | real sites, each one named, with a *why* |
+| **Phone, dark mode, RTL** | found out later | switch and check before you pick |
+| **What you keep** | a chat log | `DESIGN.md`, `tokens.json` and code |
 
 ## 🚀 Try it in 30 seconds
 
 ```bash
 git clone https://github.com/Lotin77/pickui && cd pickui
-npm run demo          # opens the SaaS landing example
+npm run demo
 ```
 
-Three complete examples ship in [`examples/`](examples): **45 rounds, 225 working options**, every one made for phone, tablet and desktop, light and dark, LTR and RTL.
+No install step, no account, no API key. You only need Node 18 or newer.
+
+**Three complete examples are included: 45 rounds, 225 working options.** Each one is made for phone, tablet and desktop, light and dark, LTR and RTL.
 
 | Example | Rounds | Covers |
 |---|---|---|
@@ -82,7 +62,30 @@ node bin/pickui.mjs --dir examples/admin-dashboard/design-picks --open      # �
 node bin/pickui.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 Persian RTL app
 ```
 
-> pickui is not on npm yet. Outside the clone use `npx -y github:Lotin77/pickui …` (needs git; the first run takes a moment).
+## 🖼️ Gallery
+
+| Pick a hero section 🦸 | Buttons in dark mode 🌙 |
+|---|---|
+| <img src="docs/img/picker-hero.png" alt="Five hero layouts side by side"> | <img src="docs/img/picker-buttons-dark.png" alt="Five button families in dark mode"> |
+| **Every option at phone size 📱** | **Enlarge and really use it 🔍** |
+| <img src="docs/img/picker-phone.png" alt="Five toggle styles at 390 px"> | <img src="docs/img/picker-enlarge.png" alt="A working pricing slider in the enlarged view"> |
+| **Charts 📈** | **Whole-page approval ✅** |
+| <img src="docs/img/picker-charts.png" alt="Five chart styles"> | <img src="docs/img/picker-final.png" alt="Five finished landing pages"> |
+| **Admin shell & navigation 🧱** | **Admin analytics 📊** |
+| <img src="docs/img/admin-shell.png" alt="Five admin layouts"> | <img src="docs/img/admin-analytics.png" alt="Five analytics pages"> |
+| **Persian RTL app 🇮🇷** | **Your picks, ready for your AI 📋** |
+| <img src="docs/img/persian-rtl.png" alt="Persian right-to-left wallet home screens"> | <img src="docs/img/summary.png" alt="Summary of all picks"> |
+
+## ✨ What you get
+
+- 🎯 **One piece per round**: palette, type, buttons, inputs, cards, tables, nav, dialogs, charts, pricing, settings, whole pages.
+- 🔍 **Enlarge and really use it**: hover the buttons, flip the toggles, drag the pricing slider.
+- 📱 **Phone, tablet, desktop**, ☀️ light, 🌙 dark, ↔️ LTR and RTL, one click each.
+- 🧩 **Mix and tweak**: pick B, write "but with C's corners", and your AI reads the note.
+- ⚡ **Live reload**: new rounds appear the moment your AI writes them.
+- 🌍 **English and فارسی**, with real RTL and Persian digits.
+- 🔒 **Runs on your machine**: `127.0.0.1` only, no telemetry.
+- 🛠️ **Ends in code** for CSS, Tailwind, React, Vue, Flutter, SwiftUI, Compose and React Native.
 
 ## 🤖 Use it with your AI
 
@@ -189,7 +192,9 @@ your AI uses are in [`workflow/references/`](workflow/references):
 | [`applying.md`](workflow/references/applying.md) | 🛠️ turning picks into code: CSS, Tailwind v4, React/Vue/Svelte, Flutter, SwiftUI, Compose, React Native |
 | [`rtl-i18n.md`](workflow/references/rtl-i18n.md) | 🌍 RTL, Persian/Arabic type, digits, money, dates |
 
-## 📁 The `design-picks/` folder
+<details>
+<summary><b>📁 The <code>design-picks/</code> folder and round format</b></summary>
+
 
 ```
 design-picks/
@@ -219,6 +224,8 @@ A round, in short:
 
 Every text field can carry translations: `title_fa`, `name_ar`, `why_de`…
 
+</details>
+
 ## ⌨️ CLI
 
 | Command | What it does |
@@ -229,10 +236,11 @@ Every text field can carry translations: `title_fa`, `name_ar`, `why_de`…
 | `pickui wait [round] [--timeout 1800]` | block until you pick in the browser, print the pick (at once if already picked; exit 2 on timeout) |
 | `pickui summary` | all picks as Markdown for your AI |
 | `pickui install <agent…>` | add instructions for claude, cursor, codex, gemini, copilot, windsurf, cline or all |
+| `pickui donate` | ways to support the project |
 | `pickui mcp` | run as an MCP server over stdio |
 | `pickui --help`, `pickui --version` | usage, version |
 
-Every command takes `--dir <folder>` (default `design-picks`), except `install`, which writes to the current folder, and `mcp`.
+Every command takes `--dir <folder>` (default `design-picks`), except `install`, which writes to the current folder, `donate` and `mcp`.
 
 **Picker shortcuts:** <kbd>1</kbd>–<kbd>9</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> rounds · <kbd>Space</kbd> enlarge · <kbd>Esc</kbd> close.
 **Shareable views:** `?lang=fa&theme=dark&dir=rtl&viewport=mobile&summary=1`.
@@ -248,6 +256,7 @@ pickui started life redesigning a Persian-language product, so right-to-left isn
 ## 🔒 Privacy & safety
 
 - The picker binds to **127.0.0.1** only, and rejects cross-origin writes and foreign host names (DNS rebinding).
+- Your rounds and picks stay in your project folder.
 - Previews run in **sandboxed iframes** (no same-origin access).
 - No telemetry. The only outside request the picker page makes is for its two fonts (Inter and Vazirmatn, from Google Fonts); without them it uses system fonts. Your round files can load their own fonts and images.
 - The workflow tells agents to keep secrets, real customer data and IPs out of rounds and screenshots.
@@ -267,6 +276,32 @@ Project layout: `bin/` CLI · `src/` server, store, MCP, installer · `picker/` 
 - [ ] export picks to Figma variables / Style Dictionary
 - [ ] more examples: e-commerce, docs site, email templates
 - [ ] publish to npm
+
+## 💜 Support pickui
+
+pickui is free and always will be. If it saved you an evening of "no, not like that":
+
+- ⭐ **Star the repo.** It is the biggest help, and it takes one second.
+- 🗣️ **Show what you picked** in an issue or on social media.
+<!-- donate:start -->
+<!-- donate:end -->
+
+**Built something with it?** Add the badge to your README:
+
+[![Designed with pickui](https://img.shields.io/badge/designed_with-pickui_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/pickui)
+
+```md
+[![Designed with pickui](https://img.shields.io/badge/designed_with-pickui_by_Nebula-ff6b4a?labelColor=1d1b18)](https://github.com/Lotin77/pickui)
+```
+
+## 🪐 Made by Nebula
+
+<table><tr>
+<td width="110"><a href="https://irnebula.com"><img src="picker/nebula.webp" width="90" alt="NebulaVPN"></a></td>
+<td><b>pickui is made by the Nebula team.</b><br>
+We also build <a href="https://irnebula.com"><b>NebulaVPN</b></a>: a static Iranian IP from anywhere in the world, for Iranians abroad who need their bank and government apps.<br>
+<a href="https://irnebula.com">irnebula.com</a> · <a href="https://t.me/irnebulavpn">Telegram</a></td>
+</tr></table>
 
 ## 🤝 Contributing
 

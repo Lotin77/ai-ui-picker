@@ -30,16 +30,16 @@
 @media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
 </style>
 <section class="w" aria-labelledby="fe-h">
-  <div class="l"><h2 id="fe-h">FAQ</h2><p>Six questions we hear on every sales call. Open as many as you like.</p><a href="#">Read the security whitepaper</a><br><button class="tg" id="tg" aria-pressed="false">Expand all</button></div>
+  <div class="l"><h2 id="fe-h">FAQ</h2><p>Six questions we hear on every sales call. Open as many as you like.</p><a href="#">Read about security</a><br><button class="tg" id="tg" aria-pressed="false">Expand all</button></div>
   <div id="list"></div>
 </section>
 <script>
 const F=[
-['How much does Orbit cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. Every paid plan starts with a 14-day trial, no card needed.'],
-['Is Orbit SOC 2 compliant?','Yes. SOC 2 Type II, audited every year by an independent firm. AES-256 encryption at rest, TLS 1.3 in transit. The report is available under NDA.'],
-['What GitHub permissions does Orbit need?','A GitHub App with read-only access to pull requests, commits, checks and deployments. It never reads file contents and never writes to your repos.'],
+['How much does Nebula cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. Every paid plan starts with a 14-day trial, no card needed.'],
+['Is Nebula secure?','Yes. Access is read-only and limited to the repos you choose. AES-256 encryption at rest, TLS 1.3 in transit. You can revoke access at any time.'],
+['What GitHub permissions does Nebula need?','A GitHub App with read-only access to pull requests, commits, checks and deployments. It never reads file contents and never writes to your repos.'],
 ['How long do you keep our data?','7 days on Hobby, 1 year on Team, up to 3 years on Enterprise. Delete any repo’s data whenever you want; everything is purged within 30 days after you cancel.'],
-['Can we self-host Orbit?','Yes, on Enterprise. Use our Helm chart on your own Kubernetes cluster, or a single-tenant cloud in the EU or US. Air-gapped installs are supported.'],
+['Can we self-host Nebula?','Yes, on Enterprise. Use our Helm chart on your own Kubernetes cluster, or a single-tenant cloud in the EU or US. Air-gapped installs are supported.'],
 ['How do I cancel?','Settings → Billing → Cancel plan. No call and no form. You keep access until the end of the paid period; yearly plans get a prorated refund within 30 days.']];
 const L=document.getElementById('list'),tg=document.getElementById('tg');
 L.innerHTML=F.map((f,i)=>`<div class="it${i===1?' open':''}"><button class="q" aria-expanded="${i===1}" aria-controls="e${i}"><small>0${i+1}</small><span>${f[0]}</span><i class="pm" aria-hidden="true"></i></button><div class="a" id="e${i}" role="region"><div><p>${f[1]}</p></div></div></div>`).join('');

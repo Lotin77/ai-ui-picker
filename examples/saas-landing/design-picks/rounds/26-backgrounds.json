@@ -5,8 +5,8 @@
   "emoji": "🖼️",
   "title": "Backgrounds & imagery",
   "title_fa": "پس‌زمینه و تصویر",
-  "question": "Same headline, five backgrounds. Which atmosphere should Orbit’s hero have? Switch light/dark — each one changes with the theme.",
-  "question_fa": "یک تیتر، پنج پس‌زمینه. هیروی اوربیت چه فضایی داشته باشد؟ روشن/تیره را عوض کن — هر کدام با تم تغییر می‌کند.",
+  "question": "Same headline, five backgrounds. Which atmosphere should Nebula’s hero have? Switch light/dark — each one changes with the theme.",
+  "question_fa": "یک تیتر، پنج پس‌زمینه. هیروی نبولا چه فضایی داشته باشد؟ روشن/تیره را عوض کن — هر کدام با تم تغییر می‌کند.",
   "viewport": "desktop",
   "height": 720,
   "options": [
@@ -97,8 +97,8 @@
       "name_fa": "مدارهای هندسی",
       "summary": "Inline-SVG orbit rings around the headline with real events (deploy, PR, incident) circling slowly.",
       "summary_fa": "حلقه‌های مداری SVG دور تیتر که رویدادهای واقعی (دیپلوی، PR، حادثه) آرام دورشان می‌چرخند.",
-      "why": "Turns the name ‘Orbit’ into the picture — tells the story of the product without a screenshot.",
-      "why_fa": "اسم «اوربیت» را به تصویر تبدیل می‌کند — داستان محصول را بدون اسکرین‌شات می‌گوید.",
+      "why": "Turns the name ‘Nebula’ into the picture — tells the story of the product without a screenshot.",
+      "why_fa": "اسم «نبولا» را به تصویر تبدیل می‌کند — داستان محصول را بدون اسکرین‌شات می‌گوید.",
       "file": "options/26-backgrounds/d.html",
       "inspiredBy": [
         {

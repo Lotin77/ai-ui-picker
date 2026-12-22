@@ -54,14 +54,14 @@ h1{text-align:center;font-size:21px;margin:0 0 6px;font-weight:600}
   <div class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
 
   <section data-step="signin">
-   <h1>Log in to Shopdesk</h1>
-   <p class="sub">Northwind Goods · admin.shopdesk.io</p>
+   <h1>Log in to Nebula</h1>
+   <p class="sub">Northwind Goods · admin.nebula.example</p>
    <button class="ob" type="button"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.2-10.4 7.2-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google<span class="kb">G</span></button>
    <button class="ob" type="button" data-sso><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M14 9l2 2"/></svg>Continue with SAML SSO<span class="kb">S</span></button>
    <div class="or">or</div>
    <form class="signin" novalidate>
     <div class="grp">
-     <div class="f"><label for="d-em">Email</label><input id="d-em" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"></div>
+     <div class="f"><label for="d-em">Email</label><input id="d-em" name="email" type="email" autocomplete="username" value="mara@nebula.example"></div>
      <div class="f"><label for="d-pw">Password</label><input id="d-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><button type="button" class="rv" data-reveal="d-pw" aria-pressed="false">Show</button></div>
     </div>
     <div class="fe" role="alert" data-err="email" hidden></div><div class="fe" role="alert" data-err="pw" hidden></div><div class="fe" role="alert" data-err="form" hidden></div>
@@ -81,7 +81,7 @@ h1{text-align:center;font-size:21px;margin:0 0 6px;font-weight:600}
 
   <section data-step="device" hidden>
    <h1>Match the number</h1>
-   <p class="sub">New device. Open Shopdesk on your phone and tap the number shown here.</p>
+   <p class="sub">New device. Open Nebula on your phone and tap the number shown here.</p>
    <div class="nm" aria-label="Number to tap: 47"><span>12</span><span class="on">47</span><span>83</span></div>
    <div class="lg"><b>device</b>   Chrome 131 · Windows 11<br><b>ip</b>       203.0.113.24 · Copenhagen, SE<br><span class="w">● waiting for phone…</span></div>
    <button class="pb" type="button" data-approve><span>I tapped 47</span><span class="kb">↵</span></button>
@@ -91,7 +91,7 @@ h1{text-align:center;font-size:21px;margin:0 0 6px;font-weight:600}
    <h1>Account locked</h1>
    <p class="sub">Too many failed attempts. Sign-in reopens in</p>
    <div class="ct num" data-count>15:00</div>
-   <div class="lg bad-b"><span class="r">✕</span> 09:38  wrong password<br><span class="r">✕</span> 09:39  wrong password<br><span class="r">✕</span> 09:41  wrong 2FA code ×3<br><span class="w">!</span> 09:41  owner notified · sam@shopdesk.io</div>
+   <div class="lg bad-b"><span class="r">✕</span> 09:38  wrong password<br><span class="r">✕</span> 09:39  wrong password<br><span class="r">✕</span> 09:41  wrong 2FA code ×3<br><span class="w">!</span> 09:41  owner notified · sam@nebula.example</div>
    <button class="pb" type="button" disabled>Continue</button>
    <div class="ln"><a href="#" onclick="return false">Reset password</a><a href="#" onclick="return false">Contact owner</a></div>
   </section>
@@ -116,7 +116,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(
 $$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
 const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
  [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
- if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@nebula.example.');ok=false}
  if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
  if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
  setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});

@@ -11,7 +11,7 @@
 .app .rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
 </style>
 <div class="app" aria-hidden="true"><aside class="sb"><div class="ws"><i>✦</i>Acme Engineering</div><button class="srch" data-open tabindex="-1">⌕ Search or run…<kbd>⌘K</kbd></button><span class="nv on">📊 Weekly summary</span><span class="nv">🚀 Deploys</span><span class="nv">🔀 Pull requests</span><span class="nv">🔥 Incidents</span><span class="nv">👥 People</span><span class="nv">⚙️ Settings</span></aside>
-<main><h1>Week of Dec 15 – 21</h1><span class="muted">Payments shipped the new checkout. Review time is down 18%.</span><div class="kp"><div>PRs merged<b>291</b></div><div>Deploys<b>41</b></div><div>Review time<b>3.2h</b></div><div>Incidents<b>0</b></div></div><div class="rows"><div><span>orbit/api v2.14 → production</span><span class="muted">2h ago</span></div><div><span>orbit/web #1842 Checkout redesign</span><span class="muted">5h ago</span></div><div><span>orbit/infra node pool resize</span><span class="muted">yesterday</span></div><div><span>orbit/mobile 4.2 release branch</span><span class="muted">yesterday</span></div></div></main></div>
+<main><h1>Week of Dec 15 – 21</h1><span class="muted">Payments shipped the new checkout. Review time is down 18%.</span><div class="kp"><div>PRs merged<b>291</b></div><div>Deploys<b>41</b></div><div>Review time<b>3.2h</b></div><div>Incidents<b>0</b></div></div><div class="rows"><div><span>nebula/api v2.14 → production</span><span class="muted">2h ago</span></div><div><span>nebula/web #1842 Checkout redesign</span><span class="muted">5h ago</span></div><div><span>nebula/infra node pool resize</span><span class="muted">yesterday</span></div><div><span>nebula/mobile 4.2 release branch</span><span class="muted">yesterday</span></div></div></main></div>
 <div class="toast" role="status" aria-live="polite"></div>
 <style>
 [hidden]{display:none!important}
@@ -54,8 +54,8 @@ kbd{font:600 11px Inter,system-ui;min-width:20px;height:20px;padding:0 5px;displ
 .hint{position:fixed;inset-block-start:80px;inset-inline-start:50%;transform:translateX(-50%);font-size:12px;color:var(--muted)}
 </style>
 <div data-pal>
-<div class="p" role="dialog" aria-modal="true" aria-label="Orbit search">
-<div class="top"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="q" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" placeholder="Orbit Search" autocomplete="off" spellcheck="false" aria-label="Search"><button class="px" type="button" onclick="PAL.close()" aria-label="Close">✕</button></div>
+<div class="p" role="dialog" aria-modal="true" aria-label="Nebula search">
+<div class="top"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="q" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" placeholder="Nebula Search" autocomplete="off" spellcheck="false" aria-label="Search"><button class="px" type="button" onclick="PAL.close()" aria-label="Close">✕</button></div>
 <div class="body"><ul class="res" id="res" role="listbox" aria-label="Results"></ul><div class="preview" aria-live="polite"></div></div>
 </div></div>
 <style>/* responsive + RTL */
@@ -106,16 +106,16 @@ window.CFG={
 const C=window.CFG||{};
 const I=(n,s='')=>({icon:n,...s});
 const DATA=[
- {g:'Repos',id:'api',t:'orbit/api',s:'Go · 312 PRs this quarter · deployed 2h ago',k:'backend service',ic:'▤',meta:'Repository',kbd:''},
- {g:'Repos',id:'web',t:'orbit/web',s:'TypeScript · 248 PRs · 3 open reviews',k:'frontend next app',ic:'▤',meta:'Repository'},
- {g:'Repos',id:'infra',t:'orbit/infra',s:'Terraform · 61 PRs · 1 failing check',k:'terraform k8s',ic:'▤',meta:'Repository'},
- {g:'Repos',id:'mobile',t:'orbit/mobile',s:'Swift · 97 PRs · release 4.2 in review',k:'ios app',ic:'▤',meta:'Repository'},
- {g:'Repos',id:'ds',t:'orbit/design-system',s:'TypeScript · 44 PRs',k:'ui components',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'api',t:'nebula/api',s:'Go · 312 PRs this quarter · deployed 2h ago',k:'backend service',ic:'▤',meta:'Repository',kbd:''},
+ {g:'Repos',id:'web',t:'nebula/web',s:'TypeScript · 248 PRs · 3 open reviews',k:'frontend next app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'infra',t:'nebula/infra',s:'Terraform · 61 PRs · 1 failing check',k:'terraform k8s',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'mobile',t:'nebula/mobile',s:'Swift · 97 PRs · release 4.2 in review',k:'ios app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'ds',t:'nebula/design-system',s:'TypeScript · 44 PRs',k:'ui components',ic:'▤',meta:'Repository'},
  {g:'People',id:'maya',t:'Maya Chen',s:'Payments · 4 reviews waiting',k:'payments engineer',av:'MC',c:'#e0567a',meta:'Member'},
  {g:'People',id:'arjun',t:'Arjun Patel',s:'Platform · on call this week',k:'platform oncall',av:'AP',c:'#2f9e6b',meta:'Member'},
  {g:'People',id:'lena',t:'Lena Fischer',s:'VP Engineering',k:'manager vp',av:'LF',c:'#e08a2e',meta:'Member'},
  {g:'People',id:'tomas',t:'Tomás Ruiz',s:'Mobile · shipped 9 PRs',k:'mobile ios tomas',av:'TR',c:'#3b82f6',meta:'Member'},
- {g:'People',id:'sofia',t:'Sofia Rossi',s:'Infra · reviewing orbit/infra',k:'infra devops',av:'SR',c:'#8b5cf6',meta:'Member'},
+ {g:'People',id:'sofia',t:'Sofia Rossi',s:'Infra · reviewing nebula/infra',k:'infra devops',av:'SR',c:'#8b5cf6',meta:'Member'},
  {g:'Actions',id:'sum',t:'Create weekly summary',s:'Draft this week’s update from PRs and deploys',k:'report digest write',ic:'✦',kbd:['⌘','⇧','S'],meta:'Command'},
  {g:'Actions',id:'inv',t:'Invite teammate',s:'Send an invite by email or GitHub handle',k:'add member user',ic:'＋',kbd:['⌘','I'],meta:'Command'},
  {g:'Actions',id:'inc',t:'Report an incident',s:'Open an incident and page whoever is on call',k:'outage page alert',ic:'⚠',kbd:['⌘','⇧','I'],meta:'Command'},
@@ -123,7 +123,7 @@ const DATA=[
  {g:'Actions',id:'dark',t:'Toggle dark mode',s:'Switch the app theme',k:'theme appearance light',ic:'◐',kbd:['⌘','⇧','L'],meta:'Command'},
  {g:'Actions',id:'slack',t:'Connect Slack',s:'Post the weekly summary to #eng-updates',k:'integration chat',ic:'#',meta:'Integration'}
 ];
-let recent=['deploy failed api','maya review time','orbit/infra'];
+let recent=['deploy failed api','maya review time','nebula/infra'];
 const root=document.querySelector('[data-pal]'),q=root.querySelector('.q'),ul=root.querySelector('.res'),pv=root.querySelector('.preview'),count=root.querySelector('.count');
 const toast=document.querySelector('.toast');window.PAL_SAY=m=>say(m);let rows=[],act=0,tt;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

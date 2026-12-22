@@ -15,7 +15,7 @@ body{color:#fff;overflow:hidden}
 .seg button.cur::after{animation:fill 6s linear forwards}
 .paused .seg button.cur::after{animation-play-state:paused}
 @keyframes fill{to{width:100%}}
-.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 10px 0 14px}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 24px 0}
 .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:17px}
 .brand i{width:30px;height:30px;border-radius:10px;background:#ffd36b;color:#5a3400;display:grid;place-items:center;font-style:normal;font-size:16px}
 .skip{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:600 14px Vazirmatn;cursor:pointer;backdrop-filter:blur(6px)}
@@ -40,7 +40,7 @@ button:focus-visible{outline:3px solid #ffd36b;outline-offset:3px}
 <div class="wrap" id="w">
   <div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
   <div class="seg" id="seg"><button class="cur" aria-label="مرحله‌ی ۱"></button><button aria-label="مرحله‌ی ۲"></button><button aria-label="مرحله‌ی ۳"></button></div>
-  <div class="bar"><span class="brand"><i>س</i>سکه</span><button class="skip" id="skip">رد شدن</button></div>
+  <div class="bar"><span class="brand"><i>ن</i>نبولا</span><button class="skip" id="skip">رد شدن</button></div>
   <div class="stage" id="stage"></div>
   <div class="txt" aria-live="polite"><div class="step" id="st"></div><h2 id="h"></h2><p id="p"></p></div>
   <div class="act"><button class="prev" id="prev" aria-label="قبلی"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><button class="next" id="next">بعدی</button></div>
@@ -58,7 +58,7 @@ $('stage').innerHTML=`<div class="big">${d.e}</div><div class="chip c1">${d.c1}<
 $('st').textContent=`مرحله‌ی ${fa(i+1)} از ۳`;$('h').textContent=d.h;$('p').textContent=d.p;
 seg.forEach((s,k)=>{s.className=k<i?'past':k===i?'cur':'';});void seg[i].offsetWidth;
 $('next').textContent=i===2?'شروع کنیم 🚀':'بعدی';$('prev').disabled=i===0;clearTimeout(t);if(i<2)t=setTimeout(()=>go(i+1),6000)}
-function finish(){clearTimeout(t);seg.forEach(s=>s.className='past');$('stage').innerHTML='<div class="big">🎉</div>';$('st').textContent='تمام شد';$('h').textContent='خوش آمدی به سکه';$('p').textContent='حالا با شماره‌ی موبایلت وارد شو.';$('next').textContent='از اول ببین';$('next').onclick=()=>{$('next').onclick=nx;go(0)};}
+function finish(){clearTimeout(t);seg.forEach(s=>s.className='past');$('stage').innerHTML='<div class="big">🎉</div>';$('st').textContent='تمام شد';$('h').textContent='خوش آمدی به نبولا';$('p').textContent='حالا با شماره‌ی موبایلت وارد شو.';$('next').textContent='از اول ببین';$('next').onclick=()=>{$('next').onclick=nx;go(0)};}
 const nx=()=>go(i+1);$('next').onclick=nx;$('prev').onclick=()=>go(i-1);$('skip').onclick=finish;seg.forEach((s,k)=>s.onclick=()=>go(k));
 const st=$('stage');st.onpointerdown=()=>{$('w').classList.add('paused');clearTimeout(t)};st.onpointerup=st.onpointerleave=()=>{if($('w').classList.contains('paused')){$('w').classList.remove('paused');if(i<2)t=setTimeout(()=>go(i+1),3000)}};
 go(0);

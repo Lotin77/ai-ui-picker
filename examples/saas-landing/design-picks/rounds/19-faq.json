@@ -5,8 +5,8 @@
   "emoji": "❓",
   "title": "FAQ",
   "title_fa": "پرسش‌های پرتکرار",
-  "question": "How should the six big questions (price, SOC 2, GitHub access, retention, self-host, cancel) be answered? Open, search, ask.",
-  "question_fa": "شش پرسش اصلی (قیمت، SOC 2، دسترسی گیت‌هاب، نگهداری داده، نصب روی سرور خودمان، لغو) چطور جواب داده شوند؟ باز کن، جست‌وجو کن، بپرس.",
+  "question": "How should the six big questions (price, security, GitHub access, retention, self-host, cancel) be answered? Open, search, ask.",
+  "question_fa": "شش پرسش اصلی (قیمت، امنیت، دسترسی گیت‌هاب، نگهداری داده، نصب روی سرور خودمان، لغو) چطور جواب داده شوند؟ باز کن، جست‌وجو کن، بپرس.",
   "viewport": "desktop",
   "height": 790,
   "options": [

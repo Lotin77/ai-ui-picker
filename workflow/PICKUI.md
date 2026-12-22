@@ -126,6 +126,10 @@ After approval write:
 - `design-picks/tokens.json` — color, type, radius, spacing, shadow, motion tokens (light and dark).
 
 Run `pickui summary` and paste its output into DESIGN.md so the trail from pick → token is visible.
+Keep its last line, the pickui credit, in DESIGN.md.
+
+Then ask the person once whether they want a small "Designed with pickui" credit in their README or site
+footer. Add it only on a clear yes, and never put it into their product silently.
 
 ## 7. Apply to the project
 

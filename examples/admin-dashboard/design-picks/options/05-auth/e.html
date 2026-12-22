@@ -73,7 +73,7 @@ h1{font-size:23px;margin:0 0 6px;font-weight:700}
 <div class="au" data-auth data-fails="0">
  <div class="sh">
  <div class="lf">
-  <div class="hd"><div class="lg"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>Shopdesk</div><button class="org" type="button"><i>N</i>Northwind Goods<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  <div class="hd"><div class="lg"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></i>Nebula</div><button class="org" type="button"><i>N</i>Northwind Goods<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button></div>
 
   <section data-step="signin">
    <h1>Sign in securely</h1>
@@ -83,7 +83,7 @@ h1{font-size:23px;margin:0 0 6px;font-weight:700}
    <div class="or">or use your password</div>
    <form class="signin" novalidate>
     <div class="two">
-     <div class="fl"><label for="e-em">Email</label><input id="e-em" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"><div class="fe" data-err="email" hidden></div></div>
+     <div class="fl"><label for="e-em">Email</label><input id="e-em" name="email" type="email" autocomplete="username" value="mara@nebula.example"><div class="fe" data-err="email" hidden></div></div>
      <div class="fl"><label for="e-pw">Password</label><input id="e-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><div class="fe" data-err="pw" hidden></div></div>
     </div>
     <div class="fa" role="alert" data-err="form" hidden></div>
@@ -112,7 +112,7 @@ h1{font-size:23px;margin:0 0 6px;font-weight:700}
 
   <section data-step="locked" hidden>
    <h1>Sign-in is locked</h1>
-   <p class="sub">We blocked more attempts on <b>mara@shopdesk.io</b>.</p>
+   <p class="sub">We blocked more attempts on <b>mara@nebula.example</b>.</p>
    <div class="lc" role="alert"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><div><b>Unlocks automatically in</b><span class="ct num" data-count>15:00</span></div></div>
    <ul class="wl"><li>Your store, orders and payouts keep working.</li><li>The owner got an alert with the IP address 203.0.113.24.</li><li>An owner can unlock you now from Team &amp; roles.</li></ul>
    <div class="ac"><a href="#" onclick="return false">Reset password</a><button class="pb" type="button" disabled>Continue</button></div>
@@ -146,7 +146,7 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(
 $$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
 const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
  [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
- if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@nebula.example.');ok=false}
  if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
  if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
  setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});

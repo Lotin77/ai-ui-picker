@@ -41,14 +41,14 @@
 <script>
 const I={card:'<path d="M3 6h18v12H3zM3 10h18"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',git:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'};
 const F=[
-['pricing','card','How much does Orbit cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. 14-day trial, no card.'],
-['soc2','shield','Is Orbit SOC 2 compliant?','Yes, SOC 2 Type II, audited yearly by an independent firm. AES-256 at rest, TLS 1.3 in transit. The report is available under NDA.'],
-['github','git','What GitHub permissions does Orbit need?','A GitHub App with read-only access to PRs, commits, checks and deployments. It never reads file contents or writes to repos. You pick the repos.'],
+['pricing','card','How much does Nebula cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. 14-day trial, no card.'],
+['soc2','shield','Is Nebula secure?','Yes. Access is read-only and limited to the repos you choose. AES-256 at rest, TLS 1.3 in transit. You can revoke access at any time.'],
+['github','git','What GitHub permissions does Nebula need?','A GitHub App with read-only access to PRs, commits, checks and deployments. It never reads file contents or writes to repos. You pick the repos.'],
 ['retention','clock','How long do you keep our data?','7 days on Hobby, 1 year on Team, up to 3 years on Enterprise. Delete any repo’s data anytime; all data is purged 30 days after you cancel.'],
-['self-host','server','Can we self-host Orbit?','Yes, on Enterprise: your own Kubernetes cluster via our Helm chart, or a single-tenant cloud in the EU or US. Air-gapped installs supported.'],
+['self-host','server','Can we self-host Nebula?','Yes, on Enterprise: your own Kubernetes cluster via our Helm chart, or a single-tenant cloud in the EU or US. Air-gapped installs supported.'],
 ['cancel','x','How do I cancel?','Settings → Billing → Cancel plan. No call, no form. Access lasts until the period ends; yearly plans get a prorated refund within 30 days.']];
 document.getElementById('g').innerHTML=F.map(f=>`<article class="qa" id="${f[0]}"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[f[1]]}</svg></span>${f[2]}</h3><p>${f[3]}</p><button class="lk" data-id="${f[0]}" aria-label="Copy link to: ${f[2]}">#</button></article>`).join('');
 const t=document.getElementById('t');let h;
-document.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{const u='orbit.dev/faq#'+b.dataset.id;try{navigator.clipboard&&navigator.clipboard.writeText('https://'+u).catch(()=>{})}catch(e){}t.textContent='Link copied: '+u;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1800)});
+document.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{const u='nebula.example/faq#'+b.dataset.id;try{navigator.clipboard&&navigator.clipboard.writeText('https://'+u).catch(()=>{})}catch(e){}t.textContent='Link copied: '+u;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1800)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
 </script>

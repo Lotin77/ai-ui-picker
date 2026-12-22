@@ -51,7 +51,7 @@ h3 b{color:var(--c1);font-weight:500}
 .dc b{font-family:"Space Grotesk";text-shadow:0 0 14px rgba(34,228,255,.5)}
 </style>
 <div class="w" data-charts data-grid="h" data-fill="gradient" data-ann="pin" data-radius="2" data-barw=".5" data-donut="radial">
-<aside class="side"><div class="brand"><i></i>orbit / pulse</div><div class="kcol" data-chart="kpis"></div></aside>
+<aside class="side"><div class="brand"><i></i>nebula / pulse</div><div class="kcol" data-chart="kpis"></div></aside>
 <div class="main">
 <section class="cd"><h3>PRs merged / week <b>● live</b></h3><div class="ch" data-chart="area" style="height:270px"></div></section>
 <div class="two">
@@ -80,7 +80,7 @@ h3 b{color:var(--c1);font-weight:500}
 <script>(()=>{
 const WK=['Sep 29','Oct 6','Oct 13','Oct 20','Oct 27','Nov 3','Nov 10','Nov 17','Nov 24','Dec 1','Dec 8','Dec 15'];
 const PR=[182,196,174,210,228,205,241,236,259,248,272,291],DP=[24,27,22,29,31,28,34,33,36,35,38,41];
-const REPO=[['orbit/api',35],['orbit/web',27],['orbit/mobile',18],['orbit/infra',12],['design-system',8]];
+const REPO=[['nebula/api',35],['nebula/web',27],['nebula/mobile',18],['nebula/infra',12],['design-system',8]];
 const KPI=[['PRs merged','291','+7%',PR,1],['Deploys','41','+8%',DP,1],['Review time','3.2h','−18%',[4.6,4.4,4.5,4.1,4,3.9,3.8,3.9,3.6,3.5,3.4,3.2],1],['Change failure','2.4%','−0.2 pt',[5,4.2,4.8,3.9,3.5,3.8,3.1,2.9,3,2.7,2.6,2.4],1]];
 const ANN=[[5,'Code freeze for v2'],[8,'CI cache: builds 40% faster'],[11,'Record week']];
 const R=document.querySelector('[data-charts]'),O=R.dataset,fmt=n=>n.toLocaleString('en-US');

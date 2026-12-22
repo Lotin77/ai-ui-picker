@@ -1,16 +1,30 @@
 {
-  "name": "Shopdesk admin",
-  "name_fa": "پنل مدیریت شاپ‌دسک",
+  "name": "Nebula admin",
+  "name_fa": "پنل مدیریت نبولا",
   "platform": "web",
   "direction": "ltr",
   "lang": "en",
   "theme": "light",
   "references": [
-    { "name": "Tailwind UI / Catalyst", "url": "https://tailwindcss.com/plus" },
-    { "name": "shadcn/ui", "url": "https://ui.shadcn.com" },
-    { "name": "Stripe Dashboard", "url": "https://dashboard.stripe.com" },
-    { "name": "TailAdmin", "url": "https://tailadmin.com" }
+    {
+      "name": "Tailwind UI / Catalyst",
+      "url": "https://tailwindcss.com/plus"
+    },
+    {
+      "name": "shadcn/ui",
+      "url": "https://ui.shadcn.com"
+    },
+    {
+      "name": "Stripe Dashboard",
+      "url": "https://dashboard.stripe.com"
+    },
+    {
+      "name": "TailAdmin",
+      "url": "https://tailadmin.com"
+    }
   ],
   "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">",
-  "baseCss": "*{box-sizing:border-box}:root{--bg:#f7f7f8;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}[data-theme=dark]{--bg:#0a0a0b;--card:#141416;--fg:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--accent:#818cf8}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.num{font-variant-numeric:tabular-nums}"
+  "baseCss": "*{box-sizing:border-box}:root{--bg:#f7f7f8;--card:#fff;--fg:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}[data-theme=dark]{--bg:#0a0a0b;--card:#141416;--fg:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--accent:#818cf8}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}.num{font-variant-numeric:tabular-nums}",
+  "notice": "Sample content: the people, numbers and reviews are made up.",
+  "notice_fa": "محتوای نمونه: آدم‌ها، عددها و نظرها ساختگی‌اند."
 }

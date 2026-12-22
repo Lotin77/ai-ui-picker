@@ -116,3 +116,12 @@ test('every page gets the current stamp first, then one event per change', async
   await new Promise((r) => setTimeout(r, 1000));
   for (const p of pages) assert.ok(p.seen.length >= 2);
 });
+
+test('serves the maker and credits it in the summary', async (t) => {
+  const { brand, donateText } = await import('../src/brand.mjs');
+  const { summary } = await import('../src/store.mjs');
+  assert.ok(brand.team && brand.url.startsWith('https://'));
+  for (const d of brand.donate) assert.ok(d.label && (d.address || d.url), 'every donate entry needs a label and an address or url');
+  assert.ok(donateText().includes(brand.repo));
+  assert.ok((await summary('examples/persian-wallet-app/design-picks')).trimEnd().endsWith(`made by [${brand.team}](${brand.url})._`));
+});

@@ -2,7 +2,7 @@
   "name": "pickui",
   "version": "0.1.0",
   "description": "Pick your UI one component at a time from real reference sites, in a local visual picker, then let Claude apply your picks to your project.",
-  "author": { "name": "pickui contributors" },
+  "author": { "name": "Nebula", "url": "https://irnebula.com" },
   "homepage": "https://github.com/Lotin77/pickui",
   "repository": "https://github.com/Lotin77/pickui",
   "license": "MIT",

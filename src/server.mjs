@@ -5,6 +5,8 @@ import { join, resolve, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadProject, loadRounds, loadChoices, saveChoice, stamp, summary } from './store.mjs';
 
+import { brand } from './brand.mjs';
+
 const PICKER_DIR = fileURLToPath(new URL('../picker/', import.meta.url));
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -93,6 +95,7 @@ export function createPickerServer(dir) {
         ]);
         return send(res, 200, { project, rounds, choices, problems });
       }
+      if (req.method === 'GET' && path === '/api/brand') return send(res, 200, brand);
       if (req.method === 'GET' && path === '/api/summary') {
         return send(res, 200, await summary(picksDir), 'text/markdown; charset=utf-8');
       }

@@ -96,8 +96,8 @@
     },
     {
       "id": "D",
-      "name": "Chat with Sekke",
-      "name_fa": "گفت‌وگو با سکه",
+      "name": "Chat with Nebula",
+      "name_fa": "گفت‌وگو با نبولا",
       "summary": "The intro is a short chat: typing dots, message bubbles, quick-reply chips that also answer «is it safe?».",
       "summary_fa": "معرفی یک گفت‌وگوی کوتاه است: نقطه‌های در حال نوشتن، حباب پیام و دکمه‌های پاسخ سریع که «امنه؟» را هم جواب می‌دهند.",
       "why": "Friendly and answers the common worries (safety, fees) right where they come up.",

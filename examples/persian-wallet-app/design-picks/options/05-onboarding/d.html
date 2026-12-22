@@ -27,16 +27,16 @@ body{background:var(--bg);display:flex;flex-direction:column;height:100vh;overfl
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <div class="sb" style="background:var(--card)"><span>۹:۴۱</span><span>📶 🔋</span></div>
-<div class="hd"><div class="av">س</div><div><b>سکه</b><small>آنلاین</small></div><div class="prog" id="prog" aria-label="مرحله"><i class="on"></i><i></i><i></i></div><button class="skip" id="skip">رد شدن</button></div>
+<div class="hd"><div class="av">ن</div><div><b>نبولا</b><small>آنلاین</small></div><div class="prog" id="prog" aria-label="مرحله"><i class="on"></i><i></i><i></i></div><button class="skip" id="skip">رد شدن</button></div>
 <div class="log" id="log" aria-live="polite"></div>
 <div class="qr" id="qr"></div>
 <script>
 const $=id=>document.getElementById(id),L=$('log'),Q=$('qr'),P=[...$('prog').children];
 const steps=[
-{t:'مرحله‌ی ۱ از ۳',m:['سلام! من سکه‌ام 👋','کیف پولی که همه‌ی کارت‌های بانکی‌ات را یک‌جا نشان می‌دهد.','<span class="vis"><span class="row"><span>💳 ملی</span><b>۴٬۲۰۰٬۰۰۰</b></span><span class="row"><span>💳 ملت</span><b>۶٬۰۸۰٬۰۰۰</b></span><span class="row"><span>جمع</span><b>۱۰٬۲۸۰٬۰۰۰ تومان</b></span></span>'],a:['جالبه، بعدی؟','این امنه؟']},
+{t:'مرحله‌ی ۱ از ۳',m:['سلام! من نبولا هستم 👋','کیف پولی که همه‌ی کارت‌های بانکی‌ات را یک‌جا نشان می‌دهد.','<span class="vis"><span class="row"><span>💳 ملی</span><b>۴٬۲۰۰٬۰۰۰</b></span><span class="row"><span>💳 ملت</span><b>۶٬۰۸۰٬۰۰۰</b></span><span class="row"><span>جمع</span><b>۱۰٬۲۸۰٬۰۰۰ تومان</b></span></span>'],a:['جالبه، بعدی؟','این امنه؟']},
 {t:'مرحله‌ی ۲ از ۳',m:['کارت‌به‌کارت هم کمتر از ۱۰ ثانیه طول می‌کشد ⚡','مبلغ را که بزنی، به حروف هم می‌نویسمش: «دویست هزار تومان» — که صفر اضافه نزنی 😉'],a:['خوبه، بعدی','کارمزد داره؟']},
 {t:'مرحله‌ی ۳ از ۳',m:['آخرین چیز: هر خریدت خودکار دسته‌بندی می‌شود 📊','آذر: خوراک ۳۸٪، حمل‌ونقل ۲۱٪ — ۱۲٪ کمتر از آبان. 👏'],a:['شروع کنیم 🚀']}];
-const extra={'این امنه؟':'بله 🔒 رمز کارت‌ها هیچ‌وقت ذخیره نمی‌شود و ورود با اثر انگشت است.','کارمزد داره؟':'فقط کارمزد شاپرک: ۶۰۰ تومان. سکه چیزی اضافه نمی‌گیرد.'};
+const extra={'این امنه؟':'بله 🔒 رمز کارت‌ها هیچ‌وقت ذخیره نمی‌شود و ورود با اثر انگشت است.','کارمزد داره؟':'فقط کارمزد شاپرک: ۶۰۰ تومان. نبولا چیزی اضافه نمی‌گیرد.'};
 let i=-1,busy=false;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}

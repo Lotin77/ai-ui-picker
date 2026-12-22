@@ -34,7 +34,7 @@ pre .c{color:#8d93a1}.d{color:#8b7dff}.g{color:#4ade80}.y{color:#fbbf24}
     <div>
       <span class="k">// for the engineer who'll set it up</span>
       <h2 id="cb-h">One command.<br>First summary in 4 minutes.</h2>
-      <p>Prefer the terminal? Install the Orbit CLI, pick your repos and we start reading PRs, deploys and incidents right away.</p>
+      <p>Prefer the terminal? Install the Nebula CLI, pick your repos and we start reading PRs, deploys and incidents right away.</p>
       <div class="b"><a href="#">Start free <span aria-hidden="true">→</span></a><a href="#">Read the docs</a></div>
     </div>
     <div class="term" dir="ltr">
@@ -44,7 +44,7 @@ pre .c{color:#8d93a1}.d{color:#8b7dff}.g{color:#4ade80}.y{color:#fbbf24}
   </div>
 </section>
 <script>
-const C={npx:['npx @orbit/cli connect --github acme/web'],brew:['brew install orbit-dev/tap/orbit','orbit connect --github acme/web'],curl:['curl -fsSL https://get.orbit.dev | sh','orbit connect --github acme/web']};
+const C={npx:['npx @nebula/cli connect --github acme/web'],brew:['brew install nebula/tap/nebula','nebula connect --github acme/web'],curl:['curl -fsSL https://get.nebula.example | sh','nebula connect --github acme/web']};
 const out='\n<span class="c"># ✓ GitHub App installed (read-only)</span>\n<span class="g">✓</span> 3 repos selected  <span class="c">web, api, infra</span>\n<span class="g">✓</span> Backfilling 90 days… <span class="y">1,284 PRs</span>\n<span class="d">→</span> First summary: <span class="y">Mon 09:00</span>';
 let k='npx';const code=document.getElementById('code'),cp=document.getElementById('cp');
 const show=()=>{code.innerHTML=C[k].map(l=>'<span class="d">$</span> '+l).join('\n')+'\n'+out;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.k===k))};

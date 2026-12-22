@@ -1,6 +1,6 @@
 {
   "name": "pickui",
-  "owner": { "name": "pickui contributors" },
+  "owner": { "name": "Nebula", "url": "https://irnebula.com" },
   "plugins": [
     {
       "name": "pickui",

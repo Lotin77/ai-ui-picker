@@ -61,7 +61,7 @@
 
   function confetti(x, y) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const colors = ['#ff7ab6', '#7c5cff', '#2ad3a6', '#ffc94d', '#4db3ff'];
+    const colors = ['#ff6b4a', '#1d1b18', '#ffcfc2', '#ffc94d', '#0a7d59'];
     for (let i = 0; i < 26; i++) {
       const p = document.createElement('i');
       p.className = 'confetti';
@@ -148,6 +148,15 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     return box;
   }
 
+  // One ink-line icon set for every control.
+  const icon = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ICON = {
+    expand: icon('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
+    heart: icon('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.500 15.400 12 20 12 20z"/>'),
+    star: icon('<path d="M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.800z"/>'),
+    copy: icon('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
+  };
+
   // ---------- rendering ----------
   function renderChrome() {
     document.documentElement.lang = ui.lang;
@@ -167,7 +176,53 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     $('#progress-text').textContent = total ? t('progress', { done, total }) : '';
     $('#meter').style.width = total ? `${(done / total) * 100}%` : '0';
     $('#btn-summary').setAttribute('aria-pressed', String(showSummary));
+    renderBrand();
   }
+
+  // ---------- who makes pickui, and how to support it (brand.json) ----------
+  let brand = null;
+  function renderBrand() {
+    if (!brand) return;
+    const team = brand.team;
+    Object.assign($('#by'), { textContent: t('brand.by', { team }), href: brand.url, hidden: false });
+    for (const box of $$('.maker')) {
+      box.hidden = false;
+      box.innerHTML = `<a href="${esc(brand.url)}" target="_blank" rel="noopener"><img src="nebula.webp" width="38" height="38" alt=""><span><b>${esc(t('brand.made', { team }))}</b><small>${esc(brand.product)} · ${esc(L(brand, 'tagline'))}</small></span></a>
+        <button class="ghost" type="button">${ICON.heart}${t('brand.support')}</button>`;
+      box.querySelector('button').addEventListener('click', openSupport);
+    }
+  }
+
+  function openSupport() {
+    const dlg = $('#support');
+    const methods = brand.donate
+      .map((d, i) => d.address
+        ? `<li><b>${esc(d.label)}</b><code dir="ltr">${esc(d.address)}</code><button class="ghost" type="button" data-copy="${i}">${t('support.copy')}</button></li>`
+        : webUrl(d.url) ? `<li><a class="ghost" href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)}</a></li>` : '')
+      .join('');
+    dlg.innerHTML = `<h2 id="support-title">${t('support.title')}</h2><p>${esc(t('support.body', { team: brand.team }))}</p>
+      <a class="primary" href="${esc(brand.repo)}" target="_blank" rel="noopener">${ICON.star}${t('support.star')}</a>
+      ${methods ? `<ul>${methods}</ul>` : ''}${brand.donate.some((d) => d.address) ? `<p class="hint">${t('support.warn')}</p>` : ''}
+      <button class="ghost" type="button" data-close>${t('overlay.close')}</button>`;
+    dlg.onclick = async (e) => {
+      if (e.target === dlg || e.target.closest('[data-close]')) return dlg.close();
+      const btn = e.target.closest('[data-copy]');
+      if (!btn) return;
+      const { address } = brand.donate[btn.dataset.copy];
+      try {
+        await navigator.clipboard.writeText(address);
+        btn.textContent = t('summary.copied');
+      } catch {
+        prompt('', address);
+      }
+    };
+    dlg.showModal();
+  }
+
+  fetch('/api/brand').then((r) => r.json()).then((b) => {
+    brand = b;
+    renderBrand();
+  }).catch(() => {});
 
   function renderRail() {
     const ol = $('#rounds');
@@ -238,7 +293,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     head.innerHTML = `<div class="step">${t('round.step', { n: idx + 1, total: data.rounds.length })}</div>
       <h1><span class="emoji">${esc(round.emoji || '🎯')}</span> ${esc(L(round, 'title'))}</h1>
       ${L(round, 'question') ? `<p class="question">${esc(L(round, 'question'))}</p>` : ''}
-      ${round.mix !== false && round.options.length > 2 ? `<p class="hint">${t('round.mix')}</p>` : ''}`;
+      ${round.mix !== false && round.options.length > 2 ? `<p class="hint">${t('round.mix')}</p>` : ''}${L(data.project, 'notice') ? `<p class="hint">🎭 ${esc(L(data.project, 'notice'))}</p>` : ''}`;
     main.appendChild(head);
 
     const grid = document.createElement('div');
@@ -255,7 +310,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
       card.appendChild(st);
       const foot = document.createElement('footer');
       foot.innerHTML = `${L(opt, 'why') ? `<p class="why"><b>${t('round.why')}:</b> ${esc(L(opt, 'why'))}</p>` : ''}${inspiredBlock(opt)}
-        <div class="actions"><button class="ghost" data-enlarge title="${t('pick.try')}">${t('pick.enlarge')}</button>
+        <div class="actions"><button class="ghost" data-enlarge title="${t('pick.try')}">${ICON.expand}${t('pick.enlarge')}</button>
         <button class="${chosen ? 'primary done' : 'primary'}" data-pick>${chosen ? t('pick.picked') : t('pick.btn', { id: esc(opt.id) })} <kbd>${digits(i + 1)}</kbd></button></div>`;
       foot.querySelector('[data-enlarge]').addEventListener('click', () => openOverlay(i));
       foot.querySelector('[data-pick]').addEventListener('click', (e) => choose(round, opt, e));
@@ -287,7 +342,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     head.className = 'round-head';
     const open = data.rounds.filter((r) => !picks()[r.id]).length;
     head.innerHTML = `<h1>${t('summary.title')}</h1><p class="question">${open ? t('summary.left', { n: open }) : t('summary.done')}</p>
-      <div class="row"><button class="primary" id="copy-sum">${t('summary.copy')}</button></div>`;
+      <div class="row"><button class="primary" id="copy-sum">${ICON.copy}${t('summary.copy')}</button></div>`;
     const refs = (Array.isArray(data.project.references) ? data.project.references : []).filter((r) => webUrl(r?.url));
     if (refs.length) {
       const box = document.createElement('div');
@@ -439,6 +494,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
 
   document.addEventListener('keydown', (e) => {
     if (e.target.matches('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if ($('#support').open) return; // the dialog handles its own keys
     const round = curRound();
     if (e.key === 'Escape') return closeOverlay();
     // Space and Enter belong to the focused button or link.

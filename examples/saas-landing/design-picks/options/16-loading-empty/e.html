@@ -32,23 +32,23 @@ body{background:#05070b}
 .ascii{overflow:hidden;height:1.65em}@media (max-width:860px){body{padding:16px}.term{margin:0}}@media (max-width:560px){body{padding:10px}.nl{display:block}}
 @media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
 </style>
-<div class="term" dir="ltr" role="region" aria-label="Orbit console">
-<div class="bar"><i></i><i></i><i></i><span>orbit — platform-team — zsh</span></div>
+<div class="term" dir="ltr" role="region" aria-label="Nebula console">
+<div class="bar"><i></i><i></i><i></i><span>nebula — platform-team — zsh</span></div>
 <div class="panes">
-<div class="pane"><span class="line"><span class="p">❯</span> <span class="w">orbit prs --week</span>   <i class="nl"></i><button class="kb" data-mode="loading">loading</button> <button class="kb" data-mode="loaded">loaded</button> <button class="kb" id="reload">↻ reload</button></span>
+<div class="pane"><span class="line"><span class="p">❯</span> <span class="w">nebula prs --week</span>   <i class="nl"></i><button class="kb" data-mode="loading">loading</button> <button class="kb" data-mode="loaded">loaded</button> <button class="kb" id="reload">↻ reload</button></span>
 <div id="prs" aria-live="polite" style="margin-top:6px"></div>
-<div class="sec" id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100" style="margin-top:12px"><span class="line"><span class="p">❯</span> <span class="w">orbit digest build</span></span><span class="line"><span class="brl"></span> <span class="ps d">Reading 128 pull requests…</span></span><span class="line ascii" id="asc">[██░░░░░░░░░░░░░░░░░░]</span> <span class="pv w">12%</span></div>
+<div class="sec" id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100" style="margin-top:12px"><span class="line"><span class="p">❯</span> <span class="w">nebula digest build</span></span><span class="line"><span class="brl"></span> <span class="ps d">Reading 128 pull requests…</span></span><span class="line ascii" id="asc">[██░░░░░░░░░░░░░░░░░░]</span> <span class="pv w">12%</span></div>
 </div>
 <div class="pane">
-<div class="sec"><span class="line"><span class="p">❯</span> <span class="w">orbit deploys ls</span></span><span class="line y">∅ no deploys found for platform-team</span><span class="line d">hint: connect your CI so deploys show up here</span><span class="line"><span class="d">  $</span> <span class="c">orbit ci connect github-actions</span>  <button class="kb">run ⏎</button></span></div>
-<div class="sec" id="err" data-s="error"><span class="line"><span class="p">❯</span> <span class="w">orbit incidents --week</span></span>
+<div class="sec"><span class="line"><span class="p">❯</span> <span class="w">nebula deploys ls</span></span><span class="line y">∅ no deploys found for platform-team</span><span class="line d">hint: connect your CI so deploys show up here</span><span class="line"><span class="d">  $</span> <span class="c">nebula ci connect github-actions</span>  <button class="kb">run ⏎</button></span></div>
+<div class="sec" id="err" data-s="error"><span class="line"><span class="p">❯</span> <span class="w">nebula incidents --week</span></span>
 <div class="s-error" role="alert"><span class="line r">✖ ERR 503  pagerduty: upstream timed out (8.0s)</span><span class="line d">  request 8f2c · attempt 1 of 3</span><span class="line"><button class="kb retry">[r] retry</button></span></div>
 <div class="s-loading"><span class="line"><span class="brl"></span> <span class="d">retrying… attempt 2 of 3</span></span></div>
 <div class="s-ok"><span class="line p">✔ 3 incidents · 1 open (SEV-2) · 2 resolved</span><span class="line"><button class="kb again">simulate error</button></span></div></div>
-<div class="sec" id="off" data-s="waiting" role="status"><span class="line"><span class="p">❯</span> <span class="w">orbit status</span></span>
+<div class="sec" id="off" data-s="waiting" role="status"><span class="line"><span class="p">❯</span> <span class="w">nebula status</span></span>
 <span class="line o-wait y">⚠ offline · cached 09:41 · reconnect in <span class="cd">5</span>s</span><span class="line o-retry"><span class="brl"></span> <span class="d">reconnecting…</span></span><span class="line"><button class="kb trynow">[t] try now</button> <span class="blk"></span></span></div>
 </div></div>
-<div class="status"><span class="y">● offline</span><span>main</span><span>v2.41.0</span><span class="end">utf-8 · orbit 1.8</span></div>
+<div class="status"><span class="y">● offline</span><span>main</span><span>v2.41.0</span><span class="end">utf-8 · nebula 1.8</span></div>
 </div>
 <script>
 window.onSkel=()=>prs.insertAdjacentHTML('afterbegin','<span class="line"><span class="brl"></span> <span class="d">fetching pull requests…</span></span>');
