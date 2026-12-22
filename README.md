@@ -4,12 +4,12 @@
 
 <br>
 
-<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/ui/en-demo.png" width="165" alt="Live demo"></a>
-<a href="#-run-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="127" alt="Run it"></a>
-<a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="139" alt="Gallery"></a>
-<a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="230" alt="Use it with your AI"></a>
-<a href="#-support-ai-ui-picker"><img src="docs/img/ui/en-support.png" width="147" alt="Support"></a>
-<a href="README.fa.md"><img src="docs/img/ui/en-fa.png" width="122" alt="فارسی"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/ui/en-demo.png" width="138" alt="Live demo"></a>
+<a href="#-run-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="106" alt="Run it"></a>
+<a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="116" alt="Gallery"></a>
+<a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="192" alt="Use it with your AI"></a>
+<a href="#-support-ai-ui-picker"><img src="docs/img/ui/en-support.png" width="123" alt="Support"></a>
+<a href="README.fa.md"><img src="docs/img/ui/en-fa.png" width="102" alt="فارسی"></a>
 
 <sub>Works with any AI agent · MCP server included · zero dependencies · <a href="LICENSE">MIT</a></sub>
 
