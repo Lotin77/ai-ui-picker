@@ -1,0 +1,144 @@
+{
+  "order": 21,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "❓",
+  "title": "FAQ",
+  "title_fa": "پرسش‌های پرتکرار",
+  "question": "How should the six big questions (price, SOC 2, GitHub access, retention, self-host, cancel) be answered? Open, search, ask.",
+  "question_fa": "شش پرسش اصلی (قیمت، SOC 2، دسترسی گیت‌هاب، نگهداری داده، نصب روی سرور خودمان، لغو) چطور جواب داده شوند؟ باز کن، جست‌وجو کن، بپرس.",
+  "viewport": "desktop",
+  "height": 790,
+  "options": [
+    {
+      "id": "A",
+      "name": "Classic accordion (one open)",
+      "name_fa": "آکاردئون کلاسیک (یکی باز)",
+      "summary": "Boxed list, one answer open at a time, rotating chevron, smooth height, contact row below.",
+      "summary_fa": "فهرست در یک قاب، هر بار فقط یک جواب باز، فلش چرخان، باز شدن نرم، ردیف تماس در پایین.",
+      "why": "Everyone already knows how it works, and keeping one open stops the page from becoming a wall of text.",
+      "why_fa": "همه از قبل بلدند چطور کار می‌کند، و باز بودنِ فقط یکی نمی‌گذارد صفحه دیواری از متن شود.",
+      "file": "options/19-faq/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Radix Accordion",
+          "url": "https://www.radix-ui.com/primitives/docs/components/accordion",
+          "what": "single-open behaviour + aria-expanded"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com/pricing",
+          "what": "boxed FAQ list under pricing"
+        }
+      ],
+      "tokens": {
+        "rowHeight": 64,
+        "radius": 18
+      }
+    },
+    {
+      "id": "B",
+      "name": "Two-column, all visible",
+      "name_fa": "دو ستونه، همه پیدا",
+      "summary": "Sticky intro + help card on the left, a 2×3 grid of always-open answers with icons and copy-link buttons.",
+      "summary_fa": "معرفی و کارت کمک در چپ، شبکه‌ی ۲×۳ از جواب‌های همیشه باز با آیکون و دکمه‌ی کپی لینک.",
+      "why": "Zero clicks: security and finance reviewers can read every answer in one scan and share a link to one.",
+      "why_fa": "بدون هیچ کلیک: بررسی‌کننده‌های امنیت و مالی همه‌ی جواب‌ها را در یک نگاه می‌خوانند و لینک یکی را می‌فرستند.",
+      "file": "options/19-faq/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/pricing",
+          "what": "FAQ laid out as an open grid"
+        },
+        {
+          "ref": "Nielsen Norman Group",
+          "url": "https://www.nngroup.com/articles/accordions-on-desktop/",
+          "what": "show content when users need most of it"
+        }
+      ],
+      "tokens": {
+        "columns": 2,
+        "iconTile": 30
+      }
+    },
+    {
+      "id": "C",
+      "name": "Topic tabs + live search",
+      "name_fa": "زبانه‌ی موضوع + جست‌وجوی زنده",
+      "summary": "Tabs with counts (All, Billing, Security, Data & hosting), search that highlights matches, empty state with “Ask”.",
+      "summary_fa": "زبانه‌ها با شمارنده (همه، صورت‌حساب، امنیت، داده و میزبانی)، جست‌وجویی که نتیجه را هایلایت می‌کند، حالت خالی با دکمه‌ی «بپرس».",
+      "why": "Scales from 6 to 60 questions; people who arrive with one word (“refund”) find it instantly.",
+      "why_fa": "از ۶ تا ۶۰ پرسش جواب می‌دهد؛ کسی که با یک کلمه («بازپرداخت») می‌آید فوراً پیدایش می‌کند.",
+      "file": "options/19-faq/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion Help Center",
+          "url": "https://www.notion.so/help",
+          "what": "category tabs + search-first help"
+        },
+        {
+          "ref": "Algolia DocSearch",
+          "url": "https://docsearch.algolia.com",
+          "what": "highlighted matches in results"
+        }
+      ],
+      "tokens": {
+        "searchHeight": 46,
+        "highlight": "#ffe58a"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Chat bubbles",
+      "name_fa": "حباب‌های گفت‌وگو",
+      "summary": "A help-chat window: tap a suggested question or type one; typing dots, then the answer; unknown questions go to a human.",
+      "summary_fa": "پنجره‌ی گفت‌وگوی پشتیبانی: پرسش پیشنهادی را بزن یا بنویس؛ سه‌نقطه‌ی در حال نوشتن، بعد جواب؛ پرسش ناشناخته به یک انسان می‌رسد.",
+      "why": "Feels like talking to the team, and naturally leads people into a real support conversation.",
+      "why_fa": "حس گفت‌وگو با تیم را می‌دهد و آدم‌ها را طبیعی به یک گفت‌وگوی پشتیبانی واقعی می‌برد.",
+      "file": "options/19-faq/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Intercom Messenger",
+          "url": "https://www.intercom.com/",
+          "what": "suggested-question chips + typing indicator"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/contact",
+          "what": "promise of a fast human reply"
+        }
+      ],
+      "tokens": {
+        "bubbleRadius": 18,
+        "chatHeight": 660
+      }
+    },
+    {
+      "id": "E",
+      "name": "Minimal plus/minus list",
+      "name_fa": "فهرست مینیمال مثبت/منفی",
+      "summary": "Giant serif “FAQ” title, numbered questions on hairlines, plus turns into minus, any number open, Expand all.",
+      "summary_fa": "عنوان بزرگ سریف «FAQ»، پرسش‌های شماره‌دار روی خط‌های نازک، مثبت به منفی تبدیل می‌شود، هر تعداد باز، «باز کردن همه».",
+      "why": "Editorial and quiet; lets readers open several answers to compare, which suits technical buyers.",
+      "why_fa": "ژورنالی و آرام؛ خواننده می‌تواند چند جواب را با هم باز کند و مقایسه کند، که به کار خریدار فنی می‌آید.",
+      "file": "options/19-faq/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast Pro",
+          "url": "https://www.raycast.com/pro",
+          "what": "hairline FAQ with plus/minus toggles"
+        },
+        {
+          "ref": "Apple",
+          "url": "https://www.apple.com/apple-one/",
+          "what": "big-type FAQ heading beside the list"
+        }
+      ],
+      "tokens": {
+        "titleFont": "Fraunces",
+        "rule": "1px solid fg"
+      }
+    }
+  ]
+}

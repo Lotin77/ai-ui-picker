@@ -1,0 +1,155 @@
+{
+  "order": 25,
+  "section": "Motion & brand",
+  "section_fa": "حرکت و برند",
+  "emoji": "🎬",
+  "title": "Motion & micro-interactions",
+  "title_fa": "حرکت و ریزتعامل‌ها",
+  "question": "How should Orbit feel when you touch it? Press, toggle, star, copy, add a deploy, bump the counter — and hit Replay. With “reduce motion” on in your system, every option calms down automatically.",
+  "question_fa": "اوربیت هنگام لمس چه حسی بدهد؟ دکمه را بزن، سوییچ را عوض کن، ستاره بده، کپی کن، دیپلوی اضافه کن، شمارنده را بالا ببر — و «Replay» را بزن. اگر «کاهش حرکت» در سیستمت روشن باشد، همه‌ی گزینه‌ها خودکار آرام می‌شوند.",
+  "viewport": "desktop",
+  "height": 730,
+  "options": [
+    {
+      "id": "A",
+      "name": "Snappy spring",
+      "name_fa": "فنری و چابک",
+      "summary": "Physical springs: buttons squeeze, the toggle knob stretches, digits roll like an odometer.",
+      "summary_fa": "فنرهای فیزیکی: دکمه فشرده می‌شود، دستگیره‌ی سوییچ کش می‌آید، رقم‌ها مثل کیلومترشمار می‌چرخند.",
+      "why": "Feels fast and alive because every move starts instantly and settles naturally — the Linear/Apple feel.",
+      "why_fa": "سریع و زنده به نظر می‌رسد چون هر حرکت فوراً شروع و طبیعی متوقف می‌شود — حس Linear و اپل.",
+      "file": "options/25-motion/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG — Motion",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+          "what": "spring curves, interruptible feedback"
+        },
+        {
+          "ref": "Framer Motion",
+          "url": "https://motion.dev/docs/spring",
+          "what": "spring easing via CSS linear()"
+        }
+      ],
+      "tokens": {
+        "easing": "spring linear()",
+        "press": "scale .93",
+        "stagger": 55,
+        "duration": 550
+      }
+    },
+    {
+      "id": "B",
+      "name": "Calm fade",
+      "name_fa": "محوشدن آرام",
+      "summary": "Only opacity and a few pixels of rise, slow ease-out, soft colour changes, count-up numbers.",
+      "summary_fa": "فقط شفافیت و چند پیکسل بالا آمدن، ease-out آرام، تغییر رنگ نرم، شمارش رو به بالا.",
+      "why": "Never distracts from reading the summary; feels premium and quiet, like Stripe or Notion.",
+      "why_fa": "هیچ‌وقت حواس را از خواندن خلاصه پرت نمی‌کند؛ حس آرام و لوکس دارد، مثل Stripe یا Notion.",
+      "file": "options/25-motion/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material 3 — Easing",
+          "url": "https://m3.material.io/styles/motion/easing-and-duration/tokens-specs",
+          "what": "emphasized decelerate curve, 400–500 ms"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "gentle fades on content entry"
+        }
+      ],
+      "tokens": {
+        "easing": "cubic-bezier(.2,0,0,1)",
+        "duration": 450,
+        "distance": 6,
+        "stagger": 90
+      }
+    },
+    {
+      "id": "C",
+      "name": "Playful bounce",
+      "name_fa": "بازیگوش و جهنده",
+      "summary": "Overshoot everywhere: squash-and-stretch buttons, confetti stars, items drop in and wobble.",
+      "summary_fa": "همه‌جا کمی جلوتر می‌رود و برمی‌گردد: دکمه‌ی کش‌آمده، ستاره‌ی کاغذرنگی، آیتم‌ها می‌افتند و تکان می‌خورند.",
+      "why": "Makes small wins feel like celebrations — great for a friendly brand, but a lot for daily heavy use.",
+      "why_fa": "پیروزی‌های کوچک را جشن می‌گیرد — برای برند دوستانه عالی است، ولی برای استفاده‌ی سنگین روزانه زیاد است.",
+      "file": "options/25-motion/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Duolingo",
+          "url": "https://www.duolingo.com",
+          "what": "chunky outlined buttons that squash on press"
+        },
+        {
+          "ref": "Disney’s 12 principles",
+          "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+          "what": "squash & stretch, overshoot"
+        }
+      ],
+      "tokens": {
+        "easing": "cubic-bezier(.34,1.56,.64,1)",
+        "confetti": 16,
+        "radius": 26
+      }
+    },
+    {
+      "id": "D",
+      "name": "Precise / linear",
+      "name_fa": "دقیق و خطی",
+      "summary": "80–240 ms linear and steps(): clip reveals, ray bursts, scrambled digits — like a terminal.",
+      "summary_fa": "۸۰ تا ۲۴۰ میلی‌ثانیه، خطی و پله‌ای: آشکارسازی برشی، پرتوهای کوتاه، رقم‌های درهم — مثل ترمینال.",
+      "why": "Feels exact and engineered; nothing overshoots, so it never feels slow even after a thousand clicks.",
+      "why_fa": "دقیق و مهندسی‌شده است؛ هیچ چیز از هدف رد نمی‌شود، پس حتی بعد از هزار کلیک هم کند به نظر نمی‌رسد.",
+      "file": "options/25-motion/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "short linear transitions, technical grid aesthetic"
+        },
+        {
+          "ref": "Teenage Engineering",
+          "url": "https://teenage.engineering",
+          "what": "mechanical, stepped UI feedback"
+        }
+      ],
+      "tokens": {
+        "easing": "linear / steps()",
+        "durations": [
+          80,
+          120,
+          160,
+          240
+        ],
+        "distance": 2
+      }
+    },
+    {
+      "id": "E",
+      "name": "Reduced-motion first",
+      "name_fa": "اول بدون حرکت",
+      "summary": "No movement at all; every change is said with colour, icon and words (ON/OFF, “Copied”, “Starred”).",
+      "summary_fa": "اصلاً حرکتی نیست؛ هر تغییر با رنگ، آیکون و کلمه گفته می‌شود (ON/OFF، «کپی شد»، «ستاره‌دار»).",
+      "why": "Safest and most accessible: works for people with vestibular disorders and on slow laptops; motion can be layered on later.",
+      "why_fa": "امن‌ترین و دسترس‌پذیرترین: برای افرادی با مشکل تعادل و لپ‌تاپ‌های کند هم کار می‌کند؛ حرکت را بعداً می‌شود اضافه کرد.",
+      "file": "options/25-motion/e.html",
+      "inspiredBy": [
+        {
+          "ref": "WCAG 2.3.3",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+          "what": "animation from interactions can be disabled"
+        },
+        {
+          "ref": "GOV.UK Design System",
+          "url": "https://design-system.service.gov.uk",
+          "what": "state shown with text and colour, not motion"
+        }
+      ],
+      "tokens": {
+        "duration": 0,
+        "feedback": "colour + icon + label"
+      }
+    }
+  ]
+}

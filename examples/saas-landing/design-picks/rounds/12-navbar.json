@@ -1,0 +1,150 @@
+{
+  "order": 9,
+  "section": "Navigation",
+  "section_fa": "ناوبری",
+  "emoji": "🧭",
+  "title": "Top navigation",
+  "title_fa": "منوی بالای سایت",
+  "question": "Logo, links, a Product menu, Sign in and the main button — on desktop and on a 390 px phone. Hover or click “Product”, tap ☰.",
+  "question_fa": "لوگو، پیوندها، منوی Product، ورود و دکمه‌ی اصلی — روی دسکتاپ و گوشی ۳۹۰ پیکسلی. روی «Product» برو یا کلیک کن و ☰ را بزن.",
+  "viewport": "desktop",
+  "height": 760,
+  "options": [
+    {
+      "id": "A",
+      "name": "Floating pill",
+      "name_fa": "قرصی شناور",
+      "summary": "A rounded bar that floats over the hero; the menu opens as a card with icons and a featured tile. On the phone the pill stays and the menu drops in as a rounded card.",
+      "summary_fa": "نواری گرد که روی بخش اول شناور است؛ منو به شکل کارتی با آیکون و یک کاشی ویژه باز می‌شود. در گوشی همان قرص می‌ماند و منو به شکل کارت گرد پایین می‌آید.",
+      "why": "Feels light and modern and leaves the hero visible around it — good when the page itself is the show.",
+      "why_fa": "سبک و امروزی است و دور خودش بخش اول را نشان می‌دهد — وقتی خود صفحه ویترین است، خوب است.",
+      "file": "options/12-navbar/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Aceternity UI",
+          "url": "https://ui.aceternity.com/components/floating-navbar",
+          "what": "floating rounded navbar over the hero"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "Product dropdown with icon rows and a featured tile"
+        }
+      ],
+      "tokens": {
+        "navHeight": 56,
+        "navRadius": 999,
+        "navInset": 16,
+        "menuRadius": 22
+      }
+    },
+    {
+      "id": "B",
+      "name": "Sticky blur bar",
+      "name_fa": "نوار چسبان مات",
+      "summary": "Full-width bar that sticks to the top; content blurs underneath when you scroll. The Product menu is a full-width panel; the phone menu covers the screen.",
+      "summary_fa": "نوار تمام‌عرض که بالا می‌چسبد؛ هنگام اسکرول محتوا زیرش مات می‌شود. منوی Product یک پنل تمام‌عرض است و منوی گوشی کل صفحه را می‌پوشاند.",
+      "why": "The navigation is always one click away on long pages, and the blur keeps it readable over any content.",
+      "why_fa": "در صفحه‌های بلند منو همیشه یک کلیک فاصله دارد و تاری پشتش آن را روی هر محتوایی خوانا نگه می‌دارد.",
+      "file": "options/12-navbar/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "sticky translucent header with hairline border and full-width menu panel"
+        },
+        {
+          "ref": "Apple",
+          "url": "https://www.apple.com",
+          "what": "backdrop blur + saturate on the global nav"
+        }
+      ],
+      "tokens": {
+        "navHeight": 60,
+        "blur": 16,
+        "navBg": "bg 72% + blur"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Centered logo, split links",
+      "name_fa": "لوگو در وسط، پیوندها دو طرف",
+      "summary": "Links on one side, the logo in the middle, actions on the other. Editorial serif type; on the phone a drawer slides in from the menu button’s side.",
+      "summary_fa": "پیوندها یک طرف، لوگو وسط، دکمه‌ها طرف دیگر. حروف سریف مجله‌ای؛ در گوشی کشو از سمت دکمه‌ی منو وارد می‌شود.",
+      "why": "Puts the brand at the centre of attention — a calm, premium look for a product that wants to feel crafted.",
+      "why_fa": "برند را در مرکز توجه می‌گذارد — ظاهری آرام و لوکس برای محصولی که می‌خواهد دست‌ساز به نظر برسد.",
+      "file": "options/12-navbar/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind Plus — Headers",
+          "url": "https://tailwindcss.com/plus/ui-blocks/marketing/elements/headers",
+          "what": "split navigation around the logo + flyout menu"
+        },
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "warm editorial tone and soft menu card"
+        }
+      ],
+      "tokens": {
+        "navHeight": 68,
+        "fontDisplay": "Fraunces",
+        "drawerWidth": 320
+      }
+    },
+    {
+      "id": "D",
+      "name": "Mega-menu with icons",
+      "name_fa": "مگامنو با آیکون",
+      "summary": "Product opens a wide three-column panel: colored icon tiles, a Reports column and an Integrations strip, with a pointer arrow. On the phone the features become a 2-column tile grid.",
+      "summary_fa": "Product یک پنل پهن سه‌ستونی باز می‌کند: کاشی‌های آیکون رنگی، ستون گزارش‌ها و نوار یکپارچه‌سازی‌ها با یک فلش اشاره. در گوشی ویژگی‌ها شبکه‌ی ۲ ستونی می‌شوند.",
+      "why": "Best when you have many features to show — people scan icons faster than words (picture superiority effect).",
+      "why_fa": "وقتی ویژگی‌های زیادی داری بهترین است — مردم آیکون را سریع‌تر از کلمه می‌بینند (اثر برتری تصویر).",
+      "file": "options/12-navbar/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "mega-menu with colored product icons, columns and pointer arrow"
+        },
+        {
+          "ref": "Radix Navigation Menu",
+          "url": "https://www.radix-ui.com/primitives/docs/components/navigation-menu",
+          "what": "hover/click/keyboard behaviour of the menu"
+        }
+      ],
+      "tokens": {
+        "navHeight": 64,
+        "megaWidth": 760,
+        "iconTile": 36
+      }
+    },
+    {
+      "id": "E",
+      "name": "Minimal + command search",
+      "name_fa": "مینیمال + جست‌وجوی فرمانی",
+      "summary": "Few links, a search field with ⌘K that opens a command palette (shown open). On the phone the menu starts with a search box.",
+      "summary_fa": "پیوندهای کم و یک کادر جست‌وجو با ⌘K که پالت فرمان را باز می‌کند (باز نشان داده شده). در گوشی منو با کادر جست‌وجو شروع می‌شود.",
+      "why": "Power users jump anywhere by typing; perfect when the audience is developers who live on the keyboard.",
+      "why_fa": "کاربران حرفه‌ای با تایپ به هر جا می‌پرند؛ برای برنامه‌نویس‌هایی که با کیبورد کار می‌کنند عالی است.",
+      "file": "options/12-navbar/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "minimal dark-accent nav and command palette feel"
+        },
+        {
+          "ref": "cmdk",
+          "url": "https://cmdk.paco.me",
+          "what": "⌘K palette: grouped results, arrow-key selection"
+        }
+      ],
+      "tokens": {
+        "navHeight": 56,
+        "searchWidth": 260,
+        "paletteWidth": 520
+      }
+    }
+  ]
+}

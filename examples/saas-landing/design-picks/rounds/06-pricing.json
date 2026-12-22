@@ -1,0 +1,109 @@
+{
+  "order": 20,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "💳",
+  "title": "Pricing",
+  "title_fa": "قیمت‌گذاری",
+  "question": "How should plans be compared? Try the monthly / yearly switch.",
+  "question_fa": "پلن‌ها چطور مقایسه شوند؟ دکمه‌ی ماهانه / سالانه را امتحان کن.",
+  "viewport": "desktop",
+  "height": 700,
+  "options": [
+    {
+      "id": "A",
+      "name": "Three columns, middle pops",
+      "name_fa": "سه ستون، وسطی برجسته",
+      "summary": "Classic tiers; recommended plan raised and outlined.",
+      "summary_fa": "سطح‌های کلاسیک؛ پلن پیشنهادی بالاتر و با حاشیه.",
+      "why": "Anchoring: most people pick the highlighted middle plan.",
+      "why_fa": "اثر لنگر: بیشتر آدم‌ها پلن وسطِ برجسته را برمی‌دارند.",
+      "file": "options/06-pricing/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/pricing",
+          "what": "tier cards"
+        },
+        {
+          "ref": "Laws of UX",
+          "url": "https://lawsofux.com/von-restorff-effect/",
+          "what": "Von Restorff effect"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Toggle + feature table",
+      "name_fa": "سوییچ + جدول ویژگی‌ها",
+      "summary": "Monthly/yearly switch with savings badge, compact rows.",
+      "summary_fa": "سوییچ ماهانه/سالانه با برچسب تخفیف، ردیف‌های فشرده.",
+      "why": "Best for teams that compare details before buying.",
+      "why_fa": "برای تیم‌هایی که قبل از خرید جزئیات را مقایسه می‌کنند بهترین است.",
+      "file": "options/06-pricing/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/pricing",
+          "what": "plan switch + comparison"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Seat slider",
+      "name_fa": "اسلایدر تعداد نفرات",
+      "summary": "Drag team size, price updates live.",
+      "summary_fa": "تعداد اعضای تیم را بکش، قیمت زنده عوض می‌شود.",
+      "why": "Answers 'what will I pay?' instantly; interactive and honest.",
+      "why_fa": "فوراً جواب «چقدر می‌پردازم؟» را می‌دهد؛ تعاملی و شفاف.",
+      "file": "options/06-pricing/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Intercom",
+          "url": "https://www.intercom.com/pricing",
+          "what": "usage slider"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Radio cards + order summary",
+      "name_fa": "کارت‌های انتخابی + خلاصه‌ی سفارش",
+      "summary": "Pick a plan like a checkout, with a live summary.",
+      "summary_fa": "انتخاب پلن مثل صفحه‌ی پرداخت، با خلاصه‌ی زنده.",
+      "why": "Removes a step between choosing and paying.",
+      "why_fa": "یک قدم بین انتخاب و پرداخت را حذف می‌کند.",
+      "file": "options/06-pricing/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple Store",
+          "url": "https://www.apple.com/store",
+          "what": "radio-card configurator"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Dark glow tiers",
+      "name_fa": "سطح‌های تیره‌ی درخشان",
+      "summary": "Dark cards, gradient-bordered popular plan, check bullets.",
+      "summary_fa": "کارت‌های تیره، پلن محبوب با حاشیه‌ی گرادیان، تیک‌های دایره‌ای.",
+      "why": "Premium feel; pairs with Midnight or Neon moods.",
+      "why_fa": "حس لوکس؛ با حال‌وهوای نیمه‌شب یا نئون جور است.",
+      "file": "options/06-pricing/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/pricing",
+          "what": "dark tiers"
+        },
+        {
+          "ref": "Magic UI",
+          "url": "https://magicui.design",
+          "what": "gradient border"
+        }
+      ]
+    }
+  ]
+}

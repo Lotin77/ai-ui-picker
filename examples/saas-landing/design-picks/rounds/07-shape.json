@@ -1,0 +1,189 @@
+{
+  "order": 3,
+  "section": "Foundations",
+  "section_fa": "پایه‌ها",
+  "emoji": "🔷",
+  "title": "Shape & depth",
+  "title_fa": "شکل و عمق",
+  "question": "How round, and how is depth shown — shadows, hairlines, glass, hard offsets or tone? The same card, input, chips and buttons in each. Click the chips and the Send button, focus the field.",
+  "question_fa": "گوشه‌ها چقدر گرد باشند و عمق چطور نشان داده شود — سایه، خط نازک، شیشه، سایه‌ی سخت یا تفاوت رنگ؟ در هر گزینه همان کارت، فیلد، چیپ و دکمه است. روی چیپ‌ها و دکمه‌ی ارسال کلیک کن و فیلد را فعال کن.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 470,
+  "options": [
+    {
+      "id": "A",
+      "name": "Soft elevation",
+      "name_fa": "سایه‌ی نرم",
+      "summary": "10–16px radius, layered soft shadows, no visible borders.",
+      "summary_fa": "گوشه‌ی ۱۰ تا ۱۶ پیکسل، سایه‌های لایه‌ای نرم، بدون خط دور.",
+      "why": "Feels premium and calm; depth tells you what you can click without adding lines.",
+      "why_fa": "حس گران‌قیمت و آرام دارد؛ عمق نشان می‌دهد چه چیزی قابل کلیک است، بدون اضافه کردن خط.",
+      "file": "options/07-shape/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Elements Appearance API",
+          "url": "https://docs.stripe.com/elements/appearance-api",
+          "what": "rounded inputs with a soft focus halo and layered shadow tokens"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "borderless raised cards on a white page"
+        }
+      ],
+      "tokens": {
+        "radius": {
+          "xs": 6,
+          "sm": 8,
+          "md": 10,
+          "lg": 16,
+          "pill": 999
+        },
+        "depth": "shadow",
+        "shadow.raised": "0 0 0 1px rgba(13,15,20,.05), 0 16px 40px -12px rgba(13,15,20,.2)",
+        "focusRing": "0 0 0 4px accent/20%"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Hairline flat",
+      "name_fa": "خط نازک و تخت",
+      "summary": "6–12px radius, 1px borders, sections split by lines, shadow only on popovers.",
+      "summary_fa": "گوشه‌ی ۶ تا ۱۲ پیکسل، خط ۱ پیکسلی، بخش‌ها با خط جدا شده‌اند و سایه فقط برای منوهای شناور.",
+      "why": "Dense and precise like a developer tool; it stays clean even with lots of data on screen.",
+      "why_fa": "فشرده و دقیق مثل ابزار برنامه‌نویس‌ها؛ حتی با داده‌ی زیاد هم مرتب می‌ماند.",
+      "file": "options/07-shape/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel Geist — Materials",
+          "url": "https://vercel.com/geist/materials",
+          "what": "radius per surface, 1px borders, shadow reserved for menus and modals"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "hairline-divided panels and monochrome primary buttons"
+        }
+      ],
+      "tokens": {
+        "radius": {
+          "xs": 4,
+          "sm": 6,
+          "md": 8,
+          "lg": 12,
+          "pill": 999
+        },
+        "depth": "border",
+        "border": "1px solid line",
+        "shadow.popover": "0 8px 24px -8px rgba(0,0,0,.18)"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Frosted glass",
+      "name_fa": "شیشه‌ی مات",
+      "summary": "20–28px radius, translucent blurred panels over a soft colour field.",
+      "summary_fa": "گوشه‌ی ۲۰ تا ۲۸ پیکسل، پنل‌های نیمه‌شفاف و مات روی زمینه‌ی رنگی ملایم.",
+      "why": "The most eye-catching for a landing page; use it on hero areas, not on dense tables.",
+      "why_fa": "برای صفحه‌ی معرفی از همه چشمگیرتر است؛ برای بخش‌های اصلی خوب است، نه جدول‌های شلوغ.",
+      "file": "options/07-shape/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG — Materials",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "what": "clear / regular / thick blur levels and inner highlight edge"
+        },
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "glass panels floating over a colour glow"
+        }
+      ],
+      "tokens": {
+        "radius": {
+          "sm": 10,
+          "md": 14,
+          "lg": 20,
+          "xl": 28,
+          "pill": 999
+        },
+        "depth": "glass",
+        "blur": 18,
+        "glass.fill": "rgba(255,255,255,.42)",
+        "glass.edge": "1px rgba(255,255,255,.65)"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Neo-brutalist",
+      "name_fa": "نئوبروتالیست",
+      "summary": "8–12px radius, 2px ink borders, hard offset shadows that press down.",
+      "summary_fa": "گوشه‌ی ۸ تا ۱۲ پیکسل، خط ۲ پیکسلی پررنگ، سایه‌ی سخت که با کلیک فرو می‌رود.",
+      "why": "Bold and memorable; it says “made by humans” and stands out from other analytics tools.",
+      "why_fa": "جسورانه و ماندگار؛ حس «ساخت دست آدم» می‌دهد و از بقیه‌ی ابزارهای آنالیتیکس متمایز است.",
+      "file": "options/07-shape/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Gumroad",
+          "url": "https://gumroad.com",
+          "what": "ink borders, flat pastel fills and hard offset shadows"
+        },
+        {
+          "ref": "neobrutalism components",
+          "url": "https://www.neobrutalism.dev",
+          "what": "pressed-down button and input focus shadow"
+        }
+      ],
+      "tokens": {
+        "radius": {
+          "none": 0,
+          "sm": 4,
+          "md": 8,
+          "lg": 12,
+          "pill": 999
+        },
+        "depth": "offset",
+        "border": "2px solid ink",
+        "shadow": "3px 3px 0 ink / 6px 6px 0 ink"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Tonal M3",
+      "name_fa": "سطح‌های رنگی M3",
+      "summary": "28px card, full-pill buttons, no shadows: depth comes from tinted surface tones.",
+      "summary_fa": "کارت با گوشه‌ی ۲۸، دکمه‌های کاملاً گرد، بدون سایه: عمق با رنگ سطح‌ها ساخته می‌شود.",
+      "why": "Friendly and very consistent between web and Android, and it works the same in dark mode.",
+      "why_fa": "دوستانه و بین وب و اندروید کاملاً هماهنگ است و در حالت تیره هم همین‌طور کار می‌کند.",
+      "file": "options/07-shape/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Material 3 — Shape",
+          "url": "https://m3.material.io/styles/shape/overview-principles",
+          "what": "corner scale 8/12/16/28/full"
+        },
+        {
+          "ref": "Material 3 — Elevation",
+          "url": "https://m3.material.io/styles/elevation/overview",
+          "what": "tonal surface containers instead of shadows"
+        }
+      ],
+      "tokens": {
+        "radius": {
+          "sm": 8,
+          "md": 12,
+          "lg": 16,
+          "xl": 28,
+          "full": 999
+        },
+        "depth": "tonal",
+        "surface": [
+          "accent 5%",
+          "accent 10%",
+          "accent 17%"
+        ]
+      }
+    }
+  ]
+}

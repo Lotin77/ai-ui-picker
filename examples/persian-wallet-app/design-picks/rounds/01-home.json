@@ -1,0 +1,116 @@
+{
+  "order": 4,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🏠",
+  "title": "Home & balance",
+  "title_fa": "خانه و موجودی",
+  "question": "The first screen after login: how should the balance and main actions look?",
+  "question_fa": "اولین صفحه بعد از ورود: موجودی و کارهای اصلی چطور دیده شوند؟",
+  "viewport": "mobile",
+  "height": 800,
+  "options": [
+    {
+      "id": "A",
+      "name": "Big card",
+      "name_fa": "کارت بزرگ",
+      "summary": "Gradient bank card on top, four round actions.",
+      "summary_fa": "کارت بانکی گرادیانی در بالا، چهار دکمه‌ی گرد.",
+      "why": "Feels like a real card — instantly familiar to Iranian bank users.",
+      "why_fa": "شبیه کارت واقعی است — برای کاربران بانک‌های ایرانی فوراً آشناست.",
+      "file": "options/01-home/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple Wallet",
+          "url": "https://www.apple.com/wallet/",
+          "what": "card-first home",
+          "what_fa": "خانه‌ای که با کارت شروع می‌شود"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Number first",
+      "name_fa": "اول عدد",
+      "summary": "Huge balance on a clean page, pill actions, mini chart.",
+      "summary_fa": "موجودی خیلی بزرگ روی صفحه‌ی تمیز، دکمه‌های قرصی، نمودار کوچک.",
+      "why": "The number is what people open the app for.",
+      "why_fa": "آدم‌ها برای همین عدد اپ را باز می‌کنند.",
+      "file": "options/01-home/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "balance-first layout",
+          "what_fa": "چیدمان با اولویت موجودی"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Friendly widgets",
+      "name_fa": "ویجت‌های دوستانه",
+      "summary": "Colorful pots and goals as a widget grid.",
+      "summary_fa": "قلک‌ها و هدف‌های رنگی به‌شکل شبکه‌ی ویجت.",
+      "why": "Turns saving into something you want to check daily.",
+      "why_fa": "پس‌انداز را به چیزی تبدیل می‌کند که دلت بخواهد هر روز سر بزنی.",
+      "file": "options/01-home/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "colorful savings pots",
+          "what_fa": "قلک‌های رنگی پس‌انداز"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Dark glass",
+      "name_fa": "شیشه‌ی تیره",
+      "summary": "Night mode first, glowing glass balance card.",
+      "summary_fa": "اول حالت شب، کارت موجودی شیشه‌ای درخشان.",
+      "why": "Premium and easy on the eyes at night.",
+      "why_fa": "لوکس و شب‌ها برای چشم راحت است.",
+      "file": "options/01-home/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut Metal",
+          "url": "https://www.revolut.com",
+          "what": "dark premium home",
+          "what_fa": "خانه‌ی تیره و لوکس"
+        },
+        {
+          "ref": "Dribbble",
+          "url": "https://dribbble.com/search/wallet-app",
+          "what": "glass cards",
+          "what_fa": "کارت‌های شیشه‌ای"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Search & contacts first",
+      "name_fa": "اول جست‌وجو و مخاطب‌ها",
+      "summary": "Search bar, compact balance, quick-send favorites.",
+      "summary_fa": "نوار جست‌وجو، موجودی جمع‌وجور، ارسال سریع به مخاطب‌های محبوب.",
+      "why": "Fastest path to the most common task: sending money.",
+      "why_fa": "سریع‌ترین راه برای رایج‌ترین کار: پول فرستادن.",
+      "file": "options/01-home/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Cash App",
+          "url": "https://cash.app",
+          "what": "people-first send",
+          "what_fa": "ارسال پول با اولویت آدم‌ها"
+        },
+        {
+          "ref": "Laws of UX",
+          "url": "https://lawsofux.com/hicks-law/",
+          "what": "Hick's law",
+          "what_fa": "قانون هیک: انتخاب کمتر، تصمیم سریع‌تر"
+        }
+      ]
+    }
+  ]
+}

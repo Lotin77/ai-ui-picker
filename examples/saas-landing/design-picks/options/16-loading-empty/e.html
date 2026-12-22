@@ -1,0 +1,85 @@
+<style>
+body{overflow:hidden;height:560px}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+[hidden]{display:none!important}
+#err:not([data-s=error]) .s-error,#err:not([data-s=loading]) .s-loading,#err:not([data-s=ok]) .s-ok,#off:not([data-s=waiting]) .o-wait,#off:not([data-s=retrying]) .o-retry{display:none!important}
+[dir=rtl] .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+body{background:#05070b}
+.term{margin:18px 22px;height:524px;border-radius:12px;background:#0b0e14;border:1px solid #1f2430;box-shadow:0 30px 60px -30px #000;display:flex;flex-direction:column;overflow:hidden;color:#c9d1d9;font:500 13px/1.65 "JetBrains Mono",monospace}
+.bar{height:34px;flex:none;display:flex;align-items:center;gap:7px;padding-inline:14px;background:#11151d;border-bottom:1px solid #1f2430;color:#8b949e;font-size:12px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}.bar span{margin-inline:auto}
+.panes{flex:1;display:grid;grid-template-columns:1.15fr 1fr;min-height:0}
+.pane{padding:14px 18px;overflow:hidden}.pane+.pane{border-inline-start:1px solid #1f2430}
+.p{color:#7ee787}.c{color:#79c0ff}.d{color:#8b949e}.y{color:#e3b341}.r{color:#ff7b72}.v{color:#d2a8ff}.w{color:#e6edf3}
+.line{white-space:pre;display:block}
+.kb{border:1px solid #30363d;background:#161b22;color:#e6edf3;border-radius:5px;font:inherit;font-size:12px;padding:1px 8px;cursor:pointer;min-height:26px}.kb:hover{border-color:#7ee787;color:#7ee787}.kb[aria-pressed=true]{border-color:#79c0ff;color:#79c0ff}
+.kb:focus-visible{outline:2px solid #79c0ff}
+.blk{display:inline-block;width:8px;height:15px;background:#7ee787;vertical-align:-2px;animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.sk{display:inline-block;height:11px;border-radius:2px;background:#1f2430;vertical-align:middle;animation:ph 1s steps(2) infinite alternate}@keyframes ph{to{background:#2a3140}}
+.brl::after{content:"⠋";animation:brl .8s steps(1) infinite;color:#79c0ff}
+@keyframes brl{0%{content:"⠋"}12%{content:"⠙"}25%{content:"⠹"}37%{content:"⠸"}50%{content:"⠼"}62%{content:"⠴"}75%{content:"⠦"}87%{content:"⠧"}}
+.sec{margin-bottom:12px}
+.status{height:28px;flex:none;display:flex;align-items:center;gap:14px;padding-inline:14px;background:#11151d;border-top:1px solid #1f2430;font-size:12px;color:#8b949e}
+.status .y{display:inline-flex;gap:6px}.status .end{margin-inline-start:auto}
+.ascii{color:#7ee787}.done .ascii{color:#3fb950}
+@media (max-width:860px){body{overflow:visible;height:auto}.term{height:auto;margin:16px}.panes{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-inline-start:0;border-top:1px solid #1f2430}}
+@media (max-width:560px){.term{margin:10px}.pane{padding:14px}.line{white-space:pre-wrap;overflow-wrap:anywhere}.kb{min-height:38px;padding:4px 12px;margin-block:4px}.status{height:auto;min-height:34px;gap:12px}.status .end{display:none}
+.prl{display:grid;grid-template-columns:44px minmax(0,1fr) auto 22px;gap:8px;align-items:baseline;padding-block:5px;line-height:1.45}.prl .w{white-space:normal;overflow-wrap:normal}.sk{max-width:42%}}
+.ascii{overflow:hidden;height:1.65em}@media (max-width:860px){body{padding:16px}.term{margin:0}}@media (max-width:560px){body{padding:10px}.nl{display:block}}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div class="term" dir="ltr" role="region" aria-label="Orbit console">
+<div class="bar"><i></i><i></i><i></i><span>orbit — platform-team — zsh</span></div>
+<div class="panes">
+<div class="pane"><span class="line"><span class="p">❯</span> <span class="w">orbit prs --week</span>   <i class="nl"></i><button class="kb" data-mode="loading">loading</button> <button class="kb" data-mode="loaded">loaded</button> <button class="kb" id="reload">↻ reload</button></span>
+<div id="prs" aria-live="polite" style="margin-top:6px"></div>
+<div class="sec" id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100" style="margin-top:12px"><span class="line"><span class="p">❯</span> <span class="w">orbit digest build</span></span><span class="line"><span class="brl"></span> <span class="ps d">Reading 128 pull requests…</span></span><span class="line ascii" id="asc">[██░░░░░░░░░░░░░░░░░░]</span> <span class="pv w">12%</span></div>
+</div>
+<div class="pane">
+<div class="sec"><span class="line"><span class="p">❯</span> <span class="w">orbit deploys ls</span></span><span class="line y">∅ no deploys found for platform-team</span><span class="line d">hint: connect your CI so deploys show up here</span><span class="line"><span class="d">  $</span> <span class="c">orbit ci connect github-actions</span>  <button class="kb">run ⏎</button></span></div>
+<div class="sec" id="err" data-s="error"><span class="line"><span class="p">❯</span> <span class="w">orbit incidents --week</span></span>
+<div class="s-error" role="alert"><span class="line r">✖ ERR 503  pagerduty: upstream timed out (8.0s)</span><span class="line d">  request 8f2c · attempt 1 of 3</span><span class="line"><button class="kb retry">[r] retry</button></span></div>
+<div class="s-loading"><span class="line"><span class="brl"></span> <span class="d">retrying… attempt 2 of 3</span></span></div>
+<div class="s-ok"><span class="line p">✔ 3 incidents · 1 open (SEV-2) · 2 resolved</span><span class="line"><button class="kb again">simulate error</button></span></div></div>
+<div class="sec" id="off" data-s="waiting" role="status"><span class="line"><span class="p">❯</span> <span class="w">orbit status</span></span>
+<span class="line o-wait y">⚠ offline · cached 09:41 · reconnect in <span class="cd">5</span>s</span><span class="line o-retry"><span class="brl"></span> <span class="d">reconnecting…</span></span><span class="line"><button class="kb trynow">[t] try now</button> <span class="blk"></span></span></div>
+</div></div>
+<div class="status"><span class="y">● offline</span><span>main</span><span>v2.41.0</span><span class="end">utf-8 · orbit 1.8</span></div>
+</div>
+<script>
+window.onSkel=()=>prs.insertAdjacentHTML('afterbegin','<span class="line"><span class="brl"></span> <span class="d">fetching pull requests…</span></span>');
+const SK='<span class="line"><span class="sk" style="width:46px"></span>  <span class="sk" style="width:240px"></span>  <span class="sk" style="width:60px"></span></span>';
+const CL={merged:'v',review:'c',stuck:'y',open:'p'};
+const ROW=r=>`<span class="line prl"><span class="d">${r[0]}</span>  <span class="w">${r[1].padEnd(32).slice(0,32)}</span> <span class="${CL[r[5]]}">${r[5].padEnd(7)}</span> <span class="d">${r[6]}</span></span>`;
+window.onTick=p=>{const n=Math.round(p/5);document.getElementById('asc').textContent='['+'█'.repeat(n)+'░'.repeat(20-n)+']'};
+document.addEventListener('keydown',e=>{if(e.target.closest('input'))return;if(e.key==='r'){const b=document.querySelector('#err[data-s=error] .retry');if(b)b.click()}if(e.key==='t')document.querySelector('.trynow').click()});
+
+
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const PRS=[['#4127','Cache digest queries per team','Mina Karimi','MK','#635bff','merged','2h'],['#4119','Retry flaky GitHub webhooks','Jon Okafor','JO','#0ea5e9','review','1d'],['#4102','Dark mode for the weekly email','Sara Lind','SL','#ec4899','stuck','4d'],['#4098','Bump Go to 1.23 in api','Diego Pérez','DP','#f59e0b','merged','5d'],['#4091','Add DORA lead-time chart','Mina Karimi','MK','#635bff','open','6d']];
+const $=id=>document.getElementById(id);
+const prs=$('prs');let lt;
+function showPR(mode){clearTimeout(lt);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ if(mode==='loading'){prs.setAttribute('aria-busy','true');prs.innerHTML=SK.repeat(5);if(window.onSkel)onSkel()}else{prs.setAttribute('aria-busy','false');prs.innerHTML=PRS.map(ROW).join('')}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showPR(b.dataset.mode));
+if($('reload'))$('reload').onclick=()=>{showPR('loading');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==='loading'));lt=setTimeout(()=>showPR('loaded'),1800)};
+showPR('loading');
+// progress
+let p=12,pt;const STEPS=window.STEPS||['Reading 128 pull requests…','Matching 42 deploys…','Summarising 3 incidents…','Writing your digest…'];
+function tick(){p=Math.min(100,p+Math.random()*9+3);const el=$('prog');el.style.setProperty('--p',p.toFixed(0)+'%');el.querySelectorAll('.pv').forEach(x=>x.textContent=p.toFixed(0)+'%');el.setAttribute('aria-valuenow',p.toFixed(0));
+ el.querySelectorAll('.ps').forEach(x=>x.textContent=p>=100?'Digest ready — opening…':STEPS[Math.min(3,Math.floor(p/25))]);el.classList.toggle('done',p>=100);if(window.onTick)onTick(p);
+ pt=setTimeout(()=>{if(p>=100){p=8}tick()},p>=100?2200:700)}
+tick();
+// error + retry
+const err=$('err');
+document.querySelectorAll('.retry').forEach(b=>b.onclick=()=>{err.dataset.s='loading';setTimeout(()=>{err.dataset.s='ok'},1500)});
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{err.dataset.s='error'});
+// offline countdown
+let c=5;const cd=()=>{const off=$('off');if(off.dataset.s==='retrying')return;c--;if(c<=0){off.dataset.s='retrying';setTimeout(()=>{off.dataset.s='waiting';c=5;document.querySelectorAll('.cd').forEach(x=>x.textContent=c)},1300)}document.querySelectorAll('.cd').forEach(x=>x.textContent=Math.max(c,0))};
+setInterval(cd,1000);
+document.querySelectorAll('.trynow').forEach(b=>b.onclick=()=>{c=1;cd()});
+</script>

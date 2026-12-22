@@ -1,0 +1,149 @@
+{
+  "order": 15,
+  "section": "Containers & feedback",
+  "section_fa": "ظرف‌ها و بازخورد",
+  "emoji": "⏳",
+  "title": "Loading, empty & error",
+  "title_fa": "بارگذاری، خالی و خطا",
+  "question": "The in-between moments: a PR list while it loads, a progress bar, “No deploys yet”, an error with retry and being offline. Switch Loading / Loaded, press Reload, Try again and Try now.",
+  "question_fa": "لحظه‌های میانی: فهرست PRها هنگام بارگذاری، نوار پیشرفت، «هنوز استقراری نیست»، خطا با تلاش دوباره و حالت آفلاین. بین Loading و Loaded جابه‌جا شو و Reload، Try again و Try now را بزن.",
+  "viewport": "desktop",
+  "height": 580,
+  "options": [
+    {
+      "id": "A",
+      "name": "Shimmer skeleton",
+      "name_fa": "اسکلت براق",
+      "summary": "Grey shapes that match the real rows with a soft moving shine, a thin progress bar, a clean icon-tile empty state, a red-edged error card and an amber offline bar.",
+      "summary_fa": "شکل‌های خاکستری هم‌اندازه‌ی ردیف‌های واقعی با درخشش آرام، نوار پیشرفت باریک، حالت خالی تمیز با کاشی آیکون، کارت خطا با لبه‌ی قرمز و نوار کهربایی آفلاین.",
+      "why": "The page feels faster because people see its shape before the data (perceived performance).",
+      "why_fa": "صفحه سریع‌تر به نظر می‌رسد چون آدم‌ها شکلش را قبل از داده می‌بینند (سرعت درک‌شده).",
+      "file": "options/16-loading-empty/a.html",
+      "inspiredBy": [
+        {
+          "ref": "shadcn/ui Skeleton",
+          "url": "https://ui.shadcn.com/docs/components/skeleton",
+          "what": "skeleton rows that mirror the real layout"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "quiet icon-tile empty states"
+        }
+      ],
+      "tokens": {
+        "shimmer": "1.4s",
+        "skeletonRadius": 6,
+        "progressHeight": 6
+      }
+    },
+    {
+      "id": "B",
+      "name": "Illustrated",
+      "name_fa": "تصویرسازی‌شده",
+      "summary": "Small drawn scenes for each state — a rocket waiting on its pad, an unplugged cable, a cloud with no signal — plus a pulsing skeleton and a round progress ring.",
+      "summary_fa": "صحنه‌های کوچک نقاشی‌شده برای هر حالت — موشکی منتظر روی سکو، کابل جداشده، ابر بدون سیگنال — به‌علاوه‌ی اسکلت تپنده و حلقه‌ی پیشرفت گرد.",
+      "why": "Turns dead ends into friendly moments and explains the next step visually — great for first-time users.",
+      "why_fa": "بن‌بست‌ها را به لحظه‌های دوستانه تبدیل می‌کند و قدم بعدی را تصویری توضیح می‌دهد — برای کاربران تازه عالی است.",
+      "file": "options/16-loading-empty/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Atlassian — Empty state",
+          "url": "https://atlassian.design/components/empty-state",
+          "what": "illustration + headline + primary action"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "soft gradient spot illustrations"
+        }
+      ],
+      "tokens": {
+        "illustration": 120,
+        "ring": 64,
+        "pulse": "1.6s"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Minimal text",
+      "name_fa": "متن ساده",
+      "summary": "No pictures: faint lines for loading, a hairline progress, short sentences with a single link for empty and error, and a tiny status dot when offline.",
+      "summary_fa": "بدون تصویر: خط‌های کم‌رنگ برای بارگذاری، پیشرفت به باریکی مو، جمله‌های کوتاه با یک پیوند برای حالت خالی و خطا، و یک نقطه‌ی کوچک وضعیت برای آفلاین.",
+      "why": "Gets out of the way — best for power users who just want the data back.",
+      "why_fa": "مزاحم نمی‌شود — برای کاربران حرفه‌ای که فقط داده را می‌خواهند بهترین است.",
+      "file": "options/16-loading-empty/c.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub Primer — Blankslate",
+          "url": "https://primer.style/components/blankslate",
+          "what": "text-first empty state with one action"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "hairline progress and terse status copy"
+        }
+      ],
+      "tokens": {
+        "lineHeight": 10,
+        "progress": 1,
+        "statusDot": 6
+      }
+    },
+    {
+      "id": "D",
+      "name": "Playful emoji",
+      "name_fa": "شوخ با ایموجی",
+      "summary": "Big emoji, bouncy loaders and rotating fun progress lines (“Counting reviews… 🧮”), rounded colourful cards for empty, error and offline.",
+      "summary_fa": "ایموجی‌های بزرگ، لودرهای جهنده و جمله‌های بامزه‌ی متغیر در پیشرفت («Counting reviews… 🧮»)، کارت‌های گرد و رنگی برای خالی، خطا و آفلاین.",
+      "why": "Makes waiting and errors feel lighter — fits a friendly brand and small teams.",
+      "why_fa": "انتظار و خطا را سبک‌تر می‌کند — به برند دوستانه و تیم‌های کوچک می‌خورد.",
+      "file": "options/16-loading-empty/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "emoji-led empty states and warm tone"
+        },
+        {
+          "ref": "Slack",
+          "url": "https://slack.com",
+          "what": "rotating playful loading messages"
+        }
+      ],
+      "tokens": {
+        "emoji": 44,
+        "radius": 20,
+        "bounce": "0.9s"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Terminal style",
+      "name_fa": "سبک ترمینال",
+      "summary": "Everything as a dark console: braille spinners and blinking blocks while loading, an ASCII progress bar, a command hint for the empty state, a red ERR line with [r] retry.",
+      "summary_fa": "همه‌چیز مثل یک کنسول تیره: اسپینر نقطه‌ای و بلوک چشمک‌زن هنگام بارگذاری، نوار پیشرفت ASCII، راهنمای فرمان برای حالت خالی و خط قرمز ERR با [r] برای تلاش دوباره.",
+      "why": "Speaks the developer’s language — a strong signature look for an engineering tool.",
+      "why_fa": "به زبان برنامه‌نویس حرف می‌زند — ظاهر امضادار و قوی برای ابزار مهندسی.",
+      "file": "options/16-loading-empty/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel — Build logs",
+          "url": "https://vercel.com/docs/deployments/logs",
+          "what": "monospace build output and status lines"
+        },
+        {
+          "ref": "Warp",
+          "url": "https://www.warp.dev",
+          "what": "modern terminal blocks and colours"
+        }
+      ],
+      "tokens": {
+        "font": "JetBrains Mono",
+        "bg": "#0b0e14",
+        "radius": 12
+      }
+    }
+  ]
+}

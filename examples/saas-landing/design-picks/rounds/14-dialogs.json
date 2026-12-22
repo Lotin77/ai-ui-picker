@@ -1,0 +1,147 @@
+{
+  "order": 13,
+  "section": "Containers & feedback",
+  "section_fa": "ظرف‌ها و بازخورد",
+  "emoji": "🪟",
+  "title": "Dialogs & sheets",
+  "title_fa": "پنجره‌های گفت‌وگو و برگه‌ها",
+  "question": "“Invite teammates” is open. Close it with Esc, ✕ or a click outside, reopen it from the page, and try “Delete workspace…” for the dangerous version.",
+  "question_fa": "پنجره‌ی «Invite teammates» باز است. با Esc، ✕ یا کلیک بیرون ببندش، از صفحه دوباره بازش کن و «Delete workspace…» را برای نسخه‌ی خطرناک امتحان کن.",
+  "viewport": "desktop",
+  "height": 760,
+  "options": [
+    {
+      "id": "A",
+      "name": "Centered modal",
+      "name_fa": "پنجره‌ی وسط صفحه",
+      "summary": "Classic centered dialog with title, description, email chips (one invalid to show the error), role, note and a grey footer. Delete asks you to type the workspace name.",
+      "summary_fa": "پنجره‌ی کلاسیک وسط صفحه با عنوان، توضیح، تراشه‌های ایمیل (یکی نامعتبر تا خطا دیده شود)، نقش، یادداشت و پایین خاکستری. حذف از تو می‌خواهد نام فضای کاری را تایپ کنی.",
+      "why": "Everyone knows how it works; the dimmed page says “finish this first” — the safest choice for short forms.",
+      "why_fa": "همه می‌دانند چطور کار می‌کند؛ صفحه‌ی کم‌رنگ می‌گوید «اول این را تمام کن» — امن‌ترین انتخاب برای فرم‌های کوتاه.",
+      "file": "options/14-dialogs/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Radix Dialog",
+          "url": "https://www.radix-ui.com/primitives/docs/components/dialog",
+          "what": "focus trap, Esc / overlay close, focus return to the trigger"
+        },
+        {
+          "ref": "GitHub",
+          "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository",
+          "what": "type the name to confirm a destructive delete"
+        }
+      ],
+      "tokens": {
+        "dialogWidth": 520,
+        "radius": 16,
+        "scrim": "rgba(10,12,20,.45) + blur 3"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Side sheet",
+      "name_fa": "برگه‌ی کناری",
+      "summary": "A tall panel slides in from the end edge; role is picked with radio cards, teams with checkboxes, and the footer stays pinned. The page stays visible beside it.",
+      "summary_fa": "یک پنل بلند از لبه‌ی انتهایی وارد می‌شود؛ نقش با کارت‌های رادیویی و تیم‌ها با چک‌باکس انتخاب می‌شوند و پایین آن ثابت می‌ماند. صفحه کنارش دیده می‌شود.",
+      "why": "Room for longer forms without losing the list behind it — great when people compare with what’s on the page.",
+      "why_fa": "برای فرم‌های بلندتر جا دارد بی‌آنکه فهرست پشتش گم شود — وقتی آدم‌ها با محتوای صفحه مقایسه می‌کنند عالی است.",
+      "file": "options/14-dialogs/b.html",
+      "inspiredBy": [
+        {
+          "ref": "shadcn/ui Sheet",
+          "url": "https://ui.shadcn.com/docs/components/sheet",
+          "what": "edge sheet with header, scrolling body and pinned footer"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/geist/drawer",
+          "what": "calm drawer with radio cards"
+        }
+      ],
+      "tokens": {
+        "sheetWidth": 460,
+        "sheetEdge": "inline-end"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Bottom sheet with handle",
+      "name_fa": "برگه‌ی پایینی با دستگیره",
+      "summary": "Rises from the bottom with a drag handle — drag it down to dismiss, it snaps back if you let go early. Delete becomes an action-sheet with a big red button.",
+      "summary_fa": "از پایین بالا می‌آید و دستگیره دارد — به پایین بکشی بسته می‌شود و اگر زود رها کنی برمی‌گردد. حذف به برگه‌ی عملیات با دکمه‌ی بزرگ قرمز تبدیل می‌شود.",
+      "why": "Feels native on phones and tablets and keeps actions within thumb reach (Fitts’s law).",
+      "why_fa": "روی گوشی و تبلت بومی به نظر می‌رسد و کارها را در دسترس شست نگه می‌دارد (قانون فیتس).",
+      "file": "options/14-dialogs/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Vaul",
+          "url": "https://vaul.emilkowal.ski",
+          "what": "drag-to-dismiss bottom drawer with handle and snap back"
+        },
+        {
+          "ref": "Apple HIG — Sheets",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/sheets",
+          "what": "sheet and action-sheet behaviour"
+        }
+      ],
+      "tokens": {
+        "sheetRadius": 24,
+        "handle": "40×5",
+        "maxWidth": 640
+      }
+    },
+    {
+      "id": "D",
+      "name": "Command-style modal",
+      "name_fa": "پنجره‌ی فرمانی",
+      "summary": "A palette near the top: type a name or email, pick people from your GitHub org with ↑ ↓ ⏎, choose the role with one key, send with ⌘⏎.",
+      "summary_fa": "پالتی نزدیک بالا: نام یا ایمیل را تایپ کن، با ↑ ↓ ⏎ آدم‌ها را از سازمان گیت‌هاب انتخاب کن، نقش را با یک کلید بزن و با ⌘⏎ بفرست.",
+      "why": "Fastest for keyboard people — inviting five teammates takes seconds without touching the mouse.",
+      "why_fa": "برای اهل کیبورد سریع‌ترین است — دعوت پنج هم‌تیمی چند ثانیه طول می‌کشد بدون دست زدن به ماوس.",
+      "file": "options/14-dialogs/d.html",
+      "inspiredBy": [
+        {
+          "ref": "cmdk",
+          "url": "https://cmdk.paco.me",
+          "what": "top-anchored palette with filtered, keyboard-driven list"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "invite flow and shortcut hints in the footer"
+        }
+      ],
+      "tokens": {
+        "paletteWidth": 560,
+        "top": "12vh",
+        "rowHeight": 48
+      }
+    },
+    {
+      "id": "E",
+      "name": "Full-screen focus view",
+      "name_fa": "نمای تمام‌صفحه‌ی متمرکز",
+      "summary": "Takes over the screen: form on one side, a live preview of the invite email on the other that updates as you type.",
+      "summary_fa": "کل صفحه را می‌گیرد: فرم یک طرف و پیش‌نمایش زنده‌ی ایمیل دعوت طرف دیگر که با تایپ کردن به‌روز می‌شود.",
+      "why": "Seeing exactly what teammates will receive builds trust — best when the message matters.",
+      "why_fa": "دیدن دقیق چیزی که هم‌تیمی‌ها دریافت می‌کنند اعتماد می‌سازد — وقتی متن پیام مهم است بهترین است.",
+      "file": "options/14-dialogs/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Apps — FocusView",
+          "url": "https://docs.stripe.com/stripe-apps/components/focusview",
+          "what": "full-screen task view with close and primary action"
+        },
+        {
+          "ref": "Mailchimp",
+          "url": "https://mailchimp.com",
+          "what": "live email preview next to the form"
+        }
+      ],
+      "tokens": {
+        "topBar": 60,
+        "split": "1fr 1fr"
+      }
+    }
+  ]
+}

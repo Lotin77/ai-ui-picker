@@ -1,0 +1,60 @@
+<style>
+.w{padding:56px 72px;display:grid;gap:26px}
+.hd{display:flex;justify-content:space-between;align-items:end}
+.hd h2{margin:0;font-size:34px;letter-spacing:-.03em}
+.hd p{margin:6px 0 0;color:var(--muted)}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 15px Inter;cursor:pointer;transition:background .15s,color .15s}
+.tab svg{width:18px;height:18px}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{display:grid;grid-template-columns:1.25fr 1fr;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:330px}
+.l{padding:40px;display:flex;flex-direction:column;gap:18px;background:var(--bg)}
+.kind{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.l blockquote{margin:0;font-size:24px;line-height:1.4;letter-spacing:-.01em;font-weight:500}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 14px Inter;font-style:normal}
+.who b{display:block;color:var(--fg)}
+.cta{margin-top:auto;display:inline-flex;align-self:flex-start;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none;transition:gap .2s}
+.cta:hover{gap:14px}
+.cta:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.r{padding:36px;color:#fff;display:grid;align-content:space-between;background:var(--g);position:relative}
+.r .logo{display:flex;align-items:center;gap:10px;font-size:22px}
+.r .logo svg{width:28px;height:28px}
+.stats{display:grid;gap:18px}
+.stats b{display:block;font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.stats span{font-size:14px;opacity:.85}
+.panel{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}}
+[dir=rtl] .band b,[dir=rtl] .n,[dir=rtl] .stats b{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:860px){.w{padding:44px 32px}.hd{flex-direction:column;align-items:start;gap:20px}.l{padding:28px}.l blockquote{font-size:20px}.r{padding:28px}.kind{line-height:1.5}}
+@media (max-width:560px){.w{padding:36px 20px;gap:18px}.hd h2{font-size:28px;line-height:1.15}.hd p{line-height:1.5}.tabs{align-self:stretch}.tab{flex:1;justify-content:center;height:44px;padding:0 6px;font-size:14px;gap:6px}.card{grid-template-columns:minmax(0,1fr);min-height:0}.l{padding:24px 20px;gap:16px}.kind{font-size:12px}.l blockquote{font-size:19px}.cta{align-self:stretch;justify-content:center;height:48px}.r{padding:22px 20px 24px;gap:24px}.stats{grid-template-columns:1fr 1fr;gap:14px}.stats b{font-size:34px}.stats span{display:block;margin-top:6px;line-height:1.4;opacity:1}}
+.cta span{display:inline-block}[dir=rtl] .cta span{transform:scaleX(-1)}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="sp-d">
+  <div class="hd">
+    <div><h2 id="sp-d">Teams that ship faster with Orbit</h2><p>Real numbers from real customers, measured over their first quarter.</p></div>
+    <div class="tabs" role="tablist" aria-label="Customer stories">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="cs" data-i="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Globex</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="cs" data-i="1" tabindex="-1"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" transform="rotate(45 12 12)" fill="currentColor"/></svg>Initech</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="cs" data-i="2" tabindex="-1"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a10 10 0 0 1 10 10H2A10 10 0 0 1 12 3z"/><path d="M11 13h2v5.5a3 3 0 0 1-6 0h2a1 1 0 0 0 2 0z"/></svg>Umbrella</button>
+    </div>
+  </div>
+  <div class="card panel" id="cs" role="tabpanel"></div>
+</section>
+<script>
+const D=[
+ {k:'Case study · Fintech · 212 engineers',q:'“Our Monday standup used to be a status read-out. Now everyone has read the Orbit summary before coffee, and we spend the meeting on the two PRs that are actually stuck.”',n:'Maya Reyes',r:'VP Engineering, Globex',a:'MR',c:'#635bff',g:'linear-gradient(150deg,#635bff,#2b1f9e)',logo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><b style="font-family:Space Grotesk">Globex</b>',s:[['−38%','PR review time in 90 days'],['6 h','saved per lead, every week']]},
+ {k:'Case study · Dev tools · 64 engineers',q:'“Orbit flagged that half our incidents came from Friday deploys. We moved the freeze window and incidents dropped by more than half the next month.”',n:'Jonas Kuehn',r:'Head of Platform, Initech',a:'JK',c:'#0f766e',g:'linear-gradient(150deg,#0c8576,#06564c)',logo:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3" transform="rotate(45 12 12)" fill="currentColor"/></svg><b style="font-family:Plus Jakarta Sans">initech</b>',s:[['−54%','incidents after deploys'],['2.1×','deploys per week']]},
+ {k:'Case study · Health · 480 engineers',q:'“Security signed off in one meeting: read-only GitHub scopes, SOC 2 Type II, data in the EU. That had never happened with an analytics vendor before.”',n:'Ada Okafor',r:'CTO, Umbrella',a:'AO',c:'#d9486f',g:'linear-gradient(150deg,#c0365c,#7a1d3a)',logo:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a10 10 0 0 1 10 10H2A10 10 0 0 1 12 3z"/><path d="M11 13h2v5.5a3 3 0 0 1-6 0h2a1 1 0 0 0 2 0z"/></svg><b style="font-family:Fraunces">Umbrella</b>',s:[['11 days','from trial to company-wide'],['31','teams on one dashboard']]}];
+const cs=document.getElementById('cs'),tabs=[...document.querySelectorAll('.tab')];
+function show(i){const d=D[i];tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j==i);t.tabIndex=j==i?0:-1});
+cs.innerHTML=`<div class="l"><span class="kind">${d.k}</span><blockquote>${d.q}</blockquote><div class="who"><i style="background:${d.c}">${d.a}</i><span><b>${d.n}</b>${d.r}</span></div><a class="cta" href="#">Read the full story <span aria-hidden="true">→</span></a></div><div class="r" style="--g:${d.g}"><div class="logo">${d.logo}</div><div class="stats">${d.s.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>`;
+cs.classList.remove('panel');void cs.offsetWidth;cs.classList.add('panel');}
+tabs.forEach((t,i)=>{t.onclick=()=>show(i);t.onkeydown=e=>{if(e.key=='ArrowRight'||e.key=='ArrowLeft'){const n=(i+(e.key=='ArrowRight'?1:2))%3;tabs[n].focus();show(n)}}});
+show(0);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>

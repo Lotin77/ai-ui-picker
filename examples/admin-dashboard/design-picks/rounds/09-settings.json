@@ -1,0 +1,150 @@
+{
+  "order": 9,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "⚙️",
+  "title": "Settings page",
+  "title_fa": "صفحه‌ی تنظیمات",
+  "question": "How should store settings be organised and saved? Each option has a settings nav and the same five areas — Store details, Payments, Shipping, Notifications, Danger zone — with switches, inputs, validation and a clear saved / unsaved state. Edit a field, flip a switch, try to delete the store.",
+  "question_fa": "تنظیمات فروشگاه چطور چیده و ذخیره شود؟ هر گزینه منوی تنظیمات و همان پنج بخش را دارد: مشخصات فروشگاه، پرداخت‌ها، ارسال، اعلان‌ها و منطقه‌ی خطر؛ با کلید، فیلد، بررسی خطا و وضعیت روشن ذخیره‌شده / ذخیره‌نشده. یک فیلد را عوض کن، کلیدی را بزن و حذف فروشگاه را امتحان کن.",
+  "viewport": "desktop",
+  "height": 860,
+  "css": ":root{--on:#fff;--soft:color-mix(in srgb,var(--accent) 9%,var(--card));--ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.loading{position:relative;color:transparent!important;pointer-events:none}.loading>*{visibility:hidden}.loading::after{content:\"\";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;border:2px solid var(--spin,currentColor);border-top-color:transparent;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.fi{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);transition:border-color .15s,box-shadow .15s}.fi:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}.fi:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}.fi[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 15%,transparent)}select.fi{cursor:pointer;appearance:none;background:var(--card) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E\") no-repeat right 11px center;padding-inline-end:30px}[dir=rtl] select.fi{background-position:left 11px center}.mono{font-family:ui-monospace,Consolas,monospace;font-size:13px}.pre{position:relative}.pre>span{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--muted)}.pre .fi{padding-inline-start:22px}.er{color:var(--bad);font-size:12.5px;margin-top:6px}.cnt{font-size:11.5px;color:var(--muted);text-align:end;margin-top:4px}.cnt.near{color:color-mix(in srgb,var(--warn) 65%,var(--fg));font-weight:600}.sw{appearance:none;width:40px;height:24px;border-radius:99px;background:color-mix(in srgb,var(--fg) 18%,var(--line));position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}.sw::after{content:\"\";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:inset-inline-start .2s;box-shadow:0 1px 3px rgb(0 0 0/.25)}.sw:checked{background:var(--accent)}.sw:checked::after{inset-inline-start:19px}.sw.warn:checked{background:var(--warn)}.sw:disabled{opacity:.5;cursor:not-allowed}.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;--spin:var(--fg)}.btn:hover{background:var(--bg)}.btn.sm{height:32px;padding:0 12px;font-size:12.5px}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on);--spin:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}.pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:600}.pill::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor}.pill.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:color-mix(in srgb,var(--ok) 72%,var(--fg))}.it{display:flex;gap:24px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}.tx{flex:1;min-width:0}.tx label,.tx b{display:block;font-weight:600;font-size:13.5px}.tx small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.45}.ct{width:340px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}.ct .fi,.ct .pre{width:100%}.it:has(.sw) .ct{align-items:flex-end}.ct .cnt{align-self:flex-end}.pv .tx{display:flex;gap:12px;align-items:center}.pv .ct{flex-direction:row;align-items:center;justify-content:flex-end;gap:8px}.lg{width:36px;height:36px;border-radius:9px;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}.zl{list-style:none;margin:0 0 4px;padding:0;width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden}.zl li{display:grid;grid-template-columns:30px 1fr;gap:0 8px;padding:9px 12px;border-top:1px solid var(--line);font-size:13px}.zl li:first-child{border-top:0}.zl .cc{grid-row:span 2;align-self:center;width:26px;height:20px;border-radius:5px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--muted)}.zl em{grid-column:2;font-style:normal;color:var(--muted);font-size:12px}.it.sub{padding-inline-start:20px;border-top-style:dashed}.dz.del .ct{flex-direction:row}.dz.del .ct .fi{flex:1}code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--fg)}.it.flash{animation:fl 1.2s}@keyframes fl{0%{background:color-mix(in srgb,var(--ok) 16%,transparent)}100%{background:transparent}}.toast{position:fixed;inset-block-end:22px;inset-inline:0;margin-inline:auto;width:max-content;max-width:560px;display:flex;gap:8px;align-items:center;padding:10px 12px 10px 16px;border-radius:10px;background:var(--fg);color:var(--card);font-size:13px;box-shadow:0 10px 30px rgb(0 0 0/.22);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:90}.toast.show{opacity:1;transform:none;pointer-events:auto}.toast button{border:0;background:none;color:#a5b4fc;font-weight:700;padding:4px 8px;border-radius:6px}[data-theme=dark] .toast button{color:#4338ca}.pz{display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--warn) 16%,var(--card));border-bottom:1px solid color-mix(in srgb,var(--warn) 35%,transparent);font-size:13px;font-weight:500}\n.toast{max-width:min(560px,calc(100% - 24px))}.toast button{flex:none;min-height:36px}.btn.danger{color:var(--on)}.zl .cc{font-size:11px}.fi[name=email],.fi[type=email],.fi[type=tel],.fi[name=phone],.fi[data-confirm-in]{direction:ltr}[dir=rtl] .fi[name=email],[dir=rtl] .fi[type=email],[dir=rtl] .fi[type=tel],[dir=rtl] .fi[name=phone],[dir=rtl] .fi[data-confirm-in]{text-align:right}.tx small{overflow-wrap:break-word}\n@media (max-width:860px){.ct{width:260px}}\n@media (max-width:560px){.pg .fi{height:46px;font-size:16px}.pg .btn,.pg .btn.sm{height:44px;font-size:13.5px}.pg .it:not(:has(.sw)){flex-direction:column;align-items:stretch;gap:10px}.pg .it:has(.sw){flex-direction:row;align-items:center;gap:16px}.pg .it .tx{max-width:none}.pg .it:not(:has(.sw)) .tx{flex:none}.pg .it .ct{width:100%;max-width:none;flex:none}.pg .it:has(.sw) .ct{width:auto}.pg .it.pv .ct{justify-content:flex-start;padding-inline-start:48px}.pg .it.del .ct{flex-direction:column;align-items:stretch}.pg .it.del .ct .fi{flex:none}.pg .it.zn .ct .btn{align-self:stretch}.pg .it.sub{padding-inline-start:14px}.sw{width:48px;height:28px}.sw::after{width:22px;height:22px}.sw:checked::after{inset-inline-start:23px}.tx label,.tx b{font-size:14px}.tx small{font-size:13px}.toast button{min-height:44px}}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Sidebar + sectioned cards",
+      "name_fa": "منوی کناری + کارت‌های بخش‌بندی‌شده",
+      "summary": "A left nav with icons switches between sections. Each section is one card with a two-column field grid and its own footer: “Last saved by…”, then Discard / Save when something changes. Nav items get an amber dot when their section has unsaved edits.",
+      "summary_fa": "منوی چپ با آیکون بین بخش‌ها جابه‌جا می‌کند. هر بخش یک کارت با فیلدهای دوستونه و پانویس خودش است: «آخرین ذخیره توسط…» و با هر تغییر دکمه‌های لغو و ذخیره. کنار بخشی که تغییر ذخیره‌نشده دارد نقطه‌ی نارنجی می‌آید.",
+      "why": "Familiar and safe: each section saves on its own, so a mistake in Payments never blocks Store details.",
+      "why_fa": "آشنا و امن است: هر بخش جدا ذخیره می‌شود و اشتباه در پرداخت‌ها جلوی ذخیره‌ی مشخصات فروشگاه را نمی‌گیرد.",
+      "file": "options/09-settings/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Shopify admin settings",
+          "url": "https://help.shopify.com/en/manual/intro-to-shopify/initial-setup/setup-business-settings",
+          "what": "icon nav and card-per-section layout"
+        },
+        {
+          "ref": "Tailwind UI",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/page-examples/settings-screens",
+          "what": "card footer with save actions"
+        }
+      ],
+      "tokens": {
+        "settingsLayout": "sidebar + cards",
+        "navWidth": 250,
+        "save": "per-section footer"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Stripe-like list, autosave",
+      "name_fa": "فهرست به سبک Stripe، ذخیره‌ی خودکار",
+      "summary": "Grouped text nav, then a calm list: label + help on the left, current value + Edit on the right. Edit opens the field in place with Save / Cancel (Enter / Esc). Switches and selects save instantly with a “✓ Saved” flash and an Undo toast.",
+      "summary_fa": "منوی متنی گروه‌بندی‌شده و فهرستی آرام: برچسب و توضیح در چپ، مقدار فعلی و «ویرایش» در راست. ویرایش فیلد را درجا با ذخیره / انصراف باز می‌کند (Enter / Esc). کلیدها و انتخاب‌ها فوراً ذخیره می‌شوند با «✓ ذخیره شد» و امکان برگرداندن.",
+      "why": "No forgotten Save button: every change is either instant or explicitly confirmed in place.",
+      "why_fa": "دکمه‌ی ذخیره‌ای فراموش نمی‌شود: هر تغییر یا فوری است یا همان‌جا تأیید می‌شود.",
+      "file": "options/09-settings/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Dashboard settings",
+          "url": "https://dashboard.stripe.com/settings",
+          "what": "read-only value rows with inline Edit"
+        },
+        {
+          "ref": "Apple ID account page",
+          "url": "https://account.apple.com",
+          "what": "calm label / value list"
+        }
+      ],
+      "tokens": {
+        "settingsLayout": "text nav + value list",
+        "save": "autosave + inline edit",
+        "rowPadding": 16
+      }
+    },
+    {
+      "id": "C",
+      "name": "Tabs + help panel + sticky save bar",
+      "name_fa": "زبانه‌ها + پنل راهنما + نوار ذخیره‌ی چسبان",
+      "summary": "App icon rail, then a header with tabs for the five areas (dot on tabs with changes, red when a field is invalid). Fields sit in a panel beside a contextual help card (with a live card-statement preview on Payments). One save bar slides up for all tabs; Ctrl + S works.",
+      "summary_fa": "نوار آیکون برنامه، سربرگ با زبانه برای پنج بخش (نقطه روی زبانه‌ی تغییرکرده، قرمز وقتی فیلدی خطا دارد). فیلدها کنار کارت راهنمای همان بخش‌اند (با پیش‌نمایش زنده‌ی صورت‌حساب کارت در پرداخت‌ها). یک نوار ذخیره برای همه‌ی زبانه‌ها بالا می‌آید و Ctrl + S هم کار می‌کند.",
+      "why": "Short, focused screens with help right where it’s needed — good for owners who rarely open settings.",
+      "why_fa": "صفحه‌های کوتاه و متمرکز با راهنما درست همان‌جا؛ برای صاحب فروشگاهی که کم به تنظیمات سر می‌زند خوب است.",
+      "file": "options/09-settings/c.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub repository settings",
+          "url": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features",
+          "what": "tabbed settings sections"
+        },
+        {
+          "ref": "Shopify Polaris contextual save bar",
+          "url": "https://polaris-react.shopify.com/components/deprecated/contextual-save-bar",
+          "what": "one sticky save bar for unsaved changes"
+        }
+      ],
+      "tokens": {
+        "settingsLayout": "tabs + help aside",
+        "save": "global sticky bar",
+        "helpWidth": 300
+      }
+    },
+    {
+      "id": "D",
+      "name": "One long page + scroll-spy nav",
+      "name_fa": "یک صفحه‌ی بلند + منوی دنبال‌کننده‌ی اسکرول",
+      "summary": "Every section on one scrolling page with numbered headings. A sticky “On this page” nav highlights where you are and jumps to a section; a setup-progress card sits below it. The sticky header shows “All changes saved” or which sections have edits, with Save all.",
+      "summary_fa": "همه‌ی بخش‌ها در یک صفحه‌ی بلند با عنوان‌های شماره‌دار. منوی چسبان «در این صفحه» جای فعلی را نشان می‌دهد و به هر بخش می‌پرد؛ زیرش کارت پیشرفت راه‌اندازی است. سربرگ چسبان «همه‌ی تغییرها ذخیره شد» یا نام بخش‌های تغییرکرده را با «ذخیره‌ی همه» نشان می‌دهد.",
+      "why": "Nothing is hidden behind a click — easy to review everything top to bottom before launch.",
+      "why_fa": "هیچ‌چیز پشت کلیک پنهان نیست؛ قبل از راه‌اندازی می‌شود همه را از بالا تا پایین مرور کرد.",
+      "file": "options/09-settings/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel project settings",
+          "url": "https://vercel.com/docs/projects/project-configuration/project-settings",
+          "what": "long settings page with anchored sections"
+        },
+        {
+          "ref": "MDN docs",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+          "what": "“On this page” scroll-spy table of contents"
+        }
+      ],
+      "tokens": {
+        "settingsLayout": "single page + TOC",
+        "tocWidth": 200,
+        "save": "header Save all"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Search-first",
+      "name_fa": "اول جست‌وجو",
+      "summary": "A big search box (press /) filters every setting as you type, highlighting matches; area chips and an “Edited” chip narrow the list; an empty state suggests other words. Edited rows get a badge, and a floating pill saves or discards everything.",
+      "summary_fa": "جعبه‌ی جست‌وجوی بزرگ (با کلید /) هم‌زمان با تایپ همه‌ی تنظیمات را فیلتر و تطبیق‌ها را پررنگ می‌کند؛ برچسب‌های بخش و «ویرایش‌شده» فهرست را محدود می‌کنند و حالت خالی واژه‌ی دیگری پیشنهاد می‌دهد. ردیف‌های تغییرکرده نشان می‌گیرند و یک دکمه‌ی شناور همه را ذخیره یا لغو می‌کند.",
+      "why": "Fastest when people know what they want (“payout”, “pickup”) but not where it lives.",
+      "why_fa": "وقتی آدم می‌داند چه می‌خواهد («تسویه»، «تحویل حضوری») ولی نمی‌داند کجاست، سریع‌ترین راه است.",
+      "file": "options/09-settings/e.html",
+      "inspiredBy": [
+        {
+          "ref": "macOS System Settings",
+          "url": "https://support.apple.com/guide/mac-help/change-system-settings-mh15217/mac",
+          "what": "search that filters and highlights settings"
+        },
+        {
+          "ref": "VS Code settings editor",
+          "url": "https://code.visualstudio.com/docs/getstarted/settings",
+          "what": "search-first list with “Modified” filter"
+        }
+      ],
+      "tokens": {
+        "settingsLayout": "search + filtered groups",
+        "searchHeight": 54,
+        "save": "floating pill"
+      }
+    }
+  ]
+}

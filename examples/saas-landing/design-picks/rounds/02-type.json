@@ -1,0 +1,125 @@
+{
+  "order": 2,
+  "section": "Foundations",
+  "section_fa": "پایه‌ها",
+  "emoji": "🔤",
+  "title": "Typography",
+  "title_fa": "تایپوگرافی",
+  "question": "Pick the type voice. Shown with real Orbit copy: headline, body, numbers and code.",
+  "question_fa": "صدای تایپوگرافی را انتخاب کن. با متن واقعی اوربیت: تیتر، متن، عدد و کد.",
+  "viewport": "desktop",
+  "height": 590,
+  "options": [
+    {
+      "id": "A",
+      "name": "Inter, tight",
+      "name_fa": "Inter فشرده",
+      "summary": "One family, heavy weights, negative tracking on big sizes.",
+      "summary_fa": "یک خانواده‌ی فونت، وزن‌های سنگین، فاصله‌ی منفی در تیترها.",
+      "why": "The safest product look; numbers align in tables.",
+      "why_fa": "امن‌ترین ظاهر محصولی؛ عددها در جدول‌ها هم‌تراز می‌مانند.",
+      "file": "options/02-type/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "Geist-style tight sans"
+        }
+      ],
+      "tokens": {
+        "display": "Inter 800 / -0.04em",
+        "body": "Inter 400 / 17px / 1.6"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Serif headlines",
+      "name_fa": "تیتر سریف",
+      "summary": "Fraunces display over an Inter body.",
+      "summary_fa": "تیتر با Fraunces و متن با Inter.",
+      "why": "Editorial and warm; makes a data tool feel human.",
+      "why_fa": "مجله‌ای و گرم؛ ابزار داده را انسانی‌تر نشان می‌دهد.",
+      "file": "options/02-type/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "serif marketing headlines"
+        }
+      ],
+      "tokens": {
+        "display": "Fraunces 500",
+        "body": "Inter 400 / 17px"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Grotesk + mono",
+      "name_fa": "گروتسک + مونو",
+      "summary": "Space Grotesk headlines, JetBrains Mono labels.",
+      "summary_fa": "تیتر Space Grotesk و برچسب‌های JetBrains Mono.",
+      "why": "Says 'built for developers' without a single word.",
+      "why_fa": "بدون یک کلمه می‌گوید «برای برنامه‌نویس‌ها».",
+      "file": "options/02-type/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "technical labels + grotesk"
+        }
+      ],
+      "tokens": {
+        "display": "Space Grotesk 700",
+        "label": "JetBrains Mono 500 / 12px uppercase"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Friendly rounded",
+      "name_fa": "گرد و دوستانه",
+      "summary": "Plus Jakarta Sans, generous line height, pill labels.",
+      "summary_fa": "Plus Jakarta Sans، فاصله‌ی خطوط زیاد، برچسب‌های قرصی.",
+      "why": "Approachable for non-technical buyers.",
+      "why_fa": "برای خریدارهای غیرفنی صمیمی است.",
+      "file": "options/02-type/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Google Fonts",
+          "url": "https://fonts.google.com/specimen/Plus+Jakarta+Sans",
+          "what": "Plus Jakarta Sans"
+        }
+      ],
+      "tokens": {
+        "display": "Plus Jakarta Sans 800",
+        "body": "Plus Jakarta Sans 400 / 1.7"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Bold editorial",
+      "name_fa": "مجله‌ای پررنگ",
+      "summary": "Huge uppercase Syne + italic Instrument Serif accents.",
+      "summary_fa": "Syne بزرگ با حروف بزرگ + تأکیدهای ایتالیک Instrument Serif.",
+      "why": "Fashion-magazine energy; stands out instantly.",
+      "why_fa": "انرژی مجله‌های مد؛ فوراً به چشم می‌آید.",
+      "file": "options/02-type/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Godly",
+          "url": "https://godly.website",
+          "what": "expressive display type"
+        },
+        {
+          "ref": "Fontshare",
+          "url": "https://www.fontshare.com",
+          "what": "display pairing idea"
+        }
+      ],
+      "tokens": {
+        "display": "Syne 800 uppercase",
+        "accent": "Instrument Serif italic"
+      }
+    }
+  ],
+  "width": 1000
+}

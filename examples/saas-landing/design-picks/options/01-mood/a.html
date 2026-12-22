@@ -1,0 +1,31 @@
+<style>
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{cursor:pointer}
+body{min-height:100vh;position:relative;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+nav{position:relative;z-index:5;display:flex;gap:26px;align-items:center;padding:20px 56px;font-size:14.5px}
+nav .lo{margin-inline-end:auto}.lk{display:flex;gap:26px}
+.mn{display:none;width:44px;height:44px;border-radius:12px;place-items:center;padding:0}.mn svg{width:20px;height:20px}
+main{position:relative;flex:1;padding:44px 56px 36px}
+.sw{position:relative;display:flex;gap:26px;padding:0 56px 26px;font-size:12px;line-height:1.45}.sw div{display:flex;gap:10px;align-items:center}.sw i{width:34px;height:34px;border-radius:9px;flex:none}.sw b{display:block;font-weight:600}.sw code{font:500 12px "JetBrains Mono",monospace}
+body{background:#08090c;color:#eceef3;--pop:#14161c;--pl:#2a2d37}
+.glow{position:absolute;inset:-30% 10% auto;height:560px;background:radial-gradient(closest-side,rgba(124,108,255,.38),transparent);filter:blur(20px)}
+nav{color:#9da2ad}.lo{color:#fff;font-size:17px;display:flex;gap:9px;align-items:center}.lo i{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 200deg,#7c6cff,#c3b9ff,#7c6cff)}.cta{color:#fff;font-weight:500;min-height:44px}
+main{text-align:center}
+.pill{display:inline-block;border:1px solid #2a2d37;border-radius:99px;padding:5px 14px;font-size:13px;color:#b4b8c2;background:#111318}
+h1{font-size:62px;line-height:1.05;letter-spacing:-.035em;text-wrap:balance;margin:20px auto 14px;max-width:760px;background:linear-gradient(180deg,#fff,#a9aeb9);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:#9da2ad;font-size:19px;line-height:1.5;max-width:540px;margin:0 auto 26px}
+.b{display:flex;gap:12px;justify-content:center}.b button{height:44px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px}.b .p{background:#eceef3;color:#08090c}.b .s{border:1px solid #2a2d37;background:#0d0f14}
+.tl{max-width:760px;margin:44px auto 0;border:1px solid #23252e;border-radius:14px;background:linear-gradient(#111318,#0c0e12);text-align:start;font-size:14px;box-shadow:0 -1px 0 rgba(124,108,255,.5),0 40px 80px -40px rgba(124,108,255,.45)}[dir=rtl] .tl{text-align:right}
+.tl header{display:flex;justify-content:space-between;padding:12px 18px;color:#9da2ad;font-size:13px;border-bottom:1px solid #1c1e26}.tl header b{color:#eceef3;font-weight:600}
+.tl li{display:grid;grid-template-columns:8px 1fr auto;gap:14px;align-items:center;padding:12px 18px}.tl li+li{border-top:1px solid #17191f}.tl ul{list-style:none;margin:0;padding:0}.tl li>i{width:8px;height:8px;border-radius:50%;background:#7c6cff}.tl li b{font-weight:600}.tl li span{color:#b4b8c2}.tl time{color:#8a8f98;font-size:13px}
+.sw{color:#9da2ad}.sw b{color:#eceef3}.sw i{border:1px solid #2f323d}
+@media (max-width:860px){nav{padding:18px 32px;gap:20px}.lk{gap:20px}main{padding:36px 32px 32px}.sw{padding:0 32px 26px}}
+@media (max-width:560px){nav{padding:12px 20px;gap:10px}.mn{display:grid}.lk{display:none;position:absolute;inset:calc(100% + 4px) 16px auto;flex-direction:column;gap:0;padding:8px;border-radius:14px;background:var(--pop);border:1px solid var(--pl);box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}.open .lk{display:flex}.lk a{padding:13px 12px;font-size:16px}main{padding:28px 20px 32px}.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 28px}}
+@media (max-width:560px){h1{font-size:40px}p{font-size:17px}.b button{flex:1;height:48px}.tl{margin-top:36px}.tl li{align-items:start;padding:13px 16px}.tl li>i{margin-top:6px}}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}.ar{display:inline-block;font-style:normal}button:has(>.ar){display:inline-flex;align-items:center;justify-content:center;gap:.3em}[dir=rtl] .ar{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+</style>
+<div class="bg" aria-hidden="true"><div class="glow"></div></div>
+<nav><b class="lo"><i></i>Orbit</b><div class="lk"><a>Product</a><a>Pricing</a><a>Changelog</a></div><button class="cta">Log in</button><button class="mn" aria-label="Menu" aria-expanded="false" onclick="const n=this.closest('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button></nav>
+<main><span class="pill">✦ Orbit 2.0 is live</span><h1>Know what your team shipped this week</h1><p>Every PR, deploy and incident in one quiet timeline.</p><div class="b"><button class="p">Start free</button><button class="s">Book a demo</button></div>
+<section class="tl"><header><b>This week</b><span>18 updates</span></header><ul><li><i></i><span><b>Refunds v2</b> merged by Sara</span><time>2h ago</time></li><li><i style="background:#5eead4"></i><span><b>api 4.1</b> deployed to production</span><time>5h ago</time></li><li><i style="background:#fbbf77"></i><span><b>Checkout latency</b> resolved in 22 min</span><time>Tue</time></li></ul></section></main>
+<div class="sw"><div><i style="background:#08090c"></i><span><b>Canvas</b><code>#08090c</code></span></div><div><i style="background:#111318"></i><span><b>Surface</b><code>#111318</code></span></div><div><i style="background:#eceef3"></i><span><b>Text</b><code>#eceef3</code></span></div><div><i style="background:#7c6cff"></i><span><b>Accent</b><code>#7c6cff</code></span></div></div>

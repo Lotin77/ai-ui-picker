@@ -1,0 +1,124 @@
+<style>
+.it{position:relative;overflow:hidden}
+.it .bkg{position:absolute;inset:0;display:none;align-items:center;justify-content:space-between;padding:0 22px;background:#c92a30;color:#fff;font-weight:700;font-size:14px}
+.it.swiping .bkg,.it.nudge .bkg,.it.gone .bkg{display:flex}
+.it .fg{position:relative;transition:transform .25s;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.it .fg:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.it.gone{opacity:.0;transition:opacity .25s .1s}
+.it.nudge .fg{animation:ng 1.5s ease}
+@keyframes ng{20%,45%{transform:translateX(-64px)}75%,100%{transform:none}}
+.toast{position:fixed;bottom:64px;inset-inline:12px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);border-radius:14px;padding:6px 8px 6px 14px;padding-inline:14px 8px;min-height:48px;font-size:14px;transform:translateY(16px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast span{flex:1}.toast button{min-height:38px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--bg);font:700 14px Vazirmatn;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.demo{position:fixed;bottom:0;inset-inline:0;z-index:60;display:flex;align-items:center;gap:6px;padding:8px 10px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px dashed var(--line);font:500 12px Vazirmatn;color:var(--muted)}
+.demo span{margin-inline-end:auto}.demo button{min-height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 12px Vazirmatn;cursor:pointer}.demo button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+body{background:var(--bg);padding-bottom:70px}
+.hd{padding:4px 20px 6px;display:flex;align-items:center;gap:10px}
+.hd h1{font-size:24px;margin:0;font-weight:800;flex:1}
+.cnt{font-size:12.5px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:4px 10px;border-radius:99px}
+.lk{min-height:44px;border:0;background:none;color:var(--muted);font:600 13.5px Vazirmatn;cursor:pointer;padding:0 6px}
+.lk:hover{color:var(--fg)}
+.lk:disabled{opacity:.4;cursor:default}
+.off{display:none;margin:4px 20px 6px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line);font-size:13px;color:var(--muted);align-items:center;gap:8px}
+body[data-perm=off] .off{display:flex}
+.off button{margin-inline-start:auto;border:0;background:none;color:var(--accent);font:700 13px Vazirmatn;cursor:pointer;min-height:40px}
+.day{display:flex;align-items:center;gap:10px;margin:16px 20px 6px;font-weight:800;font-size:15px}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.tl{position:relative;padding:0 16px}
+.tl::before{content:"";position:absolute;top:6px;bottom:6px;inset-inline-start:39px;width:2px;background:var(--line)}
+.it{border-radius:18px;margin-bottom:6px}
+.fg{display:flex;gap:12px;padding:8px 6px;background:var(--bg);border-radius:18px}
+.nd{width:36px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative;z-index:1}
+.nd i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:17px;background:var(--card);border:2px solid var(--line)}
+.u .nd i{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 15%,transparent)}
+.cd{flex:1;min-width:0;background:var(--card);border-radius:16px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.u .cd{border-inline-start:3px solid var(--accent)}
+.cd .r{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cd b{font-size:14.5px}.u .cd b{font-weight:800}
+.cd time{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.cd p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.7}
+.amt{display:inline-block;margin-top:4px;font-weight:800;font-size:14px}
+.act{margin-top:8px;min-height:36px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);color:var(--fg);font:600 12.5px Vazirmatn;cursor:pointer}
+.hint{margin:6px 20px 0;font-size:12px;color:var(--muted)}
+.empty{display:none;flex-direction:column;align-items:center;text-align:center;padding:50px 30px}
+.empty .ring{width:130px;height:130px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;margin-bottom:18px}
+.empty .ring span{width:84px;height:84px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:40px}
+.empty b{font-size:18px}.empty p{color:var(--muted);margin:6px 0 16px;line-height:1.8;font-size:14px}
+.empty button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 14px Vazirmatn;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:50;display:none}
+body[data-perm=ask].prime .ov{display:block}
+.scrim{position:absolute;inset:0;background:rgba(10,12,20,.55);animation:fd .3s}
+@keyframes fd{from{opacity:0}}
+.sheet{position:absolute;inset:auto 0 0;background:var(--card);border-radius:28px 28px 0 0;padding:12px 22px 76px;text-align:center;animation:up .4s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 18px}
+.mock{margin:0 auto 18px;width:260px;background:var(--bg);border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:center;text-align:start;box-shadow:0 12px 30px -16px rgba(0,0,0,.35);animation:dn .6s .3s both cubic-bezier(.2,1.3,.4,1)}
+@keyframes dn{from{opacity:0;transform:translateY(-14px)}}
+.mock i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#ffd36b,#f59e0b);display:grid;place-items:center;font-style:normal;font-weight:800;color:#7a4a00;flex:none}
+.mock small{display:block;color:var(--muted);font-size:11px}.mock b{font-size:12.5px}
+.sheet h2{font-size:20px;margin:0 0 6px}.sheet p{color:var(--muted);margin:0 0 14px;line-height:1.8;font-size:14px}
+.sheet ul{list-style:none;padding:0;margin:0 0 18px;text-align:start;display:grid;gap:8px}
+.sheet li{display:flex;gap:10px;align-items:center;font-size:14px}
+.sheet li span{width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center}
+.sheet .y{width:100%;min-height:54px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);font:700 16px Vazirmatn;cursor:pointer}
+.sheet .n{width:100%;min-height:48px;border:0;background:none;color:var(--muted);font:600 14px Vazirmatn;cursor:pointer;margin-top:4px}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<div class="hd"><h1>اعلان‌ها</h1><span class="cnt" id="cnt"></span><button class="lk markAll" id="ma">خواندن همه</button></div>
+<div class="off">🔕 اعلان‌ها خاموش است · چیزی را از دست می‌دهی<button data-perm="on" id="reask">روشن کن</button></div>
+<div id="list"></div>
+<div class="empty" id="empty"><div class="ring"><span>🌙</span></div><b>همه‌چیز آرام است</b><p>اعلانی نمانده. وقتی پولی جابه‌جا شود،<br>اینجا خبرت می‌کنیم.</p><button class="restore">نمایش اعلان‌های نمونه</button></div>
+<div class="ov" role="dialog" aria-modal="true" aria-labelledby="pt"><div class="scrim"></div><div class="sheet"><div class="grab"></div>
+  <div class="mock"><i>س</i><div><small>سکه · الان</small><b>۲۰۰٬۰۰۰ تومان از سارا محمدی واریز شد</b></div></div>
+  <h2 id="pt">اعلان‌ها را روشن کنیم؟</h2><p>فقط چیزهای مهم را می‌فرستیم؛ نه تبلیغ بی‌جا.</p>
+  <ul><li><span>💸</span>هر واریز و برداشت، همان لحظه</li><li><span>🔒</span>هشدار ورود مشکوک به حساب</li><li><span>🧾</span>یادآوری مهلت قبض‌ها</li></ul>
+  <button class="y" data-perm="on">بله، روشن کن</button><button class="n" data-perm="off">الان نه</button></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="demo"><span>حالت:</span><button data-go="list" class="on">فهرست</button><button data-go="empty">خالی</button><button data-go="perm">درخواست اجازه</button></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const SEED=[
+{id:1,g:'امروز',k:'tx',e:'💸',c:'#10a36e',ti:'واریز از سارا محمدی',b:'۲۰۰٬۰۰۰ تومان به کارت ملی واریز شد.',t:'۱۰ دقیقه پیش',a:'‎+۲۰۰٬۰۰۰',u:true},
+{id:2,g:'امروز',k:'sec',e:'🔒',c:'#e5484d',ti:'ورود تازه به حسابت',b:'Chrome روی ویندوز · تهران. اگر تو نبودی، همین حالا رمز را عوض کن.',t:'۱ ساعت پیش',u:true,act:'من نبودم'},
+{id:3,g:'امروز',k:'tx',e:'☕',c:'#8b5a2b',ti:'خرید از کافه لمیز',b:'از کارت ملی · موجودی: ۱۲٬۳۹۵٬۰۰۰ تومان',t:'۳ ساعت پیش',a:'‎−۸۵٬۰۰۰',u:true},
+{id:4,g:'امروز',k:'bill',e:'🧾',c:'#f59e0b',ti:'قبض برق آذر رسید',b:'۱۸۴٬۰۰۰ تومان · مهلت پرداخت ۵ دی',t:'۵ ساعت پیش',u:false,act:'پرداخت'},
+{id:5,g:'دیروز',k:'promo',e:'🎁',c:'#8b5cf6',ti:'نصف کارمزد تا جمعه',b:'کارمزد کارت‌به‌کارت تا ۵ دی نصف است.',t:'دیروز، ۱۸:۴۰',u:false},
+{id:6,g:'دیروز',k:'tx',e:'💼',c:'#3b5bfd',ti:'واریز حقوق آذر',b:'از شرکت نوآوران پارس به کارت ملت',t:'دیروز، ۰۹:۰۰',a:'‎+۴۵٬۰۰۰٬۰۰۰',u:false},
+{id:7,g:'دیروز',k:'report',e:'📊',c:'#0ea5e9',ti:'گزارش خرج آذر آماده است',b:'۱۲٪ کمتر از آبان خرج کردی. بیشترین دسته: خوراک.',t:'دیروز، ۰۸:۰۰',u:false},
+{id:8,g:'این هفته',k:'tx',e:'📱',c:'#e88a00',ti:'شارژ همراه اول',b:'برای ۰۹۱۲ ••• ۶۷۸۹',t:'۳ روز پیش',a:'‎−۵۰٬۰۰۰',u:false}];
+let N=SEED.map(o=>({...o})),perm='ask',hinted=false;
+const unread=()=>N.filter(n=>n.u).length;
+function groups(list=N){const g={};list.forEach(n=>(g[n.g]=g[n.g]||[]).push(n));return['امروز','دیروز','این هفته'].filter(k=>g[k]).map(k=>[k,g[k]])}
+function del(id){const i=N.findIndex(n=>n.id===id);if(i<0)return;const n=N[i];N.splice(i,1);render();toast('اعلان حذف شد',()=>{N.splice(Math.min(i,N.length),0,n);render()})}
+function read(id){const n=N.find(n=>n.id===id);if(n&&n.u){n.u=false;render()}}
+function markAll(){if(!unread())return;N.forEach(n=>n.u=false);render();toast('همه خوانده شد')}
+function clearAll(){if(!N.length)return;const b=N;N=[];render();toast('همه‌ی اعلان‌ها پاک شد',()=>{N=b;render()})}
+function restore(){N=SEED.map(o=>({...o}));render()}
+function bindSwipe(el,id){const fg=el.querySelector('.fg');let x0=null,dx=0,cap=false;
+fg.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;cap=false;fg.style.transition='none'});
+fg.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;if(!cap&&Math.abs(dx)>6){cap=true;fg.setPointerCapture(e.pointerId);el.classList.add('swiping')}if(cap){el.dataset.dir=dx>0?'r':'l';fg.style.transform=`translateX(${dx}px)`}});
+const end=()=>{if(x0==null)return;x0=null;fg.style.transition='';if(Math.abs(dx)>100){fg.style.transform=`translateX(${dx>0?110:-110}%)`;el.classList.add('gone');setTimeout(()=>del(id),230)}else{fg.style.transform='';el.classList.remove('swiping')}};
+fg.addEventListener('pointerup',end);fg.addEventListener('pointercancel',end);
+fg.addEventListener('click',e=>{if(cap&&Math.abs(dx)>6)return;if(e.target.closest('.del,.act'))return;read(id)});
+fg.addEventListener('keydown',e=>{if(e.key==='Delete')del(id);if(e.key==='Enter')read(id)});
+el.querySelectorAll('.del').forEach(d=>d.onclick=e=>{e.stopPropagation();del(id)});
+el.querySelectorAll('.act').forEach(d=>d.onclick=e=>{e.stopPropagation();read(id);toast(d.textContent==='پرداخت'?'قبض برق پرداخت شد ✓':'رمزت را عوض کن؛ همه‌ی نشست‌های دیگر بسته شد')})}
+function nudge(){if(hinted)return;const f=$('.it .fg');if(!f)return;hinted=true;f.closest('.it').classList.add('nudge');setTimeout(()=>f.closest('.it')&&f.closest('.it').classList.remove('nudge'),1600)}
+function toast(m,undo){const t=$('#toast');t.innerHTML='<span></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='بازگردانی';b.onclick=()=>{undo();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3500)}
+function setPerm(s){perm=s;document.body.dataset.perm=s;if(window.onPerm)onPerm(s);if(s==='on')toast('اعلان‌ها روشن شد 🔔');}
+$$('[data-perm]').forEach(b=>b.onclick=()=>setPerm(b.dataset.perm));
+$$('.markAll').forEach(b=>b.onclick=markAll);$$('.clearAll').forEach(b=>b.onclick=clearAll);$$('.restore').forEach(b=>b.onclick=restore);
+$$('.demo [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;$$('.demo [data-go]').forEach(x=>x.classList.toggle('on',x===b));
+if(g==='list'){restore();setPerm('ask')}if(g==='empty'){N=[];render()}if(g==='perm'){if(!N.length)restore();setPerm('ask');if(window.onDemoPerm)onDemoPerm()}});
+document.body.dataset.perm=perm;
+document.body.classList.add('prime');
+window.onDemoPerm=()=>document.body.classList.add('prime');
+window.onPerm=s=>{if(s!=='ask')document.body.classList.remove('prime')};
+document.querySelectorAll('.demo [data-go=list],.demo [data-go=empty]').forEach(b=>b.addEventListener('click',()=>document.body.classList.remove('prime')));
+function render(){const L=document.getElementById('list'),u=unread();document.getElementById('cnt').textContent=u?fa(u)+' تازه':'';document.getElementById('cnt').style.display=u?'':'none';document.getElementById('ma').disabled=!u;document.getElementById('empty').style.display=N.length?'none':'flex';
+L.innerHTML=N.length?groups().map(([g,a])=>`<div class="day">${g}</div><div class="tl">${a.map(n=>`<div class="it${n.u?' u':''}" data-id="${n.id}"><div class="bkg"><span>🗑 حذف</span><span>حذف 🗑</span></div><div class="fg" tabindex="0" role="article"><div class="nd"><i>${n.e}</i></div><div class="cd"><div class="r"><b>${n.ti}</b><time>${n.t}</time></div><p>${n.b}</p>${n.a?`<span class="amt num" style="color:${n.a.includes('+')?'var(--ok)':'var(--bad)'}">${n.a} تومان</span>`:''}${n.act?`<br><button class="act">${n.act}</button>`:''}</div></div></div>`).join('')}</div>`).join('')+'<p class="hint">نکته: برای حذف، هر کارت را به کنار بکش.</p>':'';
+document.querySelectorAll('#list .it').forEach(el=>bindSwipe(el,+el.dataset.id));nudge()}
+render();
+</script>

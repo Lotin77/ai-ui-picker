@@ -1,0 +1,34 @@
+<style>
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{cursor:pointer}
+body{min-height:100vh;position:relative;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+nav{position:relative;z-index:5;display:flex;gap:26px;align-items:center;padding:20px 56px;font-size:14.5px}
+nav .lo{margin-inline-end:auto}.lk{display:flex;gap:26px}
+.mn{display:none;width:44px;height:44px;border-radius:12px;place-items:center;padding:0}.mn svg{width:20px;height:20px}
+main{position:relative;flex:1;padding:44px 56px 36px}
+.sw{position:relative;display:flex;gap:26px;padding:0 56px 26px;font-size:12px;line-height:1.45}.sw div{display:flex;gap:10px;align-items:center}.sw i{width:34px;height:34px;border-radius:9px;flex:none}.sw b{display:block;font-weight:600}.sw code{font:500 12px "JetBrains Mono",monospace}
+body{background:#050605;color:#d9f99d;font-family:"JetBrains Mono",monospace;--pop:#0d120a;--pl:#2a3a14}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(163,230,53,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(163,230,53,.08) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 78%)}
+nav{font-size:13.5px;color:#8fae63}.lo{color:#a3e635;font-size:15px}.cta{color:#d9f99d;min-height:44px}
+main{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center;padding-top:24px}
+.t{display:inline-block;border:1px solid #2a3a14;padding:5px 10px;font-size:12px;color:#a3e635;background:#0d120a}
+h1{font-family:Inter;font-size:62px;line-height:1.04;letter-spacing:-.04em;color:#f7fee7;margin:20px 0 16px}h1 em{font-style:normal;color:#a3e635}
+p{color:#9ab876;font-size:16px;line-height:1.6;max-width:500px;margin:0}
+.cmd{display:inline-flex;gap:14px;align-items:center;margin-top:26px;background:#0d120a;border:1px solid #3b5219;padding:0 16px;height:50px;border-radius:8px;color:#ecfccb;font-size:16px}.cmd i{font-style:normal;color:#a3e635}.cmd:hover{border-color:#a3e635}
+.cur{display:inline-block;width:9px;height:18px;background:#a3e635;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+.term{border:1px solid #2a3a14;border-radius:10px;background:#080b06;font-size:13.5px;line-height:1.5;box-shadow:0 0 80px -20px rgba(163,230,53,.28);text-align:left}
+.term header{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid #1c280e;color:#8fae63;font-size:12.5px}.term header i{width:10px;height:10px;border-radius:50%;border:1px solid #4b6a1f}.term header span{margin-left:8px}
+.term div{padding:18px 18px 20px;display:grid;gap:9px}.term div span{display:block}.term b{color:#a3e635;font-weight:500}.term .d{color:#8aa66a}.term .y{color:#fde047}.term hr{width:100%;border:0;border-top:1px dashed #2a3a14;margin:4px 0}
+.sw{color:#8fae63}.sw b{color:#f7fee7}.sw i{border:1px solid #3b5219;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}}
+@media (max-width:860px){nav{padding:18px 32px;gap:20px}.lk{gap:20px}main{padding:36px 32px 32px}.sw{padding:0 32px 26px}}
+@media (max-width:560px){nav{padding:12px 20px;gap:10px}.mn{display:grid}.lk{display:none;position:absolute;inset:calc(100% + 4px) 16px auto;flex-direction:column;gap:0;padding:8px;border-radius:14px;background:var(--pop);border:1px solid var(--pl);box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}.open .lk{display:flex}.lk a{padding:13px 12px;font-size:16px}main{padding:28px 20px 32px}.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 28px}}
+@media (max-width:860px){main{grid-template-columns:1fr;gap:36px}h1{font-size:56px}}
+@media (max-width:560px){h1{font-size:42px}p{font-size:15px}.cmd{width:100%}.term{font-size:12.5px}.term div{padding:16px 14px}}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}.ar{display:inline-block;font-style:normal}button:has(>.ar){display:inline-flex;align-items:center;justify-content:center;gap:.3em}[dir=rtl] .ar{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+</style>
+<div class="bg" aria-hidden="true"><div class="grid"></div></div>
+<nav><b class="lo">▲ orbit</b><div class="lk"><a>docs</a><a>pricing</a><a>changelog</a></div><button class="cta">login <i class="ar">→</i></button><button class="mn" aria-label="Menu" aria-expanded="false" onclick="const n=this.closest('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button></nav>
+<main><div><span class="t">● v2.0 shipped 3 days ago</span><h1>Your repos, <em>summarized</em> every Monday.</h1><p>PRs, deploys and incidents → one readable digest. No dashboards to babysit.</p><button class="cmd" dir="ltr"><i>$</i> npx orbit init <span class="cur"></span></button></div>
+<section class="term" dir="ltr"><header><i></i><i></i><i></i><span>orbit digest --week 51</span></header><div><span class="d">reading 38 repos, 14,382 commits</span><span><b>✓ merged</b> &nbsp;&nbsp;2,481 pull requests</span><span><b>✓ deployed</b> 318 times, 0 rollbacks</span><span class="y">! incident checkout-502, fixed in 22m</span><hr><span><b>top story</b> refunds v2 is live for everyone</span><span class="d">sent to #eng-weekly at 09:00</span></div></section></main>
+<div class="sw"><div><i style="background:#050605"></i><span><b>Canvas</b><code>#050605</code></span></div><div><i style="background:#0d120a"></i><span><b>Surface</b><code>#0d120a</code></span></div><div><i style="background:#f7fee7"></i><span><b>Text</b><code>#f7fee7</code></span></div><div><i style="background:#a3e635"></i><span><b>Lime</b><code>#a3e635</code></span></div></div>

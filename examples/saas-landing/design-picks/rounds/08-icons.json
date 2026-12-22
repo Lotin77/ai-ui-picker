@@ -1,0 +1,160 @@
+{
+  "order": 4,
+  "section": "Foundations",
+  "section_fa": "پایه‌ها",
+  "emoji": "✳️",
+  "title": "Icon style",
+  "title_fa": "سبک آیکون‌ها",
+  "question": "The same 12 Orbit actions in five icon styles, shown alone, in a toolbar, in the activity feed and at 16–32px. Hover the tiles and the icon-only buttons.",
+  "question_fa": "همان ۱۲ کار اصلی اوربیت در پنج سبک آیکون؛ تکی، در نوار ابزار، در فهرست فعالیت‌ها و در اندازه‌های ۱۶ تا ۳۲ پیکسل. نشانگر را روی کاشی‌ها و دکمه‌های فقط‌آیکون ببر.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 500,
+  "options": [
+    {
+      "id": "A",
+      "name": "Outline 1.5px",
+      "name_fa": "خطی ۱٫۵ پیکسل",
+      "summary": "Thin round-cap strokes on a 24px grid, monochrome.",
+      "summary_fa": "خط نازک با سر گرد روی شبکه‌ی ۲۴ پیکسلی، تک‌رنگ.",
+      "why": "Quiet and universal — the icons step back so the data and text lead; the safest default for dashboards.",
+      "why_fa": "آرام و آشنا؛ آیکون‌ها عقب می‌ایستند تا داده و متن دیده شوند. امن‌ترین انتخاب برای داشبورد.",
+      "file": "options/08-icons/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Lucide",
+          "url": "https://lucide.dev/icons/",
+          "what": "1.5–2px round strokes, 24px grid, icon shapes"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "monochrome outline icons in a dense toolbar"
+        }
+      ],
+      "tokens": {
+        "icon.style": "outline",
+        "icon.stroke": 1.5,
+        "icon.grid": 24,
+        "icon.sizes": [
+          16,
+          20,
+          24,
+          32
+        ]
+      }
+    },
+    {
+      "id": "B",
+      "name": "Filled",
+      "name_fa": "توپر",
+      "summary": "Solid shapes with knocked-out details; pill icon buttons.",
+      "summary_fa": "شکل‌های توپر با جزئیات توخالی؛ دکمه‌های آیکونی قرصی.",
+      "why": "Reads fastest at small sizes and in bright light; great for mobile and for showing the selected state.",
+      "why_fa": "در اندازه‌ی کوچک و نور زیاد سریع‌تر خوانده می‌شود؛ برای موبایل و نشان دادن حالت انتخاب‌شده عالی است.",
+      "file": "options/08-icons/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Symbols (Fill axis)",
+          "url": "https://fonts.google.com/icons?icon.style=Rounded&icon.set=Material+Symbols",
+          "what": "FILL=1 solid icons with knock-out details"
+        },
+        {
+          "ref": "Material 3 — Icon buttons",
+          "url": "https://m3.material.io/components/icon-buttons/overview",
+          "what": "filled tonal icon buttons"
+        }
+      ],
+      "tokens": {
+        "icon.style": "filled",
+        "icon.grid": 24,
+        "iconButton.radius": 999
+      }
+    },
+    {
+      "id": "C",
+      "name": "Duotone",
+      "name_fa": "دورنگ",
+      "summary": "Outline plus a soft tinted fill in the accent colour.",
+      "summary_fa": "خط دور به‌همراه پرشدگی کم‌رنگ با رنگ اصلی برند.",
+      "why": "Adds brand colour and personality without getting loud; nice for feature lists and empty states.",
+      "why_fa": "رنگ و شخصیت برند را اضافه می‌کند بی‌آنکه شلوغ شود؛ برای فهرست ویژگی‌ها و صفحه‌های خالی خوب است.",
+      "file": "options/08-icons/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Phosphor Icons",
+          "url": "https://phosphoricons.com",
+          "what": "duotone weight: stroke plus ~20–30% fill layer"
+        }
+      ],
+      "tokens": {
+        "icon.style": "duotone",
+        "icon.stroke": 1.6,
+        "icon.tintOpacity": 0.28,
+        "icon.color": "accent"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Soft bold tiles",
+      "name_fa": "کاشی‌های نرم و پررنگ",
+      "summary": "2.4px rounded strokes inside tinted squircles, colour by meaning.",
+      "summary_fa": "خط ۲٫۴ پیکسل گرد درون مربع‌های گرد رنگی؛ هر رنگ یک معنا.",
+      "why": "Friendly and scannable: red always means danger, purple always means merged — colour carries meaning.",
+      "why_fa": "دوستانه و سریع‌خوان: قرمز همیشه یعنی خطر و بنفش یعنی ادغام‌شده؛ رنگ معنا را می‌رساند.",
+      "file": "options/08-icons/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple SF Symbols",
+          "url": "https://developer.apple.com/sf-symbols/",
+          "what": "bold rounded weight and hierarchical colour"
+        },
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "tinted rounded icon tiles in command lists"
+        }
+      ],
+      "tokens": {
+        "icon.style": "rounded-bold",
+        "icon.stroke": 2.4,
+        "iconTile.radius": 16,
+        "iconTile.size": 52,
+        "icon.semanticColors": {
+          "danger": "#e5484d",
+          "merged": "#8250df",
+          "deploy": "#0ea5e9",
+          "success": "#10b981",
+          "warn": "#f59e0b"
+        }
+      }
+    },
+    {
+      "id": "E",
+      "name": "Emoji 3D",
+      "name_fa": "ایموجی سه‌بعدی",
+      "summary": "Colour emoji on glossy raised tiles that hop on hover.",
+      "summary_fa": "ایموجی رنگی روی کاشی‌های براق برجسته که با hover بالا می‌پرند.",
+      "why": "Playful and zero-maintenance; fits a casual, Notion-like product, less so precise analytics.",
+      "why_fa": "بازیگوش و بدون نیاز به طراحی آیکون؛ برای محصولی خودمانی مثل Notion مناسب است، کمتر برای آنالیتیکس دقیق.",
+      "file": "options/08-icons/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "emoji as page and action icons"
+        },
+        {
+          "ref": "Microsoft Fluent Emoji",
+          "url": "https://github.com/microsoft/fluentui-emoji",
+          "what": "3D-style emoji on soft glossy tiles"
+        }
+      ],
+      "tokens": {
+        "icon.style": "emoji",
+        "iconTile.radius": 16,
+        "iconTile.size": 54
+      }
+    }
+  ]
+}

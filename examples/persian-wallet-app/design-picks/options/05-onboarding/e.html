@@ -1,0 +1,52 @@
+<style>
+body{background:var(--card)}
+.w{padding:10px 24px 24px;display:flex;flex-direction:column;min-height:calc(100vh - 38px)}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#ffd36b,#f59e0b);color:#7a4a00;display:grid;place-items:center;font-style:normal;font-size:20px;box-shadow:0 8px 18px -8px #f59e0b}
+.skip{min-height:44px;padding:0 14px;border:0;border-radius:12px;background:none;color:var(--muted);font:600 14px Vazirmatn;cursor:pointer}.skip:hover{background:var(--bg);color:var(--fg)}
+h1{font-size:30px;line-height:1.5;font-weight:800;margin:26px 0 6px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);margin:0 0 26px;font-size:15.5px;line-height:1.8}
+ol{list-style:none;margin:0;padding:0;position:relative}
+ol::before{content:"";position:absolute;inset-block:26px;inset-inline-start:23px;width:2px;background:var(--line)}
+.fill{position:absolute;top:26px;inset-inline-start:23px;width:2px;background:var(--accent);transition:height .5s;height:0}
+li{display:flex;gap:16px;padding:12px 0;position:relative;cursor:pointer;border-radius:16px;transition:opacity .3s}
+li .n{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--bg);border:2px solid var(--line);position:relative;z-index:1;transition:all .3s}
+li.cur .n{border-color:var(--accent);background:var(--card);box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)}
+li.done .n{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:20px}
+li b{display:block;font-size:17px;margin:2px 0 2px}
+li span{color:var(--muted);font-size:14.5px;line-height:1.8;display:block}
+li .more{max-height:0;overflow:hidden;transition:max-height .4s,margin .4s;font-size:13px;color:var(--fg);background:var(--bg);border-radius:12px;padding:0 12px}
+li.cur .more{max-height:80px;margin-top:8px;padding:8px 12px}
+li:not(.cur):not(.done){opacity:.55}
+li:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.trust{display:flex;gap:16px;justify-content:center;color:var(--muted);font-size:12.5px;margin:auto 0 14px;padding-top:20px}
+.cta{min-height:56px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);font:700 16.5px Vazirmatn;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .15s,background .3s}
+.cta:active{transform:scale(.98)}.cta:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cta small{font-weight:500;opacity:.8;font-size:13px}
+.cta.go{background:var(--ok)}
+.login{text-align:center;margin-top:12px;font-size:14px;color:var(--muted)}.login button{border:0;background:none;color:var(--accent);font:700 14px Vazirmatn;cursor:pointer;min-height:44px;padding:0 6px}
+</style>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<div class="w">
+  <div class="top"><span class="logo"><i>س</i>سکه</span><button class="skip" id="skip">رد شدن</button></div>
+  <h1>پولت را <em>یک‌جا</em> ببین،<br>سریع بفرست.</h1>
+  <p class="lead">سه چیزی که سکه برایت انجام می‌دهد:</p>
+  <ol id="ol"><i class="fill" id="fill"></i>
+    <li class="cur" tabindex="0"><span class="n">💳</span><div><b>همه‌ی کارت‌ها در یک جا</b><span>موجودی ملی، ملت، سامان و بقیه کنار هم.</span><div class="more">مثلاً: جمع موجودی ۱۲٬۴۸۰٬۰۰۰ تومان در ۳ کارت</div></div></li>
+    <li tabindex="0"><span class="n">⚡</span><div><b>کارت‌به‌کارت در چند ثانیه</b><span>مبلغ به حروف هم نوشته می‌شود؛ صفر اشتباه نمی‌رود.</span><div class="more">۲۰۰٬۰۰۰ تومان ← «دویست هزار تومان» · کارمزد ۶۰۰ تومان</div></div></li>
+    <li tabindex="0"><span class="n">📊</span><div><b>گزارش خرج ماهانه</b><span>دسته‌بندی خودکار و مقایسه با ماه قبل.</span><div class="more">آذر: ۱۲٪ کمتر از آبان خرج کردی 👏</div></div></li>
+  </ol>
+  <div class="trust"><span>🔒 بدون ذخیره‌ی رمز</span><span>⭐ ۴٫۸ در بازار</span></div>
+  <button class="cta" id="cta"><span id="cl">بعدی</span><small id="cs">۱ از ۳</small></button>
+  <div class="login">حساب داری؟ <button>ورود</button></div>
+</div>
+<script>
+const li=[...document.querySelectorAll('li')],$=id=>document.getElementById(id);let i=0;const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function set(n){i=n;li.forEach((l,k)=>{l.className=k<i?'done':k===i?'cur':'';l.querySelector('.n').textContent=k<i?'✓':['💳','⚡','📊'][k]});
+const fit=()=>$('fill').style.height=(li[Math.min(i,2)].offsetTop-li[0].offsetTop)+'px';fit();setTimeout(fit,420);
+if(i>=3){$('cl').textContent='شروع کنیم';$('cs').textContent='رایگان';$('cta').classList.add('go');$('skip').hidden=true}else{$('cl').textContent='بعدی';$('cs').textContent=fa(i+1)+' از ۳';$('cta').classList.remove('go');$('skip').hidden=false}}
+$('cta').onclick=()=>set(i>=3?0:i+1);$('skip').onclick=()=>set(3);
+li.forEach((l,k)=>{l.onclick=()=>set(k);l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();set(k)}}});
+</script>

@@ -1,0 +1,124 @@
+<style>
+body{overflow:hidden}
+.cv{display:flex;gap:20px;padding:14px 20px 20px;height:760px;background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}.col.d{flex:1}.col.m{width:406px;flex:none}
+.cap{font:600 12px Inter;color:var(--muted)}.cap b{color:var(--fg)}
+.fr{flex:1;position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 50px -30px rgba(20,20,60,.35);display:flex;flex-direction:column}
+.bro{height:34px;flex:none;display:flex;align-items:center;gap:6px;padding-inline:12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.bro i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bro span{margin-inline:auto;font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 40px}
+.ph{border:8px solid #15161b;border-radius:44px}.ph.fr{border-radius:44px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.logo{display:flex;align-items:center;gap:8px;font:700 16px Inter;letter-spacing:-.01em}.logo svg{width:22px;height:22px;color:var(--fg)}
+.scr{flex:1;overflow:auto;position:relative;scrollbar-width:none}
+.bar{position:sticky;top:0;z-index:5;height:60px;display:flex;align-items:center;gap:6px;padding-inline:24px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.lk{height:34px;padding-inline:10px;border-radius:8px;font:500 14px Inter;color:var(--muted);display:inline-flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer}
+.lk:hover,.lk[aria-expanded=true]{color:var(--fg)}.lk svg{width:13px;height:13px;transition:.2s}.lk[aria-expanded=true] svg{transform:rotate(180deg)}
+.nav{display:flex;margin-inline-start:18px}
+.end{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.btn{height:34px;padding-inline:14px;border-radius:8px;font:600 13.5px Inter;display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--bg);color:var(--fg)}.btn:hover{border-color:var(--muted)}
+.btn.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}.btn.p:hover{opacity:.88}
+.panel{position:absolute;top:100%;inset-inline:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(20px);display:grid;grid-template-columns:repeat(3,1fr) 220px;gap:24px;padding:22px 24px 26px;box-shadow:0 30px 40px -30px rgba(0,0,0,.3);opacity:0;transform:translateY(-4px);pointer-events:none;transition:.16s}
+.panel.open{opacity:1;transform:none;pointer-events:auto}
+.panel h4{margin:0 0 8px;font:600 11px Inter;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.panel a.t{display:block;padding:7px 8px;margin-inline:-8px;border-radius:8px}.panel a.t:hover{background:var(--surface)}
+.panel a.t b{display:block;font:600 13.5px Inter}.panel a.t small{font:400 12px Inter;color:var(--muted)}
+.log{border-inline-start:1px solid var(--line);padding-inline-start:20px;font:400 12.5px/1.45 Inter;color:var(--muted)}
+.log p{margin:0 0 10px}.log time{display:block;font:500 11px "JetBrains Mono",monospace;color:var(--accent)}
+.log b{color:var(--fg);font-weight:600}
+.pg{padding:70px 40px 60px;text-align:center;background:radial-gradient(50% 60% at 20% 10%,#7c5cff55,transparent),radial-gradient(40% 50% at 85% 0%,#ff7ab655,transparent),radial-gradient(40% 50% at 60% 40%,#2ad3a633,transparent)}
+.pg h1{font:800 42px/1.05 Inter;letter-spacing:-.035em;margin:0 0 10px}.pg p{margin:0 auto;max-width:420px;color:var(--muted)}
+.shot{margin:30px auto 0;max-width:640px;border-radius:14px;border:1px solid var(--line);background:var(--surface);padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:start}
+.shot div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:500 12px Inter;color:var(--muted)}.shot b{display:block;font:700 22px Inter;color:var(--fg)}
+.chart{grid-column:1/-1;height:160px;padding:0!important;overflow:hidden}.chart svg{width:100%;height:100%;stroke:none}
+.more{padding:30px 40px 80px;display:grid;grid-template-columns:1fr 1fr;gap:16px}.more div{height:120px;border-radius:14px;background:linear-gradient(135deg,#635bff,#ec4899);opacity:.85}.more div+div{background:linear-gradient(135deg,#2ad3a6,#4db3ff)}
+.hint{position:absolute;inset-block-end:14px;inset-inline-end:14px;z-index:6;font:500 11.5px Inter;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+/* mobile */
+.sb{height:44px;flex:none;display:flex;justify-content:space-between;align-items:center;padding-inline:28px;font:600 14px Inter;background:var(--bg)}
+.mbar{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;padding-inline:20px 6px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+.mbar .btn.p{margin-inline-start:auto;height:36px}
+.hb{width:48px;height:48px;border:0;background:none;color:var(--fg);cursor:pointer;display:grid;place-items:center;border-radius:12px}
+.hb span{display:block;width:20px;height:1.8px;background:currentColor;border-radius:2px;transition:.25s;box-shadow:none;position:relative}
+.hb span::before,.hb span::after{content:"";position:absolute;inset-inline:0;height:1.8px;background:currentColor;border-radius:2px;transition:.25s}
+.hb span::before{top:-6px}.hb span::after{top:6px}
+.hb[aria-expanded=true] span{background:transparent}.hb[aria-expanded=true] span::before{top:0;transform:rotate(45deg)}.hb[aria-expanded=true] span::after{top:0;transform:rotate(-45deg)}
+.ov{position:absolute;top:100px;inset-inline:0;bottom:0;z-index:4;background:var(--bg);padding:8px 24px 24px;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:.2s}
+.ov.open{opacity:1;pointer-events:auto}
+.ov .r{display:flex;align-items:center;justify-content:space-between;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--fg);font:600 19px Inter;width:100%;cursor:pointer;padding:0;text-align:start}
+.ov .r svg{width:16px;height:16px;color:var(--muted);transition:.2s}.ov .r[aria-expanded=true] svg{transform:rotate(180deg)}
+.ov .s{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:6px 0 10px;border-bottom:1px solid var(--line)}.ov .s[hidden]{display:none}
+.ov .s a{min-height:44px;display:flex;align-items:center;font:500 14.5px Inter;color:var(--muted)}.ov .s a:hover{color:var(--fg)}
+.ov .f{margin-top:auto;display:grid;gap:10px}.ov .f .btn{height:48px;justify-content:center;font-size:15px;border-radius:10px}
+.mpg{padding:40px 24px;text-align:center;background:radial-gradient(60% 50% at 20% 10%,#7c5cff55,transparent),radial-gradient(50% 50% at 90% 0%,#ff7ab655,transparent)}.mpg h1{font:800 30px/1.08 Inter;letter-spacing:-.03em;margin:0}
+
+/* contrast + phone / tablet */
+.cnt,kbd,.kbd{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(.it small,.panel small,.log p,.dd small,.ti small,.hero h1,.hero p){unicode-bidi:plaintext;text-align:right}
+.swipe{display:none}[data-theme=dark] .ph{border-color:#2e313b}[dir=rtl] .rar{display:inline-block;transform:scaleX(-1)}[dir=rtl] .cap{unicode-bidi:plaintext;text-align:right}
+@media (max-width:860px){
+body{overflow:visible}
+.cv{flex-direction:column;height:auto;min-height:100vh;gap:28px;padding:20px 20px 32px}
+.col.d,.col.m{flex:none;width:100%}.col.m{width:406px;max-width:100%;margin-inline:auto}
+.fr{flex:none;height:640px}.col.m .fr{height:712px}
+}
+@media (max-width:560px){
+.cv{padding:14px 12px 28px;gap:26px}
+.col.m{order:-1;width:100%}.ph,.ph.fr{border-width:5px;border-radius:38px}
+.cap{font-size:12.5px;line-height:1.45;display:block}.swipe{display:inline}
+.col.d{overflow-x:auto;padding-bottom:10px}.col.d .cap{position:sticky;inset-inline-start:0;width:calc(100vw - 24px)}
+.col.d .fr{width:790px}
+}
+.panel{background:var(--bg)}@media (max-width:860px){.panel{grid-template-columns:repeat(3,1fr) 190px;gap:18px}}
+</style>
+<div class="cv">
+  <div class="col d"><div class="cap"><b>Desktop</b> · scrolled — content blurs under the bar · hover or click “Product”<span class="swipe"> · swipe sideways to see all of it</span></div>
+    <div class="fr"><div class="bro"><i></i><i></i><i></i><span>orbit.dev</span></div>
+      <div class="scr" id="scr">
+        <header class="bar">
+          <a class="logo" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbit</a>
+          <nav class="nav" aria-label="Main"><button class="lk" id="pt" aria-expanded="true" aria-controls="pn">Product<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><a class="lk" href="#">Integrations</a><a class="lk" href="#">Customers</a><a class="lk" href="#">Pricing</a><a class="lk" href="#">Docs</a></nav>
+          <div class="end"><a class="btn" href="#">Sign in</a><a class="btn p" href="#">Start free</a></div>
+          <div class="panel open" id="pn" role="region" aria-label="Product">
+            <div><h4>Measure</h4><a class="t" href="#"><b>PR insights</b><small>Cycle time and review load</small></a><a class="t" href="#"><b>Deploy tracking</b><small>DORA metrics from CI</small></a></div>
+            <div><h4>Respond</h4><a class="t" href="#"><b>Incident timeline</b><small>Alert to postmortem</small></a><a class="t" href="#"><b>On-call load</b><small>Who got paged, how often</small></a></div>
+            <div><h4>Share</h4><a class="t" href="#"><b>Weekly digest</b><small>Monday email + Slack post</small></a><a class="t" href="#"><b>Team goals</b><small>Track targets per squad</small></a></div>
+            <div class="log"><h4>Changelog</h4><p><time>Dec 18</time><b>AI summaries</b> now cite the PRs they mention.</p><p><time>Dec 11</time><b>GitLab</b> merge requests are in beta.</p></div>
+          </div>
+        </header>
+        <section class="pg"><h1>Know what your team shipped</h1><p>Every PR, deploy and incident in one calm timeline, written up for you on Monday.</p>
+          <div class="shot"><div>PRs merged<b>2,481</b></div><div>Deploys<b>318</b></div><div>Median review<b>3.2h</b></div>
+            <div class="chart"><svg viewBox="0 0 600 160" preserveAspectRatio="none"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#635bff" stop-opacity=".55"/><stop offset="1" stop-color="#635bff" stop-opacity="0"/></linearGradient></defs><path d="M0 120C60 100 100 60 170 70s110 50 170 10 120-60 170-40 70 10 90 0V160H0Z" fill="url(#g)"/><path d="M0 120C60 100 100 60 170 70s110 50 170 10 120-60 170-40 70 10 90 0" fill="none" stroke="#635bff" stroke-width="3"/></svg></div></div>
+        </section>
+        <section class="more"><div></div><div></div></section>
+      </div>
+      <span class="hint">↕ scroll the page</span>
+    </div>
+  </div>
+  <div class="col m"><div class="cap"><b>Mobile</b> · 390 px · tap the menu button</div>
+    <div class="fr ph"><div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="scr">
+        <header class="mbar"><a class="logo" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbit</a><a class="btn p" href="#">Start free</a><button class="hb" id="hb" aria-expanded="true" aria-controls="ov" aria-label="Close menu"><span></span></button></header>
+        <section class="mpg"><h1>Know what your team shipped</h1></section>
+      </div>
+      <div class="ov open" id="ov">
+        <button class="r" id="mp" aria-expanded="true" aria-controls="ms">Product<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="s" id="ms"><a href="#">PR insights</a><a href="#">Deploy tracking</a><a href="#">Incident timeline</a><a href="#">On-call load</a><a href="#">Weekly digest</a><a href="#">Team goals</a></div>
+        <a class="r" href="#">Integrations</a><a class="r" href="#">Customers</a><a class="r" href="#">Pricing</a><a class="r" href="#">Docs</a>
+        <div class="f"><a class="btn" href="#">Sign in</a><a class="btn p" href="#">Start free</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+document.getElementById('scr').scrollTop=150;
+const pt=document.getElementById('pt'),pn=document.getElementById('pn');let tm;
+const set=o=>{pn.classList.toggle('open',o);pt.setAttribute('aria-expanded',o)};
+pt.onclick=()=>set(pt.getAttribute('aria-expanded')!=='true');
+[pt,pn].forEach(el=>{el.addEventListener('mouseenter',()=>{clearTimeout(tm);set(true)});el.addEventListener('mouseleave',()=>{tm=setTimeout(()=>set(false),200)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&pn.classList.contains('open')){set(false);pt.focus()}});
+document.addEventListener('click',e=>{if(!pn.contains(e.target)&&!pt.contains(e.target))set(false)});
+const hb=document.getElementById('hb'),ov=document.getElementById('ov');
+hb.onclick=()=>{const o=!ov.classList.contains('open');ov.classList.toggle('open',o);hb.setAttribute('aria-expanded',o);hb.setAttribute('aria-label',o?'Close menu':'Open menu')};
+const mp=document.getElementById('mp'),ms=document.getElementById('ms');mp.onclick=()=>{const o=ms.hidden;ms.hidden=!o;mp.setAttribute('aria-expanded',o)};
+</script>

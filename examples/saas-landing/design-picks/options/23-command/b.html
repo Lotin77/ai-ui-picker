@@ -1,0 +1,157 @@
+<style>
+.app{position:fixed;inset:0;display:grid;grid-template-columns:232px 1fr;background:var(--bg);font-size:14px}
+.app .sb{background:var(--surface);border-inline-end:1px solid var(--line);padding:16px 12px;display:grid;align-content:start;gap:2px}
+.app .ws{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 8px 12px}.app .ws i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.app .srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;height:34px;padding:0 8px 0 10px;font:500 13px Inter;cursor:pointer;margin-bottom:10px;width:100%}
+.app .srch kbd{margin-inline-start:auto;border:1px solid var(--line);color:var(--muted)}
+.app .nv{padding:7px 8px;border-radius:7px;color:var(--muted)}.app .nv.on{background:var(--bg);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.app main{padding:28px 40px;display:grid;gap:18px;align-content:start}
+.app h1{font-size:22px;margin:0;letter-spacing:-.02em}.app .muted{color:var(--muted)}
+.app .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.app .kp div{border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--muted);font-size:12.5px}.app .kp b{display:block;font-size:24px;color:var(--fg);margin-top:4px}
+.app .rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+</style>
+<div class="app" aria-hidden="true"><aside class="sb"><div class="ws"><i>✦</i>Acme Engineering</div><button class="srch" data-open tabindex="-1">⌕ Search or run…<kbd>⌘K</kbd></button><span class="nv on">📊 Weekly summary</span><span class="nv">🚀 Deploys</span><span class="nv">🔀 Pull requests</span><span class="nv">🔥 Incidents</span><span class="nv">👥 People</span><span class="nv">⚙️ Settings</span></aside>
+<main><h1>Week of Dec 15 – 21</h1><span class="muted">Payments shipped the new checkout. Review time is down 18%.</span><div class="kp"><div>PRs merged<b>291</b></div><div>Deploys<b>41</b></div><div>Review time<b>3.2h</b></div><div>Incidents<b>0</b></div></div><div class="rows"><div><span>orbit/api v2.14 → production</span><span class="muted">2h ago</span></div><div><span>orbit/web #1842 Checkout redesign</span><span class="muted">5h ago</span></div><div><span>orbit/infra node pool resize</span><span class="muted">yesterday</span></div><div><span>orbit/mobile 4.2 release branch</span><span class="muted">yesterday</span></div></div></main></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<style>
+[hidden]{display:none!important}
+mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.res{list-style:none;margin:0;padding:0;overflow:auto}
+.toast{position:fixed;inset-block-end:22px;inset-inline-start:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font:500 14px Inter;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+kbd{font:600 11px Inter,system-ui;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
+[data-pal]{position:fixed;inset:0;display:grid;place-items:start center;padding-top:110px;background:rgba(8,9,14,.28)}
+[data-theme=dark] [data-pal]{background:rgba(0,0,0,.5)}
+.p{width:640px;border-radius:12px;background:var(--bg);border:1px solid var(--line);box-shadow:0 16px 70px rgba(0,0,0,.22);overflow:hidden;animation:in .12s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+.crumbs{display:flex;gap:6px;padding:14px 16px 0}
+.crumb{font:500 12px Inter;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:3px 8px;display:inline-flex;align-items:center;gap:6px}
+.crumb.sub{color:var(--fg);border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:color-mix(in srgb,var(--accent) 8%,var(--bg))}
+.q{width:100%;border:0;background:none;outline:none;font:400 17px Inter;color:var(--fg);padding:14px 18px 16px;border-bottom:1px solid var(--line)}
+.q::placeholder{color:var(--muted)}
+.res{max-height:380px;padding:6px 0}
+.gh{font:500 12px Inter;color:var(--muted);padding:10px 18px 4px}
+.it{display:flex;align-items:center;gap:12px;height:42px;padding:0 18px;cursor:pointer;position:relative;font-size:14px}
+.it[aria-selected=true]{background:var(--surface)}
+.it[aria-selected=true]::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:2px;background:var(--accent)}
+.ic{width:18px;text-align:center;color:var(--muted);flex:none}
+.av{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 8.5px Inter;flex:none}
+.t{white-space:nowrap}.s{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.k{display:flex;gap:3px;flex:none}kbd{background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.empty{padding:34px 18px 40px;color:var(--muted);font-size:14px}
+.empty b{color:var(--fg)}.empty button{font:500 13px Inter;border:0;background:none;color:var(--accent);cursor:pointer;padding:0;margin-inline-end:10px}
+.ft{display:flex;gap:16px;padding:10px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.ft span{display:flex;gap:5px;align-items:center}
+.toast{border-radius:8px}
+</style>
+<div data-pal>
+<div class="p" role="dialog" aria-modal="true" aria-label="Command menu">
+<button class="px" type="button" onclick="PAL.close()" aria-label="Close">✕</button><div class="crumbs"><span class="crumb">✦ Acme Engineering</span><span class="crumb sub" id="sub" hidden></span></div>
+<input class="q" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" placeholder="Type a command or search…" autocomplete="off" spellcheck="false" aria-label="Command">
+<ul class="res" id="res" role="listbox" aria-label="Results"></ul>
+<div class="ft"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> run</span><span id="bk"><kbd>esc</kbd> close</span></div>
+</div></div>
+<style>/* responsive + RTL */
+.av{font-size:10px}.px{display:none}
+.t,.k,.grp,.pv-k{unicode-bidi:isolate}.k,.pv-k{direction:ltr}
+[dir=rtl] .toast{transform:translate(50%,20px)}[dir=rtl] .toast.on{transform:translate(50%,0)}
+@media (max-width:860px){
+.app{grid-template-columns:200px minmax(0,1fr)}.app main{padding:28px 24px;overflow:auto}.app .kp{grid-template-columns:repeat(2,1fr)}.p{max-width:calc(100% - 40px)}
+}
+@media (max-width:560px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.app .sb{display:flex;align-items:center;gap:6px;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:10px 16px;scrollbar-width:none}
+.app .ws{flex:none;padding:0 8px 0 0;white-space:nowrap}.app .srch{width:auto;flex:none;margin:0;height:44px;padding:0 14px}.app .srch kbd{display:none}.app .nv{flex:none;white-space:nowrap;padding:12px 10px}
+.app main{padding:22px 16px}.app h1{font-size:21px}.app .rows div{gap:12px}.app .rows .muted{flex:none}
+.p{max-width:none;width:calc(100% - 24px)}
+.q{font-size:16px;min-width:0;text-overflow:ellipsis}.q::placeholder{text-overflow:ellipsis}
+.px{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 18px Inter;cursor:pointer}
+.res{max-height:min(480px,calc(100vh - 230px))}
+.toast{width:max-content;max-width:calc(100% - 32px);text-align:center}
+.empty button{min-height:40px}
+}
+@media (max-width:560px){
+[data-pal]{padding-top:24px}.p{position:relative}.px{position:absolute;inset-block-start:4px;inset-inline-end:4px}
+.crumbs{padding-inline-end:52px;flex-wrap:wrap}.q{padding:14px 16px}.it{height:48px;padding:0 16px}.it[aria-selected=true] .k,.k{display:none}.gh{padding-inline:16px}.av{width:24px;height:24px;margin-inline:-3px;font-size:10px}
+.ft{padding:10px 16px}
+}
+</style>
+<script>
+const K=k=>k?'<span class="k">'+k.map(x=>'<kbd>'+x+'</kbd>').join('')+'</span>':'';
+window.CFG={
+ groups:['Actions','Repos','People'],
+ headName:g=>({Actions:'Commands',Repos:'Repositories',People:'Teammates'}[g]),suggestHead:'Commands',
+ item:(r,t)=>(r.av?'<span class="av" style="background:'+r.c+'">'+r.av+'</span>':'<span class="ic">'+r.ic+'</span>')+'<span class="t">'+t+'</span><span class="s">'+(r.g==='Actions'?'':r.s||'')+'</span>'+K(r.kbd),
+ empty:q=>'No commands or results for <b>“'+q+'”</b>.<br><br>Try <button data-fill="invite">invite</button><button data-fill="deploys">deploys</button><button data-fill="orbit/api">orbit/api</button>',
+ run:r=>{if(r.id==='inv'){const pal=document.querySelector('[data-pal]');pal.dataset.sub='inv';const s=document.getElementById('sub');s.hidden=false;s.textContent='Invite teammate';PAL.q.value='';PAL.q.placeholder='Email or GitHub handle, e.g. jo@acme.dev';document.getElementById('bk').innerHTML='<kbd>⌫</kbd> back';PAL.render();return false}},
+ sub:(raw)=>{const v=raw.trim();const back=()=>{CFG.onBackEmpty()};
+  const send=e=>({g:'Sub',t:'Send invite to '+e,s:'',ic:'✉',fn:()=>{PAL.say('✓ Invite sent to <b>'+PAL.esc(e)+'</b>');CFG.onBackEmpty();PAL.close()}});
+  const rows=[{head:'Invite teammate'}];
+  if(v)rows.push(send(v));
+  rows.push({head:'From GitHub · not on Orbit yet'},...[['@jo-kim','Jo Kim'],['@priya-s','Priya Shah'],['@deniz','Deniz Aydın']].filter(x=>!v||(x[0]+x[1]).toLowerCase().includes(v.toLowerCase())).map(x=>({g:'Sub',t:x[1],s:x[0],ic:'＋',fn:()=>{PAL.say('✓ Invite sent to <b>'+x[1]+'</b>');CFG.onBackEmpty();PAL.close()}})));
+  return rows.filter((r,i,a)=>!(r.head&&(!a[i+1]||a[i+1].head)))},
+ onOpen:()=>CFG.onBackEmpty(),
+ onBackEmpty:()=>{const pal=document.querySelector('[data-pal]');if(!pal.dataset.sub)return;delete pal.dataset.sub;document.getElementById('sub').hidden=true;PAL.q.placeholder='Type a command or search…';document.getElementById('bk').innerHTML='<kbd>esc</kbd> close';PAL.render()}
+}</script>
+<script>(()=>{
+const C=window.CFG||{};
+const I=(n,s='')=>({icon:n,...s});
+const DATA=[
+ {g:'Repos',id:'api',t:'orbit/api',s:'Go · 312 PRs this quarter · deployed 2h ago',k:'backend service',ic:'▤',meta:'Repository',kbd:''},
+ {g:'Repos',id:'web',t:'orbit/web',s:'TypeScript · 248 PRs · 3 open reviews',k:'frontend next app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'infra',t:'orbit/infra',s:'Terraform · 61 PRs · 1 failing check',k:'terraform k8s',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'mobile',t:'orbit/mobile',s:'Swift · 97 PRs · release 4.2 in review',k:'ios app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'ds',t:'orbit/design-system',s:'TypeScript · 44 PRs',k:'ui components',ic:'▤',meta:'Repository'},
+ {g:'People',id:'maya',t:'Maya Chen',s:'Payments · 4 reviews waiting',k:'payments engineer',av:'MC',c:'#e0567a',meta:'Member'},
+ {g:'People',id:'arjun',t:'Arjun Patel',s:'Platform · on call this week',k:'platform oncall',av:'AP',c:'#2f9e6b',meta:'Member'},
+ {g:'People',id:'lena',t:'Lena Fischer',s:'VP Engineering',k:'manager vp',av:'LF',c:'#e08a2e',meta:'Member'},
+ {g:'People',id:'tomas',t:'Tomás Ruiz',s:'Mobile · shipped 9 PRs',k:'mobile ios tomas',av:'TR',c:'#3b82f6',meta:'Member'},
+ {g:'People',id:'sofia',t:'Sofia Rossi',s:'Infra · reviewing orbit/infra',k:'infra devops',av:'SR',c:'#8b5cf6',meta:'Member'},
+ {g:'Actions',id:'sum',t:'Create weekly summary',s:'Draft this week’s update from PRs and deploys',k:'report digest write',ic:'✦',kbd:['⌘','⇧','S'],meta:'Command'},
+ {g:'Actions',id:'inv',t:'Invite teammate',s:'Send an invite by email or GitHub handle',k:'add member user',ic:'＋',kbd:['⌘','I'],meta:'Command'},
+ {g:'Actions',id:'inc',t:'Report an incident',s:'Open an incident and page whoever is on call',k:'outage page alert',ic:'⚠',kbd:['⌘','⇧','I'],meta:'Command'},
+ {g:'Actions',id:'dep',t:'Open deploys',s:'See every deploy across environments',k:'releases go',ic:'🚀',kbd:['G','D'],meta:'Navigation'},
+ {g:'Actions',id:'dark',t:'Toggle dark mode',s:'Switch the app theme',k:'theme appearance light',ic:'◐',kbd:['⌘','⇧','L'],meta:'Command'},
+ {g:'Actions',id:'slack',t:'Connect Slack',s:'Post the weekly summary to #eng-updates',k:'integration chat',ic:'#',meta:'Integration'}
+];
+let recent=['deploy failed api','maya review time','orbit/infra'];
+const root=document.querySelector('[data-pal]'),q=root.querySelector('.q'),ul=root.querySelector('.res'),pv=root.querySelector('.preview'),count=root.querySelector('.count');
+const toast=document.querySelector('.toast');window.PAL_SAY=m=>say(m);let rows=[],act=0,tt;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function match(text,qq){const t=text.toLowerCase();let i=t.indexOf(qq);if(i>-1)return{score:100-i+(i===0?50:0),idx:[...Array(qq.length)].map((_,k)=>i+k)};let j=0,idx=[];for(let k=0;k<t.length&&j<qq.length;k++)if(t[k]===qq[j]){idx.push(k);j++}return j===qq.length?{score:30-(idx[idx.length-1]-idx[0]),idx}:null}
+const hl=(text,idx)=>{if(!idx||!idx.length)return esc(text);let o='';[...text].forEach((ch,k)=>o+=idx.includes(k)?'<mark>'+esc(ch)+'</mark>':esc(ch));return o.replace(/<\/mark><mark>/g,'')};
+window.PAL={hl,esc};
+function compute(){let raw=q.value.trim(),scope=null;
+ if(C.sub&&root.dataset.sub)return C.sub(raw,root.dataset.sub);
+ if(C.prefix){const p=raw[0];if(p==='>'){scope='Actions';raw=raw.slice(1).trim()}else if(p==='@'){scope='People';raw=raw.slice(1).trim()}else if(p==='#'){scope='Repos';raw=raw.slice(1).trim()}}
+ root.dataset.scope=scope||'';
+ const qq=raw.toLowerCase();
+ if(!qq&&!scope){return [{head:'Recent'},...recent.map(r=>({g:'Recent',t:r,recent:1,ic:'↺',meta:'Recent search'})),{head:C.suggestHead||'Suggested'},...DATA.filter(d=>['sum','inv','api'].includes(d.id)).map(d=>({...d}))]}
+ const out=[];(C.groups||['Repos','People','Actions']).forEach(g=>{if(scope&&g!==scope)return;const hits=DATA.filter(d=>d.g===g).map(d=>{if(!qq)return{...d,idx:[],score:0};const m=match(d.t,qq)||(match(d.k+' '+d.s,qq)?{score:5,idx:[]}:null);return m?{...d,idx:m.idx,score:m.score}:null}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,C.limit||4);
+  if(hits.length)out.push({head:C.headName?C.headName(g):g},...hits)});
+ return out}
+function render(){const list=compute();rows=list.filter(r=>!r.head);act=Math.min(act,Math.max(rows.length-1,0));
+ if(count)count.textContent=q.value.trim()?rows.length+' result'+(rows.length===1?'':'s'):'';
+ if(!rows.length){ul.innerHTML='<li class="empty" role="presentation">'+C.empty(esc(q.value.trim()))+'</li>';q.removeAttribute('aria-activedescendant');pv&&C.preview&&(pv.innerHTML=C.previewEmpty?C.previewEmpty():'');bindEmpty();return}
+ let n=0;ul.innerHTML=list.map(r=>{if(r.head)return'<li class="gh" role="presentation">'+esc(r.head)+'</li>';const i=n++;return'<li role="option" class="it'+(r.recent?' rc':'')+'" id="o'+i+'" data-i="'+i+'" aria-selected="'+(i===act)+'">'+C.item(r,hl(r.t,r.idx))+'</li>'}).join('');
+ setAct(act,false)}
+function bindEmpty(){ul.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{q.value=b.dataset.fill;act=0;render();q.focus()})}
+function setAct(i,scroll=true){if(!rows.length)return;act=(i+rows.length)%rows.length;ul.querySelectorAll('[role=option]').forEach(li=>li.setAttribute('aria-selected',+li.dataset.i===act));const el=ul.querySelector('#o'+act);q.setAttribute('aria-activedescendant','o'+act);if(scroll&&el)el.scrollIntoView({block:'nearest'});if(pv&&C.preview)pv.innerHTML=C.preview(rows[act]);C.onActive&&C.onActive(rows[act])}
+function say(msg){if(!toast)return;toast.innerHTML=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+function run(r){if(!r)return;if(r.fn){r.fn(r);return}if(r.recent){q.value=r.t;act=0;render();return}
+ const v=q.value.trim();if(v&&!recent.includes(v)){recent.unshift(v);recent=recent.slice(0,4)}
+ if(C.run&&C.run(r)===false)return;
+ const msg=r.g==='Repos'?'Opening <b>'+esc(r.t)+'</b>':r.g==='People'?'Opening <b>'+esc(r.t)+'</b>’s profile':r.id==='dark'?(document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark','Theme switched'):'<b>'+esc(r.t)+'</b> — done';
+ say('✓ '+msg);if(C.closeOnRun!==false)close()}
+q.addEventListener('input',()=>{act=0;render()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setAct(act+1)}else if(e.key==='ArrowUp'){e.preventDefault();setAct(act-1)}else if(e.key==='Home'&&e.ctrlKey){setAct(0)}else if(e.key==='Enter'){e.preventDefault();run(rows[act])}else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';render()}else if(root.dataset.sub&&C.onBackEmpty)C.onBackEmpty();else close()}else if(e.key==='Backspace'&&!q.value&&C.onBackEmpty){C.onBackEmpty()}});
+ul.addEventListener('mousemove',e=>{const li=e.target.closest('[role=option]');if(li&&+li.dataset.i!==act)setAct(+li.dataset.i,false)});
+ul.addEventListener('click',e=>{if(C.onClick&&C.onClick(e))return;const li=e.target.closest('[role=option]');if(li){run(rows[+li.dataset.i]);q.focus()}});
+function open(){C.onOpen&&C.onOpen();root.hidden=false;document.body.classList.add('pal-open');q.value='';act=0;render();q.focus()}
+function close(){root.hidden=true;document.body.classList.remove('pal-open')}
+window.PAL.say=say;window.PAL.delRecent=t=>{recent=recent.filter(x=>x!==t);render()};window.PAL.open=open;window.PAL.close=close;window.PAL.render=render;window.PAL.q=q;
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();root.hidden?open():close()}else if(e.key==='Escape'&&!root.hidden&&document.activeElement!==q)close()});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+const ov=root.querySelector('.ov')||root;root.addEventListener('mousedown',e=>{if(e.target===ov)close()});
+document.body.classList.add('pal-open');render();
+})()</script>

@@ -1,0 +1,32 @@
+{
+  "name": "Orbit — team analytics",
+  "name_fa": "اوربیت — آنالیتیکس تیمی",
+  "platform": "web",
+  "direction": "ltr",
+  "lang": "en",
+  "theme": "light",
+  "references": [
+    {
+      "name": "Linear",
+      "url": "https://linear.app"
+    },
+    {
+      "name": "Stripe",
+      "url": "https://stripe.com"
+    },
+    {
+      "name": "Vercel",
+      "url": "https://vercel.com"
+    },
+    {
+      "name": "Notion",
+      "url": "https://www.notion.so"
+    },
+    {
+      "name": "Raycast",
+      "url": "https://www.raycast.com"
+    }
+  ],
+  "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;600;800&family=Syne:wght@600;800&family=Instrument+Serif:ital@0;1&family=Vazirmatn:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">",
+  "baseCss": "*{box-sizing:border-box}:root{--bg:#ffffff;--surface:#f6f7f9;--fg:#0d0f14;--muted:#5d6472;--line:#e5e7ec;--accent:#635bff;--accent-fg:#fff}[data-theme=dark]{--bg:#0b0c10;--surface:#14161c;--fg:#eceef3;--muted:#8d93a1;--line:#252832;--accent:#8b7dff;--accent-fg:#fff}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}"
+}

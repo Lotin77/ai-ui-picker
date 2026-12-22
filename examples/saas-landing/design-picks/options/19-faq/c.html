@@ -1,0 +1,75 @@
+<style>
+.w{max-width:980px;margin:0 auto;padding:44px 24px}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.hd h2{margin:0;font-size:36px;letter-spacing:-.03em}
+.hd p{margin:6px 0 0;color:var(--muted)}
+.search{position:relative;width:340px}
+.search svg{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:46px;padding:0 44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 15px Inter;outline:none;transition:border-color .15s,box-shadow .15s}
+.search input::placeholder{color:var(--muted)}
+.search input:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.clr{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;font-size:18px;display:none}
+.clr:hover{background:var(--surface);color:var(--fg)}
+.clr:focus-visible{outline:2px solid var(--accent)}
+.search.has .clr{display:block}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tab{position:relative;height:46px;padding:0 14px;border:0;background:none;color:var(--muted);font:600 15px Inter;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab em{font-style:normal;font-size:12px;min-width:22px;height:20px;padding:0 6px;border-radius:99px;background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.tab:hover{color:var(--fg)}
+.tab[aria-selected=true]{color:var(--fg)}
+.tab[aria-selected=true]::after{content:"";position:absolute;inset-inline:8px;bottom:-1px;height:2px;background:var(--accent);border-radius:2px}
+.tab[aria-selected=true] em{background:var(--accent);color:#fff}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:8px}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+.meta{font-size:13px;color:var(--muted);margin:14px 0 6px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{padding:18px 20px;border-radius:14px;border:1px solid var(--line);background:var(--bg);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(4px)}}
+.card .cat{font:700 11px Inter;text-transform:uppercase;letter-spacing:.08em;color:var(--accent)}
+.card h3{margin:6px 0 6px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6}
+mark{background:#ffe58a;color:#111;border-radius:3px;padding:0 2px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:16px}
+.empty div{font-size:34px}
+.empty b{display:block;margin:8px 0 4px;font-size:17px}
+.empty p{margin:0 0 16px;color:var(--muted)}
+.empty a{display:inline-flex;align-items:center;height:42px;padding:0 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+[data-theme=dark] .tab[aria-selected=true] em,[data-theme=dark] .empty a{background:#6d5ef5}
+@media (max-width:860px){.search{width:300px;flex:none}}
+@media (max-width:560px){.w{padding:36px 16px}.hd{flex-direction:column;align-items:stretch;gap:18px;margin-bottom:14px}.hd h2{font-size:31px}.hd p{line-height:1.5}.search{width:100%}.search input{height:50px;font-size:16px}.clr{width:42px;height:42px;inset-inline-end:4px}.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-inline:-16px;padding-inline:8px}.tabs::-webkit-scrollbar{display:none}.tab{flex:none;padding:0 11px;white-space:nowrap}.tab[aria-selected=true]::after{bottom:0}.res{grid-template-columns:minmax(0,1fr)}.card .cat{font-size:12px}.card h3{line-height:1.35}}
+[dir=rtl] .card p{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:560px){.meta{margin-bottom:12px}}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="fc-h">
+  <div class="hd"><div><h2 id="fc-h">Help center</h2><p>Filter by topic or just start typing, e.g. “refund”.</p></div>
+    <div class="search" id="sb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="s" type="search" placeholder="Search questions" aria-label="Search questions" autocomplete="off"><button class="clr" id="c" aria-label="Clear search">×</button></div></div>
+  <div class="tabs" role="tablist" aria-label="Topics" id="tabs"></div>
+  <div class="meta" id="m" role="status"></div>
+  <div class="res" id="r"></div>
+</section>
+<script>
+const F=[
+['Billing','How much does Orbit cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. 14-day trial, no card needed.'],
+['Security','Is Orbit SOC 2 compliant?','Yes, SOC 2 Type II, audited yearly. AES-256 encryption at rest, TLS 1.3 in transit. The report is available under NDA from the Trust Center.'],
+['Security','What GitHub permissions does Orbit need?','A GitHub App with read-only access to pull requests, commits, checks and deployments. It never reads file contents or writes to repos.'],
+['Data & hosting','How long do you keep our data?','7 days on Hobby, 1 year on Team, up to 3 years on Enterprise. Everything is purged within 30 days after you cancel.'],
+['Data & hosting','Can we self-host Orbit?','Yes, on Enterprise: run it in your own Kubernetes cluster with our Helm chart, or use a single-tenant cloud in the EU or US.'],
+['Billing','How do I cancel?','Settings → Billing → Cancel plan. No call, no form. Yearly plans get a prorated refund within 30 days.']];
+const CATS=['All','Billing','Security','Data & hosting'];let cat='All',q='';
+const tabs=document.getElementById('tabs'),r=document.getElementById('r'),m=document.getElementById('m'),s=document.getElementById('s'),sb=document.getElementById('sb');
+const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const hl=t=>q?t.replace(new RegExp('('+esc(q)+')','gi'),'<mark>$1</mark>'):t;
+function render(){const qq=q.toLowerCase();const match=f=>!qq||(f[1]+' '+f[2]).toLowerCase().includes(qq);
+ tabs.innerHTML=CATS.map(c=>{const n=F.filter(f=>(c==='All'||f[0]===c)&&match(f)).length;return `<button class="tab" role="tab" aria-selected="${c===cat}" data-c="${c}">${c}<em>${n}</em></button>`}).join('');
+ tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render();tabs.querySelector('[aria-selected=true]').focus()});
+ const list=F.filter(f=>(cat==='All'||f[0]===cat)&&match(f));
+ m.textContent=q?`${list.length} of ${F.length} answers match “${q}”`:`Showing ${list.length} of ${F.length} answers`;
+ r.innerHTML=list.length?list.map(f=>`<article class="card"><span class="cat">${f[0]}</span><h3>${hl(f[1])}</h3><p>${hl(f[2])}</p></article>`).join(''):`<div class="empty"><div aria-hidden="true">🔭</div><b>No answers for “${q.replace(/</g,'&lt;')}”${cat!=='All'?' in '+cat:''}</b><p>Try another word, or ask us and an engineer replies in about 2 hours.</p><a href="#">Ask “${q.replace(/</g,'&lt;')}”</a></div>`}
+s.oninput=()=>{q=s.value.trim();sb.classList.toggle('has',!!s.value);render()};
+document.getElementById('c').onclick=()=>{s.value='';q='';sb.classList.remove('has');render();s.focus()};
+render();
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>

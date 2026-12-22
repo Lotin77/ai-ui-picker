@@ -1,0 +1,149 @@
+{
+  "order": 14,
+  "section": "Containers & feedback",
+  "section_fa": "ظرف‌ها و بازخورد",
+  "emoji": "💬",
+  "title": "Toasts & alerts",
+  "title_fa": "اعلان‌های کوتاه و هشدارها",
+  "question": "How Orbit tells you something happened: toasts (success, info, warning, error with Undo / Retry and a timer bar), inline alerts and a top banner. Press the buttons, hover a toast to pause it.",
+  "question_fa": "اوربیت چطور خبر می‌دهد: اعلان‌های کوتاه (موفق، اطلاع، هشدار، خطا با Undo / Retry و نوار زمان)، هشدارهای داخل صفحه و نوار بالای صفحه. دکمه‌ها را بزن و نشانگر را روی اعلان ببر تا مکث کند.",
+  "viewport": "desktop",
+  "height": 780,
+  "options": [
+    {
+      "id": "A",
+      "name": "Stacked (Sonner-like)",
+      "name_fa": "دسته‌ای (شبیه Sonner)",
+      "summary": "Toasts pile up in the bottom corner as a neat deck and fan out when you hover; thin timer line, dark action button. Quiet bordered inline alerts and a slim grey top bar.",
+      "summary_fa": "اعلان‌ها در گوشه‌ی پایین مثل دسته‌ی کارت روی هم می‌نشینند و با بردن نشانگر باز می‌شوند؛ خط زمان باریک و دکمه‌ی تیره. هشدارهای داخلی با حاشیه‌ی آرام و نوار خاکستری باریک بالا.",
+      "why": "Many messages never cover the page — the deck stays small until you want details.",
+      "why_fa": "پیام‌های زیاد هیچ‌وقت صفحه را نمی‌پوشانند — دسته کوچک می‌ماند تا وقتی جزئیات بخواهی.",
+      "file": "options/15-toasts/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Sonner",
+          "url": "https://sonner.emilkowal.ski",
+          "what": "stacked deck that expands on hover, pause on hover"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "quiet bordered inline alerts"
+        }
+      ],
+      "tokens": {
+        "toastWidth": 370,
+        "stackOffset": 14,
+        "radius": 12
+      }
+    },
+    {
+      "id": "B",
+      "name": "Material snackbar",
+      "name_fa": "اسنک‌بار متریال",
+      "summary": "One dark snackbar at the bottom centre with a text action; a new one replaces the old. Inline alerts and the top banner use Material’s icon + text-button banner.",
+      "summary_fa": "یک اسنک‌بار تیره در پایین وسط با دکمه‌ی متنی؛ هر پیام تازه جای قبلی را می‌گیرد. هشدارهای داخلی و نوار بالا شکل بنر متریال با آیکون و دکمه‌ی متنی دارند.",
+      "why": "Calm and predictable: only one message at a time, always in the same place (Hick’s law — nothing to choose between).",
+      "why_fa": "آرام و قابل پیش‌بینی: هر بار فقط یک پیام، همیشه در یک جا (قانون هیک — چیزی برای انتخاب نیست).",
+      "file": "options/15-toasts/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Snackbar",
+          "url": "https://m3.material.io/components/snackbar/overview",
+          "what": "inverse-surface snackbar, one at a time, text action"
+        },
+        {
+          "ref": "Material Design — Banners",
+          "url": "https://m2.material.io/components/banners",
+          "what": "banner with icon and two text buttons"
+        }
+      ],
+      "tokens": {
+        "snackbarMinWidth": 344,
+        "radius": 6,
+        "surface": "#313033"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Coloured left-border alerts",
+      "name_fa": "هشدار با حاشیه‌ی رنگی کنار",
+      "summary": "Square, tinted notifications with a strong coloured edge, title, text, outlined action and who/when; they slide in at the top corner. Dark high-contrast top banner.",
+      "summary_fa": "اعلان‌های مربعی رنگ‌خورده با لبه‌ی رنگی پررنگ، عنوان، متن، دکمه‌ی خطی و «چه کسی/کی»؛ از گوشه‌ی بالا وارد می‌شوند. نوار بالای تیره با کنتراست بالا.",
+      "why": "The colour edge tells the type before you read a word — strong choice for ops-heavy teams.",
+      "why_fa": "لبه‌ی رنگی نوع پیام را قبل از خواندن می‌گوید — برای تیم‌های عملیاتی انتخاب قوی‌ای است.",
+      "file": "options/15-toasts/c.html",
+      "inspiredBy": [
+        {
+          "ref": "IBM Carbon — Notifications",
+          "url": "https://carbondesignsystem.com/components/notification/usage/",
+          "what": "toast and inline notifications with left border and timestamp"
+        },
+        {
+          "ref": "Atlassian — Flag",
+          "url": "https://atlassian.design/components/flag/examples",
+          "what": "action inside the notification"
+        }
+      ],
+      "tokens": {
+        "border": 3,
+        "radius": 0,
+        "toastWidth": 380
+      }
+    },
+    {
+      "id": "D",
+      "name": "Pill toasts",
+      "name_fa": "اعلان‌های قرصی",
+      "summary": "Compact pills drop in at the top centre with a springy motion; the timer is a ring around the icon. Inline alerts are pills too, and the banner floats as a dark pill.",
+      "summary_fa": "قرص‌های جمع‌وجور با حرکت فنری از بالا وسط می‌آیند؛ زمان‌سنج یک حلقه دور آیکون است. هشدارهای داخلی هم قرصی‌اند و نوار بالا به شکل قرص تیره شناور است.",
+      "why": "Short, friendly and playful — good for a product that wants to feel light.",
+      "why_fa": "کوتاه، دوستانه و بازیگوش — برای محصولی که می‌خواهد سبک به نظر برسد خوب است.",
+      "file": "options/15-toasts/d.html",
+      "inspiredBy": [
+        {
+          "ref": "react-hot-toast",
+          "url": "https://react-hot-toast.com",
+          "what": "top-centre pill toasts with spring animation"
+        },
+        {
+          "ref": "Apple — Dynamic Island",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
+          "what": "dark floating pill banner"
+        }
+      ],
+      "tokens": {
+        "pillHeight": 48,
+        "radius": 999,
+        "ring": 3
+      }
+    },
+    {
+      "id": "E",
+      "name": "Rich toast with avatar",
+      "name_fa": "اعلان کامل با آواتار",
+      "summary": "Cards that say who did it: avatar with a status badge, name and time, title, text, and two buttons; timer line along the top. Inline alerts are review requests, the banner is a colourful digest announcement.",
+      "summary_fa": "کارت‌هایی که می‌گویند چه کسی انجامش داد: آواتار با نشان وضعیت، نام و زمان، عنوان، متن و دو دکمه؛ خط زمان بالای کارت. هشدارهای داخلی درخواست بازبینی‌اند و نوار بالا اعلام رنگی گزارش هفتگی.",
+      "why": "Faces make team activity feel human and are recognised faster than text.",
+      "why_fa": "چهره‌ها فعالیت تیم را انسانی می‌کنند و سریع‌تر از متن شناخته می‌شوند.",
+      "file": "options/15-toasts/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind Plus — Notifications",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/overlays/notifications",
+          "what": "notification with avatar and buttons"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "activity toasts naming the teammate"
+        }
+      ],
+      "tokens": {
+        "toastWidth": 390,
+        "avatar": 38,
+        "radius": 16
+      }
+    }
+  ]
+}

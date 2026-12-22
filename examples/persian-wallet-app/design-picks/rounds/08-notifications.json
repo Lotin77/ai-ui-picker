@@ -1,0 +1,153 @@
+{
+  "order": 7,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🔔",
+  "title": "Notifications",
+  "title_fa": "اعلان‌ها",
+  "question": "Inbox grouped by today / yesterday with unread dots. Tap to read, drag sideways to delete (with undo), clear all for the empty state, and answer the permission prompt.",
+  "question_fa": "صندوق اعلان با گروه امروز / دیروز و نقطه‌ی خوانده‌نشده. لمس کن تا خوانده شود، به کنار بکش تا حذف شود (با بازگردانی)، همه را پاک کن تا حالت خالی را ببینی و به درخواست اجازه جواب بده.",
+  "viewport": "mobile",
+  "height": 820,
+  "options": [
+    {
+      "id": "A",
+      "name": "Inset groups + inline prompt",
+      "name_fa": "گروه‌های گرد + درخواست داخل صفحه",
+      "summary": "iOS-style rounded groups with colour icons, a ringing-bell permission card on top and a swipe nudge on the first row.",
+      "summary_fa": "گروه‌های گرد به سبک iOS با آیکن رنگی، کارت اجازه با زنگ لرزان بالای صفحه و اشاره‌ی کشیدن روی ردیف اول.",
+      "why": "Familiar and calm; asking for permission inside the page (not a system popup) gets more «yes» answers.",
+      "why_fa": "آشنا و آرام است؛ درخواست اجازه داخل صفحه (نه پنجره‌ی سیستم) «بله»ی بیشتری می‌گیرد.",
+      "file": "options/08-notifications/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG — Notifications",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/notifications",
+          "what": "explain the value before asking for permission",
+          "what_fa": "گفتن فایده پیش از گرفتن اجازه"
+        },
+        {
+          "ref": "Apple HIG — Lists and tables",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+          "what": "inset grouped list with swipe-to-delete",
+          "what_fa": "فهرست گروهی با کشیدن برای حذف"
+        }
+      ],
+      "tokens": {
+        "groupRadius": 16,
+        "unreadDot": 10
+      }
+    },
+    {
+      "id": "B",
+      "name": "Material inbox with filters",
+      "name_fa": "صندوق Material با فیلتر",
+      "summary": "Top app bar with unread badge, filter chips (transactions, security, bills, offers), tinted unread rows with a category tag.",
+      "summary_fa": "نوار بالا با شمارنده‌ی خوانده‌نشده، تراشه‌های فیلتر (تراکنش، امنیت، قبض، پیشنهاد) و ردیف‌های خوانده‌نشده‌ی رنگی با برچسب دسته.",
+      "why": "Best when there are many notifications: one tap shows only security alerts or only bills.",
+      "why_fa": "وقتی اعلان زیاد است بهترین است: با یک لمس فقط هشدارهای امنیتی یا فقط قبض‌ها را می‌بینی.",
+      "file": "options/08-notifications/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Chips",
+          "url": "https://m3.material.io/components/chips/overview",
+          "what": "filter chips with check mark",
+          "what_fa": "برچسب‌های فیلتر با تیک"
+        },
+        {
+          "ref": "Material Design 3 — Lists",
+          "url": "https://m3.material.io/components/lists/overview",
+          "what": "list items with leading icon container",
+          "what_fa": "ردیف‌هایی با آیکن در ابتدای آن‌ها"
+        }
+      ],
+      "tokens": {
+        "chipHeight": 36,
+        "iconContainer": 44
+      }
+    },
+    {
+      "id": "C",
+      "name": "Timeline + priming sheet",
+      "name_fa": "خط زمانی + برگه‌ی آماده‌سازی",
+      "summary": "Notifications hang on a vertical timeline by day; on first visit a bottom sheet previews a real notification before asking.",
+      "summary_fa": "اعلان‌ها روی یک خط زمانی عمودی بر اساس روز؛ در اولین ورود، برگه‌ای پایین یک اعلان واقعی را نشان می‌دهد و بعد اجازه می‌خواهد.",
+      "why": "Showing exactly what a notification will look like makes people trust it; the timeline reads like a bank statement.",
+      "why_fa": "نشان دادن شکل دقیق اعلان اعتماد می‌سازد؛ خط زمانی مثل صورت‌حساب بانکی خوانده می‌شود.",
+      "file": "options/08-notifications/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Bottom sheets",
+          "url": "https://m3.material.io/components/bottom-sheets/overview",
+          "what": "modal sheet for the pre-permission ask",
+          "what_fa": "برگه‌ی توضیح پیش از درخواست اجازه"
+        },
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "feed-style timeline of money events",
+          "what_fa": "تایم‌لاین رویدادهای مالی"
+        }
+      ],
+      "tokens": {
+        "timelineNode": 36
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark compact inbox",
+      "name_fa": "صندوق فشرده‌ی تیره",
+      "summary": "Fixed dark, one-line rows with glowing unread dots, All / Unread tabs with a count, and a permission switch row.",
+      "summary_fa": "تیره‌ی ثابت، ردیف‌های یک‌خطی با نقطه‌ی درخشان، زبانه‌های «همه / خوانده‌نشده» با شمارنده و ردیف کلید اجازه.",
+      "why": "Fits many items on one screen for heavy users; pick it if the app went with the dark look.",
+      "why_fa": "برای کاربران پرکار اعلان‌های زیادی در یک صفحه جا می‌دهد؛ اگر اپ تیره شد این را بردار.",
+      "file": "options/08-notifications/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear — Inbox",
+          "url": "https://linear.app/docs/inbox",
+          "what": "dense dark inbox with unread filter",
+          "what_fa": "صندوق تیره و فشرده با فیلتر خوانده‌نشده"
+        },
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "dark rows with coloured amounts",
+          "what_fa": "ردیف‌های تیره با مبلغ رنگی"
+        }
+      ],
+      "tokens": {
+        "rowHeight": 56,
+        "bg": "#0b0c11"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Daily digest + stacks",
+      "name_fa": "خلاصه‌ی روزانه + دسته‌های روی‌هم",
+      "summary": "A summary card for today, notifications stacked per day that fan out on tap, and per-category permission toggles.",
+      "summary_fa": "کارت خلاصه‌ی امروز، اعلان‌های هر روز روی هم که با لمس باز می‌شوند و کلید جدا برای هر دسته‌ی اعلان.",
+      "why": "Least overwhelming: people see the gist first and choose which kinds of alerts they actually want.",
+      "why_fa": "کمترین شلوغی: اول خلاصه را می‌بینی و خودت انتخاب می‌کنی کدام نوع اعلان را می‌خواهی.",
+      "file": "options/08-notifications/e.html",
+      "inspiredBy": [
+        {
+          "ref": "iOS Notification Center",
+          "url": "https://support.apple.com/guide/iphone/view-and-respond-to-notifications-iph6534c01bc/ios",
+          "what": "stacked notifications that expand",
+          "what_fa": "اعلان‌های روی هم که باز می‌شوند"
+        },
+        {
+          "ref": "Android — Notification channels",
+          "url": "https://developer.android.com/develop/ui/views/notifications/channels",
+          "what": "per-category notification toggles",
+          "what_fa": "کلید جدا برای هر دسته اعلان"
+        }
+      ],
+      "tokens": {
+        "digestRadius": 22,
+        "stackOffset": 8
+      }
+    }
+  ]
+}

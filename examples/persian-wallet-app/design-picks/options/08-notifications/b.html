@@ -1,0 +1,112 @@
+<style>
+.it{position:relative;overflow:hidden}
+.it .bkg{position:absolute;inset:0;display:none;align-items:center;justify-content:space-between;padding:0 22px;background:#c92a30;color:#fff;font-weight:700;font-size:14px}
+.it.swiping .bkg,.it.nudge .bkg,.it.gone .bkg{display:flex}
+.it .fg{position:relative;transition:transform .25s;touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.it .fg:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.it.gone{opacity:.0;transition:opacity .25s .1s}
+.it.nudge .fg{animation:ng 1.5s ease}
+@keyframes ng{20%,45%{transform:translateX(-64px)}75%,100%{transform:none}}
+.toast{position:fixed;bottom:64px;inset-inline:12px;z-index:70;display:flex;align-items:center;gap:10px;background:var(--fg);color:var(--bg);border-radius:14px;padding:6px 8px 6px 14px;padding-inline:14px 8px;min-height:48px;font-size:14px;transform:translateY(16px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast span{flex:1}.toast button{min-height:38px;padding:0 12px;border-radius:10px;border:0;background:transparent;color:var(--bg);font:700 14px Vazirmatn;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.demo{position:fixed;bottom:0;inset-inline:0;z-index:60;display:flex;align-items:center;gap:6px;padding:8px 10px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px dashed var(--line);font:500 12px Vazirmatn;color:var(--muted)}
+.demo span{margin-inline-end:auto}.demo button{min-height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 12px Vazirmatn;cursor:pointer}.demo button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+body{background:var(--card);padding-bottom:70px}
+.ab{display:flex;align-items:center;gap:4px;padding:2px 8px 6px}
+.ab h1{flex:1;font-size:21px;margin:0 6px;font-weight:700}
+.ib{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--fg);display:grid;place-items:center;cursor:pointer;position:relative}
+.ib:hover{background:var(--bg)}
+.ib:disabled{opacity:.35;cursor:default}
+.badge{position:absolute;top:6px;inset-inline-end:6px;min-width:18px;height:18px;border-radius:9px;background:#c92a30;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 10px;scrollbar-width:none}
+.chip{flex:none;min-height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 13px Vazirmatn;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:transparent;color:var(--accent)}
+.chip.on::before{content:"✓";font-weight:800}
+.perm{margin:4px 16px 12px;border-radius:24px;overflow:hidden;background:color-mix(in srgb,var(--accent) 10%,var(--card));display:grid;grid-template-columns:1fr 96px}
+body:not([data-perm=ask]) .perm{display:none}
+.perm .t{padding:16px 16px 14px}
+.perm b{font-size:16px}.perm p{margin:4px 0 12px;font-size:13px;color:var(--muted);line-height:1.8}
+.perm .ill{display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--card))}
+.perm button{min-height:44px;padding:0 18px;border-radius:99px;border:0;font:700 14px Vazirmatn;cursor:pointer}
+.perm .y{background:var(--accent);color:var(--on-accent)}.perm .n{background:transparent;color:var(--accent)}
+.off{display:none;margin:0 16px 10px;padding:10px 14px;border-radius:14px;background:var(--bg);font-size:13px;color:var(--muted);align-items:center;gap:8px}
+body[data-perm=off] .off{display:flex}
+.off button{margin-inline-start:auto;border:0;background:none;color:var(--accent);font:700 13px Vazirmatn;cursor:pointer;min-height:40px}
+.gl{font-size:13px;color:var(--accent);font-weight:700;margin:12px 20px 4px}
+.fg{display:flex;gap:14px;padding:12px 16px;background:var(--card);align-items:flex-start}
+.u .fg{background:color-mix(in srgb,var(--accent) 6%,var(--card))}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:15px;font-weight:600}.u .tx b{font-weight:800}
+.tx p{margin:2px 0 0;font-size:13.5px;color:var(--muted);line-height:1.7}
+.meta{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;color:var(--muted)}
+.meta .k{padding:1px 8px;border-radius:6px;background:var(--bg);font-weight:600}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.amt{font-weight:800;font-size:13.5px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);visibility:hidden}
+.u .dot{visibility:visible}
+.act{margin-top:8px;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--accent);font:700 13px Vazirmatn;cursor:pointer}
+.hint{margin:2px 16px 4px;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.empty{display:none;flex-direction:column;align-items:center;text-align:center;padding:50px 30px}
+.empty svg{margin-bottom:12px}
+.empty b{font-size:18px}.empty p{color:var(--muted);margin:6px 0 16px;line-height:1.8;font-size:14px}
+.empty button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:var(--accent);color:var(--on-accent);font:700 14px Vazirmatn;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<div class="ab"><button class="ib" aria-label="بازگشت"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><h1>اعلان‌ها</h1>
+<button class="ib markAll" id="ma" aria-label="خواندن همه"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12.5l4 4 8-9M10 16.5l1 0 9-9"/></svg><span class="badge" id="bd"></span></button>
+<button class="ib clearAll" id="ca" aria-label="پاک کردن همه"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div>
+<div class="chips" id="chips"><button class="chip on" data-k="all">همه</button><button class="chip" data-k="tx">تراکنش‌ها</button><button class="chip" data-k="sec">امنیت</button><button class="chip" data-k="bill">قبض‌ها</button><button class="chip" data-k="promo">پیشنهادها</button></div>
+<div class="perm" role="region" aria-label="اجازه‌ی اعلان"><div class="t"><b>اعلان‌ها خاموش است</b><p>بدون اعلان، واریز و هشدار امنیتی را دیر می‌فهمی.</p><button class="y" data-perm="on">اجازه بده</button> <button class="n" data-perm="off">نه، ممنون</button></div><div class="ill"><svg width="64" height="64" viewBox="0 0 64 64"><path d="M32 8c-10 0-17 8-17 18v12l-5 8h44l-5-8V26c0-10-7-18-17-18z" fill="var(--accent)"/><circle cx="32" cy="52" r="6" fill="var(--accent)"/><circle cx="47" cy="16" r="8" fill="#e5484d"/></svg></div></div>
+<div class="off">🔕 اعلان‌های گوشی خاموش است<button data-perm="on">روشن کن</button></div>
+<div id="list"></div>
+<div class="empty" id="empty"><svg width="120" height="100" viewBox="0 0 120 100"><rect x="20" y="20" width="80" height="60" rx="12" fill="var(--bg)"/><path d="M20 34l40 24 40-24" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="92" cy="22" r="14" fill="var(--ok)"/><path d="M86 22l4 4 8-8" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg><b id="eb">صندوق اعلان‌ها خالی است</b><p id="ep">اعلان تازه‌ای نیست. هر تراکنش اینجا ثبت می‌شود.</p><button class="restore">نمایش اعلان‌های نمونه</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="demo"><span>حالت:</span><button data-go="list" class="on">فهرست</button><button data-go="empty">خالی</button><button data-go="perm">درخواست اجازه</button></div>
+<script>
+let K='all';const KN={tx:'تراکنش',sec:'امنیت',bill:'قبض',promo:'پیشنهاد',report:'گزارش'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const SEED=[
+{id:1,g:'امروز',k:'tx',e:'💸',c:'#10a36e',ti:'واریز از سارا محمدی',b:'۲۰۰٬۰۰۰ تومان به کارت ملی واریز شد.',t:'۱۰ دقیقه پیش',a:'‎+۲۰۰٬۰۰۰',u:true},
+{id:2,g:'امروز',k:'sec',e:'🔒',c:'#e5484d',ti:'ورود تازه به حسابت',b:'Chrome روی ویندوز · تهران. اگر تو نبودی، همین حالا رمز را عوض کن.',t:'۱ ساعت پیش',u:true,act:'من نبودم'},
+{id:3,g:'امروز',k:'tx',e:'☕',c:'#8b5a2b',ti:'خرید از کافه لمیز',b:'از کارت ملی · موجودی: ۱۲٬۳۹۵٬۰۰۰ تومان',t:'۳ ساعت پیش',a:'‎−۸۵٬۰۰۰',u:true},
+{id:4,g:'امروز',k:'bill',e:'🧾',c:'#f59e0b',ti:'قبض برق آذر رسید',b:'۱۸۴٬۰۰۰ تومان · مهلت پرداخت ۵ دی',t:'۵ ساعت پیش',u:false,act:'پرداخت'},
+{id:5,g:'دیروز',k:'promo',e:'🎁',c:'#8b5cf6',ti:'نصف کارمزد تا جمعه',b:'کارمزد کارت‌به‌کارت تا ۵ دی نصف است.',t:'دیروز، ۱۸:۴۰',u:false},
+{id:6,g:'دیروز',k:'tx',e:'💼',c:'#3b5bfd',ti:'واریز حقوق آذر',b:'از شرکت نوآوران پارس به کارت ملت',t:'دیروز، ۰۹:۰۰',a:'‎+۴۵٬۰۰۰٬۰۰۰',u:false},
+{id:7,g:'دیروز',k:'report',e:'📊',c:'#0ea5e9',ti:'گزارش خرج آذر آماده است',b:'۱۲٪ کمتر از آبان خرج کردی. بیشترین دسته: خوراک.',t:'دیروز، ۰۸:۰۰',u:false},
+{id:8,g:'این هفته',k:'tx',e:'📱',c:'#e88a00',ti:'شارژ همراه اول',b:'برای ۰۹۱۲ ••• ۶۷۸۹',t:'۳ روز پیش',a:'‎−۵۰٬۰۰۰',u:false}];
+let N=SEED.map(o=>({...o})),perm='ask',hinted=false;
+const unread=()=>N.filter(n=>n.u).length;
+function groups(list=N){const g={};list.forEach(n=>(g[n.g]=g[n.g]||[]).push(n));return['امروز','دیروز','این هفته'].filter(k=>g[k]).map(k=>[k,g[k]])}
+function del(id){const i=N.findIndex(n=>n.id===id);if(i<0)return;const n=N[i];N.splice(i,1);render();toast('اعلان حذف شد',()=>{N.splice(Math.min(i,N.length),0,n);render()})}
+function read(id){const n=N.find(n=>n.id===id);if(n&&n.u){n.u=false;render()}}
+function markAll(){if(!unread())return;N.forEach(n=>n.u=false);render();toast('همه خوانده شد')}
+function clearAll(){if(!N.length)return;const b=N;N=[];render();toast('همه‌ی اعلان‌ها پاک شد',()=>{N=b;render()})}
+function restore(){N=SEED.map(o=>({...o}));render()}
+function bindSwipe(el,id){const fg=el.querySelector('.fg');let x0=null,dx=0,cap=false;
+fg.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;cap=false;fg.style.transition='none'});
+fg.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;if(!cap&&Math.abs(dx)>6){cap=true;fg.setPointerCapture(e.pointerId);el.classList.add('swiping')}if(cap){el.dataset.dir=dx>0?'r':'l';fg.style.transform=`translateX(${dx}px)`}});
+const end=()=>{if(x0==null)return;x0=null;fg.style.transition='';if(Math.abs(dx)>100){fg.style.transform=`translateX(${dx>0?110:-110}%)`;el.classList.add('gone');setTimeout(()=>del(id),230)}else{fg.style.transform='';el.classList.remove('swiping')}};
+fg.addEventListener('pointerup',end);fg.addEventListener('pointercancel',end);
+fg.addEventListener('click',e=>{if(cap&&Math.abs(dx)>6)return;if(e.target.closest('.del,.act'))return;read(id)});
+fg.addEventListener('keydown',e=>{if(e.key==='Delete')del(id);if(e.key==='Enter')read(id)});
+el.querySelectorAll('.del').forEach(d=>d.onclick=e=>{e.stopPropagation();del(id)});
+el.querySelectorAll('.act').forEach(d=>d.onclick=e=>{e.stopPropagation();read(id);toast(d.textContent==='پرداخت'?'قبض برق پرداخت شد ✓':'رمزت را عوض کن؛ همه‌ی نشست‌های دیگر بسته شد')})}
+function nudge(){if(hinted)return;const f=$('.it .fg');if(!f)return;hinted=true;f.closest('.it').classList.add('nudge');setTimeout(()=>f.closest('.it')&&f.closest('.it').classList.remove('nudge'),1600)}
+function toast(m,undo){const t=$('#toast');t.innerHTML='<span></span>';t.firstChild.textContent=m;if(undo){const b=document.createElement('button');b.textContent='بازگردانی';b.onclick=()=>{undo();t.classList.remove('on')};t.appendChild(b)}t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3500)}
+function setPerm(s){perm=s;document.body.dataset.perm=s;if(window.onPerm)onPerm(s);if(s==='on')toast('اعلان‌ها روشن شد 🔔');}
+$$('[data-perm]').forEach(b=>b.onclick=()=>setPerm(b.dataset.perm));
+$$('.markAll').forEach(b=>b.onclick=markAll);$$('.clearAll').forEach(b=>b.onclick=clearAll);$$('.restore').forEach(b=>b.onclick=restore);
+$$('.demo [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;$$('.demo [data-go]').forEach(x=>x.classList.toggle('on',x===b));
+if(g==='list'){restore();setPerm('ask')}if(g==='empty'){N=[];render()}if(g==='perm'){if(!N.length)restore();setPerm('ask');if(window.onDemoPerm)onDemoPerm()}});
+document.body.dataset.perm=perm;
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{K=c.dataset.k;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+function render(){const list=N.filter(n=>K==='all'||n.k===K),L=document.getElementById('list');const u=unread();document.getElementById('bd').textContent=u?fa(u):'';document.getElementById('bd').style.display=u?'':'none';document.getElementById('ma').disabled=!u;document.getElementById('ca').disabled=!N.length;
+document.getElementById('empty').style.display=list.length?'none':'flex';document.getElementById('eb').textContent=N.length?'در این دسته اعلانی نیست':'صندوق اعلان‌ها خالی است';
+L.innerHTML=list.length?'<div class="hint">↔ برای حذف به کنار بکش · برای خواندن لمس کن</div>'+groups(list).map(([g,a])=>`<div class="gl">${g}</div>${a.map(n=>`<div class="it${n.u?' u':''}" data-id="${n.id}"><div class="bkg"><span>🗑 حذف</span><span>حذف 🗑</span></div><div class="fg" tabindex="0" role="article"><span class="ic" style="background:color-mix(in srgb,${n.c} 16%,transparent)">${n.e}</span><div class="tx"><b>${n.ti}</b><p>${n.b}</p><div class="meta"><span class="k">${KN[n.k]}</span><span>${n.t}</span></div>${n.act?`<button class="act">${n.act}</button>`:''}</div><div class="side"><span class="dot" aria-label="${n.u?'خوانده‌نشده':''}"></span>${n.a?`<span class="amt num" style="color:${n.a.includes('+')?'var(--ok)':'var(--bad)'}">${n.a}</span>`:''}</div></div></div>`).join('')}`).join(''):'';
+document.querySelectorAll('#list .it').forEach(el=>bindSwipe(el,+el.dataset.id));nudge()}
+render();
+</script>

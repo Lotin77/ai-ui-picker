@@ -1,0 +1,110 @@
+{
+  "order": 5,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🧾",
+  "title": "Transaction list",
+  "title_fa": "فهرست تراکنش‌ها",
+  "question": "How should a long list of payments read? Includes an empty state and a filter.",
+  "question_fa": "یک فهرست بلند از پرداخت‌ها چطور خوانده شود؟ همراه حالت خالی و فیلتر.",
+  "viewport": "mobile",
+  "height": 800,
+  "options": [
+    {
+      "id": "A",
+      "name": "Grouped by day",
+      "name_fa": "گروه‌بندی روزانه",
+      "summary": "Sticky day headers with daily totals.",
+      "summary_fa": "سرتیتر چسبان هر روز با جمع روزانه.",
+      "why": "Easy to scan by date, how people think about spending.",
+      "why_fa": "مرور با تاریخ آسان است؛ همان‌طور که آدم‌ها به خرج فکر می‌کنند.",
+      "file": "options/03-list/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "daily grouped feed",
+          "what_fa": "فهرست گروه‌بندی‌شده بر اساس روز"
+        },
+        {
+          "ref": "Laws of UX",
+          "url": "https://lawsofux.com/law-of-common-region/",
+          "what": "common region",
+          "what_fa": "قانون ناحیه‌ی مشترک"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Cards with chips",
+      "name_fa": "کارت با برچسب",
+      "summary": "Each payment is a card with a category chip.",
+      "summary_fa": "هر پرداخت یک کارت با برچسب دسته است.",
+      "why": "Category is visible at a glance; good for budgeting.",
+      "why_fa": "دسته در یک نگاه پیداست؛ برای بودجه‌بندی خوب است.",
+      "file": "options/03-list/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "category chips",
+          "what_fa": "برچسب‌های دسته‌بندی"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Dense table",
+      "name_fa": "جدول فشرده",
+      "summary": "Compact rows, amounts aligned, empty state below.",
+      "summary_fa": "ردیف‌های فشرده، مبلغ‌ها هم‌تراز، حالت خالی پایین.",
+      "why": "Shows the most rows on small phones.",
+      "why_fa": "روی گوشی‌های کوچک بیشترین ردیف را نشان می‌دهد.",
+      "file": "options/03-list/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3",
+          "url": "https://m3.material.io/components/lists",
+          "what": "dense list",
+          "what_fa": "فهرست فشرده"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Timeline",
+      "name_fa": "خط زمانی",
+      "summary": "Vertical line with day markers and event cards.",
+      "summary_fa": "خط عمودی با نشانه‌ی روزها و کارت رویدادها.",
+      "why": "Feels like a story of your money over time.",
+      "why_fa": "مثل داستان پول تو در گذر زمان است.",
+      "file": "options/03-list/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "feed timeline",
+          "what_fa": "تایم‌لاین تراکنش‌ها"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Spending heatmap + list",
+      "name_fa": "نقشه‌ی حرارتی خرج + فهرست",
+      "summary": "A month calendar colored by spend; tap a day to see it.",
+      "summary_fa": "تقویم ماه رنگی بر اساس خرج؛ روی هر روز بزنی جزئیاتش می‌آید.",
+      "why": "Spot expensive days instantly.",
+      "why_fa": "روزهای پرخرج را فوراً می‌بینی.",
+      "file": "options/03-list/e.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub",
+          "url": "https://github.com",
+          "what": "contribution heatmap",
+          "what_fa": "نقشه‌ی حرارتی روزها"
+        }
+      ]
+    }
+  ]
+}

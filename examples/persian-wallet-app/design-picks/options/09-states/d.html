@@ -1,0 +1,106 @@
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+body{padding-bottom:60px;min-height:100vh}
+.st{display:none;flex-direction:column;min-height:calc(100vh - 98px);padding:10px 24px 18px}
+.st.on{display:flex;animation:stin .35s ease}
+@keyframes stin{from{opacity:0;transform:translateY(8px)}}
+.shake{animation:sh .4s!important}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.retry.busy{pointer-events:none}
+.retry.busy span{visibility:hidden}
+.retry{position:relative}
+.retry.busy::after{content:"";position:absolute;inset:0;margin:auto;width:22px;height:22px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:66px;inset-inline:16px;z-index:70;background:var(--fg);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:14px;transform:translateY(16px);opacity:0;transition:all .3s;pointer-events:none}
+.toast.on{transform:none;opacity:1}
+.demo{position:fixed;bottom:0;inset-inline:0;z-index:60;display:flex;gap:5px;padding:8px;justify-content:center;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px dashed var(--line)}
+.demo button{min-height:36px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 12px Vazirmatn;cursor:pointer;white-space:nowrap}
+.demo button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+body{background:linear-gradient(180deg,#fff7e6,var(--bg) 55%)}
+[data-theme=dark] body{background:linear-gradient(180deg,#2a2210,var(--bg) 55%)}
+.st{align-items:center;text-align:center;justify-content:center}
+.ill{position:relative;width:240px;height:220px;margin-bottom:8px}
+.blob{position:absolute;inset:20px 10px 0;background:#ffe7a8;border-radius:58% 42% 55% 45%/52% 48% 52% 48%;animation:morph 6s ease-in-out 4}
+[data-theme=dark] .blob{background:#4a3a12}
+@keyframes morph{50%{border-radius:42% 58% 45% 55%/48% 56% 44% 52%}}
+.coin{position:absolute;inset-inline:0;margin-inline:auto;top:46px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#f5b82e 60%,#d98d0b);box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 18px 30px -12px rgba(217,141,11,.6);animation:bob 2.4s ease-in-out 4}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.coin.dizzy{animation:wob 1.2s ease-in-out 4}@keyframes wob{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.coin.sleep{animation:br 3s ease-in-out 4}@keyframes br{50%{transform:scale(1.04)}}
+.face{position:absolute;inset:0}
+.e{position:absolute;top:48px;width:14px;height:18px;border-radius:50%;background:#5a3400;font-style:normal}
+.e.l{inset-inline-start:38px}.e.r{inset-inline-end:38px}
+.look .e{animation:lk 3s ease-in-out 4}@keyframes lk{0%,40%{transform:none}50%,90%{transform:translateX(-6px)}}
+.e.x{background:none;color:#5a3400;font-size:24px;font-weight:800;line-height:18px;width:auto;height:auto;top:42px}
+.e.sw{height:6px;top:54px;border-radius:6px}
+.sleep .e{height:4px;top:56px;border-radius:4px}
+.mo{position:absolute;inset-inline:0;margin-inline:auto;top:82px;font-style:normal}
+.mo.o{width:16px;height:16px;border-radius:50%;border:3px solid #5a3400}
+.mo.f{width:34px;height:10px;border-top:3px solid #5a3400;border-radius:50% 50% 0 0}
+.mo.w{width:30px;height:6px;border-radius:6px;background:#5a3400}
+.mo.z{width:12px;height:12px;border-radius:50%;background:#5a3400}
+.bub{position:absolute;top:0;inset-inline-start:0;background:var(--card);color:var(--fg);font-size:13px;font-weight:700;border-radius:16px;padding:6px 12px;box-shadow:0 8px 18px -10px rgba(0,0,0,.35);animation:pop .5s .2s both cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(0)}}
+.cord{position:absolute;bottom:12px;inset-inline-end:20px;width:60px;height:30px;border:4px solid #5a3400;border-color:#5a3400 transparent transparent;border-radius:50%}
+.drop{position:absolute;top:40px;inset-inline-end:58px;font-size:22px;animation:drp 1.6s ease-in 4}@keyframes drp{to{transform:translateY(30px);opacity:0}}
+.zz{position:absolute;top:10px;inset-inline-end:30px;font-weight:800;color:var(--muted);font-size:18px}.zz b{font-size:24px}.zz i{font-style:normal;font-size:30px}
+.zz *{display:inline-block;animation:fl 2s ease-in-out 4}.zz i{animation-delay:-.6s}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.hat{position:absolute;top:18px;inset-inline:0;margin-inline:auto;width:max-content;font-size:44px;z-index:2}
+h1{font-size:24px;font-weight:800;margin:0 0 6px}
+p{color:var(--muted);margin:0 0 14px;line-height:1.9;font-size:15px;max-width:310px}
+.meta{font-size:13px;color:var(--fg);background:var(--card);border-radius:99px;padding:8px 14px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;box-shadow:0 6px 16px -12px rgba(0,0,0,.35)}
+.copy{min-height:32px;border:0;border-radius:99px;background:#ffe7a8;color:#5a3400;font:700 12px Vazirmatn;cursor:pointer;padding:0 12px}
+.prog{width:240px;height:16px;border-radius:99px;background:var(--card);overflow:hidden;margin-bottom:10px;padding:3px;box-shadow:inset 0 1px 3px rgba(0,0,0,.12)}
+.prog i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(45deg,#f5b82e 0 10px,#ffd36b 10px 20px);animation:mv 1s linear 4;background-size:28px 28px}
+@keyframes mv{to{background-position:28px 0}}
+.bt{display:flex;flex-direction:column;gap:8px;align-self:stretch;margin-top:6px}
+.p{min-height:56px;border:0;border-radius:99px;background:#f59e0b;color:#3a2100;font:800 16px Vazirmatn;cursor:pointer;box-shadow:0 6px 0 #c97f06;transition:transform .1s,box-shadow .1s}
+.p:active{transform:translateY(4px);box-shadow:0 2px 0 #c97f06}
+.s{min-height:50px;border:2px solid var(--fg);border-radius:99px;background:transparent;color:var(--fg);font:700 15px Vazirmatn;cursor:pointer}
+.notify.on{background:var(--ok);color:#fff;box-shadow:0 6px 0 #0b7a52}
+.rc{justify-content:flex-start;position:relative;overflow:hidden}
+.rhead{height:96px;position:relative;align-self:stretch}
+.rhead .coin{top:0;width:90px;height:90px;animation:spinY 1.6s ease-in-out 4}
+@keyframes spinY{50%{transform:rotateY(180deg)}}
+.rhead .coin::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#5a3400;font-size:44px;font-weight:800}
+.conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:3px;animation:fall 2.6s linear 4}
+@keyframes fall{to{transform:translateY(860px) rotate(540deg)}}
+.rc h1{text-align:center;font-size:20px}
+.ramt{text-align:center;font-size:34px;font-weight:800}.ramt small{font-size:15px;color:var(--muted)}
+.rw{text-align:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.rows{background:var(--card);border-radius:22px;padding:4px 16px;box-shadow:0 10px 24px -18px rgba(0,0,0,.4);position:relative}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13.5px}.rr+.rr{border-top:2px dotted var(--line)}
+.rr span{color:var(--muted)}
+.bt.row{flex-direction:row;margin-top:12px}.bt.row .s{flex:1;min-height:46px;font-size:14px}
+.home{margin-top:8px;position:relative;align-self:stretch}.rc .rows,.rc .bt.row{align-self:stretch;text-align:start}
+</style>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<section class="st" data-s="empty" aria-labelledby="h-empty"><div class="ill" aria-hidden="true"><div class="blob"></div><div class="coin look"><div class="face"><i class="e l"></i><i class="e r"></i><i class="mo o"></i></div></div><span class="bub">اولین تراکنش کو؟ 👀</span></div><h1 id="h-empty">هنوز تراکنشی نداری</h1><p>اولین کارت‌به‌کارت، خرید یا واریزت اینجا نشان داده می‌شود.</p><div class="bt"><button class="p" data-t="صفحه‌ی انتقال وجه باز شد">اولین انتقال</button><button class="s" data-t="افزودن کارت بانکی">افزودن کارت بانکی</button></div></section><section class="st" data-s="offline" aria-labelledby="h-offline"><div class="ill" aria-hidden="true"><div class="blob"></div><div class="coin dizzy"><div class="face"><i class="e l x">×</i><i class="e r x">×</i><i class="mo f"></i></div></div><span class="cord"></span><span class="bub">سیمم در رفته! 🔌</span></div><h1 id="h-offline">اینترنت قطع است</h1><p>به وای‌فای یا داده‌ی همراه وصل شو و دوباره امتحان کن.</p><div class="meta">آخرین موجودی: <b class="num">۱۲٬۴۸۰٬۰۰۰ تومان</b> · ۱۰ دقیقه پیش</div><div class="bt"><button class="p retry"><span>تلاش دوباره</span></button></div></section><section class="st" data-s="server" aria-labelledby="h-server"><div class="ill" aria-hidden="true"><div class="blob"></div><div class="coin sweat"><div class="face"><i class="e l sw"></i><i class="e r sw"></i><i class="mo w"></i></div></div><span class="drop">💧</span><span class="bub">دارم درستش می‌کنم 🛠️</span></div><h1 id="h-server">مشکلی از طرف ما پیش آمد</h1><p>پولت امن است؛ هیچ تراکنشی نیمه‌کاره نمانده. چند ثانیه‌ی دیگر دوباره امتحان کن.</p><div class="meta">کد خطا: <bdi dir="ltr" class="num">503 · A7F3-92</bdi> <button class="copy" aria-label="کپی کد پیگیری">کپی</button></div><div class="bt"><button class="p retry"><span>تلاش دوباره</span></button><button class="s" data-t="گفت‌وگو با پشتیبانی باز شد">تماس با پشتیبانی</button></div></section><section class="st" data-s="maint" aria-labelledby="h-maint"><div class="ill" aria-hidden="true"><div class="blob"></div><div class="coin sleep"><div class="face"><i class="e l"></i><i class="e r"></i><i class="mo z"></i></div></div><span class="zz">z<b>z</b><i>z</i></span><span class="hat">⛑️</span></div><h1 id="h-maint">سکه در حال به‌روزرسانی است</h1><p>کارت‌به‌کارت تا ساعت ۰۳:۳۰ در دسترس نیست. موجودی‌ات را هنوز می‌بینی.</p><div class="prog" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="پیشرفت به‌روزرسانی"><i style="width:60%"></i></div><div class="meta">حدود ۲۵ دقیقه‌ی دیگر · از ساعت ۰۲:۰۰</div><div class="bt"><button class="p notify" aria-pressed="false"><span>وقتی تمام شد خبرم کن</span></button><button class="s" data-t="موجودی: ۱۲٬۴۸۰٬۰۰۰ تومان">دیدن موجودی</button></div></section><section class="st rc " data-s="receipt" aria-labelledby="h-rc"><div class="rhead"><div class="coin"></div></div><h1 id="h-rc">انتقال موفق بود</h1>
+<div class="ramt num">۲۰۰٬۰۰۰ <small>تومان</small></div><div class="rw">دویست هزار تومان</div>
+<div class="rows"><div class="rr"><span>به</span><b>سارا محمدی</b></div>
+<div class="rr"><span>کارت مقصد</span><b><bdi dir="ltr" class="num">۶۰۳۷ ۹۹۱۸ ۲۳۴۵ ۶۷۱۴</bdi></b></div>
+<div class="rr"><span>از کارت</span><b>ملی · <bdi dir="ltr" class="num">•••• ۴۸۲۱</bdi></b></div>
+<div class="rr"><span>کارمزد</span><b class="num">۶۰۰ تومان</b></div>
+<div class="rr"><span>تاریخ</span><b>۱ دی ۱۴۰۵ · ۱۴:۲۲</b></div>
+<div class="rr"><span>شماره‌ی پیگیری</span><b class="num">۴۸۲۱۹۳۰۷</b></div></div>
+<div class="bt row"><button class="s" data-t="تصویر رسید در گالری ذخیره شد">ذخیره‌ی تصویر</button><button class="s" data-t="رسید آماده‌ی اشتراک است">اشتراک رسید</button></div>
+<button class="p home" data-t="بازگشت به خانه">بازگشت به خانه</button></section>
+<nav class="demo" aria-label="پیش‌نمایش حالت‌ها"><button data-go="empty">خالی</button><button data-go="offline">آفلاین</button><button data-go="server">خطای سرور</button><button data-go="maint">تعمیرات</button><button data-go="receipt">رسید</button></nav><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{});
+(function(){const rc=document.querySelector('.rc');const c=document.createElement('div');c.className='conf';const col=['#f59e0b','#3b5bfd','#10a36e','#e5484d','#8b5cf6'];for(let i=0;i<26;i++){const e=document.createElement('i');e.style.insetInlineStart=(i*37%100)+'%';e.style.background=col[i%5];e.style.animationDelay=(-(i*0.23)%2.6)+'s';e.style.animationDuration=(2.2+(i%5)*.3)+'s';c.appendChild(e)}rc.prepend(c)})();
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function show(s){$$('.st').forEach(x=>x.classList.toggle('on',x.dataset.s===s));$$('.demo [data-go]').forEach(b=>{b.classList.toggle('on',b.dataset.go===s);b.setAttribute('aria-pressed',b.dataset.go===s)});document.body.dataset.s=s;if(window.onShow)onShow(s)}
+let tries=0;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+$$('.retry').forEach(b=>b.onclick=()=>{if(b.classList.contains('busy'))return;b.classList.add('busy');b.setAttribute('aria-busy','true');const st=b.closest('.st'),s=st.dataset.s;setTimeout(()=>{b.classList.remove('busy');b.removeAttribute('aria-busy');if(s==='offline'&&tries++===0){toast('هنوز به اینترنت وصل نیستی؛ یک بار دیگر بزن');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')}else{tries=0;toast(s==='offline'?'دوباره وصل شدی ✓':'درست شد ✓ دوباره امتحان کن');show('empty')}},1200)});
+$$('.copy').forEach(b=>b.onclick=()=>toast('کد پیگیری کپی شد'));
+$$('.notify').forEach(b=>b.onclick=()=>{const on=b.classList.toggle('on');b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=on?'خبرت می‌کنیم ✓':'وقتی تمام شد خبرم کن';toast(on?'وقتی سکه برگشت اعلان می‌فرستیم':'یادآوری لغو شد')});
+$$('[data-t]').forEach(b=>b.onclick=()=>toast(b.dataset.t));
+$$('.demo [data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+show('empty');
+</script>

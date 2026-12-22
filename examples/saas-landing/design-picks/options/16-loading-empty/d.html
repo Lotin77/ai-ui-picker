@@ -1,0 +1,81 @@
+<style>
+body{overflow:hidden;height:560px}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+[hidden]{display:none!important}
+#err:not([data-s=error]) .s-error,#err:not([data-s=loading]) .s-loading,#err:not([data-s=ok]) .s-ok,#off:not([data-s=waiting]) .o-wait,#off:not([data-s=retrying]) .o-retry{display:none!important}
+[dir=rtl] .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.main{padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr;gap:16px;height:560px}
+.card{border-radius:24px;padding:18px;display:grid;align-content:start;gap:8px;position:relative;overflow:hidden}
+.c1{grid-row:1/3;background:var(--surface);border:2px solid var(--line)}
+.c2{background:color-mix(in srgb,#8b5cf6 13%,var(--bg))}.c3{background:color-mix(in srgb,#10b981 13%,var(--bg))}
+.c4{background:color-mix(in srgb,#f43f5e 12%,var(--bg))}.c5{background:color-mix(in srgb,#f59e0b 15%,var(--bg))}
+.em{justify-self:start;font-size:44px;line-height:1;display:inline-block}
+.wig{animation:wg 2.2s ease-in-out infinite}@keyframes wg{0%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(0)}}
+.card h3{margin:2px 0 0;font:800 17px "Plus Jakarta Sans",Inter}.card p{margin:0;font:500 13px/1.5 Inter;color:var(--muted)}
+.ch{display:flex;align-items:center;gap:8px}.ch h2{margin:0;font:800 17px "Plus Jakarta Sans",Inter;margin-inline-end:auto}
+.pill{height:36px;padding-inline:14px;border-radius:99px;border:2px solid var(--fg);background:var(--bg);color:var(--fg);font:700 12.5px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-shadow:0 3px 0 var(--fg);transition:transform .1s,box-shadow .1s;width:max-content}
+.pill:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--fg)}.pill:active{transform:translateY(3px);box-shadow:0 0 0 var(--fg)}
+.pill[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.pill.sm{height:30px;padding-inline:10px;font-size:12px;box-shadow:0 2px 0 var(--fg)}
+.dots{display:flex;gap:8px;justify-content:center;padding:14px 0 6px;font-size:22px}
+.dots span{animation:bo .9s ease-in-out infinite}.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes bo{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+.row{display:flex;align-items:center;gap:10px;height:58px;padding-inline:12px;border-radius:16px;background:var(--bg);margin-bottom:6px;font:600 13.5px Inter}
+.row small{display:block;font:500 12px Inter;color:var(--muted)}.row .e{font-size:22px}.row .st{margin-inline-start:auto;font-size:18px}
+.blob{display:block;border-radius:99px;background:color-mix(in srgb,var(--fg) 10%,transparent);animation:wob 1.2s ease-in-out infinite alternate}
+@keyframes wob{to{opacity:.4;transform:scaleX(.96)}}
+.skr .t{flex:1;display:grid;gap:7px}.skr .e{width:30px;height:30px;border-radius:50%}
+.bar{height:14px;border-radius:99px;background:var(--bg);border:2px solid var(--fg);overflow:hidden}
+.bar i{display:block;height:100%;width:var(--p,10%);background:repeating-linear-gradient(45deg,#8b5cf6 0 10px,#a78bfa 10px 20px);animation:mv 1s linear infinite;background-size:28px 28px}
+@keyframes mv{to{background-position:28px 0}}
+.done .bar i{background:#10b981}
+.pv{font:800 13px Inter}
+.badge{display:inline-flex;gap:6px;align-items:center;font:700 12px Inter;background:var(--bg);border-radius:99px;padding:5px 10px;width:max-content}
+@media (max-width:860px){body{overflow:visible;height:auto}.main{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;height:auto;padding:20px 24px 28px}.c1{grid-column:1/-1;grid-row:auto}}
+@media (max-width:560px){.main{grid-template-columns:minmax(0,1fr);padding:16px 16px 24px;gap:14px}.ch{flex-wrap:wrap;gap:10px;margin-bottom:6px}.ch h2{flex:1 0 100%}.pill,.pill.sm{height:44px;padding-inline:16px;font-size:13.5px}.row{height:auto;min-height:62px;padding-block:10px;line-height:1.35}.card p{font-size:14px}.card h3{font-size:18px}}
+.badge.o-wait{display:inline-block}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div class="main">
+<section class="card c1"><div class="ch"><h2>🧑‍💻 Pull requests</h2><button class="pill sm" data-mode="loading">Loading</button><button class="pill sm" data-mode="loaded">Loaded</button><button class="pill sm" id="reload">🔄</button></div><div id="prs" aria-live="polite"></div></section>
+<section class="card c2" id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100"><span class="em wig">🧮</span><h3>Cooking your digest</h3><p class="ps">Counting reviews…</p><div class="bar"><i></i></div><span class="pv">12%</span></section>
+<section class="card c3"><span class="em">🚀</span><h3>No deploys yet</h3><p>Your launch pad is empty. Connect CI and we’ll cheer every deploy.</p><button class="pill">🔌 Connect your CI</button></section>
+<section class="card c4" id="err" data-s="error"><div class="s-error" role="alert" style="display:grid;gap:8px"><span class="em wig">🙈</span><h3>Oops — incidents hid</h3><p>PagerDuty didn’t answer (503). Not your fault!</p><button class="pill retry">🔁 Try again</button></div><div class="s-loading" style="display:grid;gap:8px"><div class="dots"><span>🔍</span><span>🔍</span><span>🔍</span></div><h3>Looking again…</h3></div><div class="s-ok" style="display:grid;gap:8px"><span class="em">🎉</span><h3>Found 3 incidents</h3><p>All back to normal.</p><button class="pill sm again">Break it again</button></div></section>
+<section class="card c5" id="off" data-s="waiting" role="status"><span class="em wig">📡</span><h3>You’re offline</h3><p>Showing what we had at 9:41.</p><span class="badge o-wait">⏳ Retrying in <b class="cd">5</b>s</span><span class="badge o-retry">🛰️ Reconnecting…</span><button class="pill sm trynow">Try now</button></section>
+</div>
+<script>
+window.STEPS=['Counting reviews… 🧮','Chasing deploys… 🏃','Reading incident notes… 📟','Writing it up… ✍️'];
+const SK='<div class="row skr"><span class="e blob"></span><span class="t"><span class="blob" style="height:11px;width:66%"></span><span class="blob" style="height:9px;width:40%"></span></span></div>';
+const EM={merged:'🟣',review:'👀',stuck:'🐢',open:'🟢'};
+const ROW=r=>`<div class="row"><span class="e">${EM[r[5]]}</span><span>${r[1]}<small>${r[0]} · ${r[2]} · ${r[6]} ago</small></span><span class="st" title="${r[5]}" aria-label="${r[5]}"></span></div>`;
+window.onTick=p=>{if(p>=100)document.querySelector('#prog .ps').textContent='Done! Fresh digest 🎉'};
+
+
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const PRS=[['#4127','Cache digest queries per team','Mina Karimi','MK','#635bff','merged','2h'],['#4119','Retry flaky GitHub webhooks','Jon Okafor','JO','#0ea5e9','review','1d'],['#4102','Dark mode for the weekly email','Sara Lind','SL','#ec4899','stuck','4d'],['#4098','Bump Go to 1.23 in api','Diego Pérez','DP','#f59e0b','merged','5d'],['#4091','Add DORA lead-time chart','Mina Karimi','MK','#635bff','open','6d']];
+const $=id=>document.getElementById(id);
+const prs=$('prs');let lt;
+function showPR(mode){clearTimeout(lt);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ if(mode==='loading'){prs.setAttribute('aria-busy','true');prs.innerHTML=SK.repeat(5);if(window.onSkel)onSkel()}else{prs.setAttribute('aria-busy','false');prs.innerHTML=PRS.map(ROW).join('')}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showPR(b.dataset.mode));
+if($('reload'))$('reload').onclick=()=>{showPR('loading');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==='loading'));lt=setTimeout(()=>showPR('loaded'),1800)};
+showPR('loading');
+// progress
+let p=12,pt;const STEPS=window.STEPS||['Reading 128 pull requests…','Matching 42 deploys…','Summarising 3 incidents…','Writing your digest…'];
+function tick(){p=Math.min(100,p+Math.random()*9+3);const el=$('prog');el.style.setProperty('--p',p.toFixed(0)+'%');el.querySelectorAll('.pv').forEach(x=>x.textContent=p.toFixed(0)+'%');el.setAttribute('aria-valuenow',p.toFixed(0));
+ el.querySelectorAll('.ps').forEach(x=>x.textContent=p>=100?'Digest ready — opening…':STEPS[Math.min(3,Math.floor(p/25))]);el.classList.toggle('done',p>=100);if(window.onTick)onTick(p);
+ pt=setTimeout(()=>{if(p>=100){p=8}tick()},p>=100?2200:700)}
+tick();
+// error + retry
+const err=$('err');
+document.querySelectorAll('.retry').forEach(b=>b.onclick=()=>{err.dataset.s='loading';setTimeout(()=>{err.dataset.s='ok'},1500)});
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{err.dataset.s='error'});
+// offline countdown
+let c=5;const cd=()=>{const off=$('off');if(off.dataset.s==='retrying')return;c--;if(c<=0){off.dataset.s='retrying';setTimeout(()=>{off.dataset.s='waiting';c=5;document.querySelectorAll('.cd').forEach(x=>x.textContent=c)},1300)}document.querySelectorAll('.cd').forEach(x=>x.textContent=Math.max(c,0))};
+setInterval(cd,1000);
+document.querySelectorAll('.trynow').forEach(b=>b.onclick=()=>{c=1;cd()});
+</script>

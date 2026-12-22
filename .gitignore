@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+# your own picks while trying the examples
+examples/*/design-picks/choices.json
+/design-picks/
+/.pickui/

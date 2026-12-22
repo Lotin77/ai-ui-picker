@@ -1,0 +1,131 @@
+<style>
+a{color:inherit;text-decoration:none;cursor:pointer}
+.in{max-width:1120px;margin:0 auto;padding:0 40px}
+.nav .in{display:flex;align-items:center;gap:32px;height:68px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px}.logo i{width:22px;height:22px;border-radius:50%;border:2.5px solid currentColor;position:relative}.logo i::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--accent);inset-block-start:-5px;inset-inline-end:-4px}
+.links{display:flex;gap:24px;font-size:14px;color:var(--muted)}.links a:hover{color:var(--fg)}
+.nr{margin-inline-start:auto;display:flex;align-items:center;gap:16px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;font-size:15px;height:46px;padding:0 22px;border-radius:10px;transition:filter .15s,transform .15s,background .15s}
+.btn.sm{height:36px;padding:0 14px;font-size:14px}.btn.full{width:100%}
+.b1{background:var(--accent);color:#fff}.b1:hover{filter:brightness(1.08)}[data-theme=dark] .b1{background:#6d5ef5}
+.b2{border:1px solid var(--line);color:var(--fg);background:var(--bg)}.b2:hover{background:var(--surface)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 12px 4px 5px;font-size:13px;color:var(--muted)}.pill b{background:var(--accent);color:#fff;border-radius:99px;padding:1px 8px;font-size:12px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:block;color:var(--muted);font-size:13px;margin-top:16px}
+.mock{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden;box-shadow:0 30px 60px -30px rgba(30,30,80,.3)}
+.mbar{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);font:500 11.5px "JetBrains Mono",monospace;color:var(--muted)}.mbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.mbar span{margin-inline-start:12px}
+.mbody{display:grid;grid-template-columns:170px 1fr}
+.mside{display:grid;align-content:start;gap:4px;padding:14px 10px;border-inline-end:1px solid var(--line);font-size:12.5px;color:var(--muted)}.mside b{color:var(--fg);padding:0 8px 8px}.mside span{padding:6px 8px;border-radius:6px}.mside .on{background:var(--bg);color:var(--fg);font-weight:600}
+.mmain{padding:16px 18px;display:grid;gap:12px;background:var(--bg)}
+.mh{display:grid;gap:2px}.mh b{font-size:15px}.mh span{font-size:12.5px;color:var(--muted)}
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mk div{border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:11px;color:var(--muted)}.mk b{display:block;font-size:19px;color:var(--fg)}.mk em{font-style:normal;color:#14946a;font-weight:600}
+.mmain svg{width:100%;height:110px;display:block}
+.mrows div{display:flex;justify-content:space-between;font-size:12px;padding:7px 0;border-top:1px solid var(--line)}.mrows em{font-style:normal;color:var(--muted)}
+.logos ul{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}.logos li{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px;color:var(--muted);letter-spacing:-.01em}.logos svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2}
+.logos p{text-align:center;color:var(--muted);font-size:13px;margin:0 0 20px}
+.sh{margin-bottom:36px}.eye{font-size:13px;font-weight:600;color:var(--accent)}.sh h2{margin:8px 0 10px}.sh p{color:var(--muted);margin:0;font-size:17px;line-height:1.55;max-width:620px}
+.f h3{margin:0 0 6px;font-size:17px}.f p{margin:0;color:var(--muted);line-height:1.55;font-size:14.5px}.fi{font-size:20px}
+.fx{margin-top:14px;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-style:italic}
+.tg{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--surface);border:1px solid var(--line);margin-top:16px}.tg button{font:600 13.5px Inter;border:0;background:none;color:var(--muted);padding:8px 14px;border-radius:7px;cursor:pointer}.tg button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}.tg em{font-style:normal;color:#14946a;font-size:12px}
+.p{position:relative}.p h3{margin:0;font-size:18px}.pd{margin:4px 0 16px;color:var(--muted);font-size:14px}.pp{display:flex;align-items:baseline;gap:8px;margin-bottom:18px}.pp b{font-size:40px;letter-spacing:-.03em}.pp span{color:var(--muted);font-size:13.5px}
+.p ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:9px;font-size:14.5px}.p li::before{content:"✓";color:var(--accent);font-weight:800;margin-inline-end:9px}
+.badge{position:absolute;inset-block-start:-12px;inset-inline-start:24px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+blockquote{margin:0}figure{margin:0}figcaption{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}figcaption b{color:var(--fg);display:block}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#ffb86b,#ff6b8b);color:#fff;font-weight:700;display:grid;place-items:center;flex:none}
+.foot{border-top:1px solid var(--line);font-size:14px}.foot .in{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-top:48px;padding-bottom:36px}.foot h4{margin:0 0 12px;font-size:13px}.foot .in>div{display:grid;gap:9px;align-content:start}.foot a{color:var(--muted)}.foot a:hover{color:var(--fg)}.fb p{color:var(--muted);margin:6px 0 0}.copy{grid-column:1/-1;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:20px;margin:8px 0 0}
+</style>
+<style>
+body{font-family:"Plus Jakarta Sans",Inter,sans-serif}
+:root{--ink:#14112b;--y:#ffd84d;--p:#ff8fc3;--b:#8fd3ff;--g:#9ff0b6;--v:#c7b5ff}
+[data-theme=dark]{--ink:#f3f0ff}
+.btn{border-radius:99px;border:2px solid var(--ink);font-weight:800;box-shadow:0 4px 0 var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .1s}.btn:hover{transform:translateY(-2px) rotate(-1deg)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.b1{background:var(--accent);color:#fff}.b2{background:var(--bg)}
+.nav .in{height:76px}.logo{font-weight:800;font-size:20px}
+.hero{padding:36px 0 24px}.hero .in{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center}
+.pill{border:2px solid var(--ink);background:var(--y);color:#14112b;font-weight:700}.pill b{background:#14112b}
+h1{font-size:60px;line-height:1.02;letter-spacing:-.035em;margin:18px 0 16px;font-weight:800}
+h1::after{content:" 🚀";display:inline-block;transform:rotate(12deg)}
+.lede{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 26px}
+.mock{border:2px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--p);transform:rotate(1.5deg)}
+.mbar i:nth-child(1){background:#ff5f57}.mbar i:nth-child(2){background:#febc2e}.mbar i:nth-child(3){background:#28c840}
+.logos{padding:24px 0 40px}.logos ul{justify-content:center;gap:14px}.logos li{border:2px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:15px;color:var(--fg);background:var(--bg)}.logos li:nth-child(odd){transform:rotate(-2deg)}.logos li:nth-child(even){transform:rotate(2deg)}
+.feat{padding:48px 0;background:var(--v)}[data-theme=dark] .feat{background:#241a45}.sh{text-align:center}.sh p{margin:0 auto}.sh h2{font-size:42px;letter-spacing:-.03em;font-weight:800}.eye{display:inline-block;background:var(--ink);color:var(--bg);padding:4px 12px;border-radius:99px}
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.f{background:var(--bg);border:2px solid var(--ink);border-radius:24px;padding:22px;box-shadow:6px 6px 0 var(--ink);transition:transform .25s cubic-bezier(.34,1.56,.64,1)}.f:hover{transform:rotate(-1.5deg) translateY(-4px)}
+.f:nth-child(1) .fi{background:var(--y)}.f:nth-child(2) .fi{background:var(--p)}.f:nth-child(3) .fi{background:var(--b)}.f:nth-child(4) .fi{background:var(--g)}.f:nth-child(5) .fi{background:var(--v)}.f:nth-child(6) .fi{background:var(--y)}
+.fi{width:46px;height:46px;border-radius:14px;border:2px solid #14112b;display:grid;place-items:center;margin-bottom:14px;font-size:20px}
+.f h3{font-weight:800}.fx{border:2px dashed var(--ink);border-radius:14px;font-style:normal}
+.price{padding:48px 0}.tg{border:2px solid var(--ink);border-radius:99px}.tg button{border-radius:99px}.tg button[aria-pressed=true]{background:var(--y);color:#14112b}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.p{border:2px solid var(--ink);border-radius:26px;padding:26px;box-shadow:6px 6px 0 var(--ink);background:var(--bg)}.p.pop{background:var(--y);color:#14112b;transform:rotate(-1.5deg) translateY(-8px)}.p.pop .pd,.p.pop .pp span{color:#4a4560}.p.pop li::before{color:#14112b}
+.badge{background:var(--p);color:#14112b;border:2px solid #14112b;transform:rotate(4deg);inset-inline-start:auto;inset-inline-end:20px}.pp b{font-weight:800}
+.p.pop .b1{background:#14112b}
+.quote{padding:44px 0;background:var(--b)}[data-theme=dark] .quote{background:#0f2a3a}.quote .in{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}.quote figure{background:var(--bg);border:2px solid var(--ink);border-radius:26px;padding:26px;box-shadow:6px 6px 0 var(--ink)}.q1{transform:rotate(-1deg)}.q1 blockquote{font-size:24px;line-height:1.4;font-weight:700;margin-bottom:22px}.qs{display:grid;gap:18px}.qs figure:nth-child(2){transform:rotate(1.5deg)}.qs blockquote{font-size:16px;font-weight:600;margin-bottom:10px}.qs figcaption{display:block}.qs figcaption b{display:inline}
+.cta{padding:48px 0}.cta .in{text-align:center;background:var(--g);border:2px solid var(--ink);border-radius:32px;padding:40px;box-shadow:10px 10px 0 var(--ink);color:#14112b;max-width:1040px}.cta h2{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:0 0 10px}.cta p{margin:0 0 26px;font-size:17px}.cta .ctas{justify-content:center}.cta .btn{border-color:#14112b;box-shadow:0 4px 0 #14112b}.cta .b2{background:#fff;color:#14112b}
+.foot{border-top:2px solid var(--ink)}
+</style>
+<header class="nav"><div class="in"><a class="logo" aria-label="Orbit home"><i aria-hidden="true"></i>Orbit</a><nav class="links" id="mainnav" aria-label="Main"><a>Product</a><a>Customers</a><a>Pricing</a><a>Changelog</a><a>Docs</a><a class="sim">Sign in</a></nav><div class="nr"><a class="si">Sign in</a><a class="btn b1 sm">Start free</a><button type="button" class="mb" aria-expanded="false" aria-controls="mainnav" aria-label="Menu"><i aria-hidden="true"></i></button></div></div></header>
+<section class="hero"><div class="in"><div class="hc"><span class="pill"><b>New</b> AI weekly summaries are here <span class="arr" aria-hidden="true">→</span></span><h1>Know what your team shipped this week</h1><p class="lede">Every PR, deploy and incident in one calm timeline — written up for you on Monday, so standups take five minutes instead of thirty.</p><div class="ctas"><a class="btn b1" href="#" onclick="return false">Start free — 14 days</a><a class="btn b2" href="#" onclick="return false">Book a demo</a></div><small class="trust">No card needed · Connects to GitHub in 2 minutes · SOC 2 Type II</small></div>
+<div class="mock" aria-label="Orbit weekly summary screen" role="img"><div class="mbar"><i></i><i></i><i></i><span>app.orbit.dev/acme/summary</span></div><div class="mbody"><aside class="mside"><b>✦ Acme</b><span class="on">📊 Weekly summary</span><span>🚀 Deploys</span><span>🔀 Pull requests</span><span>🔥 Incidents</span><span>👥 People</span></aside><div class="mmain"><div class="mh"><b>Week of Dec 15 – 21</b><span>Payments shipped the new checkout 🎉</span></div><div class="mk"><div>PRs merged<b>291</b><em>+7%</em></div><div>Deploys<b>41</b><em>+8%</em></div><div>Review time<b>3.2h</b><em>−18%</em></div><div>Incidents<b>0</b><em>—</em></div></div><svg viewBox="0 0 600 140" preserveAspectRatio="none"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".35"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs><path d="M0 110 C50 100 80 118 130 96 S210 80 260 88 330 62 380 66 450 50 500 38 570 30 600 20 V140 H0Z" style="fill:url(#mg)"/><path d="M0 110 C50 100 80 118 130 96 S210 80 260 88 330 62 380 66 450 50 500 38 570 30 600 20" fill="none" style="stroke:var(--accent)" stroke-width="3"/></svg><div class="mrows"><div><span>🚀 orbit/api v2.14 → production</span><em>2h ago</em></div><div><span>✅ #1842 Checkout redesign merged</span><em>5h ago</em></div><div><span>🔥 INC-212 resolved in 18 min</span><em>yesterday</em></div></div></div></div></div></div></section>
+<section class="logos" aria-label="Customers"><div class="in"><p>Trusted by 2,400 engineering teams</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 20H2z"/></svg>Northwind</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Lumen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/></svg>Kestrel</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>Helix</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 12 4l8 16"/></svg>Arcadia</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>Fathom</li></ul></div></section>
+<section class="feat" id="features"><div class="in"><div class="sh"><span class="eye">Why teams switch</span><h2>The weekly update, without the weekly chore</h2><p>Orbit reads GitHub, your CI and on-call, then writes the summary your manager actually wants.</p></div>
+<div class="fg"><article class="f f1"><span class="fi" aria-hidden="true">✦</span><h3>AI weekly summary</h3><p>A plain-English write-up every Monday: what shipped, what slipped, who helped.</p><div class="fx" aria-hidden="true"><span>“Payments shipped the new checkout; review time fell 18%.”</span></div></article>
+<article class="f"><span class="fi" aria-hidden="true">🚀</span><h3>Deploy timeline</h3><p>Every deploy across every environment, linked to the PRs inside it.</p></article>
+<article class="f"><span class="fi" aria-hidden="true">⏱</span><h3>Review-time radar</h3><p>Spot PRs waiting more than 48 hours before they block a release.</p></article>
+<article class="f"><span class="fi" aria-hidden="true">🔥</span><h3>Incidents in context</h3><p>See which change caused an incident and how fast the team fixed it.</p></article>
+<article class="f"><span class="fi" aria-hidden="true">💬</span><h3>Slack &amp; email digests</h3><p>Post the summary to #eng-updates or straight to leadership’s inbox.</p></article>
+<article class="f"><span class="fi" aria-hidden="true">🔒</span><h3>Private by default</h3><p>Read-only GitHub access, SSO, and no code ever leaves your repos.</p></article></div></div></section>
+<section class="price" id="pricing"><div class="in"><div class="sh"><span class="eye">Pricing</span><h2>Simple pricing that grows with the team</h2><div class="tg" role="group" aria-label="Billing period"><button type="button" aria-pressed="false" data-per="m">Monthly</button><button type="button" aria-pressed="true" data-per="y">Yearly <em>−20%</em></button></div></div>
+<div class="pg"><article class="p"><h3>Hobby</h3><p class="pd">For side projects</p><div class="pp"><b data-m="0" data-y="0">$0</b><span>forever</span></div><ul><li>1 repository</li><li>Weekly summary</li><li>7 days of history</li></ul><a class="btn b2 full">Start free</a></article>
+<article class="p pop"><span class="badge">Most popular</span><h3>Team</h3><p class="pd">For product teams</p><div class="pp"><b data-m="15" data-y="12">$12</b><span>per user / month</span></div><ul><li>Unlimited repositories</li><li>Slack &amp; email digests</li><li>Incident tracking</li><li>1 year of history</li></ul><a class="btn b1 full">Start 14-day trial</a></article>
+<article class="p"><h3>Enterprise</h3><p class="pd">For the whole org</p><div class="pp"><b>Custom</b><span>annual contract</span></div><ul><li>SSO &amp; SCIM</li><li>Audit log</li><li>Unlimited history</li></ul><a class="btn b2 full">Talk to sales</a></article></div></div></section>
+<section class="quote"><div class="in"><figure class="q1"><blockquote>“Monday standups went from thirty minutes to five. Everyone just reads the Orbit summary — and leadership finally sees the work.”</blockquote><figcaption><span class="av" aria-hidden="true">LF</span><span><b>Lena Fischer</b>VP Engineering, Northwind</span></figcaption></figure>
+<div class="qs"><figure><blockquote>“We caught a review backlog two days before the release.”</blockquote><figcaption><b>Arjun Patel</b> · Platform lead, Helix</figcaption></figure><figure><blockquote>“Setup took four minutes. The first summary was scarily good.”</blockquote><figcaption><b>Sofia Rossi</b> · CTO, Kestrel</figcaption></figure></div></div></section>
+<section class="cta"><div class="in"><h2>Your first summary lands Monday</h2><p>Connect GitHub now — it’s free for 14 days, no card needed.</p><div class="ctas"><a class="btn b1" href="#" onclick="return false">Start free</a><a class="btn b2" href="#" onclick="return false">Book a demo</a></div></div></section>
+<footer class="foot"><div class="in"><div class="fb"><a class="logo"><i aria-hidden="true"></i>Orbit</a><p>The weekly update your team actually reads.</p></div><div><h4>Product</h4><a>Summaries</a><a>Deploys</a><a>Incidents</a><a>Pricing</a></div><div><h4>Company</h4><a>About</a><a>Customers</a><a>Careers</a><a>Blog</a></div><div><h4>Resources</h4><a>Docs</a><a>Changelog</a><a>Status</a><a>Security</a></div><p class="copy">© 2026 Orbit Labs · Privacy · Terms</p></div></footer>
+<style>/* responsive + RTL */
+.mb,.sim{display:none}.mbar span{direction:ltr;unicode-bidi:isolate}.arr{display:inline-block}[dir=rtl] .arr{transform:scaleX(-1)}
+.mock{text-align:start}.mk em,.tg em{direction:ltr;unicode-bidi:isolate}.mk em,.tg em{color:#0f7a57}[data-theme=dark] .mk em,[data-theme=dark] .tg em{color:#5fd39c}
+[data-theme=dark] .pill b{background:#6d5ef5}
+@media (max-width:860px){
+h1,.sh h2,.cta h2,.trust{text-wrap:balance}.lede,.sh p,.cta p,blockquote{text-wrap:pretty}.pp{flex-wrap:wrap;gap:2px 8px}.in{padding-inline:28px}.nav .in{gap:22px}.links{gap:18px}.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.p{min-width:0}.mrows div{gap:12px}
+}
+@media (max-width:560px){
+.in{padding-inline:20px}
+.nav{position:sticky;top:0;z-index:20}.nav .in{height:64px;gap:12px}.logo{min-height:44px}
+.nr{gap:8px}.si{display:none}.btn.sm{height:40px}
+.mb{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:-10px;padding:0;border:0;border-radius:10px;background:none;color:var(--fg);cursor:pointer}
+.mb i,.mb i::before,.mb i::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s,background .2s}.mb i{position:relative}.mb i::before,.mb i::after{content:"";position:absolute;inset-inline-start:0;top:-6px}.mb i::after{top:6px}
+.mb[aria-expanded=true] i{background:transparent}.mb[aria-expanded=true] i::before{transform:translateY(6px) rotate(45deg)}.mb[aria-expanded=true] i::after{transform:translateY(-6px) rotate(-45deg)}
+.links{display:none;position:absolute;top:100%;inset-inline:0;flex-direction:column;gap:0;padding:8px 20px 16px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(0,0,0,.35);font-size:17px;font-weight:500;color:var(--fg)}
+.links.open{display:flex}.links a{display:flex;align-items:center;min-height:48px;border-bottom:1px solid var(--line)}.links a:last-child{border-bottom:0}.sim{color:var(--accent);font-weight:600}
+.hero .in,.quote .in,.fg,.pg,.qs{grid-template-columns:minmax(0,1fr)}
+.hero .ctas,.cta .ctas{flex-direction:column;align-items:stretch;width:100%}.hero .ctas .btn,.cta .ctas .btn{height:50px;font-size:16px}.btn.full{height:48px}
+.trust{line-height:1.6}
+.mock{margin-top:32px;text-align:start}.mbar span{margin-inline-start:6px}.mbody{grid-template-columns:minmax(0,1fr)}
+.mside{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;border-inline-end:0;border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}.mside>*{flex:none}.mside b{padding:0 8px}
+.mmain{padding:16px 14px;min-width:0}.mh span{font-size:13px}.mk{grid-template-columns:repeat(2,minmax(0,1fr))}.mk div{font-size:12.5px;padding:10px 12px}.mk b{font-size:22px}.mmain svg{height:92px}
+.mrows div{font-size:13px;line-height:1.4;padding:9px 0}.mrows em{flex:none}
+.logos ul{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:18px 12px}.logos li{font-size:16px;gap:7px}.logos svg{width:19px;height:19px}
+.sh{margin-bottom:26px}.sh p{font-size:16px}.f p{font-size:15px}
+.tg button{min-height:44px;padding:0 18px}
+.p ul{font-size:15px}
+.foot .in{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px;padding-top:36px;padding-bottom:28px}.fb{grid-column:1/-1}.foot .in>div{gap:0}.foot h4{margin-bottom:6px}.foot .in>div:not(.fb) a{display:flex;align-items:center;min-height:40px}.copy{margin:0}
+}
+[data-theme=dark] .pill b{background:#14112b}h1::after{margin-inline-start:.2em}.feat .sh p{color:#3b3652}[data-theme=dark] .feat .sh p{color:#cdc5e8}.fi{color:#14112b}.tg button[aria-pressed=true] em,[data-theme=dark] .tg button[aria-pressed=true] em{color:#0b5d42}[data-theme=dark] .b1{background:#6d5ef5}[dir=rtl] .mock{transform:rotate(-1.5deg)}
+@media (max-width:860px){
+.hero .in{grid-template-columns:minmax(0,1fr);gap:32px}.mock{margin-inline-end:10px}h1{font-size:54px}.cta{padding-inline:28px}.logos ul{gap:12px 9px}.logos li{font-size:14px;padding:5px 11px;gap:6px}.logos svg{width:17px;height:17px}.pg{gap:16px}.p{padding:24px 16px}.pp{flex-wrap:wrap}.quote .in{grid-template-columns:minmax(0,1fr)}.qs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+.nav{background:var(--bg);border-bottom:2px solid var(--ink)}.nav .in{height:66px}.links{border-bottom:2px solid var(--ink)}.btn.sm{padding:0 14px}.hero{padding:28px 0 24px}h1{font-size:41px;line-height:1.06}.lede{font-size:17px}.hero .ctas{gap:14px}
+.mock{margin:0 6px 0 0;border-radius:18px;box-shadow:6px 6px 0 var(--p);transform:none}[dir=rtl] .mock{transform:none;margin:0 0 0 6px}
+.logos ul{display:flex;justify-content:center;gap:12px 10px}
+.sh h2{font-size:31px;line-height:1.12}.fg{gap:18px}.f{box-shadow:5px 5px 0 var(--ink)}
+.pg{gap:26px}.p{padding:24px 20px;box-shadow:5px 5px 0 var(--ink)}.p.pop{transform:none}
+.quote figure{padding:20px;box-shadow:5px 5px 0 var(--ink)}.q1{transform:none}.q1 blockquote{font-size:21px}.qs{grid-template-columns:minmax(0,1fr)}.qs figure:nth-child(2){transform:none}
+.cta{padding:44px 20px}.cta .in{padding:32px 20px;border-radius:26px;box-shadow:6px 6px 0 var(--ink)}.cta h2{font-size:32px;line-height:1.1}.cta .ctas{gap:14px}
+}
+</style>
+<script>(()=>{const b=document.querySelectorAll('.tg button');b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.setAttribute('aria-pressed',y===x));const y=x.dataset.per==='y';document.querySelectorAll('[data-m]').forEach(p=>p.textContent='$'+(y?p.dataset.y:p.dataset.m))}))})()</script>
+<script>(()=>{const m=document.querySelector('.mb'),l=document.querySelector('.links'),set=o=>{l.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};m.addEventListener('click',()=>set(!l.classList.contains('open')));l.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&l.classList.contains('open')){set(false);m.focus()}})})()</script>

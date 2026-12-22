@@ -1,0 +1,31 @@
+<style>
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{cursor:pointer}
+body{min-height:100vh;position:relative;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+nav{position:relative;z-index:5;display:flex;gap:26px;align-items:center;padding:20px 56px;font-size:14.5px}
+nav .lo{margin-inline-end:auto}.lk{display:flex;gap:26px}
+.mn{display:none;width:44px;height:44px;border-radius:12px;place-items:center;padding:0}.mn svg{width:20px;height:20px}
+main{position:relative;flex:1;padding:44px 56px 36px}
+.sw{position:relative;display:flex;gap:26px;padding:0 56px 26px;font-size:12px;line-height:1.45}.sw div{display:flex;gap:10px;align-items:center}.sw i{width:34px;height:34px;border-radius:9px;flex:none}.sw b{display:block;font-weight:600}.sw code{font:500 12px "JetBrains Mono",monospace}
+body{background:#fff;color:#0a2540;--pop:#fff;--pl:#e3e8ee}
+.mesh{position:absolute;inset:0 0 auto;height:430px;transform:skewY(-8deg);transform-origin:0 0;background:linear-gradient(120deg,#ffcb57 0%,#ff7d96 30%,#b87ff2 55%,#7199ff 80%,#80e9ff 100%)}[dir=rtl] .mesh{transform:skewY(8deg);transform-origin:100% 0;background:linear-gradient(240deg,#ffcb57 0%,#ff7d96 30%,#b87ff2 55%,#7199ff 80%,#80e9ff 100%)}
+nav{font-weight:600}.lo{font-size:23px;letter-spacing:-.03em}.cta{background:rgba(255,255,255,.55);height:40px;padding:0 18px;border-radius:99px;font-weight:600}
+main{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:32px}
+h1{font-size:62px;line-height:1.03;letter-spacing:-.04em;margin:0 0 44px}
+p{font-size:19px;line-height:1.55;max-width:460px;color:#425466;margin:0 0 28px}
+.b{display:flex;gap:8px;flex-wrap:wrap}.b button{height:46px;padding:0 22px;border-radius:99px;font-weight:600;font-size:16px}.b .p{background:#635bff;color:#fff}.b .s{color:#574ff0}
+.card{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 4px rgba(10,37,64,.06),0 40px 80px -30px rgba(10,37,64,.45)}
+.card header{display:flex;justify-content:space-between;font-size:14px;color:#425466}.card header b{color:#0b7a5a}.big{font-size:44px;font-weight:700;letter-spacing:-.03em;margin:4px 0 10px}.card svg{display:block;width:100%;height:110px}[dir=rtl] .card svg{transform:scaleX(-1)}
+.tm{display:grid;gap:12px;margin-top:20px;font-size:14px}.tm div{display:grid;grid-template-columns:84px 1fr 34px;gap:12px;align-items:center}.tm i{height:8px;border-radius:9px;background:#eef2f7;overflow:hidden}.tm i::before{content:"";display:block;height:100%;width:var(--v);border-radius:9px;background:var(--k)}.tm b{text-align:end}
+.sw{color:#425466}.sw b{color:#0a2540}.sw i{box-shadow:0 0 0 1px #dfe5ec}
+@media (max-width:860px){nav{padding:18px 32px;gap:20px}.lk{gap:20px}main{padding:36px 32px 32px}.sw{padding:0 32px 26px}}
+@media (max-width:560px){nav{padding:12px 20px;gap:10px}.mn{display:grid}.lk{display:none;position:absolute;inset:calc(100% + 4px) 16px auto;flex-direction:column;gap:0;padding:8px;border-radius:14px;background:var(--pop);border:1px solid var(--pl);box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}.open .lk{display:flex}.lk a{padding:13px 12px;font-size:16px}main{padding:28px 20px 32px}.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 28px}}
+@media (max-width:860px){main{grid-template-columns:1fr;gap:36px}h1{max-width:620px;margin-bottom:56px}.mesh{height:330px}.sw{gap:18px}}
+@media (max-width:560px){h1{font-size:40px;margin-bottom:44px}p{font-size:17px}.mesh{height:258px}.b button{height:48px}.card{padding:20px}main{padding-top:20px}}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}.ar{display:inline-block;font-style:normal}button:has(>.ar){display:inline-flex;align-items:center;justify-content:center;gap:.3em}[dir=rtl] .ar{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+</style>
+<div class="bg" aria-hidden="true"><div class="mesh"></div></div>
+<nav><b class="lo">orbit</b><div class="lk"><a>Products</a><a>Customers</a><a>Pricing</a></div><button class="cta">Sign in <i class="ar">›</i></button><button class="mn" aria-label="Menu" aria-expanded="false" onclick="const n=this.closest('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button></nav>
+<main><div><h1>Analytics infrastructure for engineering teams</h1><p>Millions of commits, one clear picture. Orbit turns your repos into answers.</p><div class="b"><button class="p">Start now <i class="ar">›</i></button><button class="s">Contact sales <i class="ar">›</i></button></div></div>
+<section class="card"><header><span>Merged pull requests</span><b>+18.4%</b></header><div class="big">2,481</div><svg viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="k" x1="0" x2="1"><stop offset="0" stop-color="#ff7d96"/><stop offset=".5" stop-color="#a960ee"/><stop offset="1" stop-color="#4f7bff"/></linearGradient><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#635bff" stop-opacity=".16"/><stop offset="1" stop-color="#635bff" stop-opacity="0"/></linearGradient></defs><path d="M0 86C40 80 60 60 100 64S170 84 210 56 290 30 320 38 380 16 400 10V110H0Z" fill="url(#f)"/><path d="M0 86C40 80 60 60 100 64S170 84 210 56 290 30 320 38 380 16 400 10" fill="none" stroke="url(#k)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><div class="tm"><div><span>Platform</span><i style="--v:86%;--k:#635bff"></i><b>964</b></div><div><span>Payments</span><i style="--v:70%;--k:#a960ee"></i><b>812</b></div><div><span>Mobile</span><i style="--v:58%;--k:#ff7d96"></i><b>705</b></div></div></section></main>
+<div class="sw"><div><i style="background:#ffffff"></i><span><b>Canvas</b><code>#ffffff</code></span></div><div><i style="background:#f6f9fc"></i><span><b>Surface</b><code>#f6f9fc</code></span></div><div><i style="background:#0a2540"></i><span><b>Text</b><code>#0a2540</code></span></div><div><i style="background:#635bff"></i><span><b>Accent</b><code>#635bff</code></span></div><div><i style="background:linear-gradient(120deg,#ffcb57,#ff7d96,#a960ee,#4f7bff)"></i><span><b>Brand</b><code>Gradient</code></span></div></div>

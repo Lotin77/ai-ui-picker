@@ -1,0 +1,145 @@
+{
+  "order": 18,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "🤝",
+  "title": "Logos & social proof",
+  "title_fa": "لوگوها و اعتبار اجتماعی",
+  "question": "How should we prove other teams trust Orbit? Hover the logos, pause the marquee, switch the stories.",
+  "question_fa": "چطور نشان بدهیم تیم‌های دیگر به اوربیت اعتماد دارند؟ نشانگر را روی لوگوها ببر، نوار متحرک را متوقف کن و داستان‌ها را عوض کن.",
+  "viewport": "desktop",
+  "height": 600,
+  "options": [
+    {
+      "id": "A",
+      "name": "Logo strip + metrics band",
+      "name_fa": "ردیف لوگو + نوار آمار",
+      "summary": "Six grayscale wordmarks that light up on hover, above a four-number metrics band.",
+      "summary_fa": "شش لوگوی خاکستری که با نشانگر رنگی می‌شوند، بالای نواری با چهار عدد کلیدی.",
+      "why": "The calmest, most familiar pattern: recognizable names first, then hard numbers that back them up.",
+      "why_fa": "آرام‌ترین و آشناترین الگو: اول نام‌های شناخته‌شده، بعد عددهای محکم که پشتشان را می‌گیرند.",
+      "file": "options/17-social-proof/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "grayscale customer logo row under the hero"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/customers",
+          "what": "metric band with big numbers and one-line labels"
+        }
+      ],
+      "tokens": {
+        "logoOpacity": 0.75,
+        "metricSize": 40,
+        "radius": 20
+      }
+    },
+    {
+      "id": "B",
+      "name": "Infinite marquee",
+      "name_fa": "نوار متحرک بی‌پایان",
+      "summary": "Two rows of logo chips scrolling in opposite directions, edge-faded, with a pause button.",
+      "summary_fa": "دو ردیف لوگو که در خلاف جهت هم می‌چرخند، لبه‌ها محو، با دکمه‌ی توقف.",
+      "why": "Fits many more customers in little space and adds life; the pause button and reduced-motion support keep it accessible (WCAG 2.2.2).",
+      "why_fa": "مشتری‌های خیلی بیشتری را در جای کم جا می‌دهد و صفحه را زنده می‌کند؛ دکمه‌ی توقف و احترام به «حرکت کمتر» آن را دسترس‌پذیر نگه می‌دارد.",
+      "file": "options/17-social-proof/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "auto-scrolling rows with masked edges"
+        },
+        {
+          "ref": "W3C WCAG 2.2.2",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+          "what": "pause control for moving content"
+        }
+      ],
+      "tokens": {
+        "marqueeSpeed": "38s",
+        "chipHeight": 76
+      }
+    },
+    {
+      "id": "C",
+      "name": "Review score + award badges",
+      "name_fa": "امتیاز نقد + نشان‌های جایزه",
+      "summary": "Big 4.8/5 rating with star breakdown, avatar stack and three shield-shaped badges.",
+      "summary_fa": "امتیاز بزرگ ۴٫۸ از ۵ با تفکیک ستاره‌ها، آواتارهای کاربران و سه نشان سپری‌شکل.",
+      "why": "Buyers who compare tools trust independent ratings more than our own claims; the breakdown makes the score believable.",
+      "why_fa": "خریدارهایی که ابزارها را مقایسه می‌کنند به امتیاز مستقل بیشتر از ادعای خودمان اعتماد دارند؛ تفکیک ستاره‌ها عدد را باورپذیر می‌کند.",
+      "file": "options/17-social-proof/c.html",
+      "inspiredBy": [
+        {
+          "ref": "G2",
+          "url": "https://www.g2.com/products/linear/reviews",
+          "what": "star breakdown bars and seasonal award badges"
+        },
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so/customers",
+          "what": "avatar stack with ‘loved by’ line"
+        }
+      ],
+      "tokens": {
+        "star": "#f5a623",
+        "scoreSize": 84
+      }
+    },
+    {
+      "id": "D",
+      "name": "Case-study teaser tabs",
+      "name_fa": "پیش‌نمایش داستان مشتری با زبانه",
+      "summary": "Tabbed customer stories: quote and person on one side, big results on a brand-colored panel.",
+      "summary_fa": "داستان مشتری‌ها در زبانه‌ها: یک طرف نقل‌قول و شخص، طرف دیگر نتیجه‌های بزرگ روی پنل رنگی.",
+      "why": "One concrete story with numbers persuades more than ten logos; tabs let visitors pick the company most like theirs.",
+      "why_fa": "یک داستان واقعی با عدد بیشتر از ده لوگو قانع می‌کند؛ زبانه‌ها می‌گذارند بازدیدکننده شرکتی شبیه خودش را انتخاب کند.",
+      "file": "options/17-social-proof/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Customers",
+          "url": "https://stripe.com/customers",
+          "what": "story card with quote + result numbers"
+        },
+        {
+          "ref": "WAI-ARIA Tabs",
+          "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+          "what": "tablist with arrow-key switching"
+        }
+      ],
+      "tokens": {
+        "cardRadius": 24,
+        "statSize": 48
+      }
+    },
+    {
+      "id": "E",
+      "name": "Bento metrics + logo flip",
+      "name_fa": "آمار بنتو + لوگوی برگشتی",
+      "summary": "Bento grid of counting-up numbers with a sparkline hero; logos flip to show each team's result on hover.",
+      "summary_fa": "شبکه‌ی بنتو با عددهایی که بالا می‌شمارند و نمودار کوچک؛ لوگوها با نشانگر برمی‌گردند و نتیجه‌ی آن تیم را نشان می‌دهند.",
+      "why": "Data-first product, data-first proof: the numbers lead and every logo carries its own result.",
+      "why_fa": "محصولِ داده‌محور، اثباتِ داده‌محور: عددها جلو هستند و هر لوگو نتیجه‌ی خودش را همراه دارد.",
+      "file": "options/17-social-proof/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/customers",
+          "what": "logo tiles that reveal the customer's metric"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/method",
+          "what": "dark hero tile in a bento grid"
+        }
+      ],
+      "tokens": {
+        "bentoGap": 14,
+        "heroNumber": 84
+      }
+    }
+  ]
+}

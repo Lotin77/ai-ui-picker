@@ -1,0 +1,105 @@
+{
+  "order": 3,
+  "section": "Data",
+  "section_fa": "داده",
+  "emoji": "📋",
+  "title": "Data table",
+  "title_fa": "جدول داده",
+  "question": "Orders table: density, status style and row actions.",
+  "question_fa": "جدول سفارش‌ها: تراکم، شکل وضعیت‌ها و کارهای هر ردیف.",
+  "viewport": "desktop",
+  "height": 590,
+  "css": ":root{--on:#fff;--ok:#047857;--warn:#b45309;--bad:#c81e1e}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.strip{scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.pend{color:var(--warn)}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Comfortable + pills",
+      "name_fa": "راحت + برچسب قرصی",
+      "summary": "Roomy rows, avatar, colored status pills, kebab menu.",
+      "summary_fa": "ردیف‌های جادار، آواتار، برچسب رنگی وضعیت، منوی سه‌نقطه.",
+      "why": "Friendly for non-technical staff.",
+      "why_fa": "برای کارمندهای غیرفنی دوستانه است.",
+      "file": "options/03-table/a.html",
+      "inspiredBy": [
+        {
+          "ref": "TailAdmin",
+          "url": "https://tailadmin.com",
+          "what": "order tables"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Dense + dot status",
+      "name_fa": "فشرده + نقطه‌ی وضعیت",
+      "summary": "Compact rows, dot statuses, checkboxes and bulk bar.",
+      "summary_fa": "ردیف‌های فشرده، نقطه‌ی وضعیت، چک‌باکس و نوار عملیات گروهی.",
+      "why": "Shows 2× more orders; bulk actions save time.",
+      "why_fa": "دو برابر سفارش نشان می‌دهد؛ عملیات گروهی وقت را نجات می‌دهد.",
+      "file": "options/03-table/b.html",
+      "inspiredBy": [
+        {
+          "ref": "shadcn/ui",
+          "url": "https://ui.shadcn.com/examples/tasks",
+          "what": "data table with selection"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Card rows",
+      "name_fa": "ردیف کارتی",
+      "summary": "Each order is a card row with timeline progress.",
+      "summary_fa": "هر سفارش یک ردیف کارتی با نوار پیشرفت است.",
+      "why": "Also works on phones without horizontal scroll.",
+      "why_fa": "روی گوشی هم بدون اسکرول افقی کار می‌کند.",
+      "file": "options/03-table/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Shopify admin",
+          "url": "https://www.shopify.com/admin",
+          "what": "order fulfillment rows"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Spreadsheet grid",
+      "name_fa": "جدول اکسلی",
+      "summary": "Gridlines, row numbers, inline editing, totals row.",
+      "summary_fa": "خطوط شبکه، شماره‌ی ردیف، ویرایش درجا، ردیف جمع.",
+      "why": "Ops teams already think in spreadsheets.",
+      "why_fa": "تیم‌های عملیات همین حالا با صفحه‌گسترده فکر می‌کنند.",
+      "file": "options/03-table/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Airtable",
+          "url": "https://www.airtable.com",
+          "what": "editable grid"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Kanban board",
+      "name_fa": "تخته‌ی کانبان",
+      "summary": "Orders as cards in status columns, drag to move.",
+      "summary_fa": "سفارش‌ها به‌شکل کارت در ستون‌های وضعیت، با کشیدن جابه‌جا می‌شوند.",
+      "why": "Fulfilment becomes visual: what's stuck is obvious.",
+      "why_fa": "ارسال سفارش دیداری می‌شود: هر چیزی که گیر کرده پیداست.",
+      "file": "options/03-table/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "board view"
+        },
+        {
+          "ref": "Trello",
+          "url": "https://trello.com",
+          "what": "drag cards"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "order": 23,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "🦶",
+  "title": "Footer",
+  "title_fa": "پاورقی",
+  "question": "How should the page end? Switch the language to فارسی, try the newsletter, hover the links.",
+  "question_fa": "صفحه چطور تمام شود؟ زبان را به فارسی عوض کن، خبرنامه را امتحان کن، نشانگر را روی لینک‌ها ببر.",
+  "viewport": "desktop",
+  "height": 640,
+  "options": [
+    {
+      "id": "A",
+      "name": "Classic columns",
+      "name_fa": "ستون‌های کلاسیک",
+      "summary": "Logo, tagline and newsletter on the left, four link columns with “New” badges, legal row with status, language and social icons.",
+      "summary_fa": "لوگو، شعار و خبرنامه در چپ، چهار ستون لینک با برچسب «تازه»، ردیف حقوقی با وضعیت سرویس، انتخاب زبان و آیکون‌های شبکه‌ی اجتماعی.",
+      "why": "The layout visitors expect at the bottom of a SaaS page, so they find Pricing, Docs or Privacy without thinking (Jakob's law).",
+      "why_fa": "همان چیدمانی که بازدیدکننده پایین صفحه‌ی یک سرویس نرم‌افزاری انتظار دارد، پس قیمت‌ها، مستندات یا حریم خصوصی را بدون فکر پیدا می‌کند (قانون جیکوب).",
+      "file": "options/21-footer/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "four link columns + legal row"
+        },
+        {
+          "ref": "Laws of UX",
+          "url": "https://lawsofux.com/jakobs-law/",
+          "what": "Jakob's law: familiar footer structure"
+        }
+      ],
+      "tokens": {
+        "columns": 4,
+        "footerBg": "surface"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Giant wordmark",
+      "name_fa": "نام بزرگ برند",
+      "summary": "Short pitch with a Start free button, compact columns, then a huge gradient “orbit” wordmark cropped at the bottom edge.",
+      "summary_fa": "یک جمله‌ی کوتاه با دکمه‌ی شروع رایگان، ستون‌های فشرده، و در آخر کلمه‌ی خیلی بزرگ «orbit» با گرادیان که لبه‌ی پایینش بریده شده.",
+      "why": "Ends the page with a strong brand moment and one last chance to sign up.",
+      "why_fa": "صفحه را با یک لحظه‌ی قوی برند و یک فرصت آخر برای ثبت‌نام تمام می‌کند.",
+      "file": "options/21-footer/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "oversized wordmark closing the page"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "compact link columns above the brand"
+        }
+      ],
+      "tokens": {
+        "wordmarkFont": "Syne",
+        "wordmarkSize": 300
+      }
+    },
+    {
+      "id": "C",
+      "name": "Minimal one-line",
+      "name_fa": "مینیمال یک‌خطی",
+      "summary": "A single bar: logo, five links, status pill, language switcher, three social icons and copyright.",
+      "summary_fa": "فقط یک نوار: لوگو، پنج لینک، وضعیت سرویس، انتخاب زبان، سه آیکون شبکه‌ی اجتماعی و حق نشر.",
+      "why": "Gets out of the way; best when the page is short and the real navigation lives in the header and docs.",
+      "why_fa": "مزاحم نمی‌شود؛ وقتی صفحه کوتاه است و ناوبری اصلی در سربرگ و مستندات است بهترین انتخاب است.",
+      "file": "options/21-footer/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "slim single-row footer"
+        },
+        {
+          "ref": "GitHub Docs",
+          "url": "https://docs.github.com",
+          "what": "status + legal in one line"
+        }
+      ],
+      "tokens": {
+        "barHeight": 68
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark sitemap",
+      "name_fa": "نقشه‌ی سایت تیره",
+      "summary": "Near-black footer with inline newsletter, six dense sitemap columns (incl. a “soon” item), EU data-region pill and status.",
+      "summary_fa": "پاورقی تقریباً سیاه با خبرنامه در یک خط، شش ستون فشرده‌ی نقشه‌ی سایت (با یک مورد «به‌زودی»)، برچسب منطقه‌ی داده‌ی اروپا و وضعیت سرویس.",
+      "why": "Holds the most links without feeling crowded, and the Trust column answers security buyers right at the end.",
+      "why_fa": "بیشترین لینک را بدون شلوغی جا می‌دهد و ستون «اعتماد» درست آخر صفحه جواب خریدارهای امنیتی را می‌دهد.",
+      "file": "options/21-footer/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "dark multi-column sitemap"
+        },
+        {
+          "ref": "Cloudflare",
+          "url": "https://www.cloudflare.com",
+          "what": "trust & compliance column in the footer"
+        }
+      ],
+      "tokens": {
+        "footerBg": "#07080b",
+        "columns": 6
+      }
+    },
+    {
+      "id": "E",
+      "name": "Card footer",
+      "name_fa": "پاورقی کارتی",
+      "summary": "The footer floats as a rounded card: newsletter hero on top, logo + four columns, dashed legal row.",
+      "summary_fa": "پاورقی مثل یک کارت گرد شناور است: خبرنامه‌ی برجسته در بالا، لوگو + چهار ستون، ردیف حقوقی با خط‌چین.",
+      "why": "Soft and friendly, and the newsletter gets real prominence instead of being a tiny field.",
+      "why_fa": "نرم و دوستانه است و خبرنامه به‌جای یک فیلد کوچک واقعاً دیده می‌شود.",
+      "file": "options/21-footer/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "rounded, inset footer surface"
+        },
+        {
+          "ref": "Framer",
+          "url": "https://www.framer.com",
+          "what": "newsletter block inside the footer card"
+        }
+      ],
+      "tokens": {
+        "cardRadius": 28,
+        "inset": 24
+      }
+    }
+  ]
+}

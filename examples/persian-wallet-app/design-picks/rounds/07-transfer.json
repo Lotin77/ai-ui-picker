@@ -1,0 +1,154 @@
+{
+  "order": 6,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "💸",
+  "title": "Card-to-card transfer",
+  "title_fa": "انتقال وجه",
+  "question": "Destination card, amount (written in words as you type), contacts, then a confirm sheet with the fee. Type a card or tap a contact; the strip at the bottom jumps to error, confirm and success.",
+  "question_fa": "کارت مقصد، مبلغ (هم‌زمان به حروف)، مخاطبان و برگه‌ی تأیید با کارمزد. کارت بزن یا مخاطب انتخاب کن؛ نوار پایین به خطا، تأیید و موفقیت می‌رود.",
+  "viewport": "mobile",
+  "height": 860,
+  "options": [
+    {
+      "id": "A",
+      "name": "Classic stacked form",
+      "name_fa": "فرم کلاسیک پشت‌سرهم",
+      "summary": "Source card, avatar row of recent contacts, card field with bank badge and owner lookup, amount with words and quick chips.",
+      "summary_fa": "کارت مبدأ، ردیف آواتار مخاطبان اخیر، فیلد کارت با نشان بانک و استعلام نام، مبلغ با حروف و دکمه‌های مبلغ آماده.",
+      "why": "Everything is visible on one screen in the order people expect from Iranian bank apps, so mistakes are easy to spot.",
+      "why_fa": "همه‌چیز به همان ترتیب آشنای اپ‌های بانکی ایران در یک صفحه است و اشتباه زود دیده می‌شود.",
+      "file": "options/07-transfer/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Text fields",
+          "url": "https://m3.material.io/components/text-fields/guidelines",
+          "what": "labelled fields with inline supporting and error text",
+          "what_fa": "فیلد برچسب‌دار با راهنما و خطا زیر آن"
+        },
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "recent-contacts avatar row above the transfer form",
+          "what_fa": "ردیف آواتار مخاطبان اخیر بالای فرم"
+        }
+      ],
+      "tokens": {
+        "fieldRadius": 16,
+        "feeRule": "600 تومان تا ۱ میلیون + ۲۴۰ تومان برای هر میلیون بعدی"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Amount-first keypad",
+      "name_fa": "اول مبلغ، با صفحه‌کلید",
+      "summary": "Contact chips and a compact card field on top, a huge live amount in the middle and an in-app keypad with «۰۰۰».",
+      "summary_fa": "تراشه‌ی مخاطبان و فیلد کوچک کارت بالا، مبلغ بزرگ زنده وسط و صفحه‌کلید داخلی با دکمه‌ی «۰۰۰».",
+      "why": "The amount is the thing people double-check most; making it huge and adding a «000» key cuts zero mistakes.",
+      "why_fa": "مبلغ چیزی است که بیشتر از همه چک می‌شود؛ درشت بودنش و دکمه‌ی «۰۰۰» اشتباه صفر را کم می‌کند.",
+      "file": "options/07-transfer/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Cash App",
+          "url": "https://cash.app",
+          "what": "giant amount display with numeric keypad",
+          "what_fa": "نمایش بزرگ مبلغ با صفحه‌کلید عددی"
+        },
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "pay-someone chips above the amount",
+          "what_fa": "مخاطبان بالای مبلغ"
+        }
+      ],
+      "tokens": {
+        "amountSize": 46,
+        "keyHeight": 50
+      }
+    },
+    {
+      "id": "C",
+      "name": "Live bank card",
+      "name_fa": "کارت بانکی زنده",
+      "summary": "The destination appears as a real card that fills digit by digit, takes the bank's colour and shows the owner; saved cards are mini cards.",
+      "summary_fa": "مقصد به‌شکل کارت واقعی است که رقم‌به‌رقم پر می‌شود، رنگ بانک را می‌گیرد و نام صاحب کارت را نشان می‌دهد؛ کارت‌های ذخیره‌شده کارت کوچک‌اند.",
+      "why": "Seeing the right bank colour and name before paying is the strongest guard against sending to the wrong card.",
+      "why_fa": "دیدن رنگ و نام درست بانک پیش از پرداخت، قوی‌ترین مانع فرستادن پول به کارت اشتباه است.",
+      "file": "options/07-transfer/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple Wallet",
+          "url": "https://www.apple.com/wallet/",
+          "what": "realistic card face with issuer colour",
+          "what_fa": "ظاهر واقعی کارت با رنگ بانک"
+        },
+        {
+          "ref": "Stripe Elements",
+          "url": "https://docs.stripe.com/payments/elements",
+          "what": "card number that detects the brand as you type",
+          "what_fa": "تشخیص بانک هنگام نوشتن شماره‌ی کارت"
+        }
+      ],
+      "tokens": {
+        "cardRatio": 1.586,
+        "cardRadius": 22
+      }
+    },
+    {
+      "id": "D",
+      "name": "Contact-first list + slide to send",
+      "name_fa": "اول مخاطب، کشیدن برای ارسال",
+      "summary": "Searchable contact list; tapping one opens the amount form right under it; the confirm sheet uses a slide-to-send control.",
+      "summary_fa": "فهرست مخاطبان با جست‌وجو؛ لمس هر کدام فرم مبلغ را زیرش باز می‌کند؛ برگه‌ی تأیید دکمه‌ی «بکش برای انتقال» دارد.",
+      "why": "Most transfers go to the same few people; picking a name first is faster, and sliding prevents accidental sends.",
+      "why_fa": "بیشتر انتقال‌ها به چند نفر ثابت است؛ اول انتخاب نام سریع‌تر است و کشیدن جلوی ارسال تصادفی را می‌گیرد.",
+      "file": "options/07-transfer/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Wise",
+          "url": "https://wise.com",
+          "what": "recipient-first send flow with search",
+          "what_fa": "اول انتخاب گیرنده، با جست‌وجو"
+        },
+        {
+          "ref": "Apple HIG — Gestures",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/gestures",
+          "what": "deliberate drag gesture before a costly action (like slide to unlock)",
+          "what_fa": "کشیدن عمدی پیش از کار پرهزینه"
+        }
+      ],
+      "tokens": {
+        "rowHeight": 64,
+        "sliderHeight": 60
+      }
+    },
+    {
+      "id": "E",
+      "name": "One question per step",
+      "name_fa": "هر مرحله یک سؤال",
+      "summary": "Three-segment progress (destination → amount → confirm), a big question per screen, sliding steps and a receipt-style confirm sheet.",
+      "summary_fa": "نوار سه‌بخشی (مقصد ← مبلغ ← تأیید)، یک سؤال بزرگ در هر صفحه، مرحله‌های لغزان و برگه‌ی تأیید شبیه رسید.",
+      "why": "Calm and hard to get wrong: people focus on one thing at a time, good for older or first-time users.",
+      "why_fa": "آرام است و سخت اشتباه می‌شود: هر بار فقط یک کار؛ برای بزرگ‌ترها و کاربران تازه مناسب است.",
+      "file": "options/07-transfer/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Typeform",
+          "url": "https://www.typeform.com",
+          "what": "one question per screen",
+          "what_fa": "یک سؤال در هر صفحه"
+        },
+        {
+          "ref": "GOV.UK Design System — Question pages",
+          "url": "https://design-system.service.gov.uk/patterns/question-pages/",
+          "what": "one thing per page with clear progress",
+          "what_fa": "یک کار در هر صفحه با پیشرفت روشن"
+        }
+      ],
+      "tokens": {
+        "questionSize": 26,
+        "progressSegments": 3
+      }
+    }
+  ]
+}

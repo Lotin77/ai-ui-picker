@@ -1,0 +1,133 @@
+<style>
+.pg{min-height:100vh;display:grid;grid-template-columns:240px minmax(0,720px);justify-content:center;gap:40px;padding:28px 32px 120px}
+.rl{position:sticky;top:28px;align-self:start}
+.rl .bc{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;margin-bottom:10px;background:none;border:0;padding:4px 0}
+.rl .bc:hover{color:var(--fg)}
+.rl h1{font-size:19px;margin:0 0 4px;line-height:1.3}
+.rl p{margin:0 0 22px;color:var(--muted);font-size:12.5px}
+.st{list-style:none;margin:0;padding:0;position:relative}
+.st::before{content:"";position:absolute;inset-inline-start:13px;top:14px;bottom:14px;width:2px;background:var(--line)}
+.st a{position:relative;display:flex;align-items:center;gap:12px;padding:7px 8px 7px 0;color:var(--muted);text-decoration:none;font-weight:500;border-radius:8px}
+.st a:hover{color:var(--fg)}
+.st a.on{color:var(--fg);font-weight:600}
+.st i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--card);border:2px solid var(--line);flex:none}
+.st .ok i{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.st .chg2 i{border-color:var(--warn);color:var(--warn)}
+.st .bad i{background:var(--bad);border-color:var(--bad);color:var(--on)}
+.st small{display:block;font-size:11.5px;font-weight:500;color:var(--muted)}
+.st .bad small{color:var(--bad)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;scroll-margin-top:20px}
+.sec>header{display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.sec>header i{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.sec>header h2{font-size:15px;margin:0;flex:1}
+.sec>header small{color:var(--muted);font-size:12.5px}
+.sec .bd{padding:20px 22px}
+.f+.f{margin-top:16px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cover{position:absolute;inset-inline-start:8px;bottom:8px;font-size:11px;font-weight:600;background:rgb(255 255 255/.9);color:#111827;padding:2px 8px;border-radius:99px}
+.gal{grid-template-columns:repeat(5,1fr)}.img.main{grid-column:auto;grid-row:auto}.dz span{display:none}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:13px}
+.seg label:has(:checked){border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg input{accent-color:var(--accent);margin-top:3px}
+.seg b{display:block}.seg small{color:var(--muted)}
+.chg .fi,.chg .rte{border-inline-start:3px solid var(--warn)}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;padding:14px;background:var(--card);border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));border-radius:14px;box-shadow:0 12px 30px -12px rgb(15 23 42/.25);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility .2s}.fb b{flex:1}.fb .btn{flex:1}
+.pg.dirty .fb{opacity:1;visibility:visible;transform:none}
+.fb .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 4px color-mix(in srgb,var(--warn) 22%,transparent)}
+.fb kbd{font:11px ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.toast{inset-block-end:90px}
+/* responsive */
+@media (max-width:860px){.st small,.cover,.fb kbd{font-size:12px}}
+.fb{z-index:45}
+@media (max-width:860px){.pg{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 20px 120px}.rl{position:static}.rl p{margin-bottom:16px}.st{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px}.st::before{display:none}.st li{flex:1 0 auto}.st a{min-height:44px;padding:6px 12px 6px 4px;white-space:nowrap}.fb{position:fixed;inset-inline:16px;bottom:14px;max-width:520px;margin:0 auto;flex-wrap:nowrap}.fb .btn{flex:none}}
+@media (max-width:560px){.pg{padding:14px 12px 110px;gap:12px}.rl .bc{min-height:40px;margin:0}.st{margin-inline:-12px;padding-inline:12px}.st small{display:none}.fb{inset-inline:10px;padding:10px;padding-inline-start:14px;gap:8px}.fb kbd{display:none}.fb b{font-size:13px;line-height:1.3}.sec{margin-bottom:12px}.sec>header{flex-wrap:wrap;gap:2px 10px;padding:14px 16px}.sec>header small{flex:1 0 100%;padding-inline-start:36px}.sec .bd{padding:16px}.r2{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:repeat(3,1fr)}.seg{flex-direction:column}.seg label{min-height:48px}}
+</style>
+<div class="pg" data-form>
+ <nav class="rl" aria-label="Sections">
+  <button class="bc" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>Products</button>
+  <h1>Edit Merino Crew Sweater</h1>
+  <p data-saved-at>Last saved 2 hours ago</p>
+  <ol class="st">
+   <li><a href="#" data-to="s1"><i>1</i><span>Basics<small>Title &amp; description</small></span></a></li>
+   <li><a href="#" data-to="s2"><i>2</i><span>Media<small>3 images</small></span></a></li>
+   <li><a href="#" data-to="s3"><i>3</i><span>Pricing<small>Price &amp; compare-at</small></span></a></li>
+   <li><a href="#" data-to="s4"><i>4</i><span>Inventory<small>4 variants</small></span></a></li>
+   <li><a href="#" data-to="s5"><i>5</i><span>Publish<small>Status &amp; channels</small></span></a></li>
+  </ol>
+ <div class="fb" role="region" aria-label="Unsaved changes"><span class="dot"></span><b data-dirty-count>1 unsaved change</b><kbd>Ctrl S</kbd><button class="btn" type="button" data-discard>Discard</button><button class="btn pri" type="button" data-save><span>Save changes</span></button></div>
+ </nav>
+ <main>
+  <section class="sec" id="s1"><header><i>1</i><h2>Basics</h2><small>What customers read first</small></header><div class="bd">
+   <div class="f" data-field><label class="lab" for="b-t">Product title</label><input class="fi" id="b-t" name="title" value="Merino Crew Sweater"><div class="err" data-err="title" hidden></div><div class="hint">Shown in search results and on the product page · 19/70</div></div>
+   <div class="f" data-field><span class="lab">Description</span><div class="rte"><div class="tbar" role="toolbar" aria-label="Text formatting"><button type="button" data-cmd="bold" aria-label="Bold">B</button><button type="button" data-cmd="italic" aria-label="Italic" style="font-style:italic;font-family:Georgia,serif">I</button><button type="button" data-cmd="underline" aria-label="Underline" style="text-decoration:underline">U</button><i></i><button type="button" data-cmd="insertUnorderedList" aria-label="Bulleted list"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg></button><button type="button" data-cmd="formatBlock" data-val="h3" aria-label="Heading">H</button><button type="button" data-cmd="createLink" data-val="https://northwind.example/care" aria-label="Link"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button></div><div class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Description"><p>A soft, breathable crew knitted from <b>100% extra-fine merino</b> in Portugal. Warm without bulk, easy to layer.</p><ul><li>Naturally odour-resistant — wear it all week</li><li>Machine wash cold, dry flat</li></ul></div></div></div>
+  </div></section>
+  <section class="sec" id="s2"><header><i>2</i><h2>Media</h2><small>First image is the cover · drag to reorder</small></header><div class="bd"><div class="gal" data-imgs><figure class="img main"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#efe6da"/><path d="M44 30 32 36 20 60l10 6 8-14v44h44V52l8 14 10-6-12-24-12-6c-4 6-10 9-16 9s-12-3-16-9z" fill="#cdb894"/></svg><button type="button" data-rm aria-label="Remove image">×</button><span class="cover">Cover</span></figure><figure class="img"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e5e7eb"/><path d="M44 30 32 36 20 60l10 6 8-14v44h44V52l8 14 10-6-12-24-12-6c-4 6-10 9-16 9s-12-3-16-9z" fill="#4b5563"/></svg><button type="button" data-rm aria-label="Remove image">×</button></figure><figure class="img"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#e3efe7"/><path d="M44 30 32 36 20 60l10 6 8-14v44h44V52l8 14 10-6-12-24-12-6c-4 6-10 9-16 9s-12-3-16-9z" fill="#3f6f52"/></svg><button type="button" data-rm aria-label="Remove image">×</button></figure><div class="dz" role="button" tabindex="0" aria-label="Add images"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><b>Add images</b><span>or drop files</span></div></div>
+<template data-img><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#BG"/><path d="M44 30 32 36 20 60l10 6 8-14v44h44V52l8 14 10-6-12-24-12-6c-4 6-10 9-16 9s-12-3-16-9z" fill="#FG"/></svg><button type="button" data-rm aria-label="Remove image">×</button></template></div></section>
+  <section class="sec" id="s3"><header><i>3</i><h2>Pricing</h2><small>USD · tax included</small></header><div class="bd">
+   <div class="r2">
+    <div data-field><label class="lab" for="b-p">Price</label><div class="pre"><span>$</span><input class="fi num" id="b-p" name="price" value="79.00" data-then="89.00" inputmode="decimal"></div><div class="err" data-err="price" hidden></div></div>
+    <div data-field><label class="lab" for="b-c">Compare-at price <span style="color:var(--muted);font-weight:400">(optional)</span></label><div class="pre"><span>$</span><input class="fi num" id="b-c" name="compare" value="85.00" inputmode="decimal"></div><div class="err" data-err="compare" hidden></div><div class="hint">Shown crossed out next to the price</div></div>
+   </div>
+  </div></section>
+  <section class="sec" id="s4"><header><i>4</i><h2>Inventory &amp; variants</h2><small>142 in stock</small></header><div class="bd">
+   <div class="r2" style="margin-bottom:18px"><div data-field><label class="lab" for="b-s">Base SKU</label><input class="fi" id="b-s" name="sku" value="NW-MER-CRW"><div class="err" data-err="sku" hidden></div></div><div><label class="lab" for="b-w">Weight</label><div class="pre"><input class="fi num" id="b-w" value="0.42" style="padding-inline-start:10px"></div><div class="hint">kg · used for shipping rates</div></div></div>
+   <table class="vt"><thead><tr><th>Variant</th><th>Price</th><th>SKU</th><th>Available</th></tr></thead><tbody>
+<tr><td><span class="sw" style="background:#cdb894"></span>Oatmeal / S</td><td><div class="pre"><span>$</span><input class="fi num" aria-label="Price, Oatmeal S" value="89.00"></div></td><td><input class="fi" aria-label="SKU, Oatmeal S" value="NW-MER-OAT-S"></td><td><input class="fi num" data-rule="qty" aria-label="Available, Oatmeal S" value="38" inputmode="numeric"></td></tr>
+<tr><td><span class="sw" style="background:#cdb894"></span>Oatmeal / M</td><td><div class="pre"><span>$</span><input class="fi num" aria-label="Price, Oatmeal M" value="89.00"></div></td><td><input class="fi" aria-label="SKU, Oatmeal M" value="NW-MER-OAT-M"></td><td><input class="fi num" data-rule="qty" aria-label="Available, Oatmeal M" value="54" inputmode="numeric"></td></tr>
+<tr><td><span class="sw" style="background:#4b5563"></span>Charcoal / M</td><td><div class="pre"><span>$</span><input class="fi num" aria-label="Price, Charcoal M" value="89.00"></div></td><td><input class="fi" aria-label="SKU, Charcoal M" value="NW-MER-CHA-M"></td><td><input class="fi num" data-rule="qty" aria-label="Available, Charcoal M" value="47" inputmode="numeric"></td></tr>
+<tr><td><span class="sw" style="background:#4b5563"></span>Charcoal / L<span class="low">Low</span></td><td><div class="pre"><span>$</span><input class="fi num" aria-label="Price, Charcoal L" value="89.00"></div></td><td><input class="fi" aria-label="SKU, Charcoal L" value="NW-MER-CHA-L"></td><td><input class="fi num" data-rule="qty" aria-label="Available, Charcoal L" value="3" inputmode="numeric"></td></tr>
+</tbody></table>
+  </div></section>
+  <section class="sec" id="s5"><header><i>5</i><h2>Publish</h2><small>Who can see it</small></header><div class="bd">
+   <div class="seg" role="radiogroup" aria-label="Status"><label><input type="radio" name="st" checked><span><b>Active</b><small>Sold on all channels</small></span></label><label><input type="radio" name="st"><span><b>Draft</b><small>Hidden, keep editing</small></span></label><label><input type="radio" name="st"><span><b>Archived</b><small>Hidden from admin lists</small></span></label></div>
+  </div></section>
+ </main>
+ <div class="toast" data-toast role="status"></div>
+<script>(()=>{const R=document.currentScript.closest('[data-form]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const fields=()=>$$('input,select,textarea,[contenteditable=true]').filter(e=>!e.closest('.nodirty'));
+const val=e=>e.isContentEditable?e.innerHTML:(e.type==='checkbox'||e.type==='radio')?e.checked:e.value;
+let init=new Map(),imgs0='',extra=0;const gal=$('[data-imgs]');
+const snap=()=>{init=new Map(fields().map(e=>[e,val(e)]));imgs0=gal?gal.innerHTML:'';extra=0};
+const isDirty=e=>init.has(e)&&init.get(e)!==val(e);
+const count=()=>fields().filter(isDirty).length+extra;
+function upd(){const n=count();R.classList.toggle('dirty',n>0);$$('[data-dirty-count]').forEach(x=>x.textContent=n===1?'1 unsaved change':n+' unsaved changes');$$('.chg').forEach(x=>x.classList.remove('chg'));fields().filter(isDirty).forEach(e=>{const w=e.closest('[data-field]');w&&w.classList.add('chg')});R.dispatchEvent(new Event('state'))}
+const money=v=>'$'+(+v||0).toFixed(2);
+const rules={title:v=>v.trim()?'':'Add a title — it’s the first thing customers read.',
+ price:v=>+v>0?'':'Enter a price above $0.00.',
+ compare:v=>{const p=+$('[name=price]').value;return !v||+v>p?'':'Compare-at price must be higher than the price ('+money(p)+'), or leave it empty.'},
+ sku:v=>/^[A-Z0-9-]{3,}$/i.test(v.trim())?'':'Use letters, numbers and dashes — at least 3 characters.',
+ qty:v=>v!==''&&+v>=0&&Number.isInteger(+v)?'':'Whole number, 0 or more.'};
+function check(e){const r=rules[e.name||e.dataset.rule];if(!r)return true;const m=r(e.value);
+ if(m)e.setAttribute('aria-invalid','true');else e.removeAttribute('aria-invalid');
+ const b=e.name&&$('[data-err="'+e.name+'"]');if(b){b.textContent=m;b.hidden=!m}
+ const w=e.closest('[data-field]');w&&w.classList.toggle('inv',!!m);R.dispatchEvent(new Event('state'));return !m}
+R.check=check;R.isDirty=isDirty;R.money=money;
+R.addEventListener('focusout',e=>{const t=e.target,k=t.name||(t.dataset&&t.dataset.rule);if(k&&rules[k]&&(isDirty(t)||t.getAttribute('aria-invalid')))check(t)});
+R.addEventListener('input',e=>{const t=e.target;if(t.getAttribute&&t.getAttribute('aria-invalid'))check(t);if(t.name==='price'){const c=$('[name=compare]');c&&c.value&&check(c)}upd()});
+R.addEventListener('change',upd);
+const toast=(m,k)=>{const t=$('[data-toast]');if(!t)return;t.innerHTML=(k==='ok'?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 17h.01"/></svg>')+'<span>'+m+'</span>';t.className='toast show '+(k||'');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)};R.toast=toast;
+function discard(){init.forEach((v,e)=>{if(e.isContentEditable)e.innerHTML=v;else if(e.type==='checkbox'||e.type==='radio')e.checked=v;else e.value=v});if(gal)gal.innerHTML=imgs0;extra=0;
+ $$('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));$$('[data-err]').forEach(b=>b.hidden=true);$$('.inv').forEach(w=>w.classList.remove('inv'));R.dispatchEvent(new Event('change',{bubbles:true}));upd();toast('Changes discarded')}
+function save(b){const all=$$('[name],[data-rule]').filter(e=>rules[e.name||e.dataset.rule]);const bad=all.map(check).filter(x=>!x).length;
+ if(bad){toast(bad+(bad>1?' fields need':' field needs')+' attention before saving','bad');const f=$('[aria-invalid=true]');R.dispatchEvent(new CustomEvent('reveal',{detail:f}));f&&setTimeout(()=>f.focus(),60);return}
+ $$('[data-save]').forEach(x=>{x.disabled=true;x.classList.add('loading')});
+ setTimeout(()=>{$$('[data-save]').forEach(x=>{x.disabled=false;x.classList.remove('loading')});snap();upd();$$('[data-saved-at]').forEach(x=>x.textContent='Saved just now');toast('Product saved · live on Online Store','ok')},1000)}
+$$('[data-discard]').forEach(b=>b.addEventListener('click',discard));
+$$('[data-save]').forEach(b=>b.addEventListener('click',()=>save(b)));
+R.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();save()}});
+$$('[data-cmd]').forEach(b=>b.addEventListener('mousedown',e=>{e.preventDefault();document.execCommand(b.dataset.cmd,false,b.dataset.val||null);upd()}));
+const tints=[['#efe6da','#cdb894'],['#e5e7eb','#4b5563'],['#e3efe7','#3f6f52'],['#e0e7f5','#334a7a'],['#f6e3e3','#9f3a3a']];let ti=4;
+const add=()=>{if(!gal)return;const[t,c]=tints[ti++%tints.length];const d=document.createElement('figure');d.className='img new';d.innerHTML=R.querySelector('template[data-img]').innerHTML.replaceAll('#BG',t).replaceAll('#FG',c);gal.insertBefore(d,gal.querySelector('.dz'));extra++;upd()};
+$$('.dz').forEach(z=>{['dragenter','dragover'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.add('over')}));['dragleave','drop'].forEach(t=>z.addEventListener(t,e=>{e.preventDefault();z.classList.remove('over');t==='drop'&&add()}));z.addEventListener('click',add);z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add()}})});
+R.addEventListener('click',e=>{const x=e.target.closest('[data-rm]');if(x){x.closest('figure').remove();extra++;upd()}});
+R.addEventListener('state',()=>{const s=$('[name=status]');s&&$$('[data-status-badge]').forEach(b=>{b.className='badge b-'+s.value;b.textContent=s.options[s.selectedIndex].text})});
+snap();
+$$('[data-then]').forEach(e=>{e.value=e.dataset.then});$$('[data-then]').forEach(e=>{check(e);const c=$('[name=compare]');c&&check(c)});upd()})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-form]');const links=[...R.querySelectorAll('[data-to]')];
+links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();R.querySelector('#'+a.dataset.to).scrollIntoView({behavior:'smooth'})}));
+const mark=()=>links.forEach(a=>{const s=R.querySelector('#'+a.dataset.to),li=a.parentElement,i=a.querySelector('i');const bad=s.querySelector('[aria-invalid=true]'),ch=s.querySelector('.chg')||[...s.querySelectorAll('input,select,[contenteditable=true]')].some(R.isDirty);
+ li.className=bad?'bad':ch?'chg2':'ok';i.textContent=bad?'!':ch?'•':'✓';a.querySelector('small').dataset.o=a.querySelector('small').dataset.o||a.querySelector('small').textContent;a.querySelector('small').textContent=bad?'Needs a fix':ch?'Edited':a.querySelector('small').dataset.o});
+R.addEventListener('state',mark);R.addEventListener('reveal',e=>e.detail&&e.detail.scrollIntoView({block:'center'}));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.to===x.target.id))}),{rootMargin:'-40% 0px -55% 0px'});R.querySelectorAll('.sec').forEach(s=>io.observe(s));mark()})()</script>
+</div>

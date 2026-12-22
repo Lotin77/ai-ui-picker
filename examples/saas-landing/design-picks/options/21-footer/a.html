@@ -1,0 +1,94 @@
+<style>
+.lw{position:relative}
+.lb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--ln,var(--line));background:transparent;color:inherit;font:500 14px Inter;cursor:pointer}
+.lb:hover{background:var(--hv,var(--surface))}
+.lb:focus-visible,.lm button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb svg{width:16px;height:16px}
+.lb .cv{width:12px;height:12px;transition:transform .2s}
+.lb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.lm{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:6px;border-radius:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 20px 40px -16px rgba(0,0,0,.35);display:none;z-index:5}
+.lm.on{display:block}
+.lm button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:500 14px Inter;cursor:pointer;text-align:start}
+.lm button:hover{background:var(--surface)}
+.lm button[aria-checked=true]{font-weight:700}
+.lm button[aria-checked=true]::after{content:"✓";color:var(--accent)}
+.lm .fa{font-family:Vazirmatn,Tahoma,sans-serif}
+.st{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:99px;border:1px solid var(--ln,var(--line))}
+.st:hover{background:var(--hv,var(--surface))}
+.st:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st i{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e}
+.st i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:pl 2s infinite}
+@keyframes pl{to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.st i::after{animation:none}}
+.so{display:flex;gap:4px}
+.so a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:inherit;opacity:.75;transition:opacity .15s,background .15s}
+.so a:hover{opacity:1;background:var(--hv,var(--surface))}
+.so a:focus-visible{outline:2px solid var(--accent);opacity:1}
+.so svg{width:19px;height:19px}
+[lang=fa] *{font-family:Vazirmatn,Tahoma,sans-serif!important;letter-spacing:0!important}
+[lang=fa] .ltr{direction:ltr;unicode-bidi:isolate}
+.nl label{display:block;font-size:13.5px;margin-bottom:8px;opacity:.85}
+.nr{display:flex;gap:8px}
+.nl input{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--ln,var(--line));background:var(--ib,var(--bg));color:inherit;font:500 14px Inter;outline:none}
+.nl input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.nl input[aria-invalid=true]{border-color:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}
+.nl button{height:44px;padding:0 16px;border-radius:11px;border:0;background:var(--accent);color:#fff;font:600 14px Inter;cursor:pointer}
+.nl button:hover{filter:brightness(1.1)}
+.nl button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.nm{min-height:20px;font-size:12.5px;margin-top:6px}
+.nm.er{color:#ef4444}.nm.ok{color:#22c55e}
+.pg{min-height:640px;display:flex;flex-direction:column;justify-content:flex-end}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:52px 72px 22px;font-size:14.5px}
+.top{display:grid;grid-template-columns:340px 1fr;gap:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-size:20px;border-radius:8px}
+.logo svg{width:30px;height:30px}
+.logo:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tag{color:var(--muted);line-height:1.6;margin:14px 0 24px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.cols h3{margin:0 0 14px;font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--fg)}
+[lang=fa] .cols h3{text-transform:none;font-size:14px}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cols li{display:flex;align-items:center;gap:8px}
+.cols a{color:var(--muted);text-decoration:none;padding:6px 0;border-radius:4px;transition:color .15s}
+.cols a:hover{color:var(--fg)}
+.cols a:focus-visible,.legal a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.new{font-size:11px;font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:2px 7px;border-radius:99px}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
+.legal{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--muted);font-size:13px}
+.legal a{color:var(--muted);text-decoration:none}
+.legal a:hover{color:var(--fg);text-decoration:underline}
+.tools{display:flex;align-items:center;gap:10px}
+.ltr{direction:ltr;unicode-bidi:isolate}[dir=rtl] .ltr{text-align:right}
+.nm.er{color:#c81e1e}.nm.ok{color:#15803d}[data-theme=dark] .nm.er{color:#f87171}[data-theme=dark] .nm.ok{color:#22c55e}[data-theme=dark] .nl button{background:#6d5ef5}
+@media (max-width:860px){footer{padding:44px 32px 22px}.top{grid-template-columns:minmax(0,1fr);gap:36px}.top>div{max-width:440px}.bot{flex-direction:column;align-items:start;margin-top:32px}.tools{width:100%}.tools .so{margin-inline-start:auto}}
+@media (max-width:560px){.pg{min-height:0}footer{padding:36px 20px 20px}.cols{grid-template-columns:1fr 1fr;gap:28px 16px}.cols h3{margin-bottom:6px}.cols ul{gap:0}.cols a{padding:11px 0}.new{font-size:12px}.lb,.st{min-height:44px}.lm button{height:44px}.so a{width:44px;height:44px}.nl input{font-size:16px;height:48px}.nl button{height:48px}.legal{gap:0 18px}.legal span{flex:1 0 100%;margin-bottom:4px;line-height:1.5}.legal a{padding:10px 0}.tools{width:100%;flex-wrap:wrap;gap:10px}.tools .lw{margin-inline-start:auto}.tools .so{flex:1 0 100%;justify-content:space-between}.tools .so{margin-inline-start:0}}
+.cols a,.new{white-space:nowrap}input::placeholder{color:var(--muted);opacity:1}.new{unicode-bidi:plaintext}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div class="pg">
+<footer data-foot lang="en">
+  <div class="top">
+    <div><a href="#" class="logo" aria-label="Orbit home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--accent)"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 16 16)"/></svg><b data-fa="اوربیت">Orbit</b></a><p class="tag" data-fa="خلاصه‌ی هفتگی کار مهندسی از PRها، دیپلوی‌ها و رخدادهای تیم شما.">Weekly engineering summaries from your team's PRs, deploys and incidents.</p><form class="nl" novalidate><label for="nle" data-fa="یادداشت‌های ماهانه‌ی محصول، بدون اسپم">Monthly product notes. No spam.</label><div class="nr"><input id="nle" type="email" class="ltr" placeholder="you@company.com" data-fa-ph="ایمیل کاری شما" aria-describedby="nlm" autocomplete="email"><button data-fa="عضویت">Subscribe</button></div><div class="nm" id="nlm" aria-live="polite"></div></form></div>
+    <nav class="cols" aria-label="Footer">
+<div><h3 data-fa="محصول">Product</h3><ul><li><a href="#" data-fa="ویژگی‌ها">Features</a></li><li><a href="#" data-fa="قیمت‌ها">Pricing</a></li><li><a href="#" data-fa="یکپارچه‌سازی‌ها">Integrations</a></li><li><a href="#" data-fa="تغییرات تازه">Changelog</a><span class="new" data-fa="تازه">New</span></li></ul></div>
+<div><h3 data-fa="منابع">Resources</h3><ul><li><a href="#" data-fa="مستندات">Docs</a></li><li><a href="#" data-fa="مرجع API">API reference</a></li><li><a href="#" data-fa="راهنماها">Guides</a></li><li><a href="#" data-fa="مرکز اعتماد">Trust center</a></li></ul></div>
+<div><h3 data-fa="شرکت">Company</h3><ul><li><a href="#" data-fa="درباره‌ی ما">About</a></li><li><a href="#" data-fa="مشتری‌ها">Customers</a></li><li><a href="#" data-fa="فرصت‌های شغلی">Careers</a><span class="new" data-fa="۴ موقعیت">4 open</span></li><li><a href="#" data-fa="وبلاگ">Blog</a></li></ul></div>
+<div><h3 data-fa="پشتیبانی">Support</h3><ul><li><a href="#" data-fa="تماس با ما">Contact</a></li><li><a href="#" data-fa="وضعیت سرویس">Status</a></li><li><a href="#" data-fa="انجمن">Community</a></li><li><a href="#" data-fa="فروش سازمانی">Enterprise sales</a></li></ul></div>
+</nav>
+  </div>
+  <div class="bot"><div class="legal"><span data-fa="© ۲۰۲۶ اوربیت. همه‌ی حقوق محفوظ است.">© 2026 Orbit Labs, Inc. All rights reserved.</span><a href="#" data-fa="حریم خصوصی">Privacy</a><a href="#" data-fa="شرایط استفاده">Terms</a><a href="#" data-fa="امنیت">Security</a><a href="#" data-fa="تنظیمات کوکی">Cookie settings</a></div><div class="tools"><a class="st" href="#" title="99.98% uptime, last 90 days"><i aria-hidden="true"></i><span data-fa="همه‌ی سیستم‌ها عادی است">All systems normal</span></a><div class="lw"><button class="lb" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span class="lcur">English</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button><div class="lm" role="menu" aria-label="Choose language"><button role="menuitemradio" aria-checked="true" data-l="en" lang="en">English</button><button role="menuitemradio" aria-checked="false" data-l="fa" lang="fa" dir="rtl" class="fa">فارسی</button></div></div><div class="so"><a href="#" aria-label="Orbit on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a><a href="#" aria-label="Orbit on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" stroke-linecap="round"/></svg></a><a href="#" aria-label="Orbit community chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></a><a href="#" aria-label="Orbit videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a><a href="#" aria-label="Orbit blog RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/></svg></a></div></div></div>
+</footer>
+</div>
+<script>
+(function(){const R=document.querySelector('[data-foot]');const b=R.querySelector('.lb'),m=R.querySelector('.lm'),cur=R.querySelector('.lcur');
+const els=[...R.querySelectorAll('[data-fa]')];els.forEach(e=>e.dataset.en=e.textContent);
+const ph=[...R.querySelectorAll('[data-fa-ph]')];ph.forEach(e=>e.dataset.enPh=e.placeholder);
+const open=o=>{m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);if(o)m.querySelector('[aria-checked=true]').focus()};
+b.onclick=e=>{e.stopPropagation();open(!m.classList.contains('on'))};
+document.addEventListener('click',e=>{if(!m.contains(e.target))open(false)});
+m.addEventListener('keydown',e=>{const it=[...m.querySelectorAll('button')],i=it.indexOf(document.activeElement);if(e.key==='Escape'){open(false);b.focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+m.querySelectorAll('button').forEach(x=>x.onclick=()=>{const fa=x.dataset.l==='fa';m.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));R.setAttribute('dir',fa?'rtl':'ltr');R.setAttribute('lang',fa?'fa':'en');els.forEach(e=>e.textContent=fa?e.dataset.fa:e.dataset.en);ph.forEach(e=>e.placeholder=fa?e.dataset.faPh:e.dataset.enPh);cur.textContent=fa?'فارسی':'English';open(false);b.focus()});
+R.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const nf=R.querySelector('.nl');if(nf){const i=nf.querySelector('input'),s=nf.querySelector('.nm');nf.onsubmit=e=>{e.preventDefault();const fa=R.lang==='fa',v=i.value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){i.setAttribute('aria-invalid','true');s.className='nm er';s.textContent=fa?'یک ایمیل درست وارد کنید، مثلاً maya@globex.com':'Enter a valid email, e.g. maya@globex.com';i.focus();return}i.removeAttribute('aria-invalid');s.className='nm ok';s.textContent=fa?'عضو شدید. اولین یادداشت اول ماه می‌رسد.':'You’re in. First notes arrive on the 1st.';i.value=''};i.oninput=()=>{i.removeAttribute('aria-invalid');s.className='nm';s.textContent=''}}
+})();
+</script>

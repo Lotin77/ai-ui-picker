@@ -1,0 +1,145 @@
+{
+  "order": 19,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "💬",
+  "title": "Testimonials",
+  "title_fa": "نظر مشتری‌ها",
+  "question": "How should customer quotes appear? Use the arrows, like a post, play a video, expand the wall.",
+  "question_fa": "نقل‌قول مشتری‌ها چطور نمایش داده شود؟ فلش‌ها را بزن، پستی را لایک کن، ویدیویی را پخش کن، دیوار را باز کن.",
+  "viewport": "desktop",
+  "height": 720,
+  "options": [
+    {
+      "id": "A",
+      "name": "Masonry wall",
+      "name_fa": "دیوار آجری",
+      "summary": "Three columns of short and long quotes, key phrases highlighted, fade + “Show all 48 reviews”.",
+      "summary_fa": "سه ستون نقل‌قولِ کوتاه و بلند، عبارت‌های کلیدی هایلایت‌شده، محوشدن پایین + «نمایش همه‌ی ۴۸ نظر».",
+      "why": "Volume is the message: many voices at a glance, and highlights let skimmers get the point in seconds.",
+      "why_fa": "پیام اصلی «تعداد زیاد» است: صداهای زیاد در یک نگاه، و هایلایت‌ها به کسی که سریع می‌خواند در چند ثانیه نکته را می‌رسانند.",
+      "file": "options/18-testimonials/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "wall of love with fade-out and show-more"
+        },
+        {
+          "ref": "Tailwind UI",
+          "url": "https://tailwindui.com/components/marketing/sections/testimonials",
+          "what": "masonry grid of quote cards"
+        }
+      ],
+      "tokens": {
+        "columns": 3,
+        "cardRadius": 18,
+        "highlight": "accent 16%"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Big serif quote carousel",
+      "name_fa": "اسلایدر نقل‌قول بزرگ سریف",
+      "summary": "One huge Instrument Serif quote at a time, prev/next buttons, progress dashes, 01 / 04 counter, arrow keys.",
+      "summary_fa": "هر بار یک نقل‌قول بزرگ با فونت سریف، دکمه‌های قبلی/بعدی، خط‌های پیشرفت، شمارنده‌ی ۰۱ / ۰۴ و کلیدهای جهت.",
+      "why": "Editorial and confident: one voice gets the full stage, good when you have a few very strong quotes.",
+      "why_fa": "ژورنالی و مطمئن: یک صدا کل صحنه را می‌گیرد؛ وقتی چند نقل‌قول خیلی قوی داری عالی است.",
+      "file": "options/18-testimonials/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Sessions",
+          "url": "https://stripe.com/sessions",
+          "what": "oversized serif pull-quote"
+        },
+        {
+          "ref": "WAI-ARIA Carousel",
+          "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
+          "what": "labelled prev/next controls + live region"
+        }
+      ],
+      "tokens": {
+        "quoteFont": "Instrument Serif",
+        "quoteSize": 46
+      }
+    },
+    {
+      "id": "C",
+      "name": "Post-style cards",
+      "name_fa": "کارت‌های شبیه پست",
+      "summary": "Social-post cards with avatar, handle, verified tick, @orbit mentions, date and a working like button.",
+      "summary_fa": "کارت‌هایی شبیه پست شبکه‌ی اجتماعی با آواتار، شناسه، تیک تأیید، اشاره به ‎@orbit‎، تاریخ و دکمه‌ی لایکِ کارا.",
+      "why": "Looks unprompted and public, which reads as more honest than polished marketing quotes.",
+      "why_fa": "خودجوش و عمومی به نظر می‌رسد و برای همین صادقانه‌تر از نقل‌قول‌های تبلیغاتیِ صیقلی خوانده می‌شود.",
+      "file": "options/18-testimonials/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/home",
+          "what": "embedded social posts as proof"
+        },
+        {
+          "ref": "Supabase",
+          "url": "https://supabase.com",
+          "what": "tweet-card grid with handles"
+        }
+      ],
+      "tokens": {
+        "like": "#e0245e",
+        "cardRadius": 16
+      }
+    },
+    {
+      "id": "D",
+      "name": "Video story cards",
+      "name_fa": "کارت‌های داستان ویدیویی",
+      "summary": "One large and three small video thumbnails with duration and play; click opens a modal player with captions.",
+      "summary_fa": "یک تصویر ویدیوی بزرگ و سه کوچک با مدت و دکمه‌ی پخش؛ کلیک یک پخش‌کننده با زیرنویس در پنجره باز می‌کند.",
+      "why": "Faces and voices are the hardest proof to fake; the modal keeps visitors on the page.",
+      "why_fa": "چهره و صدا سخت‌ترین مدرک برای جعل است؛ پنجره‌ی پخش بازدیدکننده را در همین صفحه نگه می‌دارد.",
+      "file": "options/18-testimonials/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion Customers",
+          "url": "https://www.notion.so/customers",
+          "what": "video testimonial tiles"
+        },
+        {
+          "ref": "MDN <dialog>",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog",
+          "what": "modal player with Esc and focus return"
+        }
+      ],
+      "tokens": {
+        "thumbRatio": "4/5",
+        "playSize": 48
+      }
+    },
+    {
+      "id": "E",
+      "name": "Quote + metric rows",
+      "name_fa": "ردیف‌های نقل‌قول + عدد",
+      "summary": "Zig-zag rows: a colored metric panel with a mini trend chart next to each quote.",
+      "summary_fa": "ردیف‌های زیگزاگ: کنار هر نقل‌قول یک پنل رنگی با عدد نتیجه و نمودار کوچک روند.",
+      "why": "For an analytics product, every claim backed by a measured result is the most convincing proof.",
+      "why_fa": "برای یک محصول آنالیتیکس، هر ادعایی که پشتش نتیجه‌ی اندازه‌گیری‌شده باشد قانع‌کننده‌ترین مدرک است.",
+      "file": "options/18-testimonials/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear Customers",
+          "url": "https://linear.app/customers",
+          "what": "result-first customer quotes"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com/customers",
+          "what": "big metric beside the quote"
+        }
+      ],
+      "tokens": {
+        "metricSize": 56,
+        "rowRadius": 22
+      }
+    }
+  ]
+}

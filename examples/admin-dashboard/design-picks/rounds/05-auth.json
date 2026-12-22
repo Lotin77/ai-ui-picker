@@ -1,0 +1,154 @@
+{
+  "order": 7,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🔐",
+  "title": "Admin sign-in & 2FA",
+  "title_fa": "ورود ادمین و تأیید دومرحله‌ای",
+  "question": "How do staff get in? Every option walks the full flow — password, SSO, 6-digit code, new-device approval and lockout. Use the Preview bar or just click through.",
+  "question_fa": "کارمندها چطور وارد می‌شوند؟ هر گزینه کل مسیر را دارد: رمز، ورود سازمانی، کد ۶ رقمی، تأیید دستگاه تازه و قفل‌شدن. از نوار پیش‌نمایش استفاده کن یا خودت جلو برو.",
+  "viewport": "desktop",
+  "height": 800,
+  "css": ":root{--on:#fff;--soft:color-mix(in srgb,var(--accent) 9%,var(--card));--ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.loading{position:relative;color:transparent!important;pointer-events:none}.loading>*{visibility:hidden}.loading::after{content:\"\";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;border:2px solid var(--spin,currentColor);border-top-color:transparent;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.demo{position:fixed;inset-block-end:14px;inset-inline:0;margin-inline:auto;width:max-content;display:flex;gap:2px;align-items:center;padding:5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px rgb(0 0 0/.14);font-size:12px;color:var(--muted);z-index:50}.demo b{padding:0 8px 0 10px;font-weight:600;color:var(--fg)}.demo button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:500;color:var(--muted)}.demo button:hover{color:var(--fg);background:var(--bg)}.demo button[aria-pressed=true]{background:var(--fg);color:var(--card)}.demo small{padding:0 12px 0 8px;font-size:11.5px}.otp.checking{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{opacity:.35}}.otp.bad{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}\ninput[type=email],input[type=password],.otp{direction:ltr}[dir=rtl] input[type=email],[dir=rtl] input[type=password]{text-align:right}\n@media (max-width:860px){.demo small{display:none}}\n@media (max-width:560px){.demo{inset-inline:10px;inset-block-end:8px;width:auto;flex-wrap:wrap;justify-content:center;border-radius:16px;padding:4px}.demo b{display:none}.demo button{flex:1;min-height:42px;padding:0 4px;white-space:nowrap}.demo small{display:block;flex:1 0 100%;text-align:center;font-size:12px;padding:0 0 4px}}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Centered card",
+      "name_fa": "کارت وسط صفحه",
+      "summary": "One calm card on a dot grid: Google + SAML SSO on top, email and password below, 2FA boxes split 3+3, device details as a fact list, lockout with a live countdown.",
+      "summary_fa": "یک کارت آرام روی زمینه‌ی نقطه‌ای: گوگل و ورود سازمانی بالا، ایمیل و رمز پایین، کد دومرحله‌ای در دو گروه سه‌تایی، مشخصات دستگاه به‌صورت فهرست و قفل با شمارش معکوس زنده.",
+      "why": "The pattern every admin already knows, so nobody needs to think — pick it when sign-in should simply get out of the way.",
+      "why_fa": "الگویی که همه‌ی ادمین‌ها می‌شناسند و نیاز به فکر کردن ندارد؛ وقتی ورود فقط باید سریع و بی‌دردسر باشد این را بردار.",
+      "file": "options/05-auth/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Clerk",
+          "url": "https://clerk.com/docs/components/authentication/sign-in",
+          "what": "social-first centered card, OTP field split into boxes"
+        },
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://dashboard.stripe.com/login",
+          "what": "quiet card on a subtle pattern background"
+        }
+      ],
+      "tokens": {
+        "authLayout": "centered-card",
+        "cardWidth": 420,
+        "radius": 16,
+        "otp": "6 boxes, 3+3"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Split screen + phone push",
+      "name_fa": "صفحه‌ی دوتکه + تأیید روی گوشی",
+      "summary": "Brand panel with today's sales on the left, form on the right with a 3-step progress bar; joined code bar, phone push approval and a countdown ring.",
+      "summary_fa": "پنل برند با فروش امروز در چپ، فرم در راست با نوار پیشرفت سه‌مرحله‌ای؛ نوار کد یکپارچه، تأیید با اعلان گوشی و حلقه‌ی شمارش معکوس.",
+      "why": "Feels premium and tells people where they are in the flow (Goal-gradient effect) — good when sign-in is also a brand moment.",
+      "why_fa": "حس حرفه‌ای می‌دهد و نشان می‌دهد کجای مسیر هستی (اثر نزدیکی به هدف)؛ وقتی صفحه‌ی ورود هم بخشی از برند است مناسب است.",
+      "file": "options/05-auth/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind UI",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/sign-in-forms",
+          "what": "split-screen sign-in with a brand panel"
+        },
+        {
+          "ref": "Okta Verify",
+          "url": "https://help.okta.com/en-us/content/topics/mobile/okta-verify-overview.htm",
+          "what": "push approval on a trusted phone"
+        }
+      ],
+      "tokens": {
+        "authLayout": "split",
+        "brandPanel": "indigo gradient",
+        "otp": "joined bar",
+        "stepper": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "Email first, one step per screen",
+      "name_fa": "اول ایمیل، هر صفحه یک قدم",
+      "summary": "Big single question per screen; typing a company domain switches to Okta SSO automatically; email chip with Change; underline code digits; approval by email; lockout banner across the top.",
+      "summary_fa": "در هر صفحه فقط یک سؤال بزرگ؛ با تایپ دامنه‌ی شرکت خودکار به ورود سازمانی می‌رود؛ ایمیل به‌شکل برچسب با دکمه‌ی تغییر؛ ارقام کد خط‌زیرین؛ تأیید با ایمیل؛ نوار قفل بالای صفحه.",
+      "why": "One decision at a time lowers mistakes (Hick's law) and lets SSO users skip the password entirely.",
+      "why_fa": "هر بار فقط یک تصمیم، خطا را کم می‌کند (قانون هیک) و کاربر سازمانی اصلاً رمز وارد نمی‌کند.",
+      "file": "options/05-auth/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Google Accounts",
+          "url": "https://accounts.google.com",
+          "what": "identifier-first flow with an email chip"
+        },
+        {
+          "ref": "Slack",
+          "url": "https://slack.com/signin",
+          "what": "detecting a company's SSO from the email domain"
+        }
+      ],
+      "tokens": {
+        "authLayout": "identifier-first",
+        "inputHeight": 52,
+        "otp": "underline digits"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark console",
+      "name_fa": "کنسول تیره",
+      "summary": "Fixed dark, developer-tool feel: keyboard hints, joined email+password group, single code field with 6 cells, number matching for new devices, lockout log.",
+      "summary_fa": "تیره‌ی ثابت با حس ابزار برنامه‌نویس: راهنمای کلید، گروه یکپارچه‌ی ایمیل و رمز، یک فیلد کد با ۶ خانه، تطبیق عدد برای دستگاه تازه و گزارش قفل.",
+      "why": "Number matching stops push-fatigue attacks, and the console look suits technical teams who live in the keyboard.",
+      "why_fa": "تطبیق عدد جلوی حمله‌ی «اعلان پشت‌سرهم» را می‌گیرد و ظاهر کنسولی به تیم فنی که با کیبورد کار می‌کند می‌خورد.",
+      "file": "options/05-auth/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/login",
+          "what": "dark minimal login with glow and keyboard hints"
+        },
+        {
+          "ref": "Microsoft Entra",
+          "url": "https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-number-match",
+          "what": "number matching for approvals"
+        }
+      ],
+      "tokens": {
+        "authLayout": "dark-console",
+        "bg": "#09090b",
+        "accent": "#a78bfa",
+        "otp": "single field, 6 cells"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Passkey-first with security panel",
+      "name_fa": "اول کلید عبور، با پنل امنیت",
+      "summary": "Wide card: passkey as the main action, password as fallback; a side panel ticks off the 3 checks live, fills a failed-attempts meter and lists recent activity; named approvers for new devices.",
+      "summary_fa": "کارت پهن: کلید عبور کار اصلی و رمز جایگزین؛ پنل کناری سه بررسی را زنده تیک می‌زند، شمارنده‌ی تلاش ناموفق را پر می‌کند و فعالیت‌های اخیر را نشان می‌دهد؛ تأییدکننده‌ها با نام دیده می‌شوند.",
+      "why": "Makes security visible instead of mysterious — staff see why they are asked for each step and how close they are to a lock.",
+      "why_fa": "امنیت را دیدنی می‌کند نه مرموز؛ کارمند می‌بیند چرا هر قدم پرسیده می‌شود و چقدر تا قفل‌شدن فاصله دارد.",
+      "file": "options/05-auth/e.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub",
+          "url": "https://github.com/login",
+          "what": "passkey sign-in and new-device verification"
+        },
+        {
+          "ref": "Auth0",
+          "url": "https://auth0.com/docs/secure/attack-protection/brute-force-protection",
+          "what": "attempt limits and lockout behaviour"
+        }
+      ],
+      "tokens": {
+        "authLayout": "card + checks panel",
+        "cardWidth": 960,
+        "lockAfter": 5,
+        "lockMinutes": 15
+      }
+    }
+  ]
+}

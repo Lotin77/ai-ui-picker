@@ -1,0 +1,145 @@
+{
+  "order": 22,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "📣",
+  "title": "Call-to-action band",
+  "title_fa": "نوار دعوت به اقدام",
+  "question": "How should the final push before the footer look? Click the buttons, copy the command, try a wrong email.",
+  "question_fa": "آخرین دعوت قبل از پاورقی چه شکلی باشد؟ دکمه‌ها را بزن، دستور را کپی کن، یک ایمیل اشتباه امتحان کن.",
+  "viewport": "desktop",
+  "height": 570,
+  "options": [
+    {
+      "id": "A",
+      "name": "Gradient band",
+      "name_fa": "نوار گرادیانی",
+      "summary": "Rounded mesh-gradient band with dot texture, white primary button with loading state, ghost demo button, three reassurances.",
+      "summary_fa": "نوار گرد با گرادیان چندرنگ و بافت نقطه‌ای، دکمه‌ی اصلی سفید با حالت بارگذاری، دکمه‌ی دمو توخالی و سه اطمینان.",
+      "why": "The loudest block on the page, so nobody scrolls past the main action; reassurances remove the last doubts.",
+      "why_fa": "پرسروصداترین بخش صفحه است، پس کسی از اقدام اصلی رد نمی‌شود؛ جمله‌های اطمینان آخرین تردیدها را برمی‌دارند.",
+      "file": "options/20-cta/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "mesh gradient and white-on-color CTA"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "short closing headline + two buttons"
+        }
+      ],
+      "tokens": {
+        "radius": 28,
+        "headline": 54
+      }
+    },
+    {
+      "id": "B",
+      "name": "Dark with code snippet",
+      "name_fa": "تیره با قطعه‌کد",
+      "summary": "Dark panel: pitch on the left, terminal on the right with npx/brew/curl tabs, a copy button and fake CLI output.",
+      "summary_fa": "پنل تیره: معرفی در چپ، ترمینال در راست با زبانه‌های npx/brew/curl، دکمه‌ی کپی و خروجی نمونه‌ی خط فرمان.",
+      "why": "Speaks to the engineer who will actually install it and shows setup really takes one command.",
+      "why_fa": "با همان مهندسی حرف می‌زند که نصبش می‌کند و نشان می‌دهد راه‌اندازی واقعاً یک دستور است.",
+      "file": "options/20-cta/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "dark CTA with install command"
+        },
+        {
+          "ref": "Supabase",
+          "url": "https://supabase.com/docs",
+          "what": "tabbed install snippets with copy"
+        }
+      ],
+      "tokens": {
+        "codeFont": "JetBrains Mono",
+        "panel": "#0b0c10"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Split with email capture",
+      "name_fa": "دو بخشی با گرفتن ایمیل",
+      "summary": "Sample summary preview on the left, email form on the right with empty, invalid, personal-email, sending and success states.",
+      "summary_fa": "پیش‌نمایش یک خلاصه‌ی نمونه در چپ، فرم ایمیل در راست با حالت‌های خالی، نامعتبر، ایمیل شخصی، در حال ارسال و موفق.",
+      "why": "A small ask (just an email) for visitors not ready to sign up yet; inline errors say exactly what to fix.",
+      "why_fa": "درخواستی کوچک (فقط ایمیل) برای کسی که هنوز آماده‌ی ثبت‌نام نیست؛ خطاها همان‌جا دقیق می‌گویند چه چیزی را درست کند.",
+      "file": "options/20-cta/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so/product",
+          "what": "split CTA with email field"
+        },
+        {
+          "ref": "GOV.UK Design System",
+          "url": "https://design-system.service.gov.uk/components/error-message/",
+          "what": "specific inline error messages"
+        }
+      ],
+      "tokens": {
+        "inputHeight": 50,
+        "error": "#dc2626",
+        "success": "#16a34a"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Big typographic CTA",
+      "name_fa": "دعوت تایپوگرافیک بزرگ",
+      "summary": "Huge Syne headline with an outlined word, a text link that underlines and a round arrow that rotates on hover.",
+      "summary_fa": "تیتر خیلی بزرگ با فونت Syne و یک کلمه‌ی توخالی، لینکی که زیرش خط می‌آید و فلش گردی که با نشانگر می‌چرخد.",
+      "why": "Memorable and brand-forward; works when the page above already did the explaining.",
+      "why_fa": "به یاد ماندنی و برندمحور؛ وقتی بخش‌های بالاتر توضیح را داده‌اند جواب می‌دهد.",
+      "file": "options/20-cta/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "oversized closing type"
+        },
+        {
+          "ref": "Awwwards",
+          "url": "https://www.awwwards.com/websites/typography/",
+          "what": "outlined headline word + circular arrow button"
+        }
+      ],
+      "tokens": {
+        "displayFont": "Syne",
+        "displaySize": 104
+      }
+    },
+    {
+      "id": "E",
+      "name": "Card with checklist + guarantee",
+      "name_fa": "کارت با فهرست + ضمانت",
+      "summary": "Centered card: what's included on the left, monthly/yearly switch, price, trial button and a 30-day money-back badge.",
+      "summary_fa": "کارت وسط‌چین: چیزهایی که شامل است در چپ، سوییچ ماهانه/سالانه، قیمت، دکمه‌ی آزمایشی و نشان ضمانت بازگشت پول ۳۰ روزه.",
+      "why": "Answers price and risk right at the decision point, which lifts trial starts for cautious buyers.",
+      "why_fa": "قیمت و ریسک را درست در لحظه‌ی تصمیم جواب می‌دهد و خریدارهای محتاط بیشتر آزمایش را شروع می‌کنند.",
+      "file": "options/20-cta/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Basecamp",
+          "url": "https://basecamp.com/pricing",
+          "what": "one-plan card with plain guarantee"
+        },
+        {
+          "ref": "Baymard Institute",
+          "url": "https://baymard.com/blog/perceived-security-of-payment-form",
+          "what": "trust signal next to the button"
+        }
+      ],
+      "tokens": {
+        "cardWidth": 880,
+        "guarantee": "#16a34a"
+      }
+    }
+  ]
+}

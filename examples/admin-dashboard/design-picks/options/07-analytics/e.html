@@ -1,0 +1,152 @@
+<style>
+.pg{min-height:100vh;display:grid;grid-template-columns:270px 1fr}
+.sb{background:var(--card);border-inline-end:1px solid var(--line);padding:20px 18px;display:flex;flex-direction:column;gap:20px}
+.sb h1{font-size:16px;margin:0;display:flex;align-items:center;gap:8px}
+.sb h1 i{width:26px;height:26px;border-radius:7px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.sb h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.pr{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pr button{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--card);font-size:12.5px;font-weight:500}
+.pr button:hover{background:var(--bg)}
+.pr button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);color:var(--accent);font-weight:600}
+.dr{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.dr label{font-size:11.5px;color:var(--muted)}
+.dr input{width:100%;height:34px;border:1px solid var(--line);border-radius:7px;background:var(--card);padding:0 6px;font-size:12.5px;margin-top:3px}
+.dr input:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+.dr .er{grid-column:1/-1;color:var(--bad);font-size:12px}
+.sg{display:flex;background:var(--bg);border-radius:8px;padding:3px}
+.sg button{flex:1;height:28px;border:0;border-radius:6px;background:none;font-size:12.5px;font-weight:500;color:var(--muted)}
+.sg button[aria-pressed=true]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgb(0 0 0/.08)}
+.cl{display:flex;flex-direction:column;gap:2px}
+.cl label{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:7px;font-size:13px;cursor:pointer}
+.cl label:hover{background:var(--bg)}
+.cl input{width:16px;height:16px;accent-color:var(--fg)}
+.cl i{width:10px;height:10px;border-radius:3px}
+.cl span{margin-inline-start:auto;color:var(--muted);font-size:12px}
+.sw{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.tg{appearance:none;width:34px;height:20px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:.2s;margin:0}
+.tg::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.tg:checked{background:var(--accent)}.tg:checked::after{inset-inline-start:16px}
+.mn{padding:20px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.mh{display:flex;align-items:center;gap:10px}
+.mh h2{font-size:20px;margin:0}
+.mh .crumb{color:var(--muted);font-size:13px}
+.mh .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.btn{height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px}
+.btn.pri{background:var(--fg);color:var(--card);border-color:var(--fg)}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cd h3{font-size:13.5px;margin:0 0 4px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.cd h3 small{color:var(--muted);font-weight:500;font-size:12px}
+.sum{display:flex;gap:26px;margin:6px 0 4px}
+.sum div{font-size:12px;color:var(--muted)}.sum b{display:block;font-size:19px;color:var(--fg)}
+.sum em{font-style:normal;font-weight:600;font-size:12px}
+.up{color:color-mix(in srgb,var(--ok) 80%,var(--fg))}.dn{color:var(--bad)}
+.ln{stroke-width:2}
+.tip .k{background:var(--kc)}
+.r3{display:grid;grid-template-columns:1fr 250px 1.25fr;gap:14px}
+.bl{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12.5px}
+.bl li{display:grid;grid-template-columns:18px 1fr auto;gap:4px 8px;align-items:center}
+.bl em{font-style:normal;color:var(--muted);font-weight:600}
+.bl .b{grid-column:2/-1;height:6px;border-radius:99px;background:var(--bg)}
+.bl .b i{display:block;height:100%;border-radius:99px;background:var(--fg);opacity:.75}
+.dw{position:relative;width:150px;margin:8px auto 0}.dw svg{display:block;width:150px;height:150px}
+.dw .c{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;pointer-events:none}
+.dw b{font-size:17px}.dw small{color:var(--muted);font-size:11px}
+.hm{display:grid;grid-template-columns:32px repeat(12,1fr);gap:3px;margin-top:10px;font-size:10.5px;color:var(--muted)}
+.hm span{display:grid;place-items:center}
+.hm i{height:22px;border-radius:4px;background:var(--accent)}
+.hm i:hover{outline:2px solid var(--fg);outline-offset:-1px}
+.hx{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11px;color:var(--muted)}
+.hx b{color:var(--fg)}
+/* responsive */
+@media (max-width:860px){.sb h2,.dr label,.dw small,.hm,.hx{font-size:12px}}
+.fb{display:none}[data-theme=dark] .tip .k{background:var(--kc,var(--accent))}
+@media (max-width:1000px){.pg{grid-template-columns:230px minmax(0,1fr)}.dr{grid-template-columns:minmax(0,1fr)}.mn{padding:18px}.mh{flex-wrap:wrap}.mh .sp{display:none}.mh>div:first-child{flex:1 0 100%}.mh .btn:first-of-type{margin-inline-start:auto}.r3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r3>:last-child{grid-column:1/-1}.sum{flex-wrap:wrap;gap:12px 24px}}
+@media (max-width:700px){.pg{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.sb{border-inline-end:0;border-bottom:1px solid var(--line);padding:14px 16px;gap:16px}.sb h1{min-height:44px}.fb{display:inline-flex;align-items:center;margin-inline-start:auto;height:44px;padding:0 14px;border:1px solid var(--line);border-radius:9px;background:var(--card);font-size:13px;font-weight:600}.fb[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}.pr{grid-template-columns:repeat(4,1fr)}.pr button{height:42px}.sb:not(.open)>:nth-child(n+3),.sb:not(.open) .dr{display:none}.sb:not(.open) h2{display:none}.dr{grid-template-columns:1fr 1fr}.dr input{height:44px;font-size:14px}.sg button{height:40px}.cl{display:grid;grid-template-columns:1fr}.cl label{min-height:42px}.sw{min-height:40px}.mn{padding:16px 12px 24px;gap:10px}.mh{padding-inline:4px}.mh .btn{height:44px;flex:1}.mh .btn:first-of-type{margin:0}.mh .chip{flex:1 0 40%;justify-content:center;height:34px}.mh .btn{flex:1 0 40%}.chip{height:32px}.cd{padding:14px}.sum{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:34px}.r3{grid-template-columns:minmax(0,1fr);gap:10px}.hm{grid-template-columns:30px repeat(12,minmax(0,1fr));gap:2px}.hm i{height:26px}}
+</style>
+<div class="pg" data-an>
+ <aside class="sb" aria-label="Report filters">
+  <h1><i><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg></i>Sales report<button class="fb" type="button" aria-expanded="false">Filters</button></h1>
+  <div><h2>Date range</h2><div class="pr"><button type="button" data-range="7d">7 days</button><button type="button" data-range="30d">30 days</button><button type="button" data-range="90d">90 days</button><button type="button" data-range="12m">12 months</button></div>
+   <div class="dr"><label>From<input type="date" data-from min="2026-01-01" max="2026-12-21" value="2026-11-22"></label><label>To<input type="date" data-to min="2026-01-01" max="2026-12-21" value="2026-12-21"></label><div class="er" data-der hidden></div></div></div>
+  <div><h2>Group by</h2><div class="sg" role="group" aria-label="Group by"><button type="button" aria-pressed="true">Day</button><button type="button" aria-pressed="false">Week</button><button type="button" aria-pressed="false">Month</button></div></div>
+  <div><h2>Channels</h2><div class="cl" data-cl></div></div>
+  <div class="sw"><span>Compare to previous period</span><input class="tg" type="checkbox" data-cmp aria-label="Compare to previous period"></div>
+ </aside>
+ <main class="mn">
+  <div class="mh"><div><div class="crumb">Reports / Sales</div><h2>Revenue by channel</h2></div><span class="sp"></span><span class="chip" data-range-label></span><span class="chip" data-chips></span><button class="btn" type="button">Save view</button><button class="btn pri" type="button">Export</button></div>
+  <section class="cd"><div class="sum"><div>Revenue<b class="num" data-k="rev"></b><em data-d="rev"></em></div><div>Orders<b class="num" data-k="orders"></b><em data-d="orders"></em></div><div>AOV<b class="num" data-k="aov"></b><em data-d="aov"></em></div><div>Conversion<b class="num" data-k="conv"></b><em data-d="conv"></em></div></div>
+   <div class="chart"><svg viewBox="0 0 930 250" aria-label="Revenue by channel, arrow keys move between days"></svg><div class="tip" role="status"></div></div></section>
+  <div class="r3">
+   <section class="cd"><h3>Top products <small>units · revenue</small></h3><ol class="bl" data-top></ol></section>
+   <section class="cd"><h3>Channel share</h3><div class="dw"><svg data-donut aria-label="Channel share"></svg><div class="c"><b data-dc></b><small data-dl>selected</small></div></div></section>
+   <section class="cd"><h3>When orders happen <small>orders per 2 hours</small></h3><div class="hm" data-hm></div><div class="hx"><span>Busiest: <b>Sun 20–22</b></span><span>Less ▢▣■ More</span></div></section>
+  </div>
+ </main>
+<script>(()=>{const R=document.currentScript.closest('[data-an]'),$$=s=>[...R.querySelectorAll(s)];
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const END=new Date(2026,11,21);
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const short=v=>v>=1e6?'$'+(v/1e6).toFixed(1)+'M':v>=1e3?'$'+(v/1e3).toFixed(v>=1e4?0:1)+'k':'$'+Math.round(v);
+const num=v=>Math.round(v).toLocaleString('en-US');
+const pct=(a,b)=>((a-b)/b*100);
+const fmtD=d=>MO[d.getMonth()]+' '+d.getDate();
+function data(r){const [rr,off=0]=String(r).split('@');const months=rr==='12m';const n=months?12:parseInt(rr);const rnd=rng(n*97+13+(+off)*7);const E=new Date(END);E.setDate(END.getDate()-off);const labels=[],cur=[],prev=[],dates=[];
+ for(let i=n-1;i>=0;i--){let v,p,l;if(months){const d=new Date(2026,11-i,1);l=MO[d.getMonth()];const m=d.getMonth();v=118000*(1+.35*Math.exp(-Math.pow(m-10.6,2)/2.2))*(1+(11-i)*.012)*(.94+rnd()*.12);p=v*(.8+rnd()*.12);dates.push(l+' 2026')}
+  else{const d=new Date(E);d.setDate(E.getDate()-i);l=fmtD(d);const w=d.getDay();v=3900*(w===0||w===6?1.28:w===5?1.12:1)*(1+(n-i)/n*.08)*(.86+rnd()*.28)*(d.getMonth()===10&&d.getDate()>=27&&d.getDate()<=30?1.9:1);p=v*(.78+rnd()*.16);dates.push(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][w]+', '+l)}
+  labels.push(l);cur.push(v);prev.push(p)}
+ const sum=a=>a.reduce((x,y)=>x+y,0),rev=sum(cur),prv=sum(prev);const aov=68.4+rnd()*3,aovP=66.9;
+ const orders=rev/aov,ordersP=prv/aovP,sessions=orders/.0281,sessionsP=ordersP/.0262;
+ return{n,months,labels,dates,cur,prev,rev,prv,orders,ordersP,aov,aovP,conv:2.81,convP:2.62,sessions,sessionsP,
+  products:[['Merino Crew Sweater',.24,'#cdb894'],['Alpaca Scarf',.17,'#a78bfa'],['Linen Overshirt',.14,'#7dd3fc'],['Wool Beanie',.11,'#fca5a5'],['Canvas Tote',.09,'#86efac'],['Leather Gloves',.07,'#fcd34d']].map(([name,s,c],i)=>({name,c,v:rev*s*(.95+rnd()*.1),units:Math.round(rev*s/[89,64,72,29,38,55][i]),d:[18.2,9.4,-3.1,22.7,4.8,-6.5][i]})),
+  channels:[['Online Store',.54,'var(--c1)'],['Instagram',.18,'var(--c2)'],['Point of Sale',.16,'var(--c3)'],['Amazon',.08,'var(--c4)'],['Wholesale',.04,'var(--c5)']].map(([name,s,c])=>({name,c,v:rev*s})),
+  funnel:[['Sessions',sessions],['Viewed a product',sessions*.455],['Added to cart',sessions*.127],['Reached checkout',sessions*.0514],['Purchased',orders]].map(([name,v])=>({name,v}))}}
+function nice(m){const p=Math.pow(10,Math.floor(Math.log10(m)));const f=m/p;return(f<=1.2?1.2:f<=1.5?1.5:f<=2?2:f<=2.5?2.5:f<=3?3:f<=4?4:f<=5?5:f<=6?6:f<=8?8:10)*p}
+function line(svg,d,o={}){const V=svg.dataset.vb||(svg.dataset.vb=svg.getAttribute('viewBox')),[,,W0,H0]=V.split(' ').map(Number),bw=svg.parentElement.clientWidth,W=bw&&bw<W0*.92?bw:W0,H=W===W0?H0:Math.max(210,Math.min(H0,Math.round(W*.62)));svg.setAttribute('viewBox','0 0 '+W+' '+H);const P=Object.assign({l:48,r:14,t:14,b:28},o.pad||{});const series=o.series||[{v:d.cur,cls:'cur'},...(o.compare===false?[]:[{v:d.prev,cls:'prev'}])];
+ const max=nice(Math.max(...series.flatMap(s=>s.v))),n=series[0].v.length,fmt=o.fmt||short;
+ const x=i=>P.l+(W-P.l-P.r)*(n===1?.5:i/(n-1)),y=v=>P.t+(H-P.t-P.b)*(1-v/max);
+ let g='';for(let k=0;k<=4;k++){const yy=y(max*k/4);g+=`<line class="gl" x1="${P.l}" x2="${W-P.r}" y1="${yy}" y2="${yy}"/>`+(o.noY?'':`<text class="ax" x="${P.l-10}" y="${yy+4}" text-anchor="end">${fmt(max*k/4)}</text>`)}
+ const st=Math.ceil(n/Math.min(o.ticks||7,Math.max(3,Math.floor((W-60)/62))));d.labels.forEach((l,i)=>{if((n-1-i)%st===0)g+=`<text class="ax" x="${x(i)}" y="${H-8}" text-anchor="${i===n-1&&W<W0?"end":"middle"}">${l}</text>`});
+ const path=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1)).join('');
+ const id='g'+Math.random().toString(36).slice(2,7);
+ g+=`<defs><linearGradient id="${id}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--line-c,var(--accent))" stop-opacity="${o.areaOp||.22}"/><stop offset="1" stop-color="var(--line-c,var(--accent))" stop-opacity="0"/></linearGradient></defs>`;
+ series.slice().reverse().forEach(s=>{if(s.cls==='cur'&&o.area!==false)g+=`<path d="${path(s.v)}L${x(n-1)},${y(0)}L${x(0)},${y(0)}Z" fill="url(#${id})"/>`;g+=`<path class="ln ${s.cls}" d="${path(s.v)}" ${s.color?`style="stroke:${s.color}"`:''}/>`});
+ g+=`<line class="hl" x1="0" x2="0" y1="${P.t}" y2="${H-P.b}" style="opacity:0"/>`+series.map((s,j)=>`<circle class="hd ${s.cls}" r="4.5" data-j="${j}" style="opacity:0;${s.color?'stroke:'+s.color:''}"/>`).join('')+`<rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${H}" fill="transparent" class="hov"/>`;
+ svg.innerHTML=g;const wrap=svg.parentElement,tip=wrap.querySelector('.tip'),hl=svg.querySelector('.hl'),dots=[...svg.querySelectorAll('.hd')];
+ const show=i=>{const X=x(i);hl.setAttribute('x1',X);hl.setAttribute('x2',X);hl.style.opacity=1;dots.forEach((c,j)=>{c.setAttribute('cx',X);c.setAttribute('cy',y(series[j].v[i]));c.style.opacity=1});
+  if(tip){tip.innerHTML=o.tip?o.tip(i,series):`<b>${d.dates[i]}</b><div><i class="k cur"></i>This period<span>${money(d.cur[i])}</span></div>`+(o.compare===false?'':`<div><i class="k prev"></i>Previous<span>${money(d.prev[i])}</span></div><em class="${d.cur[i]>=d.prev[i]?'up':'dn'}">${d.cur[i]>=d.prev[i]?'▲':'▼'} ${Math.abs(pct(d.cur[i],d.prev[i])).toFixed(1)}%</em>`);
+   tip.style.left='clamp(100px,'+(X/W*100).toFixed(2)+'%,calc(100% - 100px))';tip.style.top='calc('+(Math.min(...series.map(z=>y(z.v[i])))/H*100).toFixed(2)+'% - 12px)';tip.classList.add('on')}};
+ const hide=()=>{hl.style.opacity=0;dots.forEach(c=>c.style.opacity=0);tip&&tip.classList.remove('on')};
+ const hov=svg.querySelector('.hov');hov.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;show(Math.max(0,Math.min(n-1,Math.round((px-P.l)/(W-P.l-P.r)*(n-1)))))});hov.addEventListener('mouseleave',hide);
+ svg.tabIndex=0;svg.setAttribute('role','img');let k=n-1;svg.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){k=Math.max(0,Math.min(n-1,k+(e.key==='ArrowRight'?1:-1)));show(k);e.preventDefault()}};svg.onblur=hide;
+ if(o.pin!=null)show(o.pin<0?n+o.pin:o.pin)}
+function donut(svg,parts,o={}){const r=o.r||60,sw=o.sw||18,C=2*Math.PI*r,tot=parts.reduce((a,p)=>a+p.v,0),cx=r+sw,gap=o.gap??2;let off=0,g='';
+ svg.setAttribute('viewBox',`0 0 ${2*cx} ${2*cx}`);
+ parts.forEach((p,i)=>{const len=p.v/tot*C;g+=`<circle class="seg" data-i="${i}" cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="${p.c}" stroke-width="${sw}" stroke-dasharray="${Math.max(len-gap,0.1)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})" ${o.round?'stroke-linecap="round"':''}><title>${p.name}: ${(p.v/tot*100).toFixed(1)}%</title></circle>`;off+=len});
+ svg.innerHTML=g;const segs=[...svg.querySelectorAll('.seg')];const set=i=>{segs.forEach((s,j)=>s.style.opacity=i==null||i===j?1:.25);o.onHover&&o.onHover(i)};
+ segs.forEach((s,i)=>{s.addEventListener('mouseenter',()=>set(i));s.addEventListener('mouseleave',()=>set(null))});R._donutSet=set;return set}
+R.A={data,line,donut,money,short,num,pct,MO};
+let cur='30d';R.range=()=>cur;
+R.setRange=r=>{cur=r;$$('[data-range]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.range===r));$$('[data-range-label]').forEach(e=>e.textContent=({'7d':'Last 7 days','30d':'Last 30 days','90d':'Last 90 days','12m':'Last 12 months'})[r]||null);
+ const d=data(r);$$('[data-range-label]').forEach(e=>{if(!e.textContent||e.textContent==='null')e.textContent=d.dates[0].split(', ')[1]+' – '+d.dates[d.n-1].split(', ')[1]});$$('[data-range-dates]').forEach(e=>e.textContent=d.months?'Jan 1 – Dec 21, 2026':d.dates[0].split(', ')[1]+' – '+d.dates[d.n-1].split(', ')[1]+', 2026');R._d=d;R.render&&R.render(d)};let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;R._d&&R.render&&R.render(R._d)}});
+$$('[data-range]').forEach(b=>b.addEventListener('click',()=>R.setRange(b.dataset.range)));
+const init=()=>R.setRange(R.dataset.start||'30d');document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):setTimeout(init)})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-an]'),q=s=>R.querySelector(s),A=R.A;R.querySelector('.fb').onclick=e=>e.currentTarget.setAttribute('aria-expanded',R.querySelector('.sb').classList.toggle('open'));let on=[true,true,true,true,false],cmp=false,last;
+const names=['Online Store','Instagram','Point of Sale','Amazon','Wholesale'],cols=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const cl=q('[data-cl]');cl.innerHTML=names.map((n,i)=>`<label><input type="checkbox" ${on[i]?'checked':''} data-i="${i}"><i style="background:${cols[i]}"></i>${n}<span data-cs="${i}"></span></label>`).join('');
+cl.querySelectorAll('input').forEach(x=>x.onchange=()=>{if(!on.some((v,j)=>v&&j!==+x.dataset.i)&&!x.checked){x.checked=true;return}on[+x.dataset.i]=x.checked;R.render(last)});
+q('[data-cmp]').onchange=e=>{cmp=e.target.checked;R.render(last)};
+q('.sg').querySelectorAll('button').forEach(b=>b.onclick=()=>q('.sg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)));
+const f=q('[data-from]'),t=q('[data-to]'),er=q('[data-der]');const cust=()=>{const a=new Date(f.value),b=new Date(t.value),end=new Date('2026-12-21');if(isNaN(a)||isNaN(b))return;if(a>b){er.textContent='“From” must be before “To”.';er.hidden=false;f.setAttribute('aria-invalid','true');return}er.hidden=true;f.removeAttribute('aria-invalid');R.setRange(Math.round((b-a)/864e5+1)+'d@'+Math.round((end-b)/864e5))};f.onchange=cust;t.onchange=cust;
+const dl=(k,c,p)=>{const v=A.pct(c,p),x=q('[data-d='+k+']');x.className=v>=0?'up':'dn';x.textContent=(v>=0?'↑ ':'↓ ')+Math.abs(v).toFixed(1)+'%'};
+R.render=d=>{last=d;const share=[.54,.18,.16,.08,.04];const ser=names.map((n,i)=>({name:n,i,v:d.cur.map((v,k)=>v*share[i]*(1+Math.sin(k*(i+1)*.7)*.18)),cls:'cur',color:cols[i]})).filter(s=>on[s.i]);
+ if(cmp)ser.push({name:'Previous (all)',v:d.prev.map(v=>v*on.reduce((a,o,i)=>a+(o?share[i]:0),0)),cls:'prev'});
+ q('[data-k=rev]').textContent=A.money(d.rev);dl('rev',d.rev,d.prv);q('[data-k=orders]').textContent=A.num(d.orders);dl('orders',d.orders,d.ordersP);q('[data-k=aov]').textContent='$'+d.aov.toFixed(2);dl('aov',d.aov,d.aovP);q('[data-k=conv]').textContent=d.conv.toFixed(2)+'%';dl('conv',d.conv,d.convP);
+ q('[data-chips]').textContent=on.filter(Boolean).length+' of 5 channels';
+ A.line(q('.chart svg'),d,{series:ser,area:false,pin:-7,ticks:8,tip:(i,s)=>`<b>${d.dates[i]}</b>`+s.map(z=>`<div style="--kc:${z.color||'#9ca3af'}"><i class="k"></i>${z.name}<span>${A.money(z.v[i])}</span></div>`).join('')});
+ names.forEach((n,i)=>q('[data-cs="'+i+'"]').textContent=A.short(d.rev*share[i]));
+ const parts=d.channels.filter((c,i)=>on[i]);const tot=parts.reduce((a,c)=>a+c.v,0),setC=i=>{q('[data-dc]').textContent=i==null?A.short(tot):Math.round(parts[i].v/tot*100)+'%';q('[data-dl]').textContent=i==null?'selected':parts[i].name};A.donut(q('[data-donut]'),parts,{r:56,sw:16,onHover:setC});setC(null);
+ const mx=Math.max(...d.products.map(x=>x.units));q('[data-top]').innerHTML=d.products.slice(0,5).map((x,i)=>`<li><em>${i+1}</em><span>${x.name}</span><b class="num">${A.short(x.v)}</b><span class="b"><i style="width:${x.units/mx*100}%"></i></span></li>`).join('');
+ const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];let h='<span></span>'+Array.from({length:12},(_,k)=>`<span>${k*2}</span>`).join('');days.forEach((dn,r)=>{h+=`<span>${dn}</span>`;for(let c=0;c<12;c++){const base=[.05,.02,.02,.06,.2,.35,.45,.5,.55,.7,.85,.5][c]*(r>=5?1.25:1)*(r===6&&c===10?1.15:1);const v=Math.min(1,base);h+=`<i style="opacity:${(.08+v*.85).toFixed(2)}" title="${dn} ${c*2}:00–${c*2+2}:00 · ${Math.round(v*d.orders/90)} orders"></i>`}});q('[data-hm]').innerHTML=h}})()</script>
+</div>

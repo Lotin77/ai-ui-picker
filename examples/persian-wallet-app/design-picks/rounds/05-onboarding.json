@@ -1,0 +1,153 @@
+{
+  "order": 2,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "👋",
+  "title": "Onboarding",
+  "title_fa": "معرفی و شروع",
+  "question": "Three intro steps before sign-in. Next, back, skip and the dots all work — tap through them.",
+  "question_fa": "سه مرحله‌ی معرفی پیش از ورود. «بعدی»، «قبلی»، «رد شدن» و نقطه‌ها همه کار می‌کنند — امتحانشان کن.",
+  "viewport": "mobile",
+  "height": 800,
+  "options": [
+    {
+      "id": "A",
+      "name": "Illustration cards",
+      "name_fa": "کارت‌های تصویری",
+      "summary": "Swipeable carousel: big illustrated card, title, text, pill dots and a round next button.",
+      "summary_fa": "چرخ‌فلک کشیدنی: کارت تصویری بزرگ، عنوان، متن، نقطه‌های کشیده و دکمه‌ی بعدی.",
+      "why": "The classic pattern people already know from most apps, so nobody has to learn how to move on.",
+      "why_fa": "الگوی آشنای بیشتر اپ‌ها؛ کسی لازم نیست یاد بگیرد چطور جلو برود.",
+      "file": "options/05-onboarding/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Carousel",
+          "url": "https://m3.material.io/components/carousel/overview",
+          "what": "swipe between full-width items with page indicator",
+          "what_fa": "ورق‌زدن صفحه‌ها با نشانگر"
+        },
+        {
+          "ref": "Headspace",
+          "url": "https://www.headspace.com",
+          "what": "soft pastel illustration panels per step",
+          "what_fa": "تصویرهای پاستلی ملایم در هر مرحله"
+        }
+      ],
+      "tokens": {
+        "radius": 32,
+        "dotActiveWidth": 28,
+        "ctaHeight": 56
+      }
+    },
+    {
+      "id": "B",
+      "name": "Full-bleed gradient stories",
+      "name_fa": "گرادیان تمام‌صفحه به سبک استوری",
+      "summary": "Each step paints the whole screen a new colour; story-style progress bars auto-advance, hold to pause.",
+      "summary_fa": "هر مرحله کل صفحه را رنگ تازه‌ای می‌کند؛ نوار پیشرفت استوری‌وار خودکار جلو می‌رود و با نگه داشتن مکث می‌کند.",
+      "why": "Feels lively and modern; good when the brand wants a strong first impression and short reading.",
+      "why_fa": "زنده و امروزی است؛ وقتی برند تأثیر اول قوی و متن کوتاه می‌خواهد مناسب است.",
+      "file": "options/05-onboarding/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Instagram Stories",
+          "url": "https://help.instagram.com/1660923094227526",
+          "what": "segmented progress bar, tap/hold to pause",
+          "what_fa": "نوار پیشرفت چندتکه، نگه‌داشتن برای مکث"
+        },
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "bold full-bleed gradient intro screens",
+          "what_fa": "معرفی با گرادیان پررنگ تمام‌صفحه"
+        }
+      ],
+      "tokens": {
+        "stepDurationMs": 6000,
+        "ctaRadius": 18
+      }
+    },
+    {
+      "id": "C",
+      "name": "Bottom sheet over a live mock",
+      "name_fa": "برگه‌ی پایین روی پیش‌نمایش زنده",
+      "summary": "Top half shows the real app screen changing per step; text, dots and buttons live in a white bottom sheet.",
+      "summary_fa": "نیمه‌ی بالا صفحه‌ی واقعی اپ را در هر مرحله نشان می‌دهد؛ متن، نقطه‌ها و دکمه‌ها در برگه‌ی سفید پایین.",
+      "why": "Shows the product instead of describing it, and keeps buttons in the thumb zone at the bottom.",
+      "why_fa": "به‌جای توضیح، خود محصول را نشان می‌دهد و دکمه‌ها در محدوده‌ی شست پایین صفحه‌اند.",
+      "file": "options/05-onboarding/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "product screenshot framed above copy",
+          "what_fa": "تصویر محصول بالای متن"
+        },
+        {
+          "ref": "Material Design 3 — Bottom sheets",
+          "url": "https://m3.material.io/components/bottom-sheets/overview",
+          "what": "sheet with drag handle holding actions",
+          "what_fa": "برگه‌ی پایینی با دستگیره برای دکمه‌ها"
+        }
+      ],
+      "tokens": {
+        "sheetRadius": 30
+      }
+    },
+    {
+      "id": "D",
+      "name": "Chat with Sekke",
+      "name_fa": "گفت‌وگو با سکه",
+      "summary": "The intro is a short chat: typing dots, message bubbles, quick-reply chips that also answer «is it safe?».",
+      "summary_fa": "معرفی یک گفت‌وگوی کوتاه است: نقطه‌های در حال نوشتن، حباب پیام و دکمه‌های پاسخ سریع که «امنه؟» را هم جواب می‌دهند.",
+      "why": "Friendly and answers the common worries (safety, fees) right where they come up.",
+      "why_fa": "صمیمی است و نگرانی‌های رایج (امنیت، کارمزد) را همان لحظه جواب می‌دهد.",
+      "file": "options/05-onboarding/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Cleo",
+          "url": "https://web.meetcleo.com",
+          "what": "chat-based money assistant onboarding",
+          "what_fa": "معرفی به شکل گفت‌وگو با دستیار مالی"
+        },
+        {
+          "ref": "Telegram",
+          "url": "https://telegram.org",
+          "what": "bubble shapes and quick-reply buttons",
+          "what_fa": "شکل حباب‌ها و دکمه‌های پاسخ سریع"
+        }
+      ],
+      "tokens": {
+        "bubbleRadius": 20
+      }
+    },
+    {
+      "id": "E",
+      "name": "Single-screen value list",
+      "name_fa": "فهرست مزایا در یک صفحه",
+      "summary": "All three benefits on one screen as a vertical stepper; next checks them off one by one, skip jumps to start.",
+      "summary_fa": "هر سه مزیت در یک صفحه به‌شکل مرحله‌نمای عمودی؛ «بعدی» یکی‌یکی تیک می‌زند و «رد شدن» به شروع می‌رسد.",
+      "why": "Nothing is hidden behind swipes, so impatient users see everything in one glance and start faster.",
+      "why_fa": "هیچ‌چیز پشت کشیدن پنهان نیست؛ کاربر عجول همه را در یک نگاه می‌بیند و زودتر شروع می‌کند.",
+      "file": "options/05-onboarding/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Wise",
+          "url": "https://wise.com",
+          "what": "plain value list with clear single CTA",
+          "what_fa": "فهرست ساده‌ی مزایا با یک دکمه‌ی روشن"
+        },
+        {
+          "ref": "Apple HIG — Onboarding",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding",
+          "what": "keep it brief, let people skip and start fast",
+          "what_fa": "کوتاه باشد و بشود زود رد شد"
+        }
+      ],
+      "tokens": {
+        "stepIcon": 48,
+        "ctaHeight": 56
+      }
+    }
+  ]
+}

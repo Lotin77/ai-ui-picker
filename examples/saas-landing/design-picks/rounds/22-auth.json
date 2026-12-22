@@ -1,0 +1,149 @@
+{
+  "order": 24,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🔐",
+  "title": "Sign in & sign up",
+  "title_fa": "ورود و ثبت‌نام",
+  "question": "Which sign-in screen should Orbit use? Use the State bar (top corner) to see sign-up, errors, the magic-link email and the 2FA code — or just try it: submit empty, type a short password, paste a code.",
+  "question_fa": "اوربیت کدام صفحه‌ی ورود را داشته باشد؟ با نوار «State» (گوشه‌ی بالا) حالت‌های ثبت‌نام، خطا، لینک جادویی و کد دومرحله‌ای را ببین — یا خودت امتحان کن: فرم خالی بفرست، رمز کوتاه بزن، کد را بچسبان.",
+  "viewport": "desktop",
+  "height": 860,
+  "options": [
+    {
+      "id": "A",
+      "name": "Centered card",
+      "name_fa": "کارت وسط صفحه",
+      "summary": "One card on a dotted surface: providers first, email + password below, magic link as a quiet secondary.",
+      "summary_fa": "یک کارت روی زمینه‌ی نقطه‌چین: اول دکمه‌های GitHub/Google، بعد ایمیل و رمز، لینک جادویی به‌عنوان گزینه‌ی دوم.",
+      "why": "The pattern everyone already knows, so nobody has to think; providers on top because most developers sign in with GitHub.",
+      "why_fa": "الگویی که همه می‌شناسند و فکر نمی‌خواهد؛ دکمه‌ی GitHub بالاست چون بیشتر برنامه‌نویس‌ها با آن وارد می‌شوند.",
+      "file": "options/22-auth/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Clerk",
+          "url": "https://clerk.com/docs/components/authentication/sign-in",
+          "what": "card layout, social buttons above an «or» divider, footer switch to sign up"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/login",
+          "what": "provider-first ordering for developer tools"
+        }
+      ],
+      "tokens": {
+        "cardWidth": 420,
+        "radius": 16,
+        "inputHeight": 44,
+        "otpBox": "52×58"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Split with product art",
+      "name_fa": "دو نیمه با تصویر محصول",
+      "summary": "Form on the left, a purple panel on the right with a real weekly-summary card and a customer quote.",
+      "summary_fa": "فرم سمت چپ، سمت راست پنل بنفش با کارت خلاصه‌ی هفتگی واقعی و نقل‌قول یک مشتری.",
+      "why": "Sells while people sign in — the art shows what they get and the quote adds trust; best when many visitors are new.",
+      "why_fa": "هم‌زمان با ورود، محصول را می‌فروشد — تصویر نشان می‌دهد چه می‌گیرند و نقل‌قول اعتماد می‌سازد؛ برای وقتی که بیشتر بازدیدکننده‌ها تازه‌واردند.",
+      "file": "options/22-auth/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Supabase",
+          "url": "https://supabase.com/dashboard/sign-in",
+          "what": "form left, testimonial panel right"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/login",
+          "what": "calm form column with dark solid primary button"
+        }
+      ],
+      "tokens": {
+        "columns": "1fr 1.08fr",
+        "radius": 8,
+        "primary": "fg on bg"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Full-bleed gradient",
+      "name_fa": "گرادیان تمام‌صفحه",
+      "summary": "Slowly drifting colour mesh behind a crisp white card, big promise text beside it.",
+      "summary_fa": "گرادیان رنگی آرام‌متحرک پشت یک کارت سفید و تمیز، با شعار بزرگ کنارش.",
+      "why": "Feels premium and memorable — the brand moment people see every morning; motion stops for reduced-motion users.",
+      "why_fa": "حس لوکس و به‌یادماندنی دارد — لحظه‌ی برند که هر صبح دیده می‌شود؛ برای کاربرانِ «حرکت کمتر» حرکت متوقف می‌شود.",
+      "file": "options/22-auth/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://dashboard.stripe.com/login",
+          "what": "white card over an animated gradient, shadowed inputs, email first then providers"
+        },
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "gradient mesh colours"
+        }
+      ],
+      "tokens": {
+        "radius": 6,
+        "shadow": "0 50px 100px -20px rgba(50,50,93,.35)",
+        "blobs": 4
+      }
+    },
+    {
+      "id": "D",
+      "name": "One-field magic link",
+      "name_fa": "یک فیلد، لینک جادویی",
+      "summary": "Just your email and one big button; password hides behind «Use a password instead».",
+      "summary_fa": "فقط ایمیل و یک دکمه‌ی بزرگ؛ رمز پشت «با رمز وارد شو» پنهان است.",
+      "why": "Hick’s law: one choice is the fastest; no passwords to forget means fewer reset emails and support tickets.",
+      "why_fa": "قانون هیک: یک انتخاب یعنی سریع‌ترین مسیر؛ رمزی نیست که فراموش شود، پس ایمیل بازیابی و تیکت کمتر.",
+      "file": "options/22-auth/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Slack",
+          "url": "https://slack.com/signin",
+          "what": "email-first sign-in with an emailed code/link"
+        },
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so/login",
+          "what": "single email field, password as a fallback"
+        }
+      ],
+      "tokens": {
+        "input": "underline 24px",
+        "cta": "pill 56px with arrow chip"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Terminal",
+      "name_fa": "ترمینال",
+      "summary": "A dark CLI window: «$ orbit login», prompt-style fields, ⏎ to submit, green 2FA digits.",
+      "summary_fa": "پنجره‌ی تیره‌ی خط فرمان: «$ orbit login»، فیلدهای شبیه پرامپت، ⏎ برای ارسال، کد دومرحله‌ای سبز.",
+      "why": "Speaks the audience’s language — engineers feel at home; always dark on purpose, so pick it only if the brand leans hacker.",
+      "why_fa": "به زبان مخاطب حرف می‌زند — برنامه‌نویس‌ها احساس راحتی می‌کنند؛ عمداً همیشه تیره است، فقط اگر برند حال‌وهوای هکری دارد انتخابش کن.",
+      "file": "options/22-auth/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Warp",
+          "url": "https://www.warp.dev",
+          "what": "terminal window chrome, block-style prompts"
+        },
+        {
+          "ref": "Railway CLI",
+          "url": "https://docs.railway.com/guides/cli",
+          "what": "«railway login» browserless auth flow copy"
+        }
+      ],
+      "tokens": {
+        "font": "JetBrains Mono",
+        "accent": "#3ddc97",
+        "fixedDark": true
+      }
+    }
+  ]
+}

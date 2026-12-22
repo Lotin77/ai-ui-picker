@@ -1,0 +1,52 @@
+<style>
+.w{padding:52px 72px;display:grid;grid-template-columns:300px 1fr;gap:64px}
+.l h2{margin:0;font:700 88px/0.9 Fraunces;letter-spacing:-.03em}
+.l p{color:var(--muted);line-height:1.6;margin:18px 0 22px}
+.l a{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.l a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.tg{margin-top:26px;height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--fg);font:600 13px Inter;cursor:pointer}
+.tg:hover{background:var(--surface)}
+.tg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.it{border-top:1px solid var(--fg)}
+.it:last-child{border-bottom:1px solid var(--fg)}
+.q{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:46px 1fr 40px;align-items:center;padding:18px 0;cursor:pointer;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.q small{font:500 13px 'JetBrains Mono';color:var(--muted)}
+.q:hover .pm{background:var(--fg);color:var(--bg)}
+.q:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.pm{position:relative;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);transition:background .2s,color .2s,transform .3s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:currentColor;transform:translate(-50%,-50%);transition:transform .3s}
+.pm::after{transform:translate(-50%,-50%) rotate(90deg)}
+.q[aria-expanded=true] .pm{transform:rotate(180deg);background:var(--accent);border-color:var(--accent);color:#fff}
+.q[aria-expanded=true] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.a>div{overflow:hidden}
+.a p{margin:0;padding-block:0 20px;padding-inline:46px 60px;color:var(--muted);font-size:15.5px;line-height:1.65;max-width:720px}
+.it.open .a{grid-template-rows:1fr}
+@media (prefers-reduced-motion:reduce){.a,.pm,.pm::after{transition:none}}
+[data-theme=dark] .q[aria-expanded=true] .pm{background:#6d5ef5}
+@media (max-width:860px){.w{padding:44px 32px;grid-template-columns:minmax(0,1fr);gap:36px}}
+@media (max-width:560px){.w{padding:36px 20px;gap:28px}.l h2{font-size:72px}.l p{margin:14px 0 16px}.l a{display:inline-block;padding-block:8px}.tg{height:44px;margin-top:14px;padding:0 18px}.q{grid-template-columns:32px 1fr 40px;column-gap:4px;font-size:18px;line-height:1.3;padding:16px 0}.pm{justify-self:end}.a p{padding-inline:36px 8px;font-size:15px}}
+
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="fe-h">
+  <div class="l"><h2 id="fe-h">FAQ</h2><p>Six questions we hear on every sales call. Open as many as you like.</p><a href="#">Read the security whitepaper</a><br><button class="tg" id="tg" aria-pressed="false">Expand all</button></div>
+  <div id="list"></div>
+</section>
+<script>
+const F=[
+['How much does Orbit cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. Every paid plan starts with a 14-day trial, no card needed.'],
+['Is Orbit SOC 2 compliant?','Yes. SOC 2 Type II, audited every year by an independent firm. AES-256 encryption at rest, TLS 1.3 in transit. The report is available under NDA.'],
+['What GitHub permissions does Orbit need?','A GitHub App with read-only access to pull requests, commits, checks and deployments. It never reads file contents and never writes to your repos.'],
+['How long do you keep our data?','7 days on Hobby, 1 year on Team, up to 3 years on Enterprise. Delete any repo’s data whenever you want; everything is purged within 30 days after you cancel.'],
+['Can we self-host Orbit?','Yes, on Enterprise. Use our Helm chart on your own Kubernetes cluster, or a single-tenant cloud in the EU or US. Air-gapped installs are supported.'],
+['How do I cancel?','Settings → Billing → Cancel plan. No call and no form. You keep access until the end of the paid period; yearly plans get a prorated refund within 30 days.']];
+const L=document.getElementById('list'),tg=document.getElementById('tg');
+L.innerHTML=F.map((f,i)=>`<div class="it${i===1?' open':''}"><button class="q" aria-expanded="${i===1}" aria-controls="e${i}"><small>0${i+1}</small><span>${f[0]}</span><i class="pm" aria-hidden="true"></i></button><div class="a" id="e${i}" role="region"><div><p>${f[1]}</p></div></div></div>`).join('');
+const its=[...L.children];
+const set=(it,o)=>{it.classList.toggle('open',o);it.querySelector('.q').setAttribute('aria-expanded',o)};
+const sync=()=>{const all=its.every(i=>i.classList.contains('open'));tg.textContent=all?'Collapse all':'Expand all';tg.setAttribute('aria-pressed',all)};
+its.forEach(it=>it.querySelector('.q').onclick=()=>{set(it,!it.classList.contains('open'));sync()});
+tg.onclick=()=>{const all=its.every(i=>i.classList.contains('open'));its.forEach(i=>set(i,!all));sync()};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>

@@ -1,0 +1,104 @@
+{
+  "order": 12,
+  "section": "Containers & feedback",
+  "section_fa": "ظرف‌ها و بازخورد",
+  "emoji": "🗂️",
+  "title": "Cards & frames",
+  "title_fa": "کارت‌ها و قاب‌ها",
+  "question": "How should feature cards be framed? Hover them to feel the interaction.",
+  "question_fa": "کارت‌های ویژگی چه قابی داشته باشند؟ نشانگر را رویشان ببر تا تعاملش را حس کنی.",
+  "viewport": "desktop",
+  "height": 460,
+  "options": [
+    {
+      "id": "A",
+      "name": "Spotlight border",
+      "name_fa": "حاشیه‌ی نورافکن",
+      "summary": "Hairline frame; a glow follows your cursor.",
+      "summary_fa": "قاب نازک؛ نوری که دنبال نشانگر می‌آید.",
+      "why": "Premium without noise; great on dark themes.",
+      "why_fa": "لوکس بدون شلوغی؛ روی تم تیره عالی است.",
+      "file": "options/05-cards/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Magic UI",
+          "url": "https://magicui.design",
+          "what": "magic card spotlight"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Soft elevated",
+      "name_fa": "برجسته‌ی نرم",
+      "summary": "No border, big soft shadow, lifts on hover.",
+      "summary_fa": "بدون حاشیه، سایه‌ی بزرگ نرم، با hover بالا می‌آید.",
+      "why": "Clean and familiar; easy to read on white.",
+      "why_fa": "تمیز و آشنا؛ روی سفید راحت خوانده می‌شود.",
+      "file": "options/05-cards/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "elevated product cards"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Illustrated tiles",
+      "name_fa": "کاشی‌های تصویری",
+      "summary": "Colored tiles with big emoji art and tilt on hover.",
+      "summary_fa": "کاشی‌های رنگی با تصویر بزرگ و چرخش سه‌بعدی هنگام hover.",
+      "why": "Memorable and fun; each feature gets its own color.",
+      "why_fa": "به‌یادماندنی و شاد؛ هر ویژگی رنگ خودش را دارد.",
+      "file": "options/05-cards/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "colorful extension tiles"
+        },
+        {
+          "ref": "Atropos",
+          "url": "https://atroposjs.com",
+          "what": "3D tilt"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Grid lines",
+      "name_fa": "خطوط شبکه",
+      "summary": "Shared borders with corner crosses, mono stats.",
+      "summary_fa": "حاشیه‌های مشترک با علامت + در گوشه‌ها، آمار مونو.",
+      "why": "Precise, engineered look; no shadows needed.",
+      "why_fa": "ظاهری دقیق و مهندسی؛ بدون نیاز به سایه.",
+      "file": "options/05-cards/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "grid with + corners"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Glass tiles",
+      "name_fa": "کاشی‌های شیشه‌ای",
+      "summary": "Frosted cards floating over a pastel gradient.",
+      "summary_fa": "کارت‌های مات شناور روی گرادیان پاستلی.",
+      "why": "Soft depth; matches glass mood and buttons.",
+      "why_fa": "عمق نرم؛ با حال‌وهوا و دکمه‌های شیشه‌ای جور است.",
+      "file": "options/05-cards/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple visionOS",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "what": "glass panels"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+<style>.w{padding:30px 40px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start}
+.l{font:600 11.5px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+.states{display:grid;gap:18px;align-content:start}.states .l{margin:0}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 18px}
+.f{position:relative;font-family:Inter,sans-serif}
+.box{position:relative;display:flex;align-items:center;gap:10px;transition:border-color .15s,box-shadow .15s,background .15s}
+.box input,.box select,.box textarea{border:0;background:transparent;outline:0;font:inherit;color:var(--fg);flex:1;min-width:0;height:100%;padding:0;margin:0;-webkit-appearance:none;appearance:none}
+.box input::-webkit-search-cancel-button{display:none}
+.box select{cursor:pointer}.box select option{color:#111;background:#fff}
+.box textarea{resize:none;line-height:1.5}
+.box label{cursor:text;pointer-events:none;white-space:nowrap}
+.box input::placeholder,.box textarea::placeholder{color:color-mix(in srgb,var(--muted) 75%,transparent)}
+.lead{width:17px;height:17px;color:var(--muted);flex:none}
+.chev{width:18px;height:18px;color:var(--muted);flex:none;pointer-events:none}
+kbd{font:600 11px Inter,sans-serif;color:var(--muted);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:2px 6px;background:var(--bg)}
+.eye{all:unset;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:var(--muted);cursor:pointer;flex:none;margin-inline-end:-6px}.eye:hover{color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent)}.eye:focus-visible{outline:2px solid var(--accent)}.eye svg{width:18px;height:18px}.eye .off,.eye[aria-pressed=true] .on{display:none}.eye[aria-pressed=true] .off{display:block}
+.h{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.35}
+.err .h{color:#d92d38}[data-theme=dark] .err .h{color:#ff7b82}
+.err .ht::before,.okf .ht::before{content:"!";display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;margin-inline-end:5px;vertical-align:-2px;background:#d92d38;color:#fff;font:800 10px/1 Inter,sans-serif}.okf .ht::before{content:"✓";background:#16a34a}
+.okf .h{color:#15803d}[data-theme=dark] .okf .h{color:#4ade80}.spin{width:16px;height:16px;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 35%,transparent);border-top-color:var(--accent);animation:sp .8s linear infinite;flex:none}@keyframes sp{to{transform:rotate(1turn)}}.tick{width:18px;height:18px;color:#16a34a;flex:none}
+.cnt{font-variant-numeric:tabular-nums;white-space:nowrap}.cnt.warn{color:#c2410c}
+.dis .box{cursor:not-allowed}.dis input{cursor:not-allowed;color:var(--muted)}
+.card{display:grid;gap:18px}.ch h3{margin:0;font:700 17px Inter,sans-serif}.ch p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.acts{display:flex;gap:10px;justify-content:flex-end;align-items:center}.ok{margin-inline-end:auto;font-size:12.5px;color:#16a34a;font-weight:600}
+.btn{font:600 14px Inter,sans-serif;cursor:pointer;border:0;display:inline-flex;align-items:center;transition:all .15s}.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.btn:disabled{opacity:.6;cursor:progress}
+.pri{background:var(--accent);color:#fff}.pri:hover{filter:brightness(1.08)}
+.sec{background:transparent;color:var(--fg)}
+.w{--fbg:var(--bg)}
+.box{height:52px;padding:0 14px;border:1px solid color-mix(in srgb,var(--fg) 26%,transparent);border-radius:10px;background:var(--fbg);font-size:15px}
+.box:hover{border-color:var(--fg)}
+.box label{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);padding:0 5px;background:var(--fbg);font-size:15px;color:var(--muted);transition:all .15s ease}
+.box :is(input,textarea):focus+label,.box :is(input,textarea):not(:placeholder-shown)+label,.up .box label{top:0;font-size:12px;font-weight:600;color:var(--fg)}
+.box:focus-within,.fx .box{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.box:focus-within label,.fx .box label{color:var(--accent)!important}
+.nolabel .box{height:46px}
+.err .box{border-color:#d92d38;box-shadow:inset 0 0 0 1px #d92d38}.err .box label{color:#d92d38!important}[data-theme=dark] .err .box label{color:#ff7b82!important}
+.okf .box{border-color:#16a34a}.dis .box{border-style:dashed;border-color:var(--line)}.dis .box label{color:var(--muted)!important}
+.h{padding-inline:14px;font-size:12px;margin-top:5px}
+.ta .box{height:auto;align-items:flex-start;padding:16px 14px 10px}.ta textarea{height:54px}.ta .box label{top:24px}
+.card{border:1px solid var(--line);border-radius:14px;padding:24px;padding-top:22px;background:var(--bg)}
+.btn{height:42px;padding:0 18px;border-radius:10px;text-transform:uppercase;letter-spacing:.04em;font-size:13px}.sec{color:var(--accent)}.sec:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}.pri{box-shadow:0 3px 1px -2px rgba(0,0,0,.2),0 2px 2px rgba(0,0,0,.14),0 1px 5px rgba(0,0,0,.12)}
+/* contrast + phone / tablet */
+.cnt,kbd,.kbd{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(.ht,.ch p){unicode-bidi:plaintext;text-align:right}
+[dir=rtl] .ht::before{margin-inline:5px 0!important}
+.box input::placeholder,.box textarea::placeholder{color:var(--muted)}
+[data-theme=dark] .cnt.warn{color:#fb923c}.ok{color:#15803d}[data-theme=dark] .ok{color:#4ade80}.ok:empty{display:none}
+#ie,#em,#pw,#ws,#th,#sc{direction:ltr}[dir=rtl] :is(#ie,#em,#pw,#ws,#th,#sc){text-align:end}
+@media (max-width:860px){
+.w{grid-template-columns:minmax(0,1fr);gap:34px;padding:28px 32px}
+.card{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.card>:is(.ch,.ta,.acts){grid-column:1/-1}
+}
+@media (max-width:560px){
+.w{padding:24px 16px 32px;gap:32px}
+.g2,.card{grid-template-columns:minmax(0,1fr)}
+.g2{gap:20px}.card{padding:20px 18px}
+.box input,.box select,.box textarea{font-size:16px}
+.nolabel kbd{display:none}
+.eye{width:40px;height:40px;margin-inline-end:-8px}
+.h{font-size:12.5px}
+.acts{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.acts .ok{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+.acts .btn{height:48px;justify-content:center;padding-inline:12px}
+}
+[data-theme=dark] .pri{background-color:#635bff;border-color:#635bff;color:#fff}
+.box:focus-within label,.fx .box label{color:color-mix(in srgb,var(--accent) 80%,var(--fg))!important}.sec{color:color-mix(in srgb,var(--accent) 80%,var(--fg))}.err .box label{color:#c5221f!important}[data-theme=dark] .err .box label{color:#ff7b82!important}
+</style>
+<div class="w">
+<section class="states"><div class="l">Field states</div>
+<div class="f nolabel sr"><div class="box"><svg class="lead" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.9-3.9"/></svg><input id="q" type="search" placeholder="Search PRs, deploys, people…" aria-label="Search"><kbd>⌘K</kbd></div></div>
+<div class="g2">
+<div class="f fx"><div class="box"><input id="nm" type="text" value="Sara Karimi" placeholder=" " aria-describedby="nm-h" ><label for="nm">Full name</label></div><div class="h" id="nm-h"><span class="ht">Shown on PR reviews and digests</span></div></div>
+<div class="f err"><div class="box"><input id="em" type="email" value="sara@orbit" placeholder=" " aria-describedby="em-h" aria-invalid="true"><label for="em">Work email</label></div><div class="h" id="em-h"><span class="ht">Enter a full email, like sara@orbit.dev</span></div></div>
+<div class="f "><div class="box"><input id="pw" type="password" value="orbit-analytics-26" placeholder=" " aria-describedby="pw-h" ><label for="pw">Password</label><button type="button" class="eye" aria-label="Show password" aria-pressed="false"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/></svg></button></div><div class="h" id="pw-h"><span class="ht">At least 12 characters</span></div></div>
+<div class="f dis"><div class="box"><input id="ws" type="text" value="orbit.dev/acme" placeholder=" " aria-describedby="ws-h" disabled><label for="ws">Workspace URL</label></div><div class="h" id="ws-h"><span class="ht">Only owners can change this</span></div></div>
+<div class="f "><div class="box"><input id="th" type="text" value="platform-eng" placeholder=" " aria-describedby="th-h" ><label for="th">Team handle</label><span class="spin" aria-hidden="true"></span></div><div class="h" id="th-h"><span class="ht">Checking availability…</span></div></div>
+<div class="f okf"><div class="box"><input id="sc" type="text" value="#eng-oncall" placeholder=" " aria-describedby="sc-h" ><label for="sc">Slack channel</label><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><div class="h" id="sc-h"><span class="ht">Connected — Orbit can post here</span></div></div>
+</div></section>
+<form class="card" novalidate>
+<div class="ch"><h3>Invite teammate</h3><p>They’ll see the Platform and Web dashboards.</p></div>
+<div class="f "><div class="box"><input id="ie" type="email"  placeholder=" " aria-describedby="ie-h" required autocomplete="off"><label for="ie">Email address</label></div><div class="h" id="ie-h"><span class="ht">We’ll send a join link that expires in 7 days</span></div></div>
+<div class="f up"><div class="box sel"><select id="ir" aria-describedby="ir-h"><option>Member</option><option>Viewer</option><option>Admin</option></select><label for="ir">Role</label><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div><div class="h" id="ir-h"><span class="ht" id="rh">Can view dashboards and comment</span></div></div>
+<div class="f ta"><div class="box"><textarea id="im" maxlength="140" placeholder=" " aria-describedby="im-h"></textarea><label for="im">Personal note</label></div><div class="h" id="im-h"><span class="ht">Optional</span><span class="cnt" aria-live="polite">0 / 140</span></div></div>
+<div class="acts"><span class="ok" role="status"></span><button type="button" class="btn sec">Cancel</button><button class="btn pri">Send invite</button></div>
+</form>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+document.addEventListener('focusin',()=>document.querySelectorAll('.fx').forEach(e=>e.classList.remove('fx')),{once:true});
+$('.eye').addEventListener('click',e=>{const b=e.currentTarget,i=$('#pw'),s=i.type==='password';i.type=s?'text':'password';b.setAttribute('aria-pressed',s);b.setAttribute('aria-label',s?'Hide password':'Show password')});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('#q').focus()}});
+const roles={Member:'Can view dashboards and comment',Viewer:'Read-only access to dashboards',Admin:'Can manage billing, repos and people'};
+$('#ir').addEventListener('change',e=>$('#rh').textContent=roles[e.target.value]);
+const m=$('#im'),c=$('.cnt');m.addEventListener('input',()=>{c.textContent=m.value.length+' / 140';c.classList.toggle('warn',m.value.length>=120)});
+const ie=$('#ie'),f=ie.closest('.f'),ht=f.querySelector('.ht'),okRe=/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
+function check(){const v=ie.value.trim(),good=okRe.test(v);f.classList.toggle('err',!good);ie.setAttribute('aria-invalid',!good);ht.textContent=good?'We’ll send a join link that expires in 7 days':(v?'That doesn’t look like a full email address':'Email is required to send an invite');return good}
+ie.addEventListener('blur',()=>{if(ie.value)check()});ie.addEventListener('input',()=>{if(f.classList.contains('err'))check()});
+$('.sec').addEventListener('click',()=>{$('form').reset();f.classList.remove('err');ht.textContent='We’ll send a join link that expires in 7 days';c.textContent='0 / 140';$('.ok').textContent=''});
+$('form').addEventListener('submit',e=>{e.preventDefault();if(!check()){ie.focus();return}const b=$('.pri');b.disabled=true;b.textContent='Sending…';setTimeout(()=>{$('.ok').textContent='✓ Invite sent to '+ie.value.trim();b.disabled=false;b.textContent='Send invite';ie.value='';m.value='';c.textContent='0 / 140'},800)});
+</script>

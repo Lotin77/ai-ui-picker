@@ -1,0 +1,110 @@
+{
+  "order": 8,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "⚙️",
+  "title": "Settings",
+  "title_fa": "تنظیمات",
+  "question": "Settings screen style. Toggles work — try them.",
+  "question_fa": "سبک صفحه‌ی تنظیمات. کلیدها کار می‌کنند — امتحانشان کن.",
+  "viewport": "mobile",
+  "height": 800,
+  "options": [
+    {
+      "id": "A",
+      "name": "iOS-style groups",
+      "name_fa": "گروه‌های سبک iOS",
+      "summary": "Inset rounded groups with colored icon squares.",
+      "summary_fa": "گروه‌های گرد با مربع‌های آیکن رنگی.",
+      "why": "Very scannable; color helps find items fast.",
+      "why_fa": "خیلی سریع مرور می‌شود؛ رنگ کمک می‌کند زود پیدا کنی.",
+      "file": "options/04-settings/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
+          "what": "inset grouped lists",
+          "what_fa": "فهرست‌های گروهی با حاشیه"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Material list",
+      "name_fa": "فهرست Material",
+      "summary": "Full-width rows, section labels, M3 switches.",
+      "summary_fa": "ردیف‌های تمام‌عرض، عنوان بخش، کلیدهای M3.",
+      "why": "Native on Android; matches Flutter defaults.",
+      "why_fa": "بومی اندروید؛ با پیش‌فرض‌های Flutter جور است.",
+      "file": "options/04-settings/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3",
+          "url": "https://m3.material.io/components/switch",
+          "what": "switch + list",
+          "what_fa": "کلید روشن/خاموش کنار فهرست"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Profile hero + tiles",
+      "name_fa": "پروفایل + کاشی",
+      "summary": "Big profile header, quick tiles, then the list.",
+      "summary_fa": "سربرگ بزرگ پروفایل، کاشی‌های سریع و بعد فهرست.",
+      "why": "Puts the most-used settings one tap away.",
+      "why_fa": "پرکاربردترین تنظیمات را یک لمس فاصله می‌گذارد.",
+      "file": "options/04-settings/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "profile hub",
+          "what_fa": "صفحه‌ی پروفایل به‌عنوان مرکز"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Dark cards, big toggles",
+      "name_fa": "کارت‌های تیره، کلیدهای بزرگ",
+      "summary": "Rounded dark groups with squarish teal toggles.",
+      "summary_fa": "گروه‌های گرد تیره با کلیدهای مربعی فیروزه‌ای.",
+      "why": "Matches the Dark glass home; big touch targets.",
+      "why_fa": "با خانه‌ی شیشه‌ی تیره جور است؛ هدف‌های لمسی بزرگ.",
+      "file": "options/04-settings/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "dark settings",
+          "what_fa": "تنظیمات تیره"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Search-first settings",
+      "name_fa": "تنظیمات با جست‌وجو",
+      "summary": "Search box with highlighted matches, category chips.",
+      "summary_fa": "جعبه‌ی جست‌وجو با نتیجه‌های پررنگ‌شده و برچسب دسته‌ها.",
+      "why": "No digging through menus to find one switch.",
+      "why_fa": "برای پیدا کردن یک کلید لازم نیست در منوها بگردی.",
+      "file": "options/04-settings/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Android Settings",
+          "url": "https://m3.material.io",
+          "what": "settings search",
+          "what_fa": "جست‌وجو در تنظیمات"
+        },
+        {
+          "ref": "macOS System Settings",
+          "url": "https://support.apple.com/guide/mac-help",
+          "what": "search highlighting",
+          "what_fa": "پررنگ‌کردن نتیجه‌ی جست‌وجو"
+        }
+      ]
+    }
+  ]
+}

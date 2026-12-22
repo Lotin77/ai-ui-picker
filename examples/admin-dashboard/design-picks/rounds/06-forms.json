@@ -1,0 +1,152 @@
+{
+  "order": 6,
+  "section": "Containers & feedback",
+  "section_fa": "ظرف‌ها و بازخورد",
+  "emoji": "✏️",
+  "title": "Edit page & forms",
+  "title_fa": "صفحه‌ی ویرایش و فرم‌ها",
+  "question": "Editing a product: where do fields live and how does saving feel? Each option opens with one unsaved change (price raised to $89) that breaks the compare-at rule — try fixing it, adding an image, editing the description, then Save or Discard.",
+  "question_fa": "ویرایش محصول: فیلدها کجا باشند و ذخیره چه حسی بدهد؟ هر گزینه با یک تغییر ذخیره‌نشده باز می‌شود (قیمت به ۸۹ دلار رفته) که قانون «قیمت قبل از تخفیف» را می‌شکند؛ درستش کن، عکس اضافه کن، توضیح را ویرایش کن و بعد ذخیره یا لغو را بزن.",
+  "viewport": "desktop",
+  "height": 1050,
+  "css": ":root{--on:#fff;--soft:color-mix(in srgb,var(--accent) 9%,var(--card));--ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.loading{position:relative;color:transparent!important;pointer-events:none}.loading>*{visibility:hidden}.loading::after{content:\"\";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;border:2px solid var(--spin,currentColor);border-top-color:transparent;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.fi{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--card);transition:border-color .15s,box-shadow .15s,background .15s}.fi:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}.fi:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}.fi[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 15%,transparent)}select.fi{cursor:pointer}.lab{display:block;font-weight:600;font-size:13px;margin-bottom:6px}.hint{color:var(--muted);font-size:12px;margin-top:5px}.err{color:var(--bad);font-size:12.5px;margin-top:6px;display:flex;gap:6px;align-items:flex-start;line-height:1.4}.err::before{content:\"!\";flex:none;width:15px;height:15px;border-radius:50%;background:var(--bad);color:var(--card);font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:1px}.pre{position:relative}.pre>span{position:absolute;inset-inline-start:10px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.pre .fi{padding-inline-start:22px}.rte{border:1px solid var(--line);border-radius:8px;background:var(--card);overflow:hidden;transition:border-color .15s,box-shadow .15s}.rte:focus-within{border-color:var(--accent);box-shadow:var(--ring)}.tbar{display:flex;gap:2px;padding:5px;border-bottom:1px solid var(--line);background:var(--bg)}.tbar button{width:30px;height:28px;border:0;background:none;border-radius:6px;color:var(--muted);display:grid;place-items:center;font-weight:700}.tbar button:hover{background:var(--card);color:var(--fg)}.tbar i{width:1px;background:var(--line);margin:4px}.ed{min-height:104px;padding:10px 12px;outline:none;line-height:1.6}.ed p{margin:0 0 8px}.ed ul{margin:0;padding-inline-start:20px}.ed h3{margin:0 0 6px;font-size:16px}.ed a{color:var(--accent)}.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.img{position:relative;margin:0;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1}.img svg{display:block;width:100%;height:100%}.img.main{grid-column:span 2;grid-row:span 2}.img [data-rm]{position:absolute;top:6px;inset-inline-end:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgb(17 24 39/.72);color:#fff;font-size:15px;line-height:1;opacity:0;transition:opacity .15s}.img:hover [data-rm],.img [data-rm]:focus-visible{opacity:1}.img.new{animation:pop .3s}@keyframes pop{from{transform:scale(.85);opacity:0}}.dz{display:grid;place-items:center;align-content:center;gap:4px;border:1.5px dashed color-mix(in srgb,var(--fg) 22%,var(--line));border-radius:10px;aspect-ratio:1;color:var(--muted);font-size:12px;text-align:center;cursor:pointer;padding:8px;transition:.15s}.dz:hover,.dz.over{border-color:var(--accent);background:var(--soft);color:var(--accent)}.dz b{color:var(--fg);font-weight:600}.vt{width:100%;border-collapse:collapse;font-size:13px}.vt th{text-align:start;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}.vt td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}.vt tr:last-child td{border-bottom:0}.vt .fi{height:32px}.vt td:nth-child(2){width:120px}.vt td:nth-child(4){width:110px}.sw{width:20px;height:20px;border-radius:6px;display:inline-block;vertical-align:middle;margin-inline-end:8px;border:1px solid rgb(0 0 0/.08)}.low{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,var(--card));color:color-mix(in srgb,var(--warn) 60%,var(--fg));margin-inline-start:6px}.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;vertical-align:middle}.badge::before{content:\"\";width:6px;height:6px;border-radius:50%;background:currentColor}.b-active{background:color-mix(in srgb,var(--ok) 14%,var(--card));color:color-mix(in srgb,var(--ok) 70%,var(--fg))}.b-draft{background:var(--bg);color:var(--muted);border:1px solid var(--line)}.b-archived{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:color-mix(in srgb,var(--warn) 60%,var(--fg))}.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.btn:hover{background:var(--bg)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on);--spin:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.btn:disabled{opacity:.5;cursor:not-allowed}.toast{position:fixed;inset-block-end:84px;inset-inline:0;margin-inline:auto;width:max-content;display:flex;gap:8px;align-items:center;padding:10px 16px;border-radius:10px;background:var(--fg);color:var(--card);font-weight:500;font-size:13px;box-shadow:0 10px 30px rgb(0 0 0/.2);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:60}.toast.show{opacity:1;transform:none}.toast.ok svg{color:#34d399}.toast.bad svg{color:#f87171}[data-theme=dark] .toast.ok svg{color:#059669}[data-theme=dark] .toast.bad svg{color:#dc2626}\n.low{display:inline-block}[name=sku],[aria-label^=SKU],#a-b{direction:ltr}[dir=rtl] [name=sku],[dir=rtl] [aria-label^=SKU],[dir=rtl] #a-b{text-align:right}.tbar button{flex:none}.toast{max-width:calc(100% - 32px)}\n@media (hover:none),(max-width:860px){.img [data-rm]{opacity:1}}\n@media (max-width:560px){.pg .fi{height:46px;font-size:16px}.pg .tbar{overflow-x:auto}.pg .tbar button{width:42px;height:40px}.pg .tbar i{flex:none}.pg .btn{height:44px}.img [data-rm]{width:32px;height:32px}\n.vt,.vt thead,.vt tbody{display:block}.vt tr{display:grid;grid-template-columns:92px minmax(0,1fr) 68px;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.vt thead tr{padding:0 0 6px}.vt tr:last-child{border-bottom:0}.vt thead tr:last-child{border-bottom:1px solid var(--line)}.vt th,.vt td,.vt td:nth-child(n){display:block;padding:0;border:0;width:auto}.vt th:first-child{display:none}.vt td:first-child{grid-column:1/-1;font-weight:600;font-size:14px}.vt .fi.fi{height:44px;font-size:14px}.vt td:nth-child(3) .fi{padding:0 8px;font-size:13px}}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Two columns + sidebar cards",
+      "name_fa": "دو ستون + کارت‌های کناری",
+      "summary": "Main column of cards (title & description, media, pricing with live profit/margin, inventory, variants), a side column for status, channels, organization and sales; a dark save bar slides over the top when something changes.",
+      "summary_fa": "ستون اصلی از کارت‌ها (عنوان و توضیح، عکس‌ها، قیمت با سود و حاشیه‌ی زنده، موجودی، مدل‌ها) و ستون کناری برای وضعیت، کانال‌ها، دسته‌بندی و فروش؛ با هر تغییر یک نوار ذخیره‌ی تیره از بالا می‌آید.",
+      "why": "Everything is on one screen and the most-used fields sit in the wide column — ideal for staff who edit many products a day.",
+      "why_fa": "همه‌چیز در یک صفحه است و فیلدهای پرکاربرد در ستون پهن‌اند؛ برای کارمندی که روزی چندین محصول ویرایش می‌کند عالی است.",
+      "file": "options/06-forms/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Shopify Polaris",
+          "url": "https://polaris.shopify.com/components/selection-and-input/text-field",
+          "what": "two-column product page with sidebar cards"
+        },
+        {
+          "ref": "Shopify contextual save bar",
+          "url": "https://shopify.dev/docs/api/app-bridge-library/apis/save-bar",
+          "what": "save bar that replaces the top bar when dirty"
+        }
+      ],
+      "tokens": {
+        "formLayout": "two-column",
+        "sidebarWidth": 300,
+        "saveBar": "top, dark, slides in"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Single column, numbered steps",
+      "name_fa": "یک ستون با بخش‌های شماره‌دار",
+      "summary": "One readable 720px column of numbered sections; a sticky outline on the left ticks each section green, amber when edited and red when it needs a fix; a save card appears under the outline when there are changes, so it never covers a field.",
+      "summary_fa": "یک ستون خوانای ۷۲۰ پیکسلی با بخش‌های شماره‌دار؛ فهرست چسبان سمت چپ هر بخش را سبز، در صورت ویرایش کهربایی و اگر خطا داشته باشد قرمز نشان می‌دهد؛ وقتی تغییری هست، کارت ذخیره زیر همین فهرست ظاهر می‌شود تا هیچ فیلدی را نپوشاند.",
+      "why": "Short line length is easy to scan and the outline shows at a glance which part is broken — calm for occasional editors.",
+      "why_fa": "طول خط کوتاه راحت خوانده می‌شود و فهرست کناری با یک نگاه نشان می‌دهد کدام بخش مشکل دارد؛ برای کسی که گاهی ویرایش می‌کند آرام است.",
+      "file": "options/06-forms/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://docs.stripe.com/products-prices/manage-prices",
+          "what": "single-column product form with clear sections"
+        },
+        {
+          "ref": "GitHub Primer",
+          "url": "https://primer.style/components/timeline",
+          "what": "vertical outline with status markers"
+        }
+      ],
+      "tokens": {
+        "formLayout": "single-column",
+        "maxWidth": 720,
+        "saveBar": "save card in sticky outline",
+        "changedMarker": "amber start border"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Header + tabs",
+      "name_fa": "سربرگ + زبانه‌ها",
+      "summary": "Product header with thumbnail, stats and the status select; sections split into tabs that show a red count for errors and an amber dot for edits; an error summary links to the broken tab; a fixed footer bar is always there and only wakes up when dirty.",
+      "summary_fa": "سربرگ محصول با عکس کوچک، آمار و انتخاب وضعیت؛ بخش‌ها در زبانه‌هایی که برای خطا عدد قرمز و برای ویرایش نقطه‌ی کهربایی دارند؛ خلاصه‌ی خطا به زبانه‌ی مشکل‌دار لینک می‌دهد؛ نوار پایین همیشه هست و فقط با تغییر فعال می‌شود.",
+      "why": "Big products stay tidy: one topic per tab, and the badges stop errors hiding on a tab you’re not looking at.",
+      "why_fa": "محصولات بزرگ مرتب می‌مانند: هر زبانه یک موضوع، و نشان‌ها نمی‌گذارند خطا در زبانه‌ای که نمی‌بینی پنهان بماند.",
+      "file": "options/06-forms/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Atlassian Design System",
+          "url": "https://atlassian.design/components/tabs/examples",
+          "what": "tabs with status indicators"
+        },
+        {
+          "ref": "WooCommerce",
+          "url": "https://woocommerce.com/document/managing-products/",
+          "what": "product data split into tabs, SEO preview"
+        }
+      ],
+      "tokens": {
+        "formLayout": "tabs",
+        "panel": "label column 220 + fields",
+        "saveBar": "fixed footer, disabled when clean"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Inline edit document",
+      "name_fa": "ویرایش درجا مثل سند",
+      "summary": "Reads like a page, not a form: big editable title, Notion-style property rows, description whose toolbar appears only while typing, borderless variant cells; amber dots mark changes and a dark pill offers Undo all / Save.",
+      "summary_fa": "شبیه یک صفحه است نه فرم: عنوان بزرگ قابل‌ویرایش، ردیف‌های ویژگی مثل نوشن، توضیحی که نوار ابزارش فقط هنگام تایپ دیده می‌شود، خانه‌های بی‌حاشیه‌ی مدل‌ها؛ نقطه‌ی کهربایی تغییرها را نشان می‌دهد و دکمه‌ی تیره «برگرداندن همه / ذخیره» دارد.",
+      "why": "Least visual noise — the product looks like it will in the store, and quick fixes are one click away.",
+      "why_fa": "کمترین شلوغی بصری؛ محصول همان‌طور دیده می‌شود که در فروشگاه، و اصلاح سریع فقط یک کلیک فاصله دارد.",
+      "file": "options/06-forms/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.com/help/database-properties",
+          "what": "property rows and click-to-edit values"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/docs/editor",
+          "what": "toolbar that appears only while editing"
+        }
+      ],
+      "tokens": {
+        "formLayout": "inline-edit",
+        "titleSize": 34,
+        "saveBar": "dark floating pill"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Step-by-step wizard",
+      "name_fa": "جادوگر قدم‌به‌قدم",
+      "summary": "A focused card with a 5-step stepper (Details, Media, Pricing, Inventory, Review); Next checks only the current step, the step turns red if it has an error, a live storefront preview shows the sale badge, and Review lists everything with Edit links.",
+      "summary_fa": "یک کارت متمرکز با پنج قدم (جزئیات، عکس، قیمت، موجودی، بازبینی)؛ «بعدی» فقط همان قدم را بررسی می‌کند، قدم دارای خطا قرمز می‌شود، پیش‌نمایش زنده‌ی فروشگاه نشان تخفیف را نشان می‌دهد و بازبینی همه‌چیز را با لینک ویرایش فهرست می‌کند.",
+      "why": "Guides new staff so nothing is forgotten (Goal-gradient effect) — best for creating products or for people who rarely edit.",
+      "why_fa": "کارمند تازه‌کار را راهنمایی می‌کند تا چیزی جا نماند (اثر نزدیکی به هدف)؛ برای ساخت محصول یا کسی که کم ویرایش می‌کند بهترین است.",
+      "file": "options/06-forms/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Carbon Design System",
+          "url": "https://carbondesignsystem.com/components/progress-indicator/usage/",
+          "what": "progress indicator with error and complete states"
+        },
+        {
+          "ref": "Gumroad",
+          "url": "https://gumroad.com",
+          "what": "guided product setup with a live preview"
+        }
+      ],
+      "tokens": {
+        "formLayout": "wizard",
+        "cardWidth": 900,
+        "steps": 5,
+        "saveBar": "footer: Back · Save draft · Next"
+      }
+    }
+  ]
+}

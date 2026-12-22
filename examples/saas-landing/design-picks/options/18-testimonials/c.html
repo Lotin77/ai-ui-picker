@@ -1,0 +1,53 @@
+<style>
+.w{padding:44px 72px}
+.hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px}
+.hd h2{margin:0;font-size:34px;letter-spacing:-.03em}
+.hd p{margin:6px 0 0;color:var(--muted)}
+.hd a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;border:1px solid var(--line);color:var(--fg);font-weight:600;font-size:14px;text-decoration:none}
+.hd a:hover{background:var(--surface)}
+.hd a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.t{padding:18px 18px 12px;border-radius:16px;border:1px solid var(--line);background:var(--bg);transition:background .15s}
+.t:hover{background:var(--surface)}
+.top{display:flex;gap:10px;align-items:center}
+.top i{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 14px Inter;font-style:normal;color:#fff}
+.nm{flex:1;min-width:0;font-size:14px;line-height:1.3}
+.nm b{display:flex;align-items:center;gap:4px}
+.nm b svg{width:16px;height:16px;color:var(--accent)}
+.nm span{color:var(--muted)}
+.x{width:20px;height:20px;color:var(--muted)}
+.t p{margin:12px 0 10px;font-size:15px;line-height:1.5}
+.t p a{color:var(--accent);text-decoration:none}
+.meta{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:6px}
+.like{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 10px;margin-inline-start:-10px;border:0;border-radius:99px;background:none;color:var(--muted);font:500 13px Inter;cursor:pointer;font-variant-numeric:tabular-nums}
+.like svg{width:18px;height:18px;transition:transform .2s}
+.like:hover{color:#e0245e;background:color-mix(in srgb,#e0245e 10%,transparent)}
+.like:focus-visible{outline:2px solid var(--accent)}
+.like[aria-pressed=true]{color:#e0245e}
+.like[aria-pressed=true] svg{fill:#e0245e;transform:scale(1.15)}
+[data-theme=dark] .like:hover,[data-theme=dark] .like[aria-pressed=true]{color:#ff6b93}[data-theme=dark] .like[aria-pressed=true] svg{fill:#ff6b93}
+@media (max-width:860px){.w{padding:44px 32px}.hd{gap:24px}.hd a{white-space:nowrap}.g{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.w{padding:36px 20px}.hd{flex-direction:column;align-items:start;gap:18px}.hd h2{font-size:29px;line-height:1.15}.hd p{line-height:1.5}.hd a{height:44px}.g{grid-template-columns:minmax(0,1fr)}.like{height:44px}}
+.ar{display:inline-block}[dir=rtl] .ar{transform:scaleX(-1)}
+[dir=rtl] .nm span{direction:ltr;unicode-bidi:isolate}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="tc-h">
+  <div class="hd"><div><h2 id="tc-h">What people post about Orbit</h2><p>Straight from the timeline. Tap the heart, it works.</p></div><a href="#">See 300+ more posts <span class="ar">→</span></a></div>
+  <div class="g" id="g"></div>
+</section>
+<script>
+const T=[
+ ['Maya Reyes','mayaships','MR','#635bff','Our Monday standup is now 6 minutes long because everyone read the <a href="#">@orbit</a> summary first. I will never go back.','Dec 14, 2026',412,1],
+ ['Leo Tanaka','leotnk','LT','#b45309','Hot take: engineering metrics are fine when they describe the work and not the people. <a href="#">@orbit</a> gets this right.','Dec 9, 2026',1280,0],
+ ['Sara Nilsson','sara_sre','SN','#2563eb','Postmortem trick: Orbit links every incident to the deploy that caused it. Write-ups went from 2 days to 2 hours.','Nov 30, 2026',236,1],
+ ['Dev Patel','devp','DP','#7c3aed','Pasted the <a href="#">@orbit</a> monthly summary straight into our board deck. Board asked who wrote it. 😅','Nov 22, 2026',89,0],
+ ['Rosa Bianchi','rosab','RB','#0f766e','The 9:00 Slack digest starts better arguments than any retro I have run. <a href="#">#engineering</a>','Nov 18, 2026',57,0],
+ ['Kim Lee','kimlee_infra','KL','#64748b','Self-hosted Orbit on our own k8s cluster in an afternoon. The Helm chart just worked, first try.','Nov 2, 2026',164,1]];
+const chk='<svg viewBox="0 0 24 24" fill="currentColor" aria-label="Verified"><path d="M12 2l2.4 2.1 3.2-.4.9 3.1 2.9 1.5-1 3.1 1 3.1-2.9 1.5-.9 3.1-3.2-.4L12 22l-2.4-2.1-3.2.4-.9-3.1-2.9-1.5 1-3.1-1-3.1 2.9-1.5.9-3.1 3.2.4z"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg>';
+const heart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>';
+const fmt=n=>n>=1000?(n/1000).toFixed(1).replace('.0','')+'K':n;
+document.getElementById('g').innerHTML=T.map(t=>`<article class="t"><div class="top"><i style="background:${t[3]}">${t[2]}</i><div class="nm"><b>${t[0]}${t[7]?chk:''}</b><span>@${t[1]}</span></div><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5" stroke-linecap="round"/></svg></div><p>${t[4]}</p><div class="meta"><button class="like" aria-pressed="false" data-n="${t[6]}" aria-label="Like, ${t[6]} likes">${heart}<span>${fmt(t[6])}</span></button><time>${t[5]}</time></div></article>`).join('');
+document.querySelectorAll('.like').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true',n=+b.dataset.n+(on?1:0);b.setAttribute('aria-pressed',on);b.querySelector('span').textContent=fmt(n);b.setAttribute('aria-label','Like, '+n+' likes')});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>

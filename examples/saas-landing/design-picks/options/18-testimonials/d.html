@@ -1,0 +1,65 @@
+<style>
+.w{padding:48px 72px}
+.hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}
+.hd h2{margin:0;font-size:34px;letter-spacing:-.03em}
+.hd p{margin:6px 0 0;color:var(--muted)}
+.g{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:16px}
+.v{all:unset;cursor:pointer;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);transition:transform .2s,box-shadow .2s}
+.v:hover{transform:translateY(-3px);box-shadow:0 24px 50px -28px rgba(20,16,60,.45)}
+.v:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.th{position:relative;aspect-ratio:4/5;background:var(--bgv);display:grid;place-items:center;overflow:hidden}
+.v.lg .th{aspect-ratio:auto;flex:1;min-height:340px}
+.th::before{content:"";position:absolute;width:62%;aspect-ratio:1;border-radius:50%;bottom:-18%;background:rgba(255,255,255,.18)}
+.th::after{content:attr(data-in);position:absolute;top:34%;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font:800 34px Inter;color:#fff;line-height:110px;text-align:center}
+.play{position:absolute;inset-inline-start:18px;bottom:18px;z-index:1;display:flex;align-items:center;gap:10px;color:#fff;font:600 14px Inter}
+.play span{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.v:hover .play span{transform:scale(1.1)}
+.play svg{width:18px;height:18px;margin-inline-start:3px}
+.dur{position:absolute;top:14px;inset-inline-end:14px;z-index:1;font:500 12px 'JetBrains Mono';color:#fff;background:rgba(0,0,0,.45);padding:4px 8px;border-radius:6px}
+.tag{position:absolute;top:14px;inset-inline-start:14px;z-index:1;font:700 12px Inter;color:#fff;background:rgba(0,0,0,.35);padding:4px 10px;border-radius:99px}
+.cap{padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.4}
+.cap b{display:block;color:var(--fg);font-size:15px}
+.cap q{display:block;margin-top:6px;color:var(--fg)}
+.side{display:grid;gap:16px;grid-template-rows:1fr 1fr}
+.side .v{flex-direction:row}
+.side .th{aspect-ratio:auto;width:46%;flex:none}
+.side .th::after{width:72px;height:72px;line-height:72px;font-size:22px}
+.side .play span{width:40px;height:40px}
+dialog{border:0;padding:0;border-radius:20px;width:760px;max-width:92vw;background:#0d0f14;color:#fff;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(8,8,16,.7);backdrop-filter:blur(4px)}
+.scr{aspect-ratio:16/9;background:var(--bgv);display:grid;place-items:center;position:relative;font:600 15px Inter}
+.scr .sub{position:absolute;bottom:56px;inset-inline:40px;text-align:center;font:500 18px/1.4 Inter;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.bar{position:absolute;inset-inline:16px;bottom:16px;display:flex;align-items:center;gap:12px;font:500 12px 'JetBrains Mono'}
+.bar i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--p,0%);background:#fff;transition:width .25s linear}
+.x{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:22px;cursor:pointer}
+.x:focus-visible{outline:2px solid #fff}
+.dc{padding:16px 20px;display:flex;justify-content:space-between;font-size:14px;color:#aab}
+.dc b{color:#fff}
+@media (max-width:860px){.w{padding:44px 32px}.g{grid-template-columns:1fr 1fr}.v.lg{grid-column:1/-1}.v.lg .th{min-height:360px}}
+@media (max-width:560px){.w{padding:36px 20px}.hd{margin-bottom:20px}.hd h2{font-size:29px;line-height:1.15}.hd p{line-height:1.5}.g,.side{grid-template-columns:minmax(0,1fr);gap:14px}.side{grid-template-rows:none}.v.lg .th{min-height:320px}.g>.v:not(.lg) .th{aspect-ratio:4/3}.side .th{width:42%;min-height:168px}.side .play{inset-inline-start:12px;bottom:12px}.side .play span{width:44px;height:44px}
+.scr{aspect-ratio:4/5}.scr .sub{inset-inline:20px;font-size:17px}.dc{flex-direction:column;gap:4px;line-height:1.4}}
+[dir=rtl] .cap q{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="td-h">
+  <div class="hd"><div><h2 id="td-h">Hear it from the teams</h2><p>Two-minute stories, recorded on their own laptops. Click to play.</p></div></div>
+  <div class="g">
+    <button class="v lg" data-i="0" aria-label="Play: Maya Reyes, Globex, 2 minutes 14 seconds"><div class="th" style="--bgv:linear-gradient(160deg,#7b72ff,#2b1f9e)" data-in="MR"><span class="tag">Globex</span><span class="dur">2:14</span><span class="play"><span><svg viewBox="0 0 24 24" fill="#2b1f9e"><path d="M7 4v16l13-8z"/></svg></span>Watch story</span></div><div class="cap"><b>Maya Reyes · VP Engineering</b><q>Our standup became a five-minute read.</q></div></button>
+    <button class="v" data-i="1" aria-label="Play: Jonas Kuehn, Initech, 1 minute 48 seconds"><div class="th" style="--bgv:linear-gradient(160deg,#20c3ad,#06564c)" data-in="JK"><span class="tag">Initech</span><span class="dur">1:48</span><span class="play"><span><svg viewBox="0 0 24 24" fill="#06564c"><path d="M7 4v16l13-8z"/></svg></span></span></div><div class="cap"><b>Jonas Kuehn</b>Head of Platform<q>−54% incidents after deploys.</q></div></button>
+    <div class="side">
+      <button class="v" data-i="2" aria-label="Play: Ada Okafor, Umbrella, 2 minutes 31 seconds"><div class="th" style="--bgv:linear-gradient(160deg,#f0789a,#7a1d3a)" data-in="AO"><span class="dur">2:31</span><span class="play"><span><svg viewBox="0 0 24 24" fill="#7a1d3a"><path d="M7 4v16l13-8z"/></svg></span></span></div><div class="cap"><b>Ada Okafor</b>CTO, Umbrella<q>Security signed off in one meeting.</q></div></button>
+      <button class="v" data-i="3" aria-label="Play: Leo Tanaka, Hooli, 1 minute 22 seconds"><div class="th" style="--bgv:linear-gradient(160deg,#ffb35c,#a24b06)" data-in="LT"><span class="dur">1:22</span><span class="play"><span><svg viewBox="0 0 24 24" fill="#a24b06"><path d="M7 4v16l13-8z"/></svg></span></span></div><div class="cap"><b>Leo Tanaka</b>Staff Engineer, Hooli<q>It talks about work, not people.</q></div></button>
+    </div>
+  </div>
+</section>
+<dialog id="dl" aria-labelledby="dl-t"><div class="scr" id="scr"><button class="x" id="cx" aria-label="Close video">×</button><span id="st">▶ Playing</span><div class="sub" id="sub"></div><div class="bar"><span id="tm">0:00</span><i id="pr"></i><span id="du">2:14</span></div></div><div class="dc"><span id="dl-t"><b>Maya Reyes</b> · Globex</span><span>Captions on · Esc to close</span></div></dialog>
+<script>
+const V=[['Maya Reyes','Globex','linear-gradient(160deg,#7b72ff,#2b1f9e)',134,'“Everyone reads the Orbit summary before the meeting, so we only talk about what is stuck.”'],['Jonas Kuehn','Initech','linear-gradient(160deg,#20c3ad,#06564c)',108,'“Orbit showed us Friday deploys caused half our incidents.”'],['Ada Okafor','Umbrella','linear-gradient(160deg,#f0789a,#7a1d3a)',151,'“Read-only scopes and SOC 2 Type II. Security said yes in one meeting.”'],['Leo Tanaka','Hooli','linear-gradient(160deg,#ffb35c,#a24b06)',82,'“It describes the work, never the people. That is why we kept it.”']];
+const dl=document.getElementById('dl'),pr=document.getElementById('pr'),tm=document.getElementById('tm');let t=0,timer,last;
+const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+document.querySelectorAll('.v').forEach(b=>b.onclick=()=>{const v=V[b.dataset.i];last=b;document.getElementById('scr').style.setProperty('--bgv',v[2]);document.getElementById('dl-t').innerHTML=`<b>${v[0]}</b> · ${v[1]}`;document.getElementById('sub').textContent=v[4];document.getElementById('du').textContent=mm(v[3]);t=0;dl.showModal();clearInterval(timer);timer=setInterval(()=>{t=Math.min(v[3],t+1);tm.textContent=mm(t);pr.style.setProperty('--p',t/v[3]*100+'%')},250)});
+document.getElementById('cx').onclick=()=>dl.close();
+dl.addEventListener('close',()=>{clearInterval(timer);pr.style.setProperty('--p','0%');tm.textContent='0:00';last&&last.focus()});
+dl.addEventListener('click',e=>{if(e.target===dl)dl.close()});
+</script>

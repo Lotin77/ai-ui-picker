@@ -1,0 +1,158 @@
+<style>
+.app{position:fixed;inset:0;display:grid;grid-template-columns:232px 1fr;background:var(--bg);font-size:14px}
+.app .sb{background:var(--surface);border-inline-end:1px solid var(--line);padding:16px 12px;display:grid;align-content:start;gap:2px}
+.app .ws{display:flex;align-items:center;gap:8px;font-weight:700;padding:6px 8px 12px}.app .ws i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.app .srch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:8px;height:34px;padding:0 8px 0 10px;font:500 13px Inter;cursor:pointer;margin-bottom:10px;width:100%}
+.app .srch kbd{margin-inline-start:auto;border:1px solid var(--line);color:var(--muted)}
+.app .nv{padding:7px 8px;border-radius:7px;color:var(--muted)}.app .nv.on{background:var(--bg);color:var(--fg);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.app main{padding:28px 40px;display:grid;gap:18px;align-content:start}
+.app h1{font-size:22px;margin:0;letter-spacing:-.02em}.app .muted{color:var(--muted)}
+.app .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.app .kp div{border:1px solid var(--line);border-radius:10px;padding:14px;color:var(--muted);font-size:12.5px}.app .kp b{display:block;font-size:24px;color:var(--fg);margin-top:4px}
+.app .rows div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+</style>
+<div class="app" aria-hidden="true"><aside class="sb"><div class="ws"><i>✦</i>Acme Engineering</div><button class="srch" data-open tabindex="-1">⌕ Search or run…<kbd>⌘K</kbd></button><span class="nv on">📊 Weekly summary</span><span class="nv">🚀 Deploys</span><span class="nv">🔀 Pull requests</span><span class="nv">🔥 Incidents</span><span class="nv">👥 People</span><span class="nv">⚙️ Settings</span></aside>
+<main><h1>Week of Dec 15 – 21</h1><span class="muted">Payments shipped the new checkout. Review time is down 18%.</span><div class="kp"><div>PRs merged<b>291</b></div><div>Deploys<b>41</b></div><div>Review time<b>3.2h</b></div><div>Incidents<b>0</b></div></div><div class="rows"><div><span>orbit/api v2.14 → production</span><span class="muted">2h ago</span></div><div><span>orbit/web #1842 Checkout redesign</span><span class="muted">5h ago</span></div><div><span>orbit/infra node pool resize</span><span class="muted">yesterday</span></div><div><span>orbit/mobile 4.2 release branch</span><span class="muted">yesterday</span></div></div></main></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<style>
+[hidden]{display:none!important}
+mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,var(--accent) 70%,transparent)}
+.res{list-style:none;margin:0;padding:0;overflow:auto}
+.toast{position:fixed;inset-block-end:22px;inset-inline-start:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.25s;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font:500 14px Inter;z-index:60;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+kbd{font:600 11px Inter,system-ui;min-width:20px;height:20px;padding:0 5px;display:inline-grid;place-items:center;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation:none!important}}
+[data-pal]{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:64px;background:rgba(101,108,133,.8)}
+[data-theme=dark] [data-pal]{background:rgba(9,10,17,.8)}
+.p{width:640px;border-radius:8px;background:var(--surface);box-shadow:inset 1px 1px 0 0 rgba(255,255,255,.5),0 3px 8px 0 #555a64;display:flex;flex-direction:column;max-height:620px}
+[data-theme=dark] .p{box-shadow:inset 1px 1px 0 0 #2c2e40,0 3px 8px 0 #000309}
+.top{padding:12px 12px 0}
+.form{display:flex;align-items:center;height:56px;border-radius:6px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--accent);padding:0 12px;gap:10px;color:var(--accent)}
+.q{flex:1;border:0;background:none;outline:none;font:400 20px Inter;color:var(--fg);height:100%}
+.q::placeholder{color:var(--muted)}
+.cl{font:600 11px Inter;color:var(--muted);border:0;background:linear-gradient(-225deg,#d5dbe4,#f8f8f8);box-shadow:inset 0 -2px 0 0 #cdcde6,inset 0 0 1px 1px #fff,0 1px 2px 1px rgba(30,35,90,.4);border-radius:3px;padding:3px 6px;cursor:pointer}
+[data-theme=dark] .cl{background:linear-gradient(-26.5deg,#565872,#31355b);box-shadow:inset 0 -2px 0 0 #282d55,inset 0 0 1px 1px #51577d,0 2px 2px 0 rgba(3,4,9,.3);color:#c7c9d6}
+.res{padding:0 12px 12px;flex:1;min-height:0;overflow:auto}
+.gh{color:var(--accent);font:600 13px Inter;padding:14px 4px 6px;background:var(--surface);position:sticky;top:0}
+.it{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 12px;border-radius:4px;background:var(--bg);box-shadow:0 1px 3px 0 #d4d9e1;margin-bottom:4px;cursor:pointer}
+[data-theme=dark] .it{box-shadow:none;background:#090a11}
+.it[aria-selected=true]{background:var(--accent);color:#fff}
+[data-theme=dark] .it[aria-selected=true]{background:#5b4ee6}
+.it[aria-selected=true] .s,.it[aria-selected=true] .ic{color:rgba(255,255,255,.85)}
+.it[aria-selected=true] mark{color:#fff;background:rgba(255,255,255,.18)}
+.ic{color:var(--muted);font-size:18px;width:20px;text-align:center;flex:none}
+.av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 9px Inter;flex:none}
+.tx{flex:1;min-width:0;display:grid;gap:2px}.t{font-size:15px;font-weight:500}.s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+mark{text-decoration:none;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:2px;font-weight:600}
+.act{display:flex;gap:2px}.act button{all:unset;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;cursor:pointer;color:inherit;opacity:.7}.act button:hover{opacity:1;background:rgba(127,127,127,.18)}.act button:focus-visible{outline:2px solid currentColor}
+.ent{opacity:0}.it[aria-selected=true] .ent{opacity:1}
+.empty{text-align:center;padding:36px 20px;color:var(--muted);font-size:14px}.empty .big{font-size:38px}.empty b{display:block;color:var(--fg);font-size:17px;margin:10px 0 18px}
+.empty ul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;justify-items:center}.empty button{all:unset;cursor:pointer;color:var(--accent);font-weight:500}.empty button:hover{text-decoration:underline}
+.ft{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border-radius:0 0 8px 8px;background:var(--bg);box-shadow:0 -1px 0 0 #e0e3e8,0 -3px 6px 0 rgba(69,98,155,.12);font-size:12px;color:var(--muted)}
+[data-theme=dark] .ft{background:#1e2136;box-shadow:inset 0 1px 0 0 rgba(73,76,106,.5),0 -4px 8px 0 rgba(0,0,0,.2)}
+.ft ul{display:flex;gap:14px;list-style:none;margin:0;padding:0}.ft li{display:flex;align-items:center;gap:5px}
+.ft kbd{background:linear-gradient(-225deg,#d5dbe4,#f8f8f8);box-shadow:inset 0 -2px 0 0 #cdcde6,inset 0 0 1px 1px #fff,0 1px 2px 1px rgba(30,35,90,.4);color:#969faf;border-radius:3px;height:18px;min-width:20px}
+[data-theme=dark] .ft kbd{background:linear-gradient(-26.5deg,#565872,#31355b);box-shadow:inset 0 -2px 0 0 #282d55,inset 0 0 1px 1px #51577d,0 2px 2px 0 rgba(3,4,9,.3);color:#c7c9d6}
+.by{display:flex;align-items:center;gap:6px}.by b{color:var(--fg);font-weight:700}
+.toast{border-radius:6px}
+</style>
+<div data-pal>
+<div class="p" role="dialog" aria-modal="true" aria-label="Search Orbit">
+<div class="top"><div class="form"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M14.4 14.4 19 19l-4.6-4.6zM8.5 15.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14z" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg><input class="q" role="combobox" aria-expanded="true" aria-controls="res" aria-autocomplete="list" placeholder="Search Orbit" autocomplete="off" spellcheck="false" aria-label="Search"><button class="cl" type="button" onclick="PAL.close()">esc</button></div></div>
+<ul class="res" id="res" role="listbox" aria-label="Results"></ul>
+<div class="ft"><ul><li><kbd>↵</kbd> to select</li><li><kbd>↓</kbd><kbd>↑</kbd> to navigate</li><li><kbd>esc</kbd> to close</li></ul><span class="by">Search by <b>✦ Orbit</b></span></div>
+</div></div>
+<style>/* responsive + RTL */
+.av{font-size:10px}.px{display:none}
+.t,.k,.grp,.pv-k{unicode-bidi:isolate}.k,.pv-k{direction:ltr}
+[dir=rtl] .toast{transform:translate(50%,20px)}[dir=rtl] .toast.on{transform:translate(50%,0)}
+@media (max-width:860px){
+.app{grid-template-columns:200px minmax(0,1fr)}.app main{padding:28px 24px;overflow:auto}.app .kp{grid-template-columns:repeat(2,1fr)}.p{max-width:calc(100% - 40px)}
+}
+@media (max-width:560px){
+.app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+.app .sb{display:flex;align-items:center;gap:6px;overflow-x:auto;border-inline-end:0;border-bottom:1px solid var(--line);padding:10px 16px;scrollbar-width:none}
+.app .ws{flex:none;padding:0 8px 0 0;white-space:nowrap}.app .srch{width:auto;flex:none;margin:0;height:44px;padding:0 14px}.app .srch kbd{display:none}.app .nv{flex:none;white-space:nowrap;padding:12px 10px}
+.app main{padding:22px 16px}.app h1{font-size:21px}.app .rows div{gap:12px}.app .rows .muted{flex:none}
+.p{max-width:none;width:calc(100% - 24px)}
+.q{font-size:16px;min-width:0;text-overflow:ellipsis}.q::placeholder{text-overflow:ellipsis}
+.px{display:grid;place-items:center;flex:none;width:44px;height:44px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 18px Inter;cursor:pointer}
+.res{max-height:min(480px,calc(100vh - 230px))}
+.toast{width:max-content;max-width:calc(100% - 32px);text-align:center}
+.empty button{min-height:40px}
+}
+html:not([data-theme=dark]) .gh,html:not([data-theme=dark]) .it:not([aria-selected=true]) mark{color:#4f46e5}.it[aria-selected=true] .s{color:#fff}html:not([data-theme=dark]) .ft kbd{color:var(--muted)}
+.it[aria-selected=true] .act button{opacity:1}
+@media (max-width:560px){
+[data-pal]{padding-top:16px}.p{max-height:calc(100vh - 32px)}.cl{min-height:36px;min-width:44px;font-size:12px}.form{padding-inline:12px 8px}
+.q{font-size:18px}.act button{width:40px;height:40px}.res{max-height:none}.ft ul{display:none}.ft{justify-content:center}
+}
+</style>
+<script>
+const path=r=>r.g==='Repos'?'Repositories › '+r.s.split(' · ')[0]:r.g==='People'?'People › '+r.s:'Commands › '+r.s;
+window.CFG={groups:['Repos','People','Actions'],headName:g=>({Repos:'Repositories',People:'People',Actions:'Commands'}[g]),suggestHead:'Popular',limit:3,
+ item:(r,t)=>(r.av?'<span class="av" style="background:'+r.c+'">'+r.av+'</span>':'<span class="ic">'+(r.recent?'↺':r.g==='Repos'?'#':r.ic)+'</span>')+'<span class="tx"><span class="t">'+t+'</span>'+(r.recent?'':'<span class="s">'+path(r)+'</span>')+'</span>'+(r.recent?'<span class="act"><button type="button" data-fav aria-label="Save this search">☆</button><button type="button" data-x="'+PAL.esc(r.t)+'" aria-label="Remove from recent">✕</button></span>':'<span class="ent" aria-hidden="true">↵</span>'),
+ empty:q=>'<div class="big">🔍</div><b>No results for “'+q+'”</b>Try searching for:<ul><li><button data-fill="deploys">deploys</button></li><li><button data-fill="review time">review time</button></li><li><button data-fill="incident">incident</button></li></ul><p style="margin-top:22px;font-size:13px">Believe this query should return results? <button>Let us know</button>.</p>',
+ onClick:e=>{const x=e.target.closest('[data-x]');if(x){PAL.delRecent(x.dataset.x);PAL.q.focus();return true}const f=e.target.closest('[data-fav]');if(f){f.textContent=f.textContent==='☆'?'★':'☆';f.setAttribute('aria-label',f.textContent==='★'?'Saved':'Save this search');PAL.say('★ Saved to favourite searches');return true}}
+}</script>
+<script>(()=>{
+const C=window.CFG||{};
+const I=(n,s='')=>({icon:n,...s});
+const DATA=[
+ {g:'Repos',id:'api',t:'orbit/api',s:'Go · 312 PRs this quarter · deployed 2h ago',k:'backend service',ic:'▤',meta:'Repository',kbd:''},
+ {g:'Repos',id:'web',t:'orbit/web',s:'TypeScript · 248 PRs · 3 open reviews',k:'frontend next app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'infra',t:'orbit/infra',s:'Terraform · 61 PRs · 1 failing check',k:'terraform k8s',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'mobile',t:'orbit/mobile',s:'Swift · 97 PRs · release 4.2 in review',k:'ios app',ic:'▤',meta:'Repository'},
+ {g:'Repos',id:'ds',t:'orbit/design-system',s:'TypeScript · 44 PRs',k:'ui components',ic:'▤',meta:'Repository'},
+ {g:'People',id:'maya',t:'Maya Chen',s:'Payments · 4 reviews waiting',k:'payments engineer',av:'MC',c:'#e0567a',meta:'Member'},
+ {g:'People',id:'arjun',t:'Arjun Patel',s:'Platform · on call this week',k:'platform oncall',av:'AP',c:'#2f9e6b',meta:'Member'},
+ {g:'People',id:'lena',t:'Lena Fischer',s:'VP Engineering',k:'manager vp',av:'LF',c:'#e08a2e',meta:'Member'},
+ {g:'People',id:'tomas',t:'Tomás Ruiz',s:'Mobile · shipped 9 PRs',k:'mobile ios tomas',av:'TR',c:'#3b82f6',meta:'Member'},
+ {g:'People',id:'sofia',t:'Sofia Rossi',s:'Infra · reviewing orbit/infra',k:'infra devops',av:'SR',c:'#8b5cf6',meta:'Member'},
+ {g:'Actions',id:'sum',t:'Create weekly summary',s:'Draft this week’s update from PRs and deploys',k:'report digest write',ic:'✦',kbd:['⌘','⇧','S'],meta:'Command'},
+ {g:'Actions',id:'inv',t:'Invite teammate',s:'Send an invite by email or GitHub handle',k:'add member user',ic:'＋',kbd:['⌘','I'],meta:'Command'},
+ {g:'Actions',id:'inc',t:'Report an incident',s:'Open an incident and page whoever is on call',k:'outage page alert',ic:'⚠',kbd:['⌘','⇧','I'],meta:'Command'},
+ {g:'Actions',id:'dep',t:'Open deploys',s:'See every deploy across environments',k:'releases go',ic:'🚀',kbd:['G','D'],meta:'Navigation'},
+ {g:'Actions',id:'dark',t:'Toggle dark mode',s:'Switch the app theme',k:'theme appearance light',ic:'◐',kbd:['⌘','⇧','L'],meta:'Command'},
+ {g:'Actions',id:'slack',t:'Connect Slack',s:'Post the weekly summary to #eng-updates',k:'integration chat',ic:'#',meta:'Integration'}
+];
+let recent=['deploy failed api','maya review time','orbit/infra'];
+const root=document.querySelector('[data-pal]'),q=root.querySelector('.q'),ul=root.querySelector('.res'),pv=root.querySelector('.preview'),count=root.querySelector('.count');
+const toast=document.querySelector('.toast');window.PAL_SAY=m=>say(m);let rows=[],act=0,tt;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function match(text,qq){const t=text.toLowerCase();let i=t.indexOf(qq);if(i>-1)return{score:100-i+(i===0?50:0),idx:[...Array(qq.length)].map((_,k)=>i+k)};let j=0,idx=[];for(let k=0;k<t.length&&j<qq.length;k++)if(t[k]===qq[j]){idx.push(k);j++}return j===qq.length?{score:30-(idx[idx.length-1]-idx[0]),idx}:null}
+const hl=(text,idx)=>{if(!idx||!idx.length)return esc(text);let o='';[...text].forEach((ch,k)=>o+=idx.includes(k)?'<mark>'+esc(ch)+'</mark>':esc(ch));return o.replace(/<\/mark><mark>/g,'')};
+window.PAL={hl,esc};
+function compute(){let raw=q.value.trim(),scope=null;
+ if(C.sub&&root.dataset.sub)return C.sub(raw,root.dataset.sub);
+ if(C.prefix){const p=raw[0];if(p==='>'){scope='Actions';raw=raw.slice(1).trim()}else if(p==='@'){scope='People';raw=raw.slice(1).trim()}else if(p==='#'){scope='Repos';raw=raw.slice(1).trim()}}
+ root.dataset.scope=scope||'';
+ const qq=raw.toLowerCase();
+ if(!qq&&!scope){return [{head:'Recent'},...recent.map(r=>({g:'Recent',t:r,recent:1,ic:'↺',meta:'Recent search'})),{head:C.suggestHead||'Suggested'},...DATA.filter(d=>['sum','inv','api'].includes(d.id)).map(d=>({...d}))]}
+ const out=[];(C.groups||['Repos','People','Actions']).forEach(g=>{if(scope&&g!==scope)return;const hits=DATA.filter(d=>d.g===g).map(d=>{if(!qq)return{...d,idx:[],score:0};const m=match(d.t,qq)||(match(d.k+' '+d.s,qq)?{score:5,idx:[]}:null);return m?{...d,idx:m.idx,score:m.score}:null}).filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,C.limit||4);
+  if(hits.length)out.push({head:C.headName?C.headName(g):g},...hits)});
+ return out}
+function render(){const list=compute();rows=list.filter(r=>!r.head);act=Math.min(act,Math.max(rows.length-1,0));
+ if(count)count.textContent=q.value.trim()?rows.length+' result'+(rows.length===1?'':'s'):'';
+ if(!rows.length){ul.innerHTML='<li class="empty" role="presentation">'+C.empty(esc(q.value.trim()))+'</li>';q.removeAttribute('aria-activedescendant');pv&&C.preview&&(pv.innerHTML=C.previewEmpty?C.previewEmpty():'');bindEmpty();return}
+ let n=0;ul.innerHTML=list.map(r=>{if(r.head)return'<li class="gh" role="presentation">'+esc(r.head)+'</li>';const i=n++;return'<li role="option" class="it'+(r.recent?' rc':'')+'" id="o'+i+'" data-i="'+i+'" aria-selected="'+(i===act)+'">'+C.item(r,hl(r.t,r.idx))+'</li>'}).join('');
+ setAct(act,false)}
+function bindEmpty(){ul.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{q.value=b.dataset.fill;act=0;render();q.focus()})}
+function setAct(i,scroll=true){if(!rows.length)return;act=(i+rows.length)%rows.length;ul.querySelectorAll('[role=option]').forEach(li=>li.setAttribute('aria-selected',+li.dataset.i===act));const el=ul.querySelector('#o'+act);q.setAttribute('aria-activedescendant','o'+act);if(scroll&&el)el.scrollIntoView({block:'nearest'});if(pv&&C.preview)pv.innerHTML=C.preview(rows[act]);C.onActive&&C.onActive(rows[act])}
+function say(msg){if(!toast)return;toast.innerHTML=msg;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}
+function run(r){if(!r)return;if(r.fn){r.fn(r);return}if(r.recent){q.value=r.t;act=0;render();return}
+ const v=q.value.trim();if(v&&!recent.includes(v)){recent.unshift(v);recent=recent.slice(0,4)}
+ if(C.run&&C.run(r)===false)return;
+ const msg=r.g==='Repos'?'Opening <b>'+esc(r.t)+'</b>':r.g==='People'?'Opening <b>'+esc(r.t)+'</b>’s profile':r.id==='dark'?(document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark','Theme switched'):'<b>'+esc(r.t)+'</b> — done';
+ say('✓ '+msg);if(C.closeOnRun!==false)close()}
+q.addEventListener('input',()=>{act=0;render()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();setAct(act+1)}else if(e.key==='ArrowUp'){e.preventDefault();setAct(act-1)}else if(e.key==='Home'&&e.ctrlKey){setAct(0)}else if(e.key==='Enter'){e.preventDefault();run(rows[act])}else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';render()}else if(root.dataset.sub&&C.onBackEmpty)C.onBackEmpty();else close()}else if(e.key==='Backspace'&&!q.value&&C.onBackEmpty){C.onBackEmpty()}});
+ul.addEventListener('mousemove',e=>{const li=e.target.closest('[role=option]');if(li&&+li.dataset.i!==act)setAct(+li.dataset.i,false)});
+ul.addEventListener('click',e=>{if(C.onClick&&C.onClick(e))return;const li=e.target.closest('[role=option]');if(li){run(rows[+li.dataset.i]);q.focus()}});
+function open(){C.onOpen&&C.onOpen();root.hidden=false;document.body.classList.add('pal-open');q.value='';act=0;render();q.focus()}
+function close(){root.hidden=true;document.body.classList.remove('pal-open')}
+window.PAL.say=say;window.PAL.delRecent=t=>{recent=recent.filter(x=>x!==t);render()};window.PAL.open=open;window.PAL.close=close;window.PAL.render=render;window.PAL.q=q;
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();root.hidden?open():close()}else if(e.key==='Escape'&&!root.hidden&&document.activeElement!==q)close()});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+const ov=root.querySelector('.ov')||root;root.addEventListener('mousedown',e=>{if(e.target===ov)close()});
+document.body.classList.add('pal-open');render();
+})()</script>

@@ -1,0 +1,153 @@
+<style>
+.au{min-height:100vh;display:flex;flex-direction:column;background:var(--card)}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:20px 32px}
+.lg{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.lg i{width:28px;height:28px;border-radius:50%;background:conic-gradient(from 200deg,var(--accent),#ec4899,#f59e0b,var(--accent));display:grid;place-items:center}
+.lg i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--card)}
+.tb a{color:var(--muted);text-decoration:none;font-weight:500;font-size:13px;padding:8px 12px;border-radius:8px}
+.tb a:hover{background:var(--bg);color:var(--fg)}
+.mn{flex:1;display:grid;place-items:center;padding:10px 20px 40px}
+.col{width:440px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;font-weight:700;letter-spacing:-.02em}
+.sub{color:var(--muted);margin:0 0 28px;font-size:15px}
+.fl label{display:block;font-weight:600;margin-bottom:8px}
+.fl input{width:100%;height:52px;border:1.5px solid var(--line);border-radius:12px;padding:0 16px;font-size:16px;background:var(--card);transition:border-color .15s,box-shadow .15s}
+.fl input:hover{border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+.fl input:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}
+.fl input[aria-invalid=true]{border-color:var(--bad)}
+.fe{color:var(--bad);font-size:13px;margin-top:8px}
+.hint{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:13px;margin-top:12px}
+.hint svg{color:var(--accent);flex:none;margin-top:2px}
+.pb{width:100%;height:52px;margin-top:20px;border:0;border-radius:12px;background:var(--accent);color:var(--on);font-weight:600;font-size:15px;--spin:var(--on)}
+.pb:hover{filter:brightness(1.08)}.pb:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.alt{display:flex;flex-direction:column;gap:2px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.alt button{display:flex;align-items:center;gap:12px;height:46px;padding:0 10px;border:0;border-radius:10px;background:none;font-weight:500;text-align:start;--spin:var(--fg)}
+.alt button:hover{background:var(--bg)}
+.alt button span{flex:1}
+.alt button em{font-style:normal;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:5px 6px 5px 5px;border:1px solid var(--line);border-radius:99px;margin:0 0 22px;font-weight:500}
+.chip i{width:26px;height:26px;border-radius:50%;background:#fde68a;color:#78350f;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.chip button{border:0;background:var(--bg);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--accent)}
+.otp{display:flex;gap:14px;margin:6px 0 12px}
+.otp input{width:48px;height:60px;border:0;border-bottom:2.5px solid var(--line);background:none;text-align:center;font-size:32px;font-weight:600;border-radius:0}
+.otp input:focus{outline:none;border-bottom-color:var(--accent)}
+.otp.bad input{border-bottom-color:var(--bad)}
+.sm{display:flex;gap:18px;font-size:13px;margin-top:14px}
+.sm button,.lk{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:600;text-decoration:none}
+.sm button:disabled{color:var(--muted)}
+.big{font-size:56px;line-height:1;margin-bottom:18px}
+.ml{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:6px}
+.ml .h{padding:12px 16px;background:var(--bg);font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+.ml .b{padding:16px;font-size:13.5px}
+.ml .b b{display:block;font-size:14.5px;margin-bottom:6px}
+.ml .act{display:flex;gap:8px;margin-top:12px}
+.ml .act span{padding:7px 14px;border-radius:8px;background:var(--accent);color:var(--on);font-weight:600;font-size:12.5px}
+.ml .act span+span{background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+.lockb{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px 20px;background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--fg);border-bottom:1px solid color-mix(in srgb,var(--bad) 25%,transparent);font-size:13.5px}
+.lockb b{color:var(--bad)}
+.au:not([data-state=locked]) .lockb{display:none}
+.fo{display:flex;justify-content:center;gap:22px;padding:18px 0 76px;font-size:12.5px;color:var(--muted)}
+.fo span{display:inline-flex;gap:6px;align-items:center}.fo span i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+/* responsive */
+.col{max-width:100%}
+@media (max-width:560px){.tb{padding:12px 16px}.tb a{min-height:44px;display:flex;align-items:center}.mn{padding:16px 20px 28px;place-items:start center}.col{width:100%}h1{font-size:26px}.sub{margin-bottom:22px}.otp{gap:10px}.otp input{flex:1;width:auto;min-width:0;height:56px;font-size:28px}.sm{flex-wrap:wrap;gap:4px 18px}.sm button,.chip button{min-height:44px}.chip button{padding:4px 14px}.lockb{padding:12px 16px;justify-content:flex-start}.fo{flex-wrap:wrap;gap:8px 18px;padding:14px 16px 104px}.ml .act{flex-wrap:wrap}.ml .act span{padding:11px 14px}.alt button{height:50px}}
+</style>
+<div class="au" data-auth data-after="pass">
+ <div class="lockb" role="alert"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--bad)" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><b>Sign-in locked</b> for mara@shopdesk.io after too many attempts · unlocks in <b class="num" data-count>15:00</b></span></div>
+ <header class="tb"><div class="lg"><i></i>shopdesk</div><a href="#" onclick="return false">Need help?</a></header>
+ <main class="mn"><div class="col">
+
+  <section data-step="signin">
+   <h1>Sign in to Shopdesk</h1>
+   <p class="sub">Use your work email. We’ll check if your company uses single sign-on.</p>
+   <form class="signin" novalidate>
+    <div class="fl"><label for="c-em">Work email</label><input id="c-em" class="em-in" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"><div class="fe" role="alert" data-err="email" hidden></div></div>
+    <div class="hint" data-ssohint hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg><div><b>northwind.com uses Okta SSO.</b><br>You’ll sign in with your company account — no Shopdesk password needed.</div></div>
+    <div class="fe" data-err="form" hidden></div>
+    <button class="pb" type="submit"><span>Continue</span></button>
+   </form>
+   <div class="alt">
+    <button type="button"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.2-10.4 7.2-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span><em>›</em></button>
+    <button type="button" data-sso><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M14 9l2 2"/></svg><span>Sign in with SSO</span><em>›</em></button>
+   </div>
+  </section>
+
+  <section data-step="pass" hidden>
+   <h1>Enter your password</h1>
+   <div class="chip"><i>M</i>mara@shopdesk.io<button type="button" data-go="signin">Change</button></div>
+   <form class="pwf" novalidate>
+    <div class="fl"><label for="c-pw">Password</label><input id="c-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><div class="fe" role="alert" data-err="pw" hidden></div></div>
+    <button class="pb" type="submit"><span>Sign in</span></button>
+   </form>
+   <div class="sm"><button type="button">Forgot password?</button><button type="button">Email me a sign-in link</button></div>
+  </section>
+
+  <section data-step="totp" hidden>
+   <h1>Check your authenticator</h1>
+   <p class="sub">Type the 6-digit code shown for <b>Shopdesk</b>. It refreshes every 30 seconds.</p>
+   <div class="otp" role="group" aria-label="6-digit code"><input inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" maxlength="1"><input inputmode="numeric" aria-label="Digit 2" maxlength="1"><input inputmode="numeric" aria-label="Digit 3" maxlength="1"><input inputmode="numeric" aria-label="Digit 4" maxlength="1"><input inputmode="numeric" aria-label="Digit 5" maxlength="1"><input inputmode="numeric" aria-label="Digit 6" maxlength="1"></div>
+   <div class="fe" role="alert" data-err="otp" hidden></div>
+   <div class="sm"><button type="button">Use a backup code</button><button type="button" data-resend>Send code by SMS</button><button type="button" data-go="pass">Back</button></div>
+  </section>
+
+  <section data-step="device" hidden>
+   <div class="big" aria-hidden="true">📬</div>
+   <h1>Approve this sign-in by email</h1>
+   <p class="sub">New browser detected (Chrome on Windows, near Copenhagen). We sent this to <b>mara@shopdesk.io</b> and to your store owner:</p>
+   <div class="ml"><div class="h"><span>From: Shopdesk Security</span><span>09:42</span></div><div class="b"><b>Was this you?</b>Chrome 131 · Windows 11 · 203.0.113.24 · Copenhagen, SE<div class="act"><span>Yes, approve</span><span>No, secure account</span></div></div></div>
+   <button class="pb" type="button" data-approve><span>I’ve approved it — continue</span></button>
+  </section>
+
+  <section data-step="locked" hidden>
+   <div class="big" aria-hidden="true">🔒</div>
+   <h1>Let’s pause for a moment</h1>
+   <p class="sub">Five wrong attempts in a row. To protect Northwind Goods, sign-in for this account is paused for 15 minutes. Orders and payouts are not affected.</p>
+   <button class="pb" type="button" disabled>Try again in <span class="num" data-count>15:00</span></button>
+   <div class="sm"><button type="button">Reset password instead</button><button type="button">Ask an owner to unlock</button></div>
+  </section>
+
+  <section data-step="done" hidden>
+   <div class="big" aria-hidden="true">✅</div>
+   <h1>Welcome back, Mara</h1>
+   <p class="sub">Opening Orders · 12 need fulfilment.</p>
+   <button class="pb" type="button" data-go="signin">Start over</button>
+  </section>
+ </div></main>
+ <footer class="fo"><span><i></i>All systems normal</span><a class="lk" style="color:var(--muted);font-weight:500" href="#" onclick="return false">Privacy</a><a class="lk" style="color:var(--muted);font-weight:500" href="#" onclick="return false">Terms</a></footer>
+ <nav class="demo" aria-label="Preview states"><b>Preview</b><button data-go="signin">Email</button><button data-go="pass">Password</button><button data-go="totp">2FA code</button><button data-go="device">New device</button><button data-go="locked">Locked</button><small>Try “…@northwind.com”, password “wrong”, code 000000</small></nav>
+<script>(()=>{const R=document.currentScript.closest('[data-auth]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];let tries=0,bad=0,timer;
+const err=(k,m)=>{const e=$('[data-err="'+k+'"]');if(e){e.textContent=m;e.hidden=!m}};
+const busy=(b,on)=>{if(!b)return;b.disabled=on;b.classList.toggle('loading',on);b.setAttribute('aria-busy',on)};
+function go(n,init){$$('[data-step]').forEach(s=>s.hidden=s.dataset.step!==n);$$('[data-go]').forEach(b=>b.matches('.demo *')&&b.setAttribute('aria-pressed',b.dataset.go===n));R.dataset.state=n;
+ if(n==='totp'){$$('.otp input').forEach(i=>{i.value='';i.disabled=false});const o=$('.otp');o&&o.classList.remove('bad','checking');err('otp','')}
+ if(n==='locked')lock();else clearInterval(timer);
+ if(n==='signin'){tries=0;bad=0;R.dataset.fails=0;err('form','');err('otp','')}
+ const f=$('[data-step="'+n+'"] input:not([disabled])');!init&&f&&setTimeout(()=>f.focus({preventScroll:true}),40)}
+R.go=go;R.err=err;R.busy=busy;
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go)}));
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
+const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
+ [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
+ if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
+ setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});
+$$('[data-sso]').forEach(b=>b.addEventListener('click',()=>{busy(b,true);setTimeout(()=>{busy(b,false);go('device')},1100)}));
+const ins=$$('.otp input'),val=()=>ins.map(x=>x.value).join('');
+if(ins.length>1)ins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);el.closest('.otp').classList.remove('bad');if(el.value&&ins[i+1])ins[i+1].focus();chk()});
+ el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1]){ins[i-1].focus();ins[i-1].value=''}if(e.key==='ArrowLeft'&&ins[i-1])ins[i-1].focus();if(e.key==='ArrowRight'&&ins[i+1])ins[i+1].focus()});
+ el.addEventListener('paste',e=>{e.preventDefault();const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);[...d].forEach((c,j)=>ins[j].value=c);(ins[d.length]||ins[5]).focus();chk()})});
+else if(ins.length===1)ins[0].addEventListener('input',()=>{ins[0].value=ins[0].value.replace(/\D/g,'').slice(0,6);ins[0].closest('.otp').classList.remove('bad');chk()});
+function chk(){const v=val();if(v.length<6)return;const o=$('.otp');o.classList.add('checking');ins.forEach(i=>i.disabled=true);err('otp','');
+ setTimeout(()=>{o.classList.remove('checking');ins.forEach(i=>i.disabled=false);if(v==='000000'){bad++;R.dataset.fails=tries+bad;if(bad>=3){go('locked');return}o.classList.add('bad');err('otp','That code didn’t match. '+(3-bad)+(3-bad===1?' try':' tries')+' left before your account locks.');ins.forEach(i=>i.value='');ins[0].focus()}else go('device')},850)}
+$$('[data-resend]').forEach(b=>b.addEventListener('click',()=>{let s=30;b.disabled=true;const t=()=>{b.textContent='Resend in 0:'+String(s).padStart(2,'0');if(s--<=0){clearInterval(i);b.disabled=false;b.textContent='Send code by SMS'}};t();const i=setInterval(t,1000)}));
+$$('[data-approve]').forEach(b=>b.addEventListener('click',()=>{busy(b,true);setTimeout(()=>{busy(b,false);go('done')},900)}));
+function lock(){clearInterval(timer);let s=14*60+59;const ts=$$('[data-count]');const t=()=>{const m=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');ts.forEach(x=>x.textContent=m);s>0&&s--};t();timer=setInterval(t,1000)}
+go(R.dataset.start||'signin',1)})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-auth]'),f=R.querySelector('.pwf'),em=R.querySelector('.em-in'),h=R.querySelector('[data-ssohint]');let n=0;
+const sso=()=>/@northwind\.com$/i.test(em.value.trim());
+em.addEventListener('input',()=>{h.hidden=!sso();R.dataset.after=sso()?'device':'pass';R.querySelector('form.signin .pb span').textContent=sso()?'Continue with Okta':'Continue'});
+f.addEventListener('submit',e=>{e.preventDefault();const p=f.elements.password,b=f.querySelector('[type=submit]');R.err('pw','');p.removeAttribute('aria-invalid');
+ if(p.value.length<8){p.setAttribute('aria-invalid','true');R.err('pw','Passwords are at least 8 characters.');return}
+ R.busy(b,true);setTimeout(()=>{R.busy(b,false);if(/wrong/i.test(p.value)){n++;if(n>=5){R.go('locked');return}p.setAttribute('aria-invalid','true');R.err('pw','That password isn’t right. '+(5-n)+' attempts left before a 15-minute pause.');p.select()}else R.go('totp')},900)})})()</script>
+</div>

@@ -1,0 +1,16 @@
+{
+  "name": "Sekke wallet (Persian, RTL)",
+  "name_fa": "کیف پول سکه",
+  "platform": "flutter",
+  "direction": "rtl",
+  "lang": "fa",
+  "theme": "light",
+  "references": [
+    { "name": "Revolut", "url": "https://www.revolut.com" },
+    { "name": "Monzo", "url": "https://monzo.com" },
+    { "name": "Material Design 3", "url": "https://m3.material.io" },
+    { "name": "Apple Wallet", "url": "https://www.apple.com/wallet/" }
+  ],
+  "head": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\"><link href=\"https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap\" rel=\"stylesheet\">",
+  "baseCss": "*{box-sizing:border-box;letter-spacing:0}:root{--bg:#f4f5f9;--card:#fff;--fg:#14151a;--muted:#6c7080;--line:#e6e8ef;--accent:#3b5bfd;--on-accent:#fff;--ok:#08794f;--bad:#c92a30}[data-theme=dark]{--bg:#0d0e12;--card:#17181e;--fg:#f1f2f6;--muted:#8f93a3;--line:#262833;--accent:#6f86ff;--on-accent:#0b0d18;--ok:#2fca8c;--bad:#ff7a7d}body{margin:0;background:var(--bg);color:var(--fg);font-family:Vazirmatn,system-ui,sans-serif;min-height:100vh}.sb{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:13px;font-weight:600}.num{font-variant-numeric:tabular-nums}"
+}

@@ -1,0 +1,50 @@
+<style>
+body{background:var(--bg);display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.hd{display:flex;align-items:center;gap:10px;padding:6px 14px 12px;border-bottom:1px solid var(--line);background:var(--card)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ffd36b,#f59e0b);color:#7a4a00;display:grid;place-items:center;font-weight:800;font-size:19px;position:relative}
+.av::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--ok);border:2px solid var(--card);bottom:0;inset-inline-end:0}
+.hd b{display:block;font-size:16px}.hd small{color:var(--ok);font-size:12px}
+.prog{margin-inline-start:auto;display:flex;gap:5px;align-items:center}
+.prog i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:all .3s}.prog i.on{background:var(--accent);width:20px;border-radius:9px}
+.skip{min-height:44px;padding:0 12px;border:0;background:none;color:var(--muted);font:600 14px Vazirmatn;cursor:pointer;border-radius:12px}
+.skip:hover{color:var(--fg);background:var(--bg)}
+.log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:82%;padding:10px 14px;border-radius:20px;font-size:15px;line-height:1.85;animation:in .35s cubic-bezier(.2,1.2,.4,1)}
+.bot{background:var(--card);border-start-start-radius:6px;align-self:flex-start;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.me{background:var(--accent);color:var(--on-accent);border-start-end-radius:6px;align-self:flex-end}
+@keyframes in{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.bot .vis{display:block;min-width:236px;margin:8px 0 2px;border-radius:14px;padding:12px;background:var(--bg);font-size:13px}
+.vis .row{display:flex;gap:16px;justify-content:space-between;padding:4px 0}.vis .row+.row{border-top:1px dashed var(--line)}
+.typing{display:flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.step{align-self:center;font-size:11.5px;color:var(--muted);background:var(--card);border-radius:99px;padding:3px 12px;margin:6px 0}
+.qr{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 22px;border-top:1px solid var(--line);background:var(--card);min-height:84px;align-items:center}
+.qr button{min-height:46px;padding:0 18px;border-radius:99px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:600 15px Vazirmatn;cursor:pointer;transition:all .15s}
+.qr button.p{background:var(--accent);color:var(--on-accent)}
+.qr button:hover{transform:translateY(-1px)}.qr button:active{transform:scale(.96)}
+.qr button:disabled{opacity:.4;cursor:default;transform:none}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+<div class="sb" style="background:var(--card)"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<div class="hd"><div class="av">س</div><div><b>سکه</b><small>آنلاین</small></div><div class="prog" id="prog" aria-label="مرحله"><i class="on"></i><i></i><i></i></div><button class="skip" id="skip">رد شدن</button></div>
+<div class="log" id="log" aria-live="polite"></div>
+<div class="qr" id="qr"></div>
+<script>
+const $=id=>document.getElementById(id),L=$('log'),Q=$('qr'),P=[...$('prog').children];
+const steps=[
+{t:'مرحله‌ی ۱ از ۳',m:['سلام! من سکه‌ام 👋','کیف پولی که همه‌ی کارت‌های بانکی‌ات را یک‌جا نشان می‌دهد.','<span class="vis"><span class="row"><span>💳 ملی</span><b>۴٬۲۰۰٬۰۰۰</b></span><span class="row"><span>💳 ملت</span><b>۶٬۰۸۰٬۰۰۰</b></span><span class="row"><span>جمع</span><b>۱۰٬۲۸۰٬۰۰۰ تومان</b></span></span>'],a:['جالبه، بعدی؟','این امنه؟']},
+{t:'مرحله‌ی ۲ از ۳',m:['کارت‌به‌کارت هم کمتر از ۱۰ ثانیه طول می‌کشد ⚡','مبلغ را که بزنی، به حروف هم می‌نویسمش: «دویست هزار تومان» — که صفر اضافه نزنی 😉'],a:['خوبه، بعدی','کارمزد داره؟']},
+{t:'مرحله‌ی ۳ از ۳',m:['آخرین چیز: هر خریدت خودکار دسته‌بندی می‌شود 📊','آذر: خوراک ۳۸٪، حمل‌ونقل ۲۱٪ — ۱۲٪ کمتر از آبان. 👏'],a:['شروع کنیم 🚀']}];
+const extra={'این امنه؟':'بله 🔒 رمز کارت‌ها هیچ‌وقت ذخیره نمی‌شود و ورود با اثر انگشت است.','کارمزد داره؟':'فقط کارمزد شاپرک: ۶۰۰ تومان. سکه چیزی اضافه نمی‌گیرد.'};
+let i=-1,busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+let fast=true;async function say(arr){if(fast){arr.forEach(m=>add('m bot',m));fast=false;return}busy=true;Q.querySelectorAll('button').forEach(b=>b.disabled=true);for(const m of arr){const t=add('m bot typing','<i></i><i></i><i></i>');await wait(650);t.remove();add('m bot',m);await wait(220)}busy=false}
+function chips(list){Q.innerHTML='';list.forEach((a,k)=>{const b=document.createElement('button');b.textContent=a;if(k===0)b.className='p';b.onclick=()=>pick(a);Q.appendChild(b)})}
+async function pick(a){if(busy)return;add('m me',a);if(extra[a]){await say([extra[a]]);chips(steps[i].a.filter(x=>x!==a));return}next()}
+async function next(){i++;if(i>2)return done();P.forEach((p,k)=>p.classList.toggle('on',k===i));add('step',steps[i].t);await say(steps[i].m);chips(steps[i].a)}
+async function done(){P.forEach(p=>p.classList.add('on'));Q.innerHTML='';await say(['عالی! حالا فقط شماره‌ی موبایلت را لازم دارم تا حسابت را بسازم 📱']);Q.innerHTML='';const b=document.createElement('button');b.className='p';b.textContent='ورود با شماره‌ی موبایل';b.style.flex='1';Q.appendChild(b);const r=document.createElement('button');r.textContent='از اول';r.onclick=()=>{L.innerHTML='';i=-1;next()};Q.appendChild(r);$('skip').hidden=true}
+$('skip').onclick=()=>{if(!busy){i=2;add('m me','بعداً می‌خوانم');done()}};
+next();
+</script>

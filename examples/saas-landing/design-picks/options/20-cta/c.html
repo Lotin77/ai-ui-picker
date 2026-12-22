@@ -1,0 +1,68 @@
+<style>
+.w{padding:48px 56px;min-height:520px;display:grid;align-content:center}
+.box{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+.l{padding:48px;background:var(--surface)}
+.l h2{margin:0 0 12px;font-size:40px;letter-spacing:-.035em;line-height:1.08}
+.l p{margin:0 0 24px;color:var(--muted);font-size:16.5px;line-height:1.6}
+.sum{border-radius:14px;background:var(--bg);border:1px solid var(--line);padding:16px 18px;font-size:14px;line-height:1.55;box-shadow:0 18px 40px -30px rgba(20,16,60,.5)}
+.sum b{display:block;font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.sum span{color:var(--muted)}
+.r{padding:48px;display:flex;flex-direction:column;justify-content:center;background:var(--bg)}
+.r h3{margin:0 0 6px;font-size:20px}
+.r>p{margin:0 0 20px;color:var(--muted);font-size:15px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:10px}
+input{flex:1;height:50px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:500 15px Inter;outline:none;transition:border-color .15s,box-shadow .15s;min-width:0}
+input:hover{border-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+input[aria-invalid=true]{border-color:#dc2626;box-shadow:0 0 0 4px rgba(220,38,38,.15)}
+input:disabled{background:var(--surface);color:var(--muted)}
+button{height:50px;padding:0 22px;border-radius:12px;border:0;background:var(--accent);color:#fff;font:600 15px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-width:150px;justify-content:center}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+button:disabled{cursor:progress;opacity:.8}
+.sp{width:16px;height:16px;border-radius:50%;border:2px solid #fff;border-top-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg{min-height:22px;margin-top:10px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.msg.err{color:#dc2626}
+[data-theme=dark] .msg.err{color:#f87171}
+.msg.hint{color:var(--muted)}
+.ok{display:none;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:color-mix(in srgb,#16a34a 10%,var(--bg));border:1px solid color-mix(in srgb,#16a34a 40%,var(--line))}
+.ok i{width:36px;height:36px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+.ok b{display:block}
+.ok span{font-size:14px;color:var(--muted)}
+.done .ok{display:flex}
+.done form{display:none}
+.trust{margin-top:22px;display:flex;gap:16px;font-size:13px;color:var(--muted)}
+[data-theme=dark] button{background:#6d5ef5}
+input[type=email]{direction:ltr}[dir=rtl] input[type=email]{text-align:right}
+@media (max-width:860px){.w{padding:32px}.box{grid-template-columns:minmax(0,1fr)}.l,.r{padding:36px}.trust{flex-wrap:wrap;gap:8px 16px}}
+@media (max-width:560px){.w{padding:16px;min-height:0}.l,.r{padding:28px 20px}.l h2{font-size:32px}.l p{font-size:16px}.row{flex-direction:column}input{flex:none;width:100%;font-size:16px}button{width:100%}}
+button span{display:inline-block}[dir=rtl] button span:not(.sp){transform:scaleX(-1)}[dir=rtl] .sum{direction:ltr;unicode-bidi:isolate;text-align:right}
+input::placeholder{color:var(--muted);opacity:1}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="cc-h">
+  <div class="box">
+    <div class="l"><h2 id="cc-h">Get a sample summary in your inbox</h2><p>See exactly what your team would get on Monday morning, built from a public repo of your choice.</p>
+      <div class="sum"><b>Week 51 · acme/web</b>42 PRs merged, median review <strong>5.2 h</strong> (−18%). 2 incidents, both traced to Thursday's cache deploy. <span>Stuck: #1893 waiting 3 days for review.</span></div></div>
+    <div class="r" id="r">
+      <h3>Work email</h3><p>We send one sample. No newsletter unless you ask.</p>
+      <form id="f" novalidate><label for="em">Email address</label><div class="row"><input id="em" type="email" placeholder="you@company.com" autocomplete="email" aria-describedby="m"><button id="b">Send sample <span aria-hidden="true">→</span></button></div><div class="msg hint" id="m" aria-live="polite">Try “maya@globex”, then a full address.</div></form>
+      <div class="ok" role="status"><i aria-hidden="true">✓</i><div><b>Sample on its way</b><span id="okm">Check your inbox in about a minute.</span></div></div>
+      <div class="trust"><span>🔒 SOC 2 Type II</span><span>✕ No spam, ever</span><span>↺ Unsubscribe in 1 click</span></div>
+    </div>
+  </div>
+</section>
+<script>
+const f=document.getElementById('f'),em=document.getElementById('em'),b=document.getElementById('b'),m=document.getElementById('m'),r=document.getElementById('r');
+const err=t=>{em.setAttribute('aria-invalid','true');m.className='msg err';m.textContent='⚠ '+t;em.focus()};
+em.oninput=()=>{if(em.getAttribute('aria-invalid')){em.removeAttribute('aria-invalid');m.className='msg hint';m.textContent=''}};
+f.onsubmit=e=>{e.preventDefault();const v=em.value.trim();
+ if(!v)return err('Enter your work email.');
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v))return err('That doesn’t look like an email. Example: maya@globex.com');
+ if(/@(gmail|yahoo|hotmail|outlook)\./i.test(v))return err('Please use a work email so we can match your GitHub org.');
+ b.disabled=true;em.disabled=true;b.innerHTML='<span class="sp" aria-hidden="true"></span>Sending…';
+ setTimeout(()=>{r.classList.add('done');document.getElementById('okm').textContent='Sent to '+v+'. Check your inbox in about a minute.'},1200)};
+</script>

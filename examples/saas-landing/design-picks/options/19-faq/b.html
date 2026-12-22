@@ -1,0 +1,54 @@
+<style>
+.w{padding:52px 72px;display:grid;grid-template-columns:320px 1fr;gap:56px}
+.intro h2{margin:0;font-size:38px;letter-spacing:-.03em;line-height:1.08}
+.intro>p{color:var(--muted);line-height:1.6;margin:14px 0 26px}
+.help{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--surface)}
+.help b{display:block;font-size:15px}
+.help span{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:6px 0 16px}
+.help span i{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px color-mix(in srgb,#16a34a 20%,transparent)}
+.help a{display:flex;justify-content:center;align-items:center;height:44px;border-radius:12px;background:var(--accent);color:#fff;font-weight:600;text-decoration:none}
+.help a:hover{filter:brightness(1.08)}
+.help a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.help a+a{margin-top:8px;background:transparent;color:var(--fg);border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 40px;align-content:start}
+.qa{position:relative;padding-top:18px;border-top:1px solid var(--line)}
+.qa h3{margin:0 0 8px;font-size:16.5px;display:flex;align-items:start;gap:10px;line-height:1.35}
+.qa h3 .ic{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);margin-top:-4px}
+.qa h3 .ic svg{width:16px;height:16px}
+.qa p{margin:0;padding-inline-start:40px;color:var(--muted);font-size:14.5px;line-height:1.6}
+.lk{position:absolute;top:12px;inset-inline-end:-6px;width:36px;height:36px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer;opacity:0;transition:opacity .15s;font:600 16px Inter}
+.qa:hover .lk,.lk:focus-visible{opacity:1}
+.lk:hover{background:var(--surface);color:var(--fg)}
+.lk:focus-visible{outline:2px solid var(--accent)}
+.toast{position:fixed;bottom:22px;inset-inline:16px;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;transform:translateY(20px);opacity:0;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+[data-theme=dark] .help a:first-of-type{background:#6d5ef5}
+@media (max-width:860px){.w{padding:44px 32px;grid-template-columns:minmax(0,1fr);gap:36px}.intro>p{max-width:560px}.help{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 10px}.help b{grid-column:1}.help span{grid-column:1;margin:4px 0 0}.help a{grid-row:1/3;grid-column:2;padding:0 18px}.help a+a{grid-column:3;margin-top:0}}
+@media (max-width:560px){.w{padding:36px 20px;gap:28px}.intro h2{font-size:31px}.intro>p{margin:12px 0 22px}.help{display:block}.help span{margin:6px 0 16px}.help a+a{margin-top:8px}.grid{grid-template-columns:minmax(0,1fr);gap:22px}.qa h3{padding-inline-end:34px}.qa p{font-size:15px}}
+@media (hover:none),(max-width:560px){.lk{opacity:1;top:8px;width:44px;height:44px;inset-inline-end:-10px}}
+[dir=rtl] .qa p{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="fb-h">
+  <div class="intro">
+    <h2 id="fb-h">Questions, answered up front</h2>
+    <p>No clicking around. Every answer is on the page, so security and finance can read it in one pass.</p>
+    <div class="help"><b>Talk to a real engineer</b><span><i></i>Online now · replies in ~2 h</span><a href="#">Start a chat</a><a href="#">Book a security review</a></div>
+  </div>
+  <div class="grid" id="g"></div>
+</section>
+<div class="toast" id="t" role="status"></div>
+<script>
+const I={card:'<path d="M3 6h18v12H3zM3 10h18"/>',shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',git:'<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5c0 4-6 3-11 6"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',server:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>',x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'};
+const F=[
+['pricing','card','How much does Orbit cost?','Hobby is free for one repo. Team is $12 per user / month ($10 billed yearly). Enterprise adds SSO, SCIM and audit logs at a custom price. 14-day trial, no card.'],
+['soc2','shield','Is Orbit SOC 2 compliant?','Yes, SOC 2 Type II, audited yearly by an independent firm. AES-256 at rest, TLS 1.3 in transit. The report is available under NDA.'],
+['github','git','What GitHub permissions does Orbit need?','A GitHub App with read-only access to PRs, commits, checks and deployments. It never reads file contents or writes to repos. You pick the repos.'],
+['retention','clock','How long do you keep our data?','7 days on Hobby, 1 year on Team, up to 3 years on Enterprise. Delete any repo’s data anytime; all data is purged 30 days after you cancel.'],
+['self-host','server','Can we self-host Orbit?','Yes, on Enterprise: your own Kubernetes cluster via our Helm chart, or a single-tenant cloud in the EU or US. Air-gapped installs supported.'],
+['cancel','x','How do I cancel?','Settings → Billing → Cancel plan. No call, no form. Access lasts until the period ends; yearly plans get a prorated refund within 30 days.']];
+document.getElementById('g').innerHTML=F.map(f=>`<article class="qa" id="${f[0]}"><h3><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[f[1]]}</svg></span>${f[2]}</h3><p>${f[3]}</p><button class="lk" data-id="${f[0]}" aria-label="Copy link to: ${f[2]}">#</button></article>`).join('');
+const t=document.getElementById('t');let h;
+document.querySelectorAll('.lk').forEach(b=>b.onclick=()=>{const u='orbit.dev/faq#'+b.dataset.id;try{navigator.clipboard&&navigator.clipboard.writeText('https://'+u).catch(()=>{})}catch(e){}t.textContent='Link copied: '+u;t.classList.add('on');clearTimeout(h);h=setTimeout(()=>t.classList.remove('on'),1800)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()});
+</script>

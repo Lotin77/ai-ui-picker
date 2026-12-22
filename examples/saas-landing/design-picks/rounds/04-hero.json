@@ -1,0 +1,114 @@
+{
+  "order": 17,
+  "section": "Page sections",
+  "section_fa": "بخش‌های صفحه",
+  "emoji": "🦸",
+  "title": "Hero section",
+  "title_fa": "بخش اول صفحه (هیرو)",
+  "question": "The first screen people see. Which layout sells Orbit best?",
+  "question_fa": "اولین صفحه‌ای که مردم می‌بینند. کدام چیدمان اوربیت را بهتر می‌فروشد؟",
+  "viewport": "desktop",
+  "height": 850,
+  "options": [
+    {
+      "id": "A",
+      "name": "Centered + product shot",
+      "name_fa": "وسط‌چین + تصویر محصول",
+      "summary": "Headline, two buttons, then a tilted app screenshot.",
+      "summary_fa": "تیتر، دو دکمه و بعد تصویر کج‌شده‌ی اپ.",
+      "why": "Shows the real product immediately — the most proven SaaS pattern.",
+      "why_fa": "محصول واقعی را بلافاصله نشان می‌دهد — امتحان‌پس‌داده‌ترین الگوی SaaS.",
+      "file": "options/04-hero/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "perspective product screenshot"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Split + live stats",
+      "name_fa": "دوستونه + آمار زنده",
+      "summary": "Copy on the left, an animated metrics card on the right.",
+      "summary_fa": "متن در چپ، کارت آمار متحرک در راست.",
+      "why": "Proves value with numbers; the counter animation draws the eye.",
+      "why_fa": "با عدد ارزش را ثابت می‌کند؛ شمارنده‌ی متحرک چشم را می‌گیرد.",
+      "file": "options/04-hero/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "split hero with live card"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Bento grid",
+      "name_fa": "شبکه‌ی بنتو",
+      "summary": "Headline above a grid of feature tiles with mini visuals.",
+      "summary_fa": "تیتر بالای شبکه‌ای از کاشی‌های ویژگی با تصویرهای کوچک.",
+      "why": "Explains five features in one glance; very 2025-26.",
+      "why_fa": "پنج ویژگی را در یک نگاه توضیح می‌دهد؛ کاملاً به‌روز.",
+      "file": "options/04-hero/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple",
+          "url": "https://www.apple.com",
+          "what": "bento feature grids"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "tile borders"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Spotlight beam + typed words",
+      "name_fa": "نورافکن + کلمه‌ی تایپ‌شونده",
+      "summary": "Black stage, light beam, rotating headline word, logo strip.",
+      "summary_fa": "صحنه‌ی مشکی، پرتو نور، کلمه‌ی چرخان در تیتر، ردیف لوگوها.",
+      "why": "Dramatic first impression; motion keeps attention.",
+      "why_fa": "اولین برخورد پرهیجان؛ حرکت توجه را نگه می‌دارد.",
+      "file": "options/04-hero/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Aceternity UI",
+          "url": "https://ui.aceternity.com/components/spotlight",
+          "what": "spotlight beam"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "black stage + logo strip"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Sticky notes + testimonial",
+      "name_fa": "یادداشت‌های چسبان + نظر مشتری",
+      "summary": "Warm paper, highlighter headline, tilted note cards.",
+      "summary_fa": "کاغذ گرم، تیتر ماژیک‌خورده، کارت‌های یادداشت کج.",
+      "why": "Shows the actual output (the summary) in a human way.",
+      "why_fa": "خروجی واقعی (خلاصه) را به شکلی انسانی نشان می‌دهد.",
+      "file": "options/04-hero/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "hand-made, friendly hero"
+        },
+        {
+          "ref": "Gumroad",
+          "url": "https://gumroad.com",
+          "what": "hard shadows"
+        }
+      ]
+    }
+  ]
+}

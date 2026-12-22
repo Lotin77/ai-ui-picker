@@ -1,0 +1,155 @@
+{
+  "order": 99,
+  "section": "Final",
+  "section_fa": "پایانی",
+  "emoji": "✅",
+  "title": "Final composition",
+  "title_fa": "ترکیب نهایی",
+  "question": "The whole Orbit landing page — nav, hero, logos, features, pricing, testimonial, call to action, footer — in five densities and moods. This is the approval gate: pick the one to build.",
+  "question_fa": "کل صفحه‌ی فرود اوربیت — منو، هیرو، لوگوها، ویژگی‌ها، قیمت، نظر مشتری، دعوت به اقدام، فوتر — در پنج تراکم و حال‌وهوا. این مرحله‌ی تأیید است: همانی را انتخاب کن که ساخته شود.",
+  "viewport": "desktop",
+  "height": 3560,
+  "options": [
+    {
+      "id": "A",
+      "name": "Balanced",
+      "name_fa": "متعادل",
+      "summary": "Centered hero with the product below, 3×2 feature cards, raised middle plan, accent CTA band.",
+      "summary_fa": "هیروی وسط‌چین با تصویر محصول زیرش، کارت‌های ویژگی ۳×۲، پلن وسط برجسته، نوار دعوت رنگی.",
+      "why": "The safe, proven SaaS rhythm — every section is easy to scan and nothing fights for attention.",
+      "why_fa": "ریتم امتحان‌پس‌داده‌ی SaaS — هر بخش راحت مرور می‌شود و هیچ چیز برای جلب توجه دعوا نمی‌کند.",
+      "file": "options/99-final/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "centered hero with product shot beneath"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/pricing",
+          "what": "three-tier pricing with raised plan"
+        }
+      ],
+      "tokens": {
+        "container": 1120,
+        "h1": 60,
+        "radius": 14,
+        "sectionPad": 72
+      }
+    },
+    {
+      "id": "B",
+      "name": "Compact / dense",
+      "name_fa": "فشرده",
+      "summary": "Split hero, hairline-ruled feature grid, pricing as one bordered table, three testimonials in a row.",
+      "summary_fa": "هیروی دوستونه، شبکه‌ی ویژگی با خطوط نازک، قیمت به شکل یک جدول، سه نظر مشتری در یک ردیف.",
+      "why": "Most information per screen — engineers who skim get everything above the fold; least scrolling.",
+      "why_fa": "بیشترین اطلاعات در هر صفحه — برنامه‌نویس‌هایی که سریع مرور می‌کنند همه‌چیز را بدون اسکرول زیاد می‌بینند.",
+      "file": "options/99-final/b.html",
+      "inspiredBy": [
+        {
+          "ref": "PlanetScale",
+          "url": "https://planetscale.com",
+          "what": "hairline grids and dense developer layout"
+        },
+        {
+          "ref": "Sentry",
+          "url": "https://sentry.io/pricing/",
+          "what": "pricing tiers joined in one bordered table"
+        }
+      ],
+      "tokens": {
+        "container": 1200,
+        "h1": 44,
+        "radius": 7,
+        "sectionPad": 48,
+        "body": 14
+      }
+    },
+    {
+      "id": "C",
+      "name": "Spacious editorial",
+      "name_fa": "جادار و مجله‌ای",
+      "summary": "Big serif headlines, numbered features in two columns, ruled sections, a pull-quote like a magazine.",
+      "summary_fa": "تیترهای سریف بزرگ، ویژگی‌های شماره‌دار در دو ستون، بخش‌های خط‌کشی‌شده، نقل‌قول برجسته مثل مجله.",
+      "why": "Feels confident and thoughtful — sells to engineering leaders who read, not just skim.",
+      "why_fa": "مطمئن و سنجیده به نظر می‌رسد — به مدیران مهندسی‌ای می‌فروشد که می‌خوانند، نه فقط مرور می‌کنند.",
+      "file": "options/99-final/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Press",
+          "url": "https://press.stripe.com",
+          "what": "serif display type and generous rhythm"
+        },
+        {
+          "ref": "The Browser Company",
+          "url": "https://browsercompany.com",
+          "what": "editorial serif headlines with calm spacing"
+        }
+      ],
+      "tokens": {
+        "display": "Fraunces 84",
+        "body": "Instrument Serif 24",
+        "rules": "1px fg",
+        "container": 1180
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark",
+      "name_fa": "تیره",
+      "summary": "Night canvas with violet glow, gradient headline, bento feature grid, gradient-bordered plan.",
+      "summary_fa": "بوم شب با درخشش بنفش، تیتر گرادیانی، شبکه‌ی بنتو برای ویژگی‌ها، پلن با حاشیه‌ی گرادیانی.",
+      "why": "Matches how developers set up their tools and makes the product screenshot glow; always dark by design.",
+      "why_fa": "با تنظیم ابزارهای برنامه‌نویس‌ها جور است و اسکرین‌شات محصول را می‌درخشاند؛ عمداً همیشه تیره است.",
+      "file": "options/99-final/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "dark canvas, glow behind product, gradient type"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/features",
+          "what": "bento feature grid with one hero tile"
+        }
+      ],
+      "tokens": {
+        "bg": "#08090d",
+        "glow": "rgba(109,94,245,.35)",
+        "radius": 18,
+        "border": "gradient #8b7dff → #22d3ee"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Playful",
+      "name_fa": "بازیگوش",
+      "summary": "Chunky outlines, offset shadows, pastel section colours, tilted cards and stickers.",
+      "summary_fa": "حاشیه‌های ضخیم، سایه‌های جابه‌جا، رنگ‌های پاستلی برای بخش‌ها، کارت‌ها و برچسب‌های کج.",
+      "why": "Unforgettable and friendly — stands out in a sea of grey dev tools; best if Orbit sells to whole teams, not only CTOs.",
+      "why_fa": "فراموش‌نشدنی و دوستانه — بین ابزارهای خاکستری برنامه‌نویسی دیده می‌شود؛ بهترین اگر اوربیت به کل تیم می‌فروشد نه فقط CTO.",
+      "file": "options/99-final/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Gumroad",
+          "url": "https://gumroad.com",
+          "what": "neo-brutalist outlines and offset shadows"
+        },
+        {
+          "ref": "Pitch",
+          "url": "https://pitch.com",
+          "what": "pastel colour blocks per section"
+        }
+      ],
+      "tokens": {
+        "border": "2px ink",
+        "shadow": "6px 6px 0 ink",
+        "radius": 24,
+        "font": "Plus Jakarta Sans 800"
+      }
+    }
+  ]
+}

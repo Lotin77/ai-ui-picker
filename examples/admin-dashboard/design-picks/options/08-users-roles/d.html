@@ -1,0 +1,152 @@
+<style>
+.pg{min-height:100vh;padding:22px 28px;font-size:13px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.hd h1{font-size:20px;margin:0}
+.hd .sp{flex:1}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tabs button{height:38px;padding:0 12px;border:0;background:none;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px}
+.tabs button:hover{color:var(--fg)}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.tabs em{font-style:normal;font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:0 6px;color:var(--muted)}
+.tb{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.srch{display:flex;align-items:center;gap:6px;height:32px;width:240px;border:1px solid var(--line);border-radius:7px;padding:0 9px;color:var(--muted);background:var(--card)}
+.srch:focus-within{border-color:var(--accent);box-shadow:var(--ring)}
+.srch input{border:0;outline:none;background:none;flex:1;min-width:0;font-size:13px}
+.flt{height:32px;border:1px dashed var(--line);border-radius:7px;background:var(--card);color:var(--muted);padding:0 10px;font-size:12.5px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}
+table{width:100%;border-collapse:collapse}
+th{text-align:start;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+td{padding:7px 12px;border-bottom:1px solid var(--line);height:44px}
+tr:last-child td{border-bottom:0}
+tr[data-row]:hover td{background:var(--bg)}
+tr.sel td{background:var(--soft)!important}
+.cb{width:16px;height:16px;accent-color:var(--accent);margin:0;cursor:pointer}
+.who{display:flex;align-items:center;gap:9px}.who small{color:var(--muted);margin-inline-start:6px}
+.dot{display:inline-flex;align-items:center;gap:6px}.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dot.no::before{background:var(--warn)}
+.km{border:0;background:none;color:var(--muted);height:28px;padding:0 8px;border-radius:6px;font-size:12.5px}
+.km:hover{background:color-mix(in srgb,var(--bad) 9%,var(--card));color:var(--bad)}
+.bulk{position:absolute;inset-inline:0;top:0;height:37px;display:none;align-items:center;gap:10px;padding:0 12px;background:var(--fg);color:var(--card);font-size:13px;z-index:2}
+.pg.has-sel .bulk{display:flex}
+.bulk select{height:28px;border-radius:6px;border:0;padding:0 8px;background:var(--card);color:var(--fg)}
+.bulk button{height:28px;border:0;border-radius:6px;padding:0 10px;font-weight:600;background:rgb(255 255 255/.15);color:inherit}
+[data-theme=dark] .bulk button{background:rgb(0 0 0/.12)}
+.bulk .sp{flex:1}
+.empty{padding:24px;text-align:center;color:var(--muted)}
+.ft{display:flex;align-items:center;gap:8px;margin-top:10px;color:var(--muted);font-size:12.5px}
+.ft b{color:var(--fg);font-weight:600}
+.ft .sp{flex:1}
+.lk{border:0;background:none;color:var(--accent);font-weight:600;font-size:12.5px;padding:5px 8px;border-radius:6px}
+.lk:hover{background:var(--soft)}.lk.r{color:var(--muted)}
+.st{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.st.x{background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
+.mx th:not(:first-child),.mx td:not(:first-child){text-align:center;width:100px}
+.mx td:first-child small{color:var(--muted);margin-inline-start:6px}
+.tg{width:58px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:700;color:var(--muted)}
+.tg[aria-pressed=true]{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:color-mix(in srgb,var(--ok) 75%,var(--fg))}
+.tg:disabled{opacity:.6;cursor:not-allowed}
+.mbar{display:none;align-items:center;gap:8px;padding:9px 12px;background:color-mix(in srgb,var(--warn) 10%,var(--card));border-top:1px solid var(--line)}
+.pg.mdirty .mbar{display:flex}.mbar .sp{flex:1}
+.ak{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:var(--muted)}
+.dlg{background:rgb(15 23 42/.35);place-items:stretch end;padding:0}
+.dlg .dbox{width:440px;height:100%;border-radius:0;border:0;border-inline-start:1px solid var(--line);animation:sh .25s ease-out;display:flex;flex-direction:column}
+.dlg .df{margin-top:auto}
+@keyframes sh{from{transform:translateX(40px);opacity:0}}
+/* responsive */
+@media (max-width:860px){.tabs em,th,.st,.ak{font-size:12px}}
+.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs button{white-space:nowrap;flex:none;margin-bottom:0}.dlg .dbox{max-height:none}
+@media (max-width:860px){.pg{padding:20px}.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px}.who .av{grid-row:1/3}.who small{margin:0;overflow-wrap:anywhere}}
+@media (max-width:560px){.pg{padding:16px 12px 24px}.hd h1{flex:1}.hd .sp{display:none}.tabs{margin-inline:-12px;padding-inline:8px}.tabs button{height:44px}.tb{flex-wrap:wrap}.srch{width:100%}.flt{height:40px}.dlg{padding:0}.dlg .dbox{width:100%;border:0}
+table:not(.mx),table:not(.mx) tbody{display:block}[data-p=i] thead,[data-p=a] thead{display:none}.pg td{height:auto;padding:0;border:0}
+[data-p=m] thead{display:block;border-bottom:1px solid var(--line)}[data-p=m] thead tr{display:flex;align-items:center}[data-p=m] th{border:0;padding:0}[data-p=m] th:nth-child(n+3){display:none}[data-p=m] th:first-child{width:44px!important;display:grid;place-items:center;height:42px}.cb{width:20px;height:20px}
+[data-p] tbody:not([data-matrix]) tr{display:grid;border-bottom:1px solid var(--line);align-items:center;padding:12px 14px;gap:8px 12px}[data-p] tbody tr:last-child{border-bottom:0}[data-p] tbody tr[hidden]{display:none!important}tr.sel{background:var(--soft)}
+[data-members] tr[data-row]{grid-template-columns:30px auto 1fr auto;gap:8px 0;padding:12px}[data-members] td:first-child{grid-row:1/3}[data-members] td:nth-child(2){grid-column:2/4}[data-members] td:nth-child(6){grid-row:1;grid-column:4}[data-members] td:nth-child(3){grid-column:2;grid-row:2}[data-members] td:nth-child(4){grid-column:3;grid-row:2;padding-inline-start:12px}[data-members] td:nth-child(4) .dot::after{content:"2FA";order:-1;color:var(--muted);font-size:12px}[data-members] td:nth-child(5){grid-column:4;grid-row:2;font-size:12.5px;text-align:end}.km{height:44px}
+.bulk{position:static;height:auto;flex-wrap:wrap;padding:10px 12px;gap:8px 10px}.bulk b{flex:1 0 100%}.bulk .sp{display:none}.bulk label{flex:1}.bulk select,.bulk button{height:42px}
+[data-invites] tr{grid-template-columns:minmax(0,1fr) auto}[data-invites] td:first-child{overflow-wrap:anywhere}[data-invites] td:nth-child(2){text-align:end}[data-invites] td:nth-child(3){grid-column:1/-1}[data-invites] td:nth-child(4)::before{content:"by "}
+[data-audit] tr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}[data-audit] td:nth-child(1){grid-column:2;grid-row:1}[data-audit] td:nth-child(2){grid-row:1;grid-column:1;font-weight:600}[data-audit] td:nth-child(3),[data-audit] td:nth-child(4){grid-column:1/-1}
+.mx{table-layout:fixed}.mx th{text-transform:none;letter-spacing:0;padding:10px 0;font-size:12px}.mx tbody td{padding:8px 0;border-bottom:1px solid var(--line)}.mx th:first-child,.mx td:first-child{padding-inline-start:12px!important}.mx th:not(:first-child),.mx td:not(:first-child){width:52px}.mx td:first-child small{display:block;margin:0}.tg{width:46px;height:40px}
+.ft{flex-wrap:wrap;padding-inline:4px}.ft .sp{display:none}}
+</style>
+<div class="pg" data-team>
+ <div class="hd"><h1>Team</h1><span class="sp"></span><button class="btn" type="button">Export CSV</button><button class="btn pri" type="button" data-invite-open>+ Invite</button></div>
+ <div class="tabs" role="tablist" aria-label="Team sections"><button role="tab" type="button" aria-selected="true" data-t="m">Members <em data-count-members>6</em></button><button role="tab" type="button" aria-selected="false" data-t="i">Invites <em data-count-invites>2</em></button><button role="tab" type="button" aria-selected="false" data-t="p">Permissions</button><button role="tab" type="button" aria-selected="false" data-t="a">Audit log</button></div>
+ <section data-p="m">
+  <div class="tb"><label class="srch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input data-search placeholder="Filter by name or email" aria-label="Filter members"></label><button class="flt" type="button">+ Role</button><button class="flt" type="button">+ 2FA</button></div>
+  <div class="cd"><div class="bulk" role="region" aria-label="Bulk actions"><b data-nsel>0 selected</b><label>Change role to <select data-brole><option>Admin</option><option selected>Staff</option><option>Viewer</option></select></label><button type="button" data-bapply>Apply</button><span class="sp"></span><button type="button" data-bclear>Clear</button></div>
+   <table><thead><tr><th style="width:36px"><input class="cb" type="checkbox" data-all aria-label="Select all members"></th><th>Name</th><th>Role</th><th>2FA</th><th>Last active</th><th></th></tr></thead><tbody data-members></tbody></table><div class="empty" data-empty hidden>No members match this filter.</div></div>
+  <div class="ft"><span>Showing <b data-count-members>6</b> of 10 seats</span><span class="sp"></span><span>Last change: <span data-last></span></span></div>
+ </section>
+ <section data-p="i" hidden><div class="cd"><table><thead><tr><th>Email</th><th>Role</th><th>Status</th><th>Invited by</th><th></th></tr></thead><tbody data-invites></tbody></table></div></section>
+ <section data-p="p" hidden><div class="cd"><table class="mx"><thead><tr><th>Permission</th><th>Owner</th><th>Admin</th><th>Staff</th><th>Viewer</th></tr></thead><tbody data-matrix></tbody></table><div class="mbar">Unsaved permission changes<span class="sp"></span><button class="btn" type="button" data-mreset>Reset</button><button class="btn pri" type="button" data-msave>Save</button></div></div></section>
+ <section data-p="a" hidden><div class="cd"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>IP</th></tr></thead><tbody data-audit></tbody></table></div></section>
+ <div class="dlg" data-dialog hidden><div class="dbox" role="dialog" aria-modal="true" aria-labelledby="dlg-t">
+ <div class="dh"><h3 id="dlg-t">Invite teammates</h3><button type="button" class="x" data-close aria-label="Close dialog">×</button></div>
+ <p class="dsub">They’ll get an email to join <b>Northwind Goods</b> on Shopdesk. Invites expire after 7 days.</p>
+ <label class="dlb" for="inv-in">Email addresses</label>
+ <div class="ci"><span data-chips></span><input id="inv-in" data-chip-in placeholder="name@company.com, then Enter" autocomplete="off"></div>
+ <div class="derr" data-derr role="alert" hidden></div>
+ <div class="dlb" style="margin-top:16px" id="inv-rl">Role</div>
+ <div class="rc" role="radiogroup" aria-labelledby="inv-rl">
+  <label><input type="radio" name="irole" value="Admin"><span><b>Admin</b><small>All but billing &amp; deleting the store</small></span></label>
+  <label><input type="radio" name="irole" value="Staff" checked><span><b>Staff</b><small>Orders, products, customers</small></span></label>
+  <label><input type="radio" name="irole" value="Viewer"><span><b>Viewer</b><small>Read-only access</small></span></label>
+ </div>
+ <div class="df"><span class="dn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Admins must turn on 2FA</span><button type="button" class="b2" data-close>Cancel</button><button type="button" class="b1" data-send disabled><span>Send invite</span></button></div>
+</div></div>
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+<script>(()=>{const R=document.currentScript.closest('[data-team]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const M=[{id:1,n:'Sam Okafor',e:'sam@northwind.example',r:'Owner',a:'Active now',on:true,c:'#fde68a',t:'#78350f',tf:true},
+{id:2,n:'Priya Nair',e:'priya@northwind.example',r:'Admin',a:'12 min ago',on:true,c:'#c7d2fe',t:'#3730a3',tf:true},
+{id:3,n:'Mara Lindqvist',e:'mara@northwind.example',r:'Staff',a:'Today, 09:42',c:'#bbf7d0',t:'#14532d',tf:true},
+{id:4,n:'Jonas Berg',e:'jonas@northwind.example',r:'Staff',a:'Yesterday',c:'#fbcfe8',t:'#831843',tf:true},
+{id:5,n:'Diego Alvarez',e:'diego@fjordsupply.com',r:'Staff',a:'5 days ago',c:'#fed7aa',t:'#7c2d12',tf:false},
+{id:6,n:'Leila Rahimi',e:'leila@northwind.example',r:'Viewer',a:'Dec 2',c:'#bae6fd',t:'#0c4a6e',tf:true}];
+const ROLES=['Owner','Admin','Staff','Viewer'];
+const RD={Owner:'Everything, including billing and deleting the store',Admin:'Everything except billing, payouts and deleting the store',Staff:'Orders, products and customers — no prices, finance or team',Viewer:'Read-only: orders, products and analytics'};
+const PERMS=[['Orders','View orders & customers',[1,1,1,1]],['Orders','Edit orders & issue refunds',[1,1,1,0]],['Products','Manage products & inventory',[1,1,1,0]],['Products','Change prices & discounts',[1,1,0,0]],['Analytics','View analytics & reports',[1,1,0,1]],['Finance','Manage payouts & billing',[1,0,0,0]],['Team','Invite & manage team',[1,1,0,0]],['Store','Edit store settings',[1,1,0,0]],['Store','Delete the store',[1,0,0,0]]];
+const P0=JSON.stringify(PERMS);
+const INV=[{e:'tom@fjordsupply.com',r:'Staff',s:'Sent 2 days ago · expires in 5 days',by:'Priya Nair'},{e:'ana.k@northwind.example',r:'Viewer',s:'Expired 3 days ago',x:true,by:'Sam Okafor'}];
+const LOG=[['Priya Nair','changed <b>Jonas Berg</b> from Viewer to Staff','2 h ago','role'],['Sam Okafor','invited <b>tom@fjordsupply.com</b> as Staff','2 days ago','invite'],['Sam Okafor','required 2FA for Owners and Admins','Dec 12','shield'],['Priya Nair','removed <b>alex@northwind.example</b>','Dec 9','remove']];
+const ini=n=>n.split(/[ @.]/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('');
+const av=(m,s=32)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.38)}px;background:${m.c||'var(--bg)'};color:${m.t||'var(--muted)'}" aria-hidden="true">${ini(m.n||m.e)}${m.on?'<i class="on"></i>':''}</span>`;
+const sel=(m,cls='rs')=>m.r==='Owner'?`<span class="owner" title="Transfer ownership in Settings › Store">Owner <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>`:`<select class="${cls}" data-role-of="${m.id}" aria-label="Role for ${m.n}">${ROLES.slice(1).map(r=>`<option ${r===m.r?'selected':''}>${r}</option>`).join('')}</select>`;
+const toast=(h,undo)=>{const t=$('[data-toast]');if(!t)return;t.innerHTML='<span>'+h+'</span>'+(undo?'<button type="button">Undo</button>':'');t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3800);if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.remove('show')}};
+const log=(a,h,k)=>{LOG.unshift([a,h,'Just now',k]);draw('audit')};
+const draw=(...w)=>{(w.length?w:['members','invites','matrix','audit']).forEach(k=>{const f=R['render'+k[0].toUpperCase()+k.slice(1)];f&&f()});$$('[data-count-members]').forEach(e=>e.textContent=M.length);$$('[data-count-invites]').forEach(e=>e.textContent=INV.length);$$('[data-count-admins]').forEach(e=>e.textContent=M.filter(m=>m.r==='Admin'||m.r==='Owner').length);const q=$('[data-search]');q&&filter(q.value)};
+const filter=v=>{v=v.trim().toLowerCase();let n=0;$$('[data-row]').forEach(r=>{const h=!!v&&!r.textContent.toLowerCase().includes(v);r.hidden=h;if(!h)n++});$$('[data-empty]').forEach(e=>e.hidden=n>0)};
+R.T={M,ROLES,RD,PERMS,INV,LOG,av,sel,ini,toast,log,draw};
+R.addEventListener('change',e=>{const s=e.target;if(s.dataset.roleOf){const m=M.find(x=>x.id==s.dataset.roleOf),o=m.r;m.r=s.value;draw('members');log('Sam Okafor',`changed <b>${m.n}</b> from ${o} to ${m.r}`,'role');toast(`<b>${m.n.split(' ')[0]}</b> is now ${m.r}. They’ll see the change on their next page load.`,()=>{m.r=o;LOG.shift();draw()})}
+ if(s.dataset.perm){const[i,j]=s.dataset.perm.split('-').map(Number);PERMS[i][2][j]=s.checked?1:0;R.classList.toggle('mdirty',JSON.stringify(PERMS)!==P0&&JSON.stringify(PERMS)!==R._psaved)}});
+R.addEventListener('click',e=>{const b=e.target.closest('button,[role=button]');if(!b)return;
+ if(b.dataset.remove){const i=M.findIndex(x=>x.id==b.dataset.remove),m=M[i];M.splice(i,1);draw();log('Sam Okafor',`removed <b>${m.n}</b>`,'remove');toast(`${m.n} was removed and signed out of all devices.`,()=>{M.splice(i,0,m);LOG.shift();draw()})}
+ if(b.dataset.resend!=null){const v=INV[+b.dataset.resend];v.s='Sent just now · expires in 7 days';v.x=false;draw('invites');toast('Invite re-sent to <b>'+v.e+'</b>')}
+ if(b.dataset.revoke!=null){const i=+b.dataset.revoke,v=INV.splice(i,1)[0];draw();toast('Invite to <b>'+v.e+'</b> revoked.',()=>{INV.splice(i,0,v);draw()})}
+ if(b.hasAttribute('data-invite-open'))openD();
+ if(b.hasAttribute('data-close'))closeD();
+ if(b.hasAttribute('data-msave')){R._psaved=JSON.stringify(PERMS);R.classList.remove('mdirty');log('Sam Okafor','updated role permissions','shield');toast('Permissions saved · applies to 5 people')}
+ if(b.hasAttribute('data-mreset')){const p=JSON.parse(R._psaved||P0);p.forEach((x,i)=>PERMS[i][2]=x[2]);R.classList.remove('mdirty');draw('matrix')}});
+const dlg=$('[data-dialog]');let last;
+function openD(){if(!dlg)return;last=document.activeElement;dlg.hidden=false;R.classList.add('dlg-open');chips=[];drawChips();$('[data-derr]').hidden=true;setTimeout(()=>dlg.querySelector('input').focus(),30)}
+function closeD(){if(!dlg)return;dlg.hidden=true;R.classList.remove('dlg-open');last&&last.focus()}
+let chips=[];const ci=dlg&&dlg.querySelector('[data-chip-in]');
+function drawChips(){const w=dlg.querySelector('[data-chips]');w.innerHTML=chips.map((c,i)=>`<span class="chip ${c.bad?'bad':''}" title="${c.bad||''}">${c.e}<button type="button" aria-label="Remove ${c.e}" data-rc="${i}">×</button></span>`).join('');w.querySelectorAll('[data-rc]').forEach(b=>b.onclick=()=>{chips.splice(+b.dataset.rc,1);drawChips();ci.focus()});const bad=chips.find(c=>c.bad);const er=$('[data-derr]');er.hidden=!bad;if(bad)er.textContent=bad.e+': '+bad.bad;const sb=dlg.querySelector('[data-send]');sb.disabled=(!chips.length&&!ci.value.trim())||chips.some(c=>c.bad);sb.querySelector('span').textContent=chips.length>1?'Send '+chips.length+' invites':'Send invite'}
+function addChip(v){v=v.trim().replace(/[,;]$/,'');if(!v)return;const bad=!/^\S+@\S+\.\S+$/.test(v)?'not a valid email':M.some(m=>m.e===v.toLowerCase())?'already on the team':INV.some(x=>x.e===v.toLowerCase())?'already has a pending invite':'';chips.push({e:v.toLowerCase(),bad});ci.value='';drawChips()}
+if(dlg){ci.addEventListener('keydown',e=>{if(['Enter',',',' ','Tab'].includes(e.key)&&ci.value.trim()){e.preventDefault();addChip(ci.value)}if(e.key==='Backspace'&&!ci.value&&chips.length){chips.pop();drawChips()}});ci.addEventListener('input',drawChips);ci.addEventListener('paste',e=>{e.preventDefault();(e.clipboardData.getData('text')||'').split(/[\s,;]+/).forEach(addChip)});ci.addEventListener('blur',()=>ci.value.trim()&&addChip(ci.value));
+ dlg.querySelector('[data-send]').addEventListener('click',()=>{if(ci.value.trim())addChip(ci.value);if(!chips.length||chips.some(c=>c.bad)){dlg.querySelector('.ci').classList.add('shake');setTimeout(()=>dlg.querySelector('.ci').classList.remove('shake'),400);return}const b=dlg.querySelector('[data-send]'),role=(dlg.querySelector('[name=irole]:checked')||{}).value||'Staff';b.disabled=true;b.classList.add('loading');
+  setTimeout(()=>{b.classList.remove('loading');chips.forEach(c=>INV.unshift({e:c.e,r:role,s:'Sent just now · expires in 7 days',by:'Sam Okafor',nw:true}));const n=chips.length;log('Sam Okafor',`invited <b>${chips.map(c=>c.e).join(', ')}</b> as ${role}`,'invite');closeD();draw();toast(n>1?n+' invites sent':'Invite sent to <b>'+chips[0].e+'</b>')},900)});
+ dlg.addEventListener('keydown',e=>{if(e.key==='Escape')closeD();if(e.key==='Tab'){const f=[...dlg.querySelectorAll('button:not(:disabled),input,select,textarea')].filter(x=>x.offsetParent);const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+ dlg.addEventListener('click',e=>{if(e.target===dlg)closeD()})}
+const q=$('[data-search]');q&&q.addEventListener('input',()=>filter(q.value));
+const init=()=>{draw();if(R.dataset.open==='invite')openD()};document.readyState==='loading'?document.addEventListener('DOMContentLoaded',init):setTimeout(init)})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-team]'),T=R.T,q=s=>R.querySelector(s);let sel=new Set();
+R.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{R.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));R.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t)});
+const upd=()=>{R.classList.toggle('has-sel',sel.size>0);q('[data-nsel]').textContent=sel.size+' selected';R.querySelectorAll('[data-pick]').forEach(c=>{c.checked=sel.has(+c.dataset.pick);c.closest('tr').classList.toggle('sel',c.checked)});const a=q('[data-all]'),n=T.M.length-1;a.checked=sel.size===n;a.indeterminate=sel.size>0&&sel.size<n};
+R.renderMembers=()=>{q('[data-members]').innerHTML=T.M.map(m=>`<tr data-row><td>${m.r==='Owner'?'':`<input class="cb" type="checkbox" data-pick="${m.id}" aria-label="Select ${m.n}">`}</td><td><div class="who">${T.av(m,26)}<b style="font-weight:600">${m.n}</b><small>${m.e}</small></div></td><td>${T.sel(m)}</td><td><span class="dot ${m.tf?'':'no'}">${m.tf?'On':'Off'}</span></td><td style="color:var(--muted)">${m.a}</td><td style="text-align:end">${m.r==='Owner'?'':`<button class="km" type="button" data-remove="${m.id}">Remove</button>`}</td></tr>`).join('');[...sel].forEach(id=>{if(!T.M.some(m=>m.id===id))sel.delete(id)});upd()};
+R.addEventListener('change',e=>{if(e.target.dataset.pick){const id=+e.target.dataset.pick;e.target.checked?sel.add(id):sel.delete(id);upd()}if(e.target.matches('[data-all]')){sel=e.target.checked?new Set(T.M.filter(m=>m.r!=='Owner').map(m=>m.id)):new Set();upd()}});
+q('[data-bclear]').onclick=()=>{sel.clear();upd()};
+q('[data-bapply]').onclick=()=>{const r=q('[data-brole]').value,ch=T.M.filter(m=>sel.has(m.id)&&m.r!==r);ch.forEach(m=>m.r=r);sel.clear();T.draw();if(ch.length){T.log('Sam Okafor',`changed <b>${ch.length} members</b> to ${r}`,'role');T.toast(ch.length+(ch.length>1?' people are':' person is')+' now '+r)}else T.toast('Nothing changed — they already had that role.')};
+R.renderInvites=()=>{q('[data-invites]').innerHTML=T.INV.map((v,i)=>`<tr><td><b style="font-weight:600">${v.e}</b></td><td>${v.r}</td><td><span class="st ${v.x?'x':''}">${v.x?'Expired':'Pending'}</span> <span style="color:var(--muted)">${v.s.replace(/^Expired 3 days ago$/,'3 days ago')}</span></td><td style="color:var(--muted)">${v.by}</td><td style="text-align:end"><button class="lk" type="button" data-resend="${i}">${v.x?'Send again':'Resend'}</button><button class="lk r" type="button" data-revoke="${i}">Revoke</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No invites waiting.</td></tr>'};
+R.renderMatrix=()=>{q('[data-matrix]').innerHTML=T.PERMS.map((p,i)=>`<tr><td>${p[1]}<small>${p[0]}</small></td>`+p[2].map((v,j)=>`<td><button type="button" class="tg" aria-pressed="${!!v}" data-tp="${i}-${j}" ${j===0?'disabled':''} aria-label="${T.ROLES[j]}: ${p[1]}">${v?'✓ Yes':'—'}</button></td>`).join('')+'</tr>').join('');
+ q('[data-matrix]').querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{const[i,j]=b.dataset.tp.split('-').map(Number);T.PERMS[i][2][j]=T.PERMS[i][2][j]?0:1;R.renderMatrix();R.classList.add('mdirty')})};
+R.renderAudit=()=>{const l=T.LOG[0];q('[data-last]').innerHTML=`${l[0]} ${l[1]} · ${l[2]}`;q('[data-audit]').innerHTML=T.LOG.map((l,i)=>`<tr><td style="color:var(--muted);white-space:nowrap">${l[2]}</td><td>${l[0]}</td><td>${l[1]}</td><td class="ak">203.0.113.${24+i*7}</td></tr>`).join('')}})()</script>
+</div>

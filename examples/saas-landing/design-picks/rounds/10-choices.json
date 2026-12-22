@@ -1,0 +1,170 @@
+{
+  "order": 7,
+  "section": "Controls",
+  "section_fa": "کنترل‌ها",
+  "emoji": "🔀",
+  "title": "Toggles & choices",
+  "title_fa": "کلیدها و گزینه‌ها",
+  "question": "Switches, checkboxes (with a parent that goes half-checked), radios, a segmented range picker and filter chips — all of them work. Click around, and use Tab + Space to try the keyboard.",
+  "question_fa": "کلیدهای روشن/خاموش، چک‌باکس‌ها (با گزینه‌ی مادر که نیمه‌انتخاب می‌شود)، دکمه‌های رادیویی، انتخابگر بازه‌ی زمانی و چیپ‌های فیلتر — همه کار می‌کنند. کلیک کن و با Tab و Space صفحه‌کلید را هم امتحان کن.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 540,
+  "options": [
+    {
+      "id": "A",
+      "name": "iOS grouped",
+      "name_fa": "گروه‌بندی iOS",
+      "summary": "Inset grouped lists, green 51×31 switches, round checks, checkmark radios, sliding segmented control.",
+      "summary_fa": "فهرست‌های گروهی با حاشیه، کلید سبز ۵۱×۳۱، تیک‌های گرد، رادیو با علامت تیک و کنترل بخش‌بندی‌شده‌ی لغزان.",
+      "why": "Instantly familiar to iPhone and Mac users; settings pages feel native and calm.",
+      "why_fa": "برای کاربران آیفون و مک فوراً آشناست؛ صفحه‌ی تنظیمات طبیعی و آرام به نظر می‌رسد.",
+      "file": "options/10-choices/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG — Toggles",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/toggles",
+          "what": "switch size, green on-state, thumb stretch on press"
+        },
+        {
+          "ref": "Apple HIG — Segmented controls",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
+          "what": "sliding white thumb on a grey track"
+        }
+      ],
+      "tokens": {
+        "switch": {
+          "w": 51,
+          "h": 31,
+          "on": "#34c759"
+        },
+        "check": "circle 22",
+        "list.radius": 12,
+        "segmented.radius": 9
+      }
+    },
+    {
+      "id": "B",
+      "name": "Material 3",
+      "name_fa": "متریال ۳",
+      "summary": "M3 switch with a growing handle and check icon, 40px state layers, segmented buttons and filter chips.",
+      "summary_fa": "کلید M3 با دستگیره‌ی بزرگ‌شونده و آیکون تیک، لایه‌ی حالت ۴۰ پیکسلی، دکمه‌های بخش‌بندی و چیپ‌های فیلتر.",
+      "why": "Big hit areas and clear feedback on every press; matches an Android app one-to-one.",
+      "why_fa": "محدوده‌ی لمس بزرگ و بازخورد روشن برای هر لمس؛ با اپ اندروید یک‌به‌یک هماهنگ است.",
+      "file": "options/10-choices/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material 3 — Switch",
+          "url": "https://m3.material.io/components/switch/overview",
+          "what": "outlined off track, 24px handle with icon when on"
+        },
+        {
+          "ref": "Material 3 — Chips",
+          "url": "https://m3.material.io/components/chips/overview",
+          "what": "filter chips with leading checkmark; segmented buttons"
+        }
+      ],
+      "tokens": {
+        "switch": {
+          "w": 52,
+          "h": 32
+        },
+        "checkbox.radius": 2,
+        "stateLayer": 40,
+        "chip.radius": 8,
+        "segmented.radius": 999
+      }
+    },
+    {
+      "id": "C",
+      "name": "Minimal line",
+      "name_fa": "خطی مینیمال",
+      "summary": "Monochrome 1.5px outlines, small 30×18 switch, underline tabs for the range, quiet text chips.",
+      "summary_fa": "خط‌های تک‌رنگ ۱٫۵ پیکسلی، کلید کوچک ۳۰×۱۸، زبانه‌های زیرخط‌دار برای بازه و چیپ‌های متنی آرام.",
+      "why": "Lets the numbers and charts own the colour; ideal for dense, data-heavy screens.",
+      "why_fa": "رنگ را برای اعداد و نمودارها نگه می‌دارد؛ برای صفحه‌های شلوغ و پر از داده ایده‌آل است.",
+      "file": "options/10-choices/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel Geist — Switch & Checkbox",
+          "url": "https://vercel.com/geist/checkbox",
+          "what": "monochrome outlined controls"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "underline view tabs and compact filter tokens"
+        }
+      ],
+      "tokens": {
+        "switch": {
+          "w": 30,
+          "h": 18
+        },
+        "checkbox": 16,
+        "stroke": 1.5,
+        "segmented": "underline",
+        "chip.radius": 4
+      }
+    },
+    {
+      "id": "D",
+      "name": "Pill chips",
+      "name_fa": "چیپ‌های قرصی",
+      "summary": "Every choice is a big pill; ON/OFF gradient switches, colour-coded filter chips, gradient sliding range.",
+      "summary_fa": "هر گزینه یک قرص بزرگ است؛ کلیدهای گرادیانی روشن/خاموش، چیپ‌های فیلتر رنگی و بازه‌ی لغزان گرادیانی.",
+      "why": "Playful and very tappable — the whole row is the target (Fitts’s law); great on touch screens.",
+      "why_fa": "بازیگوش و راحت برای لمس — کل ردیف قابل کلیک است (قانون فیتس)؛ روی صفحه‌ی لمسی عالی است.",
+      "file": "options/10-choices/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Airbnb — filters",
+          "url": "https://www.airbnb.com",
+          "what": "full-pill filter chips and toggle rows"
+        },
+        {
+          "ref": "Duolingo",
+          "url": "https://www.duolingo.com",
+          "what": "chunky selected pills with strong fill"
+        }
+      ],
+      "tokens": {
+        "item.radius": 999,
+        "item.height": 50,
+        "switch": {
+          "w": 58,
+          "h": 30,
+          "on": "linear-gradient(#635bff,#c084fc)"
+        },
+        "chip.height": 40
+      }
+    },
+    {
+      "id": "E",
+      "name": "Selectable cards",
+      "name_fa": "کارت‌های انتخابی",
+      "summary": "Every option is a bordered card; selected cards get an accent ring. The range picker shows a count in each tile.",
+      "summary_fa": "هر گزینه یک کارت با قاب است و کارت انتخاب‌شده حلقه‌ی رنگی می‌گیرد. انتخابگر بازه در هر خانه تعداد را هم نشان می‌دهد.",
+      "why": "Room for a description on every choice, so people pick with confidence; best for settings and onboarding.",
+      "why_fa": "برای هر گزینه جای توضیح هست تا کاربر با اطمینان انتخاب کند؛ برای تنظیمات و شروع کار بهترین است.",
+      "file": "options/10-choices/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind Plus — Radio groups (cards)",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/radio-groups",
+          "what": "radio cards with ring on selection"
+        },
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://dashboard.stripe.com",
+          "what": "card-style option tiles with descriptions"
+        }
+      ],
+      "tokens": {
+        "card.radius": 12,
+        "card.border": "1.5px line",
+        "selected": "2px accent + 4px accent/12% halo"
+      }
+    }
+  ]
+}

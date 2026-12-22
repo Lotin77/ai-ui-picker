@@ -1,0 +1,157 @@
+{
+  "order": 3,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "🔐",
+  "title": "Sign in with mobile number",
+  "title_fa": "ورود با شماره‌ی موبایل",
+  "question": "Phone number → 6-digit code → done. Type a number, try a wrong code, then 123456. The strip at the bottom jumps between states.",
+  "question_fa": "شماره → کد ۶ رقمی → تمام. شماره بزن، یک کد اشتباه امتحان کن و بعد ۱۲۳۴۵۶. نوار پایین بین حالت‌ها جابه‌جا می‌کند.",
+  "viewport": "mobile",
+  "height": 800,
+  "options": [
+    {
+      "id": "A",
+      "name": "Clean classic",
+      "name_fa": "کلاسیک تمیز",
+      "summary": "Labelled outlined field, six rounded boxes that lift on focus, a ring countdown and a drawn check on success.",
+      "summary_fa": "فیلد قاب‌دار با برچسب، شش خانه‌ی گرد که با فوکوس بالا می‌آیند، شمارش معکوس حلقه‌ای و تیک کشیده‌شده در موفقیت.",
+      "why": "The safest choice: every Iranian banking app user already knows this layout, so nobody gets stuck.",
+      "why_fa": "مطمئن‌ترین انتخاب: کاربران اپ‌های بانکی ایران این چیدمان را می‌شناسند و کسی گیر نمی‌کند.",
+      "file": "options/06-auth/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3 — Text fields",
+          "url": "https://m3.material.io/components/text-fields/overview",
+          "what": "outlined field, focus ring, supporting error text",
+          "what_fa": "فیلد دورخط‌دار، حلقه‌ی فوکوس و متن خطا"
+        },
+        {
+          "ref": "Snapp",
+          "url": "https://snapp.ir",
+          "what": "Iranian phone + OTP sign-in flow",
+          "what_fa": "ورود ایرانی با شماره‌ی موبایل و کد پیامکی"
+        }
+      ],
+      "tokens": {
+        "otpBox": [
+          48,
+          58
+        ],
+        "radius": 16
+      }
+    },
+    {
+      "id": "B",
+      "name": "Split hero + underline code",
+      "name_fa": "سربرگ رنگی + کد زیرخط‌دار",
+      "summary": "Brand-blue hero whose text changes per step, white sheet below; code digits sit on underlines with a draining timer bar.",
+      "summary_fa": "سربرگ آبی برند که متنش در هر مرحله عوض می‌شود و برگه‌ی سفید زیرش؛ رقم‌ها روی خط زیرین با نوار زمانی که خالی می‌شود.",
+      "why": "Warm and branded; the big underlined digits are easy to read and the bar shows time left without numbers.",
+      "why_fa": "گرم و برندی است؛ رقم‌های درشت زیرخط‌دار راحت خوانده می‌شوند و نوار، زمان باقی‌مانده را بی‌عدد نشان می‌دهد.",
+      "file": "options/06-auth/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Monzo",
+          "url": "https://monzo.com",
+          "what": "coloured hero with white content sheet",
+          "what_fa": "بالای رنگی با برگه‌ی سفید محتوا"
+        },
+        {
+          "ref": "WhatsApp",
+          "url": "https://faq.whatsapp.com/1158376091426013",
+          "what": "underlined 6-digit verification code",
+          "what_fa": "کد تأیید ۶ رقمی با خط زیر"
+        }
+      ],
+      "tokens": {
+        "sheetRadius": 30,
+        "otpStyle": "underline"
+      }
+    },
+    {
+      "id": "C",
+      "name": "In-app keypad",
+      "name_fa": "صفحه‌کلید داخل اپ",
+      "summary": "No system keyboard: a big Persian-digit keypad fills the bottom; the number and code fill soft chips as you tap.",
+      "summary_fa": "بدون صفحه‌کلید گوشی: صفحه‌کلید بزرگ با رقم فارسی پایین صفحه؛ شماره و کد با هر لمس پر می‌شوند.",
+      "why": "Huge 56 px keys (Fitts) and no keyboard jumping or Persian/English digit mix-ups.",
+      "why_fa": "کلیدهای ۵۶ پیکسلی (قانون فیتس) و بدون پرش صفحه‌کلید یا قاطی شدن رقم فارسی و انگلیسی.",
+      "file": "options/06-auth/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Cash App",
+          "url": "https://cash.app",
+          "what": "full-width in-app numeric keypad",
+          "what_fa": "صفحه‌کلید عددی تمام‌عرض داخل برنامه"
+        },
+        {
+          "ref": "Apple HIG — Entering data",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/entering-data",
+          "what": "match the keyboard to the input, minimise typing",
+          "what_fa": "صفحه‌کلید متناسب با ورودی، تایپ کمتر"
+        }
+      ],
+      "tokens": {
+        "keyHeight": 56,
+        "keypadDir": "ltr"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark glass",
+      "name_fa": "شیشه‌ی تیره",
+      "summary": "Fixed dark screen with a soft grid and glow; glassy field, glowing code boxes that turn red or green.",
+      "summary_fa": "صفحه‌ی تیره‌ی ثابت با شبکه‌ی محو و درخشش؛ فیلد شیشه‌ای و خانه‌های کد درخشان که قرمز یا سبز می‌شوند.",
+      "why": "Feels premium and secure; pick it if the app's home went with the dark look.",
+      "why_fa": "حس امنیت و لوکس بودن می‌دهد؛ اگر خانه‌ی اپ تیره انتخاب شد، این را بردار.",
+      "file": "options/06-auth/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "dark security screens with glow",
+          "what_fa": "صفحه‌های امنیتی تیره با هاله‌ی نور"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "dark grid background and gradient heading text",
+          "what_fa": "پس‌زمینه‌ی شبکه‌ای تیره و تیتر گرادیانی"
+        }
+      ],
+      "tokens": {
+        "bg": "#07080d",
+        "glow": "#6f86ff"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Stepper + SMS autofill",
+      "name_fa": "مرحله‌نما + پرکردن خودکار پیامک",
+      "summary": "Three-step header, one segmented code bar, and an «insert code from SMS» banner that fills it for you.",
+      "summary_fa": "سربرگ سه‌مرحله‌ای، یک نوار کد بخش‌بندی‌شده و بنر «وارد کردن کد از پیامک» که خودش پر می‌کند.",
+      "why": "People always know how far they are, and the SMS banner removes typing the code at all.",
+      "why_fa": "همیشه معلوم است کجای کاری، و بنر پیامک اصلاً تایپ کد را حذف می‌کند.",
+      "file": "options/06-auth/e.html",
+      "inspiredBy": [
+        {
+          "ref": "WebOTP API (web.dev)",
+          "url": "https://developer.chrome.com/docs/identity/web-apis/web-otp",
+          "what": "auto-read SMS code suggestion",
+          "what_fa": "پیشنهاد خودکار کد پیامک"
+        },
+        {
+          "ref": "Stripe Link",
+          "url": "https://link.com",
+          "what": "single segmented code bar",
+          "what_fa": "یک نوار چندتکه برای کد"
+        }
+      ],
+      "tokens": {
+        "otpStyle": "segmented",
+        "radius": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "order": 4,
+  "section": "Data",
+  "section_fa": "داده",
+  "emoji": "📊",
+  "title": "Analytics page",
+  "title_fa": "صفحه‌ی آمار و تحلیل",
+  "question": "How should sales numbers be read? Every option has a working date-range picker, a revenue line chart with a hover tooltip (or arrow keys), top products, a channel donut and a funnel or heatmap. Change the range and hover the charts.",
+  "question_fa": "عددهای فروش چطور خوانده شوند؟ هر گزینه انتخاب بازه‌ی زمانی واقعی، نمودار خطی درآمد با راهنمای شناور (یا کلیدهای جهت)، محصولات پرفروش، دونات کانال‌ها و قیف یا نقشه‌ی حرارتی دارد. بازه را عوض کن و روی نمودارها برو.",
+  "viewport": "desktop",
+  "height": 920,
+  "css": ":root{--on:#fff;--soft:color-mix(in srgb,var(--accent) 9%,var(--card));--ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent);--c1:#4f46e5;--c2:#ec4899;--c3:#0ea5e9;--c4:#f59e0b;--c5:#10b981}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--c1:#818cf8;--c2:#f472b6;--c3:#38bdf8;--c4:#fbbf24;--c5:#34d399}button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.chart{position:relative}.chart svg{display:block;width:100%;height:auto;overflow:visible;border-radius:6px}.gl{stroke:var(--line);stroke-width:1}.ax{fill:var(--muted);font-size:11px;font-family:Inter,system-ui,sans-serif}.ln{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.ln.cur{stroke:var(--line-c,var(--accent))}.ln.prev{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1.6;opacity:.75}.hl{stroke:var(--muted);stroke-dasharray:3 3;pointer-events:none}.hd{fill:var(--card);stroke-width:2.5;pointer-events:none;stroke:var(--line-c,var(--accent))}.hd.prev{stroke:var(--muted)}.hov{cursor:crosshair}.tip{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--fg);color:var(--card);border-radius:10px;padding:9px 12px;font-size:12px;min-width:180px;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:0 10px 24px rgb(0 0 0/.18);z-index:5}.tip.on{opacity:1}.tip b{display:block;margin-bottom:4px}.tip div{display:flex;align-items:center;gap:6px;line-height:1.6}.tip span{margin-inline-start:auto;padding-inline-start:12px;font-weight:600;font-variant-numeric:tabular-nums}.tip .k{width:10px;height:3px;border-radius:2px;background:var(--line-c,var(--accent))}[data-theme=dark] .tip .k{background:var(--line-c,#4f46e5)}.tip .k.prev{background:#9ca3af}.tip em{font-style:normal;font-weight:600;font-size:11.5px;display:block;margin-top:4px}.tip .up{color:#34d399}.tip .dn{color:#f87171}[data-theme=dark] .tip .up{color:#047857}[data-theme=dark] .tip .dn{color:#b91c1c}.seg{transition:opacity .15s;cursor:pointer}\n.tip{width:max-content}.tip div{white-space:nowrap}[dir=rtl] .pg :is(.up,.dn,.dl){unicode-bidi:plaintext}[dir=rtl] .pg td:is(.up,.dn){text-align:left}.chart{direction:ltr}.chart .tip{text-align:left}\n@media (max-width:560px){.ax{font-size:12px}}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Classic dashboard grid",
+      "name_fa": "داشبورد شبکه‌ای کلاسیک",
+      "summary": "Range dropdown with presets and a compare toggle, four KPI tiles with deltas, a full-width revenue chart with the previous period dashed, then top products, channel donut and a step-by-step funnel side by side.",
+      "summary_fa": "منوی بازه با گزینه‌های آماده و کلید مقایسه، چهار کاشی شاخص با درصد تغییر، نمودار درآمد تمام‌عرض با دوره‌ی قبل خط‌چین، و زیرش محصولات پرفروش، دونات کانال‌ها و قیف مرحله‌ای کنار هم.",
+      "why": "Answers the four big questions in one scan, top to bottom — the safe default most store owners already know.",
+      "why_fa": "چهار سؤال اصلی را در یک نگاه از بالا به پایین جواب می‌دهد؛ انتخاب مطمئنی که بیشتر صاحبان فروشگاه می‌شناسند.",
+      "file": "options/07-analytics/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Shopify Analytics",
+          "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/overview-dashboard",
+          "what": "KPI tiles over a comparison line chart"
+        },
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://docs.stripe.com/dashboard/basics",
+          "what": "date range menu with compare-to-previous"
+        }
+      ],
+      "tokens": {
+        "analyticsLayout": "kpi row + chart + 3 cards",
+        "compare": "dashed previous period",
+        "rangePicker": "dropdown presets"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Dark, data-dense monitor",
+      "name_fa": "مانیتور تیره و پرداده",
+      "summary": "Fixed dark with cyan glow: 7D/30D/90D/12M segmented control, six KPI cells with sparklines, glowing area chart, thin channel ring, a customer-retention cohort heatmap and a compact product table.",
+      "summary_fa": "تیره‌ی ثابت با درخشش فیروزه‌ای: انتخاب ۷روز/۳۰روز/۹۰روز/۱۲ماه، شش خانه‌ی شاخص با نمودار کوچک، نمودار ناحیه‌ای درخشان، حلقه‌ی باریک کانال‌ها، نقشه‌ی حرارتی ماندگاری مشتری و جدول فشرده‌ی محصولات.",
+      "why": "Most numbers per pixel and the cohort grid shows whether customers come back — for owners who watch the store all day.",
+      "why_fa": "بیشترین عدد در کمترین فضا، و جدول گروه‌ها نشان می‌دهد مشتری برمی‌گردد یا نه؛ برای صاحب فروشگاهی که تمام روز آن را زیر نظر دارد.",
+      "file": "options/07-analytics/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Grafana",
+          "url": "https://grafana.com/grafana/dashboards/",
+          "what": "dense dark panels, stat cells with sparklines"
+        },
+        {
+          "ref": "Vercel Analytics",
+          "url": "https://vercel.com/docs/analytics",
+          "what": "segmented time-range control"
+        }
+      ],
+      "tokens": {
+        "analyticsLayout": "dense dark",
+        "bg": "#0b0d12",
+        "accent": "#22d3ee",
+        "mono": true
+      }
+    },
+    {
+      "id": "C",
+      "name": "Narrative report",
+      "name_fa": "گزارش روایی",
+      "summary": "Opens with a sentence (“In the last 30 days ▾, your store earned … up 12%”) where the range is an inline menu; metric tabs switch the chart; products as rows with soft bars behind; funnel as chevron steps.",
+      "summary_fa": "با یک جمله شروع می‌شود («در ۳۰ روز گذشته ▾ فروشگاهت … درآمد داشت، ۱۲٪ بیشتر») که بازه‌اش یک منوی درون‌خطی است؛ زبانه‌های شاخص نمودار را عوض می‌کنند؛ محصولات ردیف‌هایی با نوار ملایم پشتشان؛ قیف به‌شکل مراحل فلش‌دار.",
+      "why": "Anyone can read it — the headline explains the numbers before the charts do, great for non-analysts.",
+      "why_fa": "همه می‌توانند بخوانندش؛ تیتر عددها را قبل از نمودارها توضیح می‌دهد، عالی برای کسی که تحلیلگر نیست.",
+      "file": "options/07-analytics/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Plausible Analytics",
+          "url": "https://plausible.io/plausible.io",
+          "what": "metric tabs over the chart, rows with background bars"
+        },
+        {
+          "ref": "Linear Insights",
+          "url": "https://linear.app/docs/insights",
+          "what": "calm single-column report"
+        }
+      ],
+      "tokens": {
+        "analyticsLayout": "single column narrative",
+        "maxWidth": 980,
+        "headline": 27
+      }
+    },
+    {
+      "id": "D",
+      "name": "Bento tiles + calendar",
+      "name_fa": "کاشی‌های بنتو + تقویم",
+      "summary": "Big friendly numbers in rounded tiles of different sizes; a real calendar range picker (pick start and end days, presets on the side); large donut with legend chips; funnel as columns.",
+      "summary_fa": "عددهای بزرگ و دوستانه در کاشی‌های گرد با اندازه‌های مختلف؛ انتخاب‌گر بازه با تقویم واقعی (روز شروع و پایان را بزن، گزینه‌های آماده کنارش)؛ دونات بزرگ با برچسب‌های راهنما؛ قیف به‌شکل ستون.",
+      "why": "Most visual and memorable — the biggest tile is the most important number (Von Restorff), great on big screens.",
+      "why_fa": "دیدنی‌ترین و به‌یادماندنی‌ترین؛ بزرگ‌ترین کاشی مهم‌ترین عدد است (اثر فون رستورف)، روی صفحه‌ی بزرگ عالی است.",
+      "file": "options/07-analytics/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple",
+          "url": "https://www.apple.com/iphone/",
+          "what": "bento grid of different tile sizes"
+        },
+        {
+          "ref": "Airbnb date picker",
+          "url": "https://www.airbnb.com",
+          "what": "start/end range calendar with in-between highlight"
+        }
+      ],
+      "tokens": {
+        "analyticsLayout": "bento",
+        "tileRadius": 20,
+        "rangePicker": "calendar popover"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Report builder with filters",
+      "name_fa": "سازنده‌ی گزارش با فیلتر",
+      "summary": "Left filter panel (presets, From/To dates with validation, group by, channel checkboxes, compare switch) drives a multi-line chart per channel, channel share donut, ranked products and a weekday × hour orders heatmap.",
+      "summary_fa": "پنل فیلتر چپ (گزینه‌های آماده، تاریخ از/تا با بررسی خطا، گروه‌بندی، تیک کانال‌ها، کلید مقایسه) نمودار چندخطی هر کانال، دونات سهم کانال‌ها، رتبه‌ی محصولات و نقشه‌ی حرارتی سفارش بر اساس روز و ساعت را کنترل می‌کند.",
+      "why": "Lets the team slice the data themselves instead of asking for a new report — best when someone does marketing seriously.",
+      "why_fa": "تیم خودش داده را برش می‌دهد به‌جای درخواست گزارش تازه؛ وقتی کسی جدی بازاریابی می‌کند بهترین است.",
+      "file": "options/07-analytics/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Mixpanel",
+          "url": "https://docs.mixpanel.com/docs/reports/insights",
+          "what": "filter sidebar driving a breakdown chart"
+        },
+        {
+          "ref": "Google Analytics",
+          "url": "https://support.google.com/analytics/answer/9212670",
+          "what": "date range with From/To fields and comparison"
+        }
+      ],
+      "tokens": {
+        "analyticsLayout": "filters sidebar + report",
+        "sidebarWidth": 270,
+        "series": "one line per channel"
+      }
+    }
+  ]
+}

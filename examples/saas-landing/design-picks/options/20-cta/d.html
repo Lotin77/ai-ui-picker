@@ -1,0 +1,30 @@
+<style>
+.w{padding:36px 72px;min-height:520px;display:grid;align-content:center;gap:22px;overflow:hidden}
+.k{display:flex;justify-content:space-between;font:500 13px 'JetBrains Mono';color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:14px}
+h2{margin:0;font:800 104px/.9 Syne;letter-spacing:-.04em;text-transform:none}
+h2 .o{color:transparent;-webkit-text-stroke:2px var(--fg)}
+h2 .a{color:var(--accent)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.row p{margin:0;max-width:460px;color:var(--muted);font-size:18px;line-height:1.55}
+.go{display:inline-flex;align-items:center;gap:18px;text-decoration:none;color:var(--fg);font:700 30px Syne;padding-block:8px;padding-inline:0 8px;border-radius:99px}
+.go u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s}
+.go:hover u,.go:focus-visible u{background-size:100% 3px}
+.go i{width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1.2),background .2s}
+.go i svg{width:30px;height:30px}
+.go:hover i{transform:rotate(-45deg) scale(1.06)}
+.go:active i{transform:rotate(-45deg) scale(.94)}
+.go:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){.go i,.go u{transition:none}}
+[dir=rtl] .go i svg{transform:scaleX(-1)}[dir=rtl] .go:hover i{transform:rotate(45deg) scale(1.06)}
+@media (max-width:860px){.w{padding:36px 32px}h2{font-size:clamp(40px,12.4vw,104px)}.k{gap:20px}}
+@media (max-width:560px){.w{padding:28px 20px;min-height:0;gap:26px;overflow:visible}.k{flex-direction:column;gap:6px}h2{line-height:1}h2 .o{-webkit-text-stroke-width:1.5px}.row{flex-direction:column;align-items:stretch;gap:24px}.row p{font-size:17px}.go{justify-content:space-between;border-top:1px solid var(--line);border-radius:0;padding:20px 0 0;font-size:27px}.go i{width:68px;height:68px;flex:none}}
+.go{white-space:nowrap}.go i{flex:none}[dir=rtl] h2{direction:ltr;unicode-bidi:isolate;text-align:right}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="cd-h">
+  <div class="k"><span>Orbit / weekly engineering summaries</span><span>Free for 1 repo · 14-day Team trial</span></div>
+  <h2 id="cd-h">Ship. <span class="o">Measure.</span><br><span class="a">Repeat.</span></h2>
+  <div class="row"><p>Stop guessing how the week went. Orbit reads every PR, deploy and incident and tells your team in plain English.</p>
+    <a class="go" href="#"><u>Start free</u><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div>
+</section>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()})</script>

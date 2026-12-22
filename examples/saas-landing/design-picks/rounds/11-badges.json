@@ -1,0 +1,161 @@
+{
+  "order": 8,
+  "section": "Controls",
+  "section_fa": "کنترل‌ها",
+  "emoji": "🏷️",
+  "title": "Badges, tags & avatars",
+  "title_fa": "نشان‌ها، برچسب‌ها و آواتارها",
+  "question": "PR status badges, unread counts, a NEW tag, the Pro plan label, avatars with presence and an avatar group — in a real PR list and on their own. Hover or Tab onto any badge or avatar for its tooltip.",
+  "question_fa": "نشان وضعیت PRها، شمارنده‌ی خوانده‌نشده‌ها، برچسب «جدید»، برچسب پلن Pro، آواتار با وضعیت حضور و گروه آواتار — هم در یک فهرست واقعی PR و هم جداگانه. نشانگر را روی هر نشان یا آواتار ببر (یا با Tab برو) تا راهنمایش را ببینی.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 470,
+  "options": [
+    {
+      "id": "A",
+      "name": "Solid state pills",
+      "name_fa": "قرص‌های توپر وضعیت",
+      "summary": "Full-colour pills with an icon per state, grey counters, outlined NEW and Pro.",
+      "summary_fa": "قرص‌های تمام‌رنگ با آیکون برای هر وضعیت، شمارنده‌ی خاکستری، NEW و Pro خط‌دار.",
+      "why": "Developers already know these colours from GitHub, so status reads in a split second.",
+      "why_fa": "برنامه‌نویس‌ها این رنگ‌ها را از GitHub می‌شناسند، پس وضعیت در یک لحظه خوانده می‌شود.",
+      "file": "options/11-badges/a.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub Primer — StateLabel",
+          "url": "https://primer.style/components/state-label",
+          "what": "solid merged/open/draft/closed pills with octicons"
+        },
+        {
+          "ref": "GitHub Primer — CounterLabel",
+          "url": "https://primer.style/components/counter-label",
+          "what": "neutral counters next to tab names"
+        }
+      ],
+      "tokens": {
+        "badge.radius": 999,
+        "badge.height": 26,
+        "state": {
+          "merged": "#8250df",
+          "open": "#1f883d",
+          "draft": "#6e7781",
+          "failed": "#cf222e",
+          "deploying": "#9a6700"
+        },
+        "avatar": "circle"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Soft tint + dot",
+      "name_fa": "رنگ ملایم با نقطه",
+      "summary": "12% tinted badges with a status dot (pulsing while deploying), squircle avatars, gradient Pro.",
+      "summary_fa": "نشان‌های کم‌رنگ ۱۲٪ با نقطه‌ی وضعیت (هنگام استقرار می‌تپد)، آواتار مربع‌گرد، Pro گرادیانی.",
+      "why": "Calm enough for a busy list: colour hints at status without shouting, and the pulse shows live work.",
+      "why_fa": "برای فهرست شلوغ آرام است؛ رنگ وضعیت را می‌رساند بی‌آنکه داد بزند و تپش، کار در جریان را نشان می‌دهد.",
+      "file": "options/11-badges/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind Plus — Badges (with dot)",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/elements/badges",
+          "what": "tinted badge with leading dot"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "rounded-square avatars and soft status chips"
+        }
+      ],
+      "tokens": {
+        "badge.radius": 6,
+        "badge.height": 24,
+        "badge.fill": "state/12%",
+        "avatar.radius": 10
+      }
+    },
+    {
+      "id": "C",
+      "name": "Mono outline tags",
+      "name_fa": "برچسب‌های خطی تک‌فاصله",
+      "summary": "Uppercase monospace tags with thin borders, striped animated Deploying, muted avatars that colour on hover.",
+      "summary_fa": "برچسب‌های حروف بزرگ با فونت تک‌فاصله و خط نازک، Deploying راه‌راه متحرک، آواتارهای کم‌رنگ که با hover رنگی می‌شوند.",
+      "why": "Technical and precise — it looks like a CLI or deploy log, which suits an engineering audience.",
+      "why_fa": "فنی و دقیق؛ شبیه خط فرمان یا گزارش استقرار است و به مخاطب مهندس می‌خورد.",
+      "file": "options/11-badges/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel Geist — Badge",
+          "url": "https://vercel.com/geist/badge",
+          "what": "small square badges with subtle borders"
+        },
+        {
+          "ref": "Vercel dashboard",
+          "url": "https://vercel.com",
+          "what": "mono uppercase deployment states"
+        }
+      ],
+      "tokens": {
+        "badge.radius": 4,
+        "badge.height": 22,
+        "badge.font": "JetBrains Mono 11 uppercase",
+        "deploying": "animated stripes"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Bold chat-style",
+      "name_fa": "پررنگ به سبک پیام‌رسان",
+      "summary": "Heavy uppercase badges, red count pills with cut-out rings, presence shapes (moon = away, bar = busy).",
+      "summary_fa": "نشان‌های پررنگ با حروف بزرگ، شمارنده‌ی قرمز با حلقه‌ی بریده، شکل حضور (ماه = دور، خط = مشغول).",
+      "why": "Presence is readable even for colour-blind people because each state has its own shape.",
+      "why_fa": "وضعیت حضور حتی برای افراد کوررنگ هم خواناست، چون هر حالت شکل خودش را دارد.",
+      "file": "options/11-badges/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Discord",
+          "url": "https://discord.com",
+          "what": "presence icon shapes and cut-out mention counters"
+        },
+        {
+          "ref": "Slack — status & presence",
+          "url": "https://slack.com/help/articles/201864558-Set-your-Slack-status-and-availability",
+          "what": "presence on avatars"
+        }
+      ],
+      "tokens": {
+        "badge.radius": 6,
+        "badge.weight": 800,
+        "count": "#d92d38 pill + 3px cut-out",
+        "presence": "shape-coded"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Dark glow",
+      "name_fa": "درخشش تیره",
+      "summary": "Fixed dark UI, glowing status dots, glass tooltips, shimmering Pro label.",
+      "summary_fa": "رابط تیره‌ی ثابت، نقطه‌های وضعیت درخشان، راهنمای شیشه‌ای و برچسب Pro براق.",
+      "why": "Premium and striking on a dark product; the glow pulls your eye to what is live.",
+      "why_fa": "روی محصول تیره لوکس و چشمگیر است؛ درخشش نگاه را به چیزهای در جریان می‌کشد.",
+      "file": "options/11-badges/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "dark glass surfaces and glowing accents"
+        },
+        {
+          "ref": "Magic UI — Shiny text",
+          "url": "https://magicui.design/docs/components/animated-shiny-text",
+          "what": "shimmer sweep on the Pro label"
+        }
+      ],
+      "tokens": {
+        "theme": "dark-only",
+        "badge.radius": 7,
+        "badge.fill": "state/14% + 1px state/30%",
+        "dot.glow": "0 0 8px state"
+      }
+    }
+  ]
+}

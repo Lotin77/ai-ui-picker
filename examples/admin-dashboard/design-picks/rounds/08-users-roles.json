@@ -1,0 +1,150 @@
+{
+  "order": 8,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "👥",
+  "title": "Team & roles",
+  "title_fa": "تیم و نقش‌ها",
+  "question": "Who can do what? Every option has members with a role select (Owner / Admin / Staff / Viewer), an invite dialog with email chips and validation, a permission matrix, pending invites and an audit trail. Change a role, invite someone, untick a permission.",
+  "question_fa": "چه کسی چه کاری می‌تواند بکند؟ هر گزینه فهرست اعضا با انتخاب نقش (مالک / مدیر / کارمند / بیننده)، پنجره‌ی دعوت با برچسب ایمیل و بررسی خطا، جدول دسترسی‌ها، دعوت‌های در انتظار و ردپای تغییرات دارد. نقش کسی را عوض کن، کسی را دعوت کن، تیک یک دسترسی را بردار.",
+  "viewport": "desktop",
+  "height": 1100,
+  "css": ":root{--on:#fff;--soft:color-mix(in srgb,var(--accent) 9%,var(--card));--ring:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}[data-theme=dark]{--on:#0b0b1a;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.loading{position:relative;color:transparent!important;pointer-events:none}.loading>*{visibility:hidden}.loading::after{content:\"\";position:absolute;inset:0;margin:auto;width:16px;height:16px;border-radius:50%;border:2px solid var(--spin,currentColor);border-top-color:transparent;animation:sp .7s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.btn:hover{background:var(--bg)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on)}.btn.pri:hover{filter:brightness(1.08)}.av{position:relative;display:inline-grid;place-items:center;border-radius:50%;font-weight:700;font-size:12px;flex:none}.av .on{position:absolute;bottom:0;inset-inline-end:0;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--card)}.rs{height:32px;border:1px solid var(--line);border-radius:7px;background:var(--card) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239ca3af' stroke-width='2'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E\") no-repeat right 9px center;padding:0 28px 0 10px;font-size:13px;font-weight:500;appearance:none;cursor:pointer;min-width:104px}[dir=rtl] .rs{background-position:left 9px center;padding:0 10px 0 28px}.rs:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}.rs:focus{outline:none;border-color:var(--accent);box-shadow:var(--ring)}.owner{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border-radius:7px;background:var(--bg);color:var(--muted);font-weight:600;font-size:13px;cursor:help;min-width:104px}.dlg{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgb(15 23 42/.45);padding:20px}.dbox{width:500px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 30px 60px rgb(0 0 0/.25);animation:dp .2s ease-out}@keyframes dp{from{transform:translateY(8px) scale(.98);opacity:0}}.dh{display:flex;align-items:center}.dh h3{margin:0;font-size:17px}.dh .x{margin-inline-start:auto;width:32px;height:32px;border:0;background:none;border-radius:8px;font-size:20px;color:var(--muted)}.dh .x:hover{background:var(--bg);color:var(--fg)}.dsub{color:var(--muted);font-size:13px;margin:6px 0 16px}.dlb{display:block;font-weight:600;font-size:13px;margin-bottom:6px}.ci{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;cursor:text;background:var(--card)}.ci:focus-within{border-color:var(--accent);box-shadow:var(--ring)}.ci [data-chips]{display:contents}.ci input{flex:1;min-width:180px;border:0;outline:none;background:none;height:30px;font-size:13.5px}.chip{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 4px 0 10px;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:500}.chip.bad{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 40%,transparent)}.chip button{width:22px;height:22px;border:0;border-radius:50%;background:none;color:inherit;opacity:.7}.chip button:hover{opacity:1;background:rgb(0 0 0/.08)}.derr{color:var(--bad);font-size:12.5px;margin-top:6px}.rc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rc label{display:flex;gap:8px;padding:10px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:12px}.rc label:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--line))}.rc label:has(:checked){border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}.rc input{accent-color:var(--accent);margin:2px 0 0}.rc b{display:block;font-size:13px}.rc small{color:var(--muted)}.df{display:flex;align-items:center;gap:8px;margin-top:20px}.dn{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-inline-end:auto}.b1,.b2{height:38px;padding:0 16px;border-radius:9px;font-weight:600;font-size:13px;border:1px solid var(--line);background:var(--card)}.b1{background:var(--accent);border-color:var(--accent);color:var(--on);--spin:var(--on)}.b1:disabled{opacity:.45;cursor:not-allowed}.b2:hover{background:var(--bg)}.shake{animation:sh2 .35s}@keyframes sh2{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}.toast{position:fixed;inset-block-end:22px;inset-inline:0;margin-inline:auto;width:max-content;max-width:560px;display:flex;gap:8px;align-items:center;padding:10px 12px 10px 16px;border-radius:10px;background:var(--fg);color:var(--card);font-size:13px;box-shadow:0 10px 30px rgb(0 0 0/.22);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:90}.toast.show{opacity:1;transform:none;pointer-events:auto}.toast button{border:0;background:none;color:#a5b4fc;font-weight:700;padding:4px 8px;border-radius:6px}[data-theme=dark] .toast button{color:#4338ca}\n.toast{max-width:min(560px,calc(100% - 24px))}.toast button{flex:none}.stk .av{font-size:10px!important;margin-inline-end:-3px!important}.stk .av .on{display:none}\n@media (hover:none),(max-width:860px){.pg .km{opacity:1}}\n@media (max-width:560px){.pg .btn{height:44px}.pg .rs{height:42px;font-size:14px}.pg .owner{height:42px}.lk{min-height:44px;padding-inline:10px!important;font-size:13px!important}.srch{height:44px!important}.srch input{font-size:15px!important}.dlg{padding:12px}.dbox{padding:18px 16px;max-height:calc(100vh - 24px);overflow-y:auto}.dh .x{width:44px;height:44px;margin:-8px;margin-inline-start:auto}.rc{grid-template-columns:minmax(0,1fr)}.rc label{padding:12px}.df{flex-wrap:wrap}.dn{flex:1 0 100%;margin:0 0 6px}.b1,.b2{flex:1;height:46px}.ci input{min-width:140px;height:36px;font-size:15px}.chip{max-width:100%;overflow-wrap:anywhere;height:auto;min-height:32px}.mbar{flex-wrap:wrap}.mbar .sp{flex:1 0 100%!important;height:0}.mbar .btn{flex:1}}",
+  "options": [
+    {
+      "id": "A",
+      "name": "Settings page, stacked tables",
+      "name_fa": "صفحه‌ی تنظیمات با جدول‌های پشت‌سرهم",
+      "summary": "Header with seat count and Invite button, an audit banner showing the latest change, a searchable members table (role select, 2FA, last active, remove), pending invites list, then a grouped permission checkbox matrix with a save bar.",
+      "summary_fa": "سربرگ با تعداد صندلی و دکمه‌ی دعوت، نوار ردپا با آخرین تغییر، جدول اعضای قابل‌جست‌وجو (انتخاب نقش، تأیید دومرحله‌ای، آخرین فعالیت، حذف)، فهرست دعوت‌های در انتظار و جدول دسترسی گروه‌بندی‌شده با نوار ذخیره.",
+      "why": "Everything about the team on one predictable page — easy to scan and easy to build.",
+      "why_fa": "همه‌چیز درباره‌ی تیم در یک صفحه‌ی قابل‌پیش‌بینی؛ هم خواندنش آسان است هم ساختنش.",
+      "file": "options/08-users-roles/a.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub",
+          "url": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization",
+          "what": "members table with role column and pending invitations"
+        },
+        {
+          "ref": "Tailwind UI",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/lists/tables",
+          "what": "clean settings tables"
+        }
+      ],
+      "tokens": {
+        "teamLayout": "stacked tables",
+        "maxWidth": 1100,
+        "matrix": "checkbox grid grouped by area"
+      }
+    },
+    {
+      "id": "B",
+      "name": "People list + role inspector",
+      "name_fa": "فهرست افراد + بازرس نقش",
+      "summary": "Left: searchable people list with inline role select and dashed invite cards. Right: role cards (with avatar stacks) as tabs; the selected role shows its permissions as switches, plus a timeline of recent changes.",
+      "summary_fa": "چپ: فهرست افراد قابل‌جست‌وجو با انتخاب نقش درجا و کارت‌های خط‌چین دعوت. راست: کارت‌های نقش (با آواتارهای روی هم) به‌شکل زبانه؛ نقش انتخاب‌شده دسترسی‌هایش را با کلید نشان می‌دهد و زیرش خط زمانی تغییرات است.",
+      "why": "One role at a time is easier to reason about than a big grid — good when roles are tuned often.",
+      "why_fa": "بررسی یک نقش در هر بار از یک جدول بزرگ ساده‌تر است؛ وقتی نقش‌ها زیاد تنظیم می‌شوند خوب است.",
+      "file": "options/08-users-roles/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/docs/members-roles",
+          "what": "members list beside role details"
+        },
+        {
+          "ref": "Discord",
+          "url": "https://support.discord.com/hc/en-us/articles/214836687-Discord-Roles-and-Permissions",
+          "what": "per-role permission switches"
+        }
+      ],
+      "tokens": {
+        "teamLayout": "split list + inspector",
+        "listWidth": 430,
+        "permControl": "switch"
+      }
+    },
+    {
+      "id": "C",
+      "name": "People cards + activity rail",
+      "name_fa": "کارت افراد + ستون فعالیت",
+      "summary": "Members as friendly avatar cards with role menus and an Invite tile, pending invites as ghost cards, a collapsible “Compare roles” grid with tick boxes, and an activity feed with seat usage on the right.",
+      "summary_fa": "اعضا به‌شکل کارت‌های دوستانه با آواتار و منوی نقش و یک کاشی دعوت، دعوت‌های در انتظار به‌شکل کارت کم‌رنگ، جدول جمع‌شونده‌ی «مقایسه‌ی نقش‌ها» با تیک، و در ستون راست خوراک فعالیت و صندلی‌های مصرف‌شده.",
+      "why": "Feels human — faces before tables — ideal for small shops where everyone knows each other.",
+      "why_fa": "حس انسانی دارد، اول چهره‌ها بعد جدول؛ برای فروشگاه کوچکی که همه همدیگر را می‌شناسند ایده‌آل است.",
+      "file": "options/08-users-roles/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.com/help/add-members-admins-guests-and-groups",
+          "what": "member cards and seat usage"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/docs/rbac/managing-team-members",
+          "what": "activity feed of team changes"
+        }
+      ],
+      "tokens": {
+        "teamLayout": "card grid + rail",
+        "cardRadius": 16,
+        "railWidth": 300
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dense tabs + bulk actions",
+      "name_fa": "زبانه‌های فشرده + کار گروهی",
+      "summary": "Members / Invites / Permissions / Audit log tabs. Compact table with checkboxes and a dark bulk bar to change many roles at once; invite opens as a side sheet; permissions as Yes/— toggle buttons; a full audit table with IPs.",
+      "summary_fa": "زبانه‌های اعضا / دعوت‌ها / دسترسی‌ها / ردپا. جدول فشرده با تیک و نوار تیره‌ی کار گروهی برای تغییر نقش چند نفر با هم؛ دعوت در پنل کناری باز می‌شود؛ دسترسی‌ها با دکمه‌ی بله/— و جدول کامل ردپا با آی‌پی.",
+      "why": "Fastest for big teams: filter, select, change in one go, and the full audit is one tab away.",
+      "why_fa": "برای تیم‌های بزرگ سریع‌ترین است: فیلتر، انتخاب و تغییر یک‌جا، و ردپای کامل فقط یک زبانه فاصله دارد.",
+      "file": "options/08-users-roles/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Dashboard",
+          "url": "https://docs.stripe.com/get-started/account/teams",
+          "what": "dense team table and side-sheet forms"
+        },
+        {
+          "ref": "Atlassian admin",
+          "url": "https://support.atlassian.com/user-management/docs/give-users-admin-permissions/",
+          "what": "bulk role changes and audit log tab"
+        }
+      ],
+      "tokens": {
+        "teamLayout": "tabs + dense table",
+        "rowHeight": 44,
+        "invite": "side sheet"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Roles-first matrix",
+      "name_fa": "اول نقش‌ها، جدول بزرگ",
+      "summary": "The permission matrix is the hero: each role column shows its description and members; round tick buttons per permission. Hovering a person highlights their role column. People and pending invites sit below; the audit log slides in as a drawer.",
+      "summary_fa": "جدول دسترسی قهرمان صفحه است: هر ستون نقش توضیح و اعضایش را نشان می‌دهد؛ برای هر دسترسی دکمه‌ی تیک گرد. با رفتن روی هر نفر ستون نقشش پررنگ می‌شود. افراد و دعوت‌ها پایین‌اند و ردپا از کنار باز می‌شود.",
+      "why": "Makes the security model obvious at a glance — pick it if access mistakes would be costly.",
+      "why_fa": "مدل امنیتی را با یک نگاه روشن می‌کند؛ اگر اشتباه در دسترسی گران تمام می‌شود این را بردار.",
+      "file": "options/08-users-roles/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Retool",
+          "url": "https://docs.retool.com/org-users/guides/user-management/permission-groups",
+          "what": "permission groups as columns"
+        },
+        {
+          "ref": "Figma",
+          "url": "https://help.figma.com/hc/en-us/articles/360039970673-Manage-team-members",
+          "what": "audit log drawer and member stacks"
+        }
+      ],
+      "tokens": {
+        "teamLayout": "matrix hero",
+        "tick": "round 30px",
+        "audit": "slide-in drawer"
+      }
+    }
+  ]
+}

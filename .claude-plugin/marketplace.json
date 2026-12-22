@@ -1,0 +1,11 @@
+{
+  "name": "pickui",
+  "owner": { "name": "pickui contributors" },
+  "plugins": [
+    {
+      "name": "pickui",
+      "source": "./",
+      "description": "Pick your UI one component at a time from real reference sites, then apply the picks to your project."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "order": 26,
+  "section": "Motion & brand",
+  "section_fa": "حرکت و برند",
+  "emoji": "🖼️",
+  "title": "Backgrounds & imagery",
+  "title_fa": "پس‌زمینه و تصویر",
+  "question": "Same headline, five backgrounds. Which atmosphere should Orbit’s hero have? Switch light/dark — each one changes with the theme.",
+  "question_fa": "یک تیتر، پنج پس‌زمینه. هیروی اوربیت چه فضایی داشته باشد؟ روشن/تیره را عوض کن — هر کدام با تم تغییر می‌کند.",
+  "viewport": "desktop",
+  "height": 720,
+  "options": [
+    {
+      "id": "A",
+      "name": "Gradient mesh",
+      "name_fa": "گرادیان مش",
+      "summary": "Five soft colour pools that slowly drift, fading into the page at the bottom.",
+      "summary_fa": "پنج لکه‌ی رنگی نرم که آرام جابه‌جا می‌شوند و پایین صفحه محو می‌شوند.",
+      "why": "Warm and premium without any image to load; text stays readable because the colours are pale.",
+      "why_fa": "گرم و لوکس است بدون هیچ تصویری برای بارگذاری؛ چون رنگ‌ها کم‌رنگ‌اند متن خوانا می‌ماند.",
+      "file": "options/26-backgrounds/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "soft multi-colour gradient hero"
+        },
+        {
+          "ref": "MeshGradient (CSS)",
+          "url": "https://csshero.org/mesher/",
+          "what": "stacked radial-gradient mesh technique"
+        }
+      ],
+      "tokens": {
+        "stops": 5,
+        "drift": "22s",
+        "fade": "180px to bg"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Dot + line grid, masked",
+      "name_fa": "شبکه‌ی نقطه و خط با ماسک",
+      "summary": "A dot grid and a faint line grid that fade out radially, a soft accent glow, crosshair marks.",
+      "summary_fa": "شبکه‌ی نقطه و خط کم‌رنگ که به‌صورت دایره‌ای محو می‌شوند، درخشش ملایم رنگ اصلی، علامت‌های بعلاوه.",
+      "why": "Says ‘precise developer tool’ instantly and is the lightest to render; works on any screen.",
+      "why_fa": "فوراً می‌گوید «ابزار دقیق برنامه‌نویسی» و سبک‌ترین برای رندر است؛ روی هر صفحه‌ای کار می‌کند.",
+      "file": "options/26-backgrounds/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "grid lines with crosshair corners"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "radially masked dot texture and headline fade"
+        }
+      ],
+      "tokens": {
+        "dot": "22px",
+        "grid": "110px",
+        "mask": "ellipse 60% 55%"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Aurora + noise",
+      "name_fa": "شفق و نویز",
+      "summary": "Big blurred colour blobs moving like northern lights, with a film-grain noise layer on top.",
+      "summary_fa": "لکه‌های رنگی بزرگ و محو که مثل شفق قطبی حرکت می‌کنند، با لایه‌ی دانه‌ی فیلم رویشان.",
+      "why": "The most dramatic and memorable; grain removes the cheap ‘plastic gradient’ look. Best on dark.",
+      "why_fa": "دراماتیک‌ترین و به‌یادماندنی‌ترین؛ دانه‌ها ظاهر «گرادیان پلاستیکی» را از بین می‌برند. روی تیره بهترین است.",
+      "file": "options/26-backgrounds/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "dark hero with glowing colour fields"
+        },
+        {
+          "ref": "fffuel nnnoise",
+          "url": "https://www.fffuel.co/nnnoise/",
+          "what": "SVG feTurbulence grain overlay"
+        }
+      ],
+      "tokens": {
+        "blobs": 4,
+        "blur": 80,
+        "noise": "fractalNoise .85, 22% overlay"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Geometric orbits",
+      "name_fa": "مدارهای هندسی",
+      "summary": "Inline-SVG orbit rings around the headline with real events (deploy, PR, incident) circling slowly.",
+      "summary_fa": "حلقه‌های مداری SVG دور تیتر که رویدادهای واقعی (دیپلوی، PR، حادثه) آرام دورشان می‌چرخند.",
+      "why": "Turns the name ‘Orbit’ into the picture — tells the story of the product without a screenshot.",
+      "why_fa": "اسم «اوربیت» را به تصویر تبدیل می‌کند — داستان محصول را بدون اسکرین‌شات می‌گوید.",
+      "file": "options/26-backgrounds/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe Sessions",
+          "url": "https://stripe.com/sessions",
+          "what": "geometric line illustration around the headline"
+        },
+        {
+          "ref": "Supabase",
+          "url": "https://supabase.com",
+          "what": "product events as floating chips"
+        }
+      ],
+      "tokens": {
+        "rings": 4,
+        "speed": "80–160s",
+        "chips": 3
+      }
+    },
+    {
+      "id": "E",
+      "name": "CSS photo scene",
+      "name_fa": "صحنه‌ی شبه‌عکس با CSS",
+      "summary": "A sunset over mountains and a lake, drawn with gradients only; in dark mode it becomes a moonlit night.",
+      "summary_fa": "غروب روی کوه و دریاچه، فقط با گرادیان کشیده شده؛ در حالت تیره شب مهتابی می‌شود.",
+      "why": "Emotional and human — ‘calm Monday’ in a picture — with no photo to download or license.",
+      "why_fa": "احساسی و انسانی — «دوشنبه‌ی آرام» در یک تصویر — بدون عکسی برای دانلود یا مجوز.",
+      "file": "options/26-backgrounds/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Arc browser",
+          "url": "https://arc.net",
+          "what": "illustrated landscape hero with soft light"
+        },
+        {
+          "ref": "Headspace",
+          "url": "https://www.headspace.com",
+          "what": "calm sunset palette for a calm product"
+        }
+      ],
+      "tokens": {
+        "layers": "sky · sun · 3 mountains · lake",
+        "dark": "moon + stars"
+      }
+    }
+  ]
+}

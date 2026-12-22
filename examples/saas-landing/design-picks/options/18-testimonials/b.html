@@ -1,0 +1,57 @@
+<style>
+.w{min-height:720px;padding:56px 96px;display:grid;grid-template-rows:auto 1fr auto;gap:28px;background:radial-gradient(900px 400px at 85% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent)}
+.k{font:600 13px Inter;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
+.k::before{content:"";width:28px;height:2px;background:currentColor}
+.stage{position:relative;display:grid;align-content:center}
+.mark{position:absolute;top:-30px;inset-inline-start:-14px;font:400 220px/1 'Instrument Serif';color:color-mix(in srgb,var(--accent) 18%,transparent);pointer-events:none;user-select:none}
+blockquote{margin:0;font:400 46px/1.18 'Instrument Serif';letter-spacing:-.01em;max-width:1000px;position:relative}
+blockquote em{color:var(--accent)}
+.who{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:15px;color:var(--muted)}
+.who i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 15px Inter;font-style:normal}
+.who b{display:block;color:var(--fg);font-size:16px}
+.slide{animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateX(16px)}}
+@media (prefers-reduced-motion:reduce){.slide{animation:none}}
+.nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:22px}
+.dots{display:flex;gap:8px}
+.dot{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0;border-radius:10px}
+.dot::before{content:"";width:28px;height:4px;border-radius:99px;background:var(--line);transition:background .2s,width .2s}
+.dot[aria-current=true]::before{background:var(--fg);width:40px}
+.dot:hover::before{background:var(--muted)}
+.dot:focus-visible{outline:2px solid var(--accent)}
+.ctr{font:500 14px 'JetBrains Mono';color:var(--muted);font-variant-numeric:tabular-nums}
+.arr{display:flex;gap:10px;align-items:center}
+.arr button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .1s}
+.arr button:hover{background:var(--fg);color:var(--bg)}
+.arr button:active{transform:scale(.94)}
+.arr button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.arr svg{width:20px;height:20px}
+[dir=rtl] .arr svg{transform:scaleX(-1)}
+@media (max-width:860px){.w{padding:48px 40px}blockquote{font-size:40px}}
+@media (max-width:560px){.w{min-height:600px;padding:32px 20px 24px;gap:24px}.stage{min-width:0}.mark{font-size:150px;top:-24px;inset-inline-start:-6px}blockquote{font-size:33px;line-height:1.2}.who{margin-top:26px;font-size:14px;line-height:1.4}.who i{flex:none}.nav{padding-top:16px}.dots{gap:0}.dot{width:34px}.dot::before{width:18px}.dot[aria-current=true]::before{width:28px}.arr{gap:8px}.arr button{width:48px;height:48px}}
+.ctr{direction:ltr}@media (max-width:560px){.w{min-height:max(100vh,600px)}}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-roledescription="carousel" aria-label="Customer quotes">
+  <div class="k">What teams say</div>
+  <div class="stage"><span class="mark" aria-hidden="true">“</span><div id="sl" class="slide" aria-live="polite"></div></div>
+  <div class="nav">
+    <div class="dots" id="dots" role="group" aria-label="Choose quote"></div>
+    <div class="arr"><span class="ctr" id="ctr">01 / 04</span>
+      <button id="pv" aria-label="Previous quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button id="nx" aria-label="Next quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </div>
+</section>
+<script>
+const Q=[
+ ['Orbit turned our Monday standup into a <em>five-minute read</em>. The meeting now starts with decisions, not status.','Maya Reyes','VP Engineering, Globex · 212 engineers','MR','#635bff'],
+ ['We learned that half our incidents came from Friday deploys. One calendar change <em>cut incidents by 54%</em>.','Jonas Kuehn','Head of Platform, Initech · 64 engineers','JK','#0f766e'],
+ ['Security signed off in a single meeting. <em>Read-only scopes and SOC 2</em> made it the easiest vendor review we have had.','Ada Okafor','CTO, Umbrella · 480 engineers','AO','#c0365c'],
+ ['It describes the work, never the people. That is why my engineers <em>asked to keep it</em> after the trial.','Leo Tanaka','Staff Engineer, Hooli · 90 engineers','LT','#b45309']];
+let i=0;const sl=document.getElementById('sl'),dots=document.getElementById('dots'),ctr=document.getElementById('ctr');
+Q.forEach((q,j)=>{const b=document.createElement('button');b.className='dot';b.setAttribute('aria-label','Quote '+(j+1)+' of '+Q.length);b.onclick=()=>go(j);dots.appendChild(b)});
+function go(n){i=(n+Q.length)%Q.length;const q=Q[i];sl.innerHTML=`<blockquote>${q[0]}</blockquote><div class="who"><i style="background:${q[4]}">${q[3]}</i><span><b>${q[1]}</b>${q[2]}</span></div>`;sl.classList.remove('slide');void sl.offsetWidth;sl.classList.add('slide');[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===i));ctr.textContent=String(i+1).padStart(2,'0')+' / '+String(Q.length).padStart(2,'0')}
+document.getElementById('pv').onclick=()=>go(i-1);document.getElementById('nx').onclick=()=>go(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+go(0);
+</script>

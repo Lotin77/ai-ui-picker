@@ -1,0 +1,104 @@
+{
+  "order": 1,
+  "section": "Navigation",
+  "section_fa": "ناوبری",
+  "emoji": "🧭",
+  "title": "Bottom navigation",
+  "title_fa": "نوار پایین",
+  "question": "Which tab bar? Tap the tabs. In RTL the first tab sits on the right.",
+  "question_fa": "کدام نوار پایین؟ روی تب‌ها بزن. در راست‌به‌چپ اولین تب سمت راست است.",
+  "viewport": "mobile",
+  "height": 360,
+  "options": [
+    {
+      "id": "A",
+      "name": "Material 3 pill",
+      "name_fa": "قرص Material 3",
+      "summary": "Active tab gets a tinted pill behind the icon.",
+      "summary_fa": "تب فعال یک قرص رنگی پشت آیکن می‌گیرد.",
+      "why": "Native Android feel; clearest active state.",
+      "why_fa": "حس بومی اندروید؛ واضح‌ترین حالت فعال.",
+      "file": "options/02-nav/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Material Design 3",
+          "url": "https://m3.material.io/components/navigation-bar",
+          "what": "navigation bar indicator",
+          "what_fa": "نشانگر بخش فعال در نوار پایین"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Floating dock",
+      "name_fa": "داک شناور",
+      "summary": "Dark floating capsule with a center action.",
+      "summary_fa": "کپسول تیره‌ی شناور با دکمه‌ی وسط.",
+      "why": "Modern and premium; the center button is the main action.",
+      "why_fa": "مدرن و لوکس؛ دکمه‌ی وسط همان کار اصلی است.",
+      "file": "options/02-nav/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "floating action in tab bar",
+          "what_fa": "دکمه‌ی شناور وسط نوار"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Labels only on active",
+      "name_fa": "برچسب فقط برای فعال",
+      "summary": "Icons; the active tab expands to show its name.",
+      "summary_fa": "فقط آیکن؛ تب فعال باز می‌شود و اسمش را نشان می‌دهد.",
+      "why": "Compact and playful animation.",
+      "why_fa": "جمع‌وجور با انیمیشن بازیگوش.",
+      "file": "options/02-nav/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Dribbble",
+          "url": "https://dribbble.com/search/tab-bar",
+          "what": "expanding tab bar",
+          "what_fa": "نوار پایینی که بخش فعالش باز می‌شود"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Classic labels + badge",
+      "name_fa": "کلاسیک با برچسب + نشان",
+      "summary": "Five labeled tabs, frosted bar, unread badge.",
+      "summary_fa": "پنج تب با برچسب، نوار مات، نشان خوانده‌نشده.",
+      "why": "Every tab says what it is; nobody gets lost.",
+      "why_fa": "هر تب می‌گوید چیست؛ کسی گم نمی‌شود.",
+      "file": "options/02-nav/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars",
+          "what": "tab bar with badges",
+          "what_fa": "نوار پایین با نشان عددی"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Curved notch + scan button",
+      "name_fa": "بریدگی منحنی + دکمه‌ی اسکن",
+      "summary": "Bar with a curved cutout holding a QR-scan button.",
+      "summary_fa": "نوار با بریدگی منحنی که دکمه‌ی اسکن QR را در خود دارد.",
+      "why": "Makes pay-by-QR the hero action.",
+      "why_fa": "پرداخت با QR را کار اصلی می‌کند.",
+      "file": "options/02-nav/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Dribbble",
+          "url": "https://dribbble.com/search/curved-tab-bar",
+          "what": "notched bottom bar",
+          "what_fa": "نوار پایین با بریدگی وسط"
+        }
+      ]
+    }
+  ]
+}

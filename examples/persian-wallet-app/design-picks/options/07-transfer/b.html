@@ -1,0 +1,155 @@
+<style>
+.ov{position:fixed;inset:0;z-index:40;pointer-events:none}
+.ov.on{pointer-events:auto}
+.scrim{position:absolute;inset:0;background:rgba(10,12,20,.5);opacity:0;transition:opacity .3s}
+.ov.on .scrim{opacity:1}
+.panel{position:absolute;inset:auto 0 0;background:var(--card);border-radius:28px 28px 0 0;padding:10px 20px 24px;transform:translateY(105%);transition:transform .4s cubic-bezier(.2,.9,.2,1);box-shadow:0 -20px 50px -20px rgba(0,0,0,.4)}
+.ov.on .panel{transform:none}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.v{display:none}.ov[data-v=confirm] .v-confirm,.ov[data-v=busy] .v-busy,.ov[data-v=done] .v-done{display:block}
+.v h3{margin:0 0 6px;font-size:17px;text-align:center;color:var(--muted);font-weight:600}
+.big{text-align:center;font-size:34px;font-weight:800}.big small{font-size:15px;font-weight:500;color:var(--muted)}
+.wd{text-align:center;color:var(--muted);font-size:13.5px;margin:2px 0 14px}
+.rows{background:var(--bg);border-radius:18px;padding:4px 14px;margin-bottom:16px}
+.rows div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;font-size:14px}
+.rows div+div{border-top:1px dashed var(--line)}
+.rows span{color:var(--muted)}.rows b{font-weight:600;text-align:end}
+.rows .tot b{font-size:16px;font-weight:800}
+.acts{display:flex;flex-direction:column;gap:6px}
+.pbtn{min-height:54px;border:0;border-radius:16px;background:var(--accent);color:var(--on-accent);font:700 16px Vazirmatn;cursor:pointer}
+.sbtn{min-height:48px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:600 15px Vazirmatn;cursor:pointer}
+.pbtn:active,.sbtn:active{transform:scale(.98)}
+.pbtn:focus-visible,.sbtn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.v-busy{text-align:center;padding:30px 0 40px}.v-busy b{display:block;font-size:17px;margin-top:16px}.v-busy span{color:var(--muted);font-size:13.5px}
+.spin{display:inline-block;width:46px;height:46px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--accent);animation:spn .8s linear infinite}
+@keyframes spn{to{transform:rotate(360deg)}}
+.v-done{text-align:center}.v-done h3{color:var(--fg);font-size:19px;font-weight:800;margin-top:10px}
+.okc{width:72px;height:72px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:6px auto 0;box-shadow:0 0 0 10px color-mix(in srgb,var(--ok) 15%,transparent);animation:pp .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pp{from{transform:scale(.3)}}
+.v-done .rows{text-align:start;margin-top:12px}
+.demo{position:fixed;bottom:0;inset-inline:0;z-index:60;display:flex;align-items:center;gap:5px;padding:8px 8px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-top:1px dashed var(--line);font:500 11.5px Vazirmatn;color:var(--muted)}
+.demo span{margin-inline-end:auto}.demo button{min-height:34px;padding:0 9px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:500 12px Vazirmatn;cursor:pointer}.demo button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.ov .panel{padding-bottom:70px}
+body{background:var(--card);padding-bottom:56px;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:8px;padding:2px 12px 4px}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.bar b{flex:1;text-align:center;font-size:16px}
+.to{display:flex;gap:6px;padding:4px 16px;overflow-x:auto;scrollbar-width:none}
+.ct{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px 0 6px;padding-inline:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);font:600 13px Vazirmatn;cursor:pointer;transition:all .15s}
+.ct i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.ct.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+.ct:focus-visible,.qa:focus-visible,.pad button:focus-visible,#go:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.field{margin:8px 16px 0;display:flex;align-items:center;gap:8px;border-radius:14px;background:var(--bg);padding:0 12px;border:1.5px solid transparent;transition:border-color .2s}
+.field:focus-within{border-color:var(--accent)}.field.bad{border-color:var(--bad)}
+.field .lb{font-size:12.5px;color:var(--muted);white-space:nowrap}
+#card{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--fg);font:600 17px Vazirmatn;min-height:48px;text-align:left;font-variant-numeric:tabular-nums}
+#card::placeholder{color:var(--muted);opacity:.5}
+.who{font-size:12.5px;margin:5px 20px 0;min-height:20px;color:var(--muted)}
+.who.ok{color:var(--ok);font-weight:600}.who.err{color:var(--bad)}
+.disp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 16px;min-height:120px}
+#amt{font-size:46px;font-weight:800;line-height:1.3;display:flex;align-items:baseline;gap:8px;transition:color .2s;font-variant-numeric:tabular-nums}
+#amt small{font-size:17px;color:var(--muted);font-weight:600}
+#amt.zero{color:var(--muted);opacity:.5}
+#amt.bad{color:var(--bad);animation:sh .35s}
+@keyframes sh{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+#words{color:var(--accent);font-size:13.5px;font-weight:500;min-height:22px;text-align:center}
+#amtErr{color:var(--bad);font-size:12.5px;min-height:18px;text-align:center}
+.qas{display:flex;gap:6px;justify-content:center;padding:0 16px 8px}
+.qa{min-height:36px;padding:0 12px;border-radius:99px;border:0;background:var(--bg);color:var(--fg);font:600 12.5px Vazirmatn;cursor:pointer}
+.qa.on{background:var(--fg);color:var(--card)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 16px}
+.pad button{min-height:50px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:600 24px Vazirmatn;cursor:pointer;transition:background .12s}
+.pad button:hover{background:var(--bg)}.pad button:active{background:color-mix(in srgb,var(--accent) 14%,var(--bg))}
+.pad .sm{font-size:17px}
+.foot{padding:8px 16px 10px}
+#go{width:100%;min-height:56px;border:0;border-radius:99px;background:var(--accent);color:var(--on-accent);font:700 16px Vazirmatn;cursor:pointer;transition:opacity .2s}
+#go:disabled{opacity:.35;cursor:not-allowed}
+.ov .panel{border-radius:32px 32px 0 0}.v-confirm .big{color:var(--accent);font-size:40px}.v-confirm .rows{background:none;padding:0}.v-confirm .rows div{padding:9px 2px}.v-confirm .acts{flex-direction:row-reverse}.v-confirm .acts .pbtn{flex:2;border-radius:99px}.v-confirm .acts .sbtn{flex:1;border-radius:99px;background:var(--bg);min-height:54px}
+</style>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<div class="bar"><button class="ib" aria-label="بازگشت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button><b>کارت‌به‌کارت</b><span style="width:44px"></span></div>
+<div class="to" aria-label="مخاطبان">
+  <button class="ct" data-card="6037991823456714" data-name="سارا محمدی"><i style="background:#c92a30">س</i>سارا</button>
+  <button class="ct" data-card="6104339402178531" data-name="علی رضایی"><i style="background:#08794f">ع</i>علی</button>
+  <button class="ct" data-card="6219861048200033" data-name="مامان"><i style="background:#b45309">م</i>مامان</button>
+  <button class="ct" data-card="5022297761054324" data-name="رضا احمدی"><i style="background:#7040e0">ر</i>رضا</button>
+</div>
+<label class="field"><span class="lb">به کارت</span><input id="card" type="text" inputmode="numeric" dir="ltr" placeholder="۶۰۳۷ ۹۹۱۸ ۲۳۴۵ ۶۷۱۴" aria-label="شماره‌ی کارت مقصد"></label>
+<div class="who" id="who" aria-live="polite"><span id="cardErr"></span>شماره‌ی ۱۶ رقمی کارت یا یک مخاطب</div>
+<div class="disp"><div id="amt" class="zero" role="status" aria-label="مبلغ"><span id="av">۰</span><small>تومان</small></div><div id="words"></div><div id="amtErr" role="alert"></div></div>
+<div class="qas"><button class="qa" data-v="100000">۱۰۰ هزار</button><button class="qa" data-v="200000">۲۰۰ هزار</button><button class="qa" data-v="500000">۵۰۰ هزار</button><button class="qa" data-v="1000000">۱ میلیون</button></div>
+<div class="pad" dir="ltr" aria-label="صفحه‌کلید مبلغ">
+  <button data-k="1">۱</button><button data-k="2">۲</button><button data-k="3">۳</button><button data-k="4">۴</button><button data-k="5">۵</button><button data-k="6">۶</button><button data-k="7">۷</button><button data-k="8">۸</button><button data-k="9">۹</button>
+  <button class="sm" data-k="000">۰۰۰</button><button data-k="0">۰</button><button data-k="del" aria-label="پاک کردن"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 5h12v14H8l-5-7z"/><path d="M11 9l5 6M16 9l-5 6" stroke-linecap="round"/></svg></button>
+</div>
+<div class="foot"><button id="go" disabled>ادامه</button></div>
+<div class="ov" id="sheet" data-v="confirm"><div class="scrim" id="scrim"></div>
+<div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab"></div>
+ <div class="v v-confirm"><h3 id="shT">تأیید انتقال</h3>
+  <div class="big num"><span id="sAmt"></span> <small>تومان</small></div><div class="wd" id="sWords"></div>
+  <div class="rows">
+   <div><span>به</span><b id="sName"></b></div>
+   <div><span>کارت مقصد</span><b><bdi dir="ltr" class="num" id="sCard"></bdi></b></div>
+   <div><span>بانک مقصد</span><b id="sBank"></b></div>
+   <div><span>از کارت</span><b>ملی · <bdi dir="ltr" class="num">۶۰۳۷ •••• ۴۸۲۱</bdi></b></div>
+   <div><span>کارمزد شاپرک</span><b id="sFee" class="num"></b></div>
+   <div class="tot"><span>کسر از حساب</span><b id="sTotal" class="num"></b></div>
+  </div>
+  <div class="acts"><button class="pbtn" id="confirm">تأیید و انتقال</button><button class="sbtn" id="cancel">انصراف</button></div>
+ </div>
+ <div class="v v-busy" aria-live="polite"><i class="spin"></i><b>در حال انتقال…</b><span>لطفاً از صفحه خارج نشو.</span></div>
+ <div class="v v-done" aria-live="polite"><div class="okc"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h3>انتقال انجام شد</h3><div class="big num" style="margin-top:4px"><span id="dAmt"></span> <small>تومان</small></div>
+  <div class="rows"><div><span>شماره‌ی پیگیری</span><b class="num" id="trk"></b></div><div><span>زمان</span><b id="when"></b></div></div>
+  <div class="acts"><button class="pbtn">اشتراک رسید</button><button class="sbtn newtx">انتقال تازه</button></div>
+ </div>
+</div></div>
+<div class="demo"><span>حالت:</span><button data-go="empty" class="on">خالی</button><button data-go="fill">پرشده</button><button data-go="err">خطا</button><button data-go="confirm">تأیید</button><button data-go="done">موفق</button></div>
+<script>
+let lastBad=false;
+window.onState=s=>{const a=document.getElementById('amt'),w=document.getElementById('who');document.getElementById('av').textContent=s.amt?money(s.amt):'۰';a.classList.toggle('zero',!s.amt);const bad=!!document.getElementById('amtErr').textContent;if(bad&&!lastBad){a.classList.remove('bad');void a.offsetWidth}a.classList.toggle('bad',bad);lastBad=bad;
+if(s.cardErr){w.className='who err';w.innerHTML='<span id="cardErr"></span>'+s.cardErr}else if(s.lookup){w.className='who';w.innerHTML='<span id="cardErr"></span>در حال استعلام نام…'}else if(s.cardOk){w.className='who ok';w.innerHTML='<span id="cardErr"></span>✓ '+s.name+' · بانک '+s.bank[0]}else{w.className='who';w.innerHTML='<span id="cardErr"></span>'+(s.bank?'بانک '+s.bank[0]+' · ادامه‌ی شماره را بزن':'شماره‌ی ۱۶ رقمی کارت یا یک مخاطب')}};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const money=n=>fa(Number(n).toLocaleString('en-US')).replace(/,/g,'٬');
+const BAL=12480000,MAX=10000000,MIN=1000;
+const BANKS={'603799':['ملی','#1d4e9e'],'610433':['ملت','#d4145a'],'621986':['سامان','#0a5fb4'],'502229':['پاسارگاد','#3a3a3a'],'589210':['سپه','#e88a00'],'603769':['صادرات','#1e3a8a'],'627353':['تجارت','#0e5a9c'],'627412':['اقتصاد نوین','#6b2c91'],'622106':['پارسیان','#a31f34'],'603770':['کشاورزی','#2f7d32'],'628023':['مسکن','#e55c00'],'502806':['شهر','#c2185b'],'627488':['کارآفرین','#00796b']};
+const NAMES={'6037991823456714':'سارا محمدی','6104339402178531':'علی رضایی','6219861048200033':'مامان','5022297761054324':'رضا احمدی'};
+function words(n){if(!n)return'صفر';const o=['','یک','دو','سه','چهار','پنج','شش','هفت','هشت','نه'],t=['ده','یازده','دوازده','سیزده','چهارده','پانزده','شانزده','هفده','هجده','نوزده'],d=['','','بیست','سی','چهل','پنجاه','شصت','هفتاد','هشتاد','نود'],h=['','صد','دویست','سیصد','چهارصد','پانصد','ششصد','هفتصد','هشتصد','نهصد'],u=['','هزار','میلیون','میلیارد'];
+const three=x=>{const a=[],H=Math.floor(x/100),r=x%100;if(H)a.push(h[H]);if(r>=10&&r<20)a.push(t[r-10]);else{const D=Math.floor(r/10),O=r%10;if(D)a.push(d[D]);if(O)a.push(o[O])}return a.join(' و ')};
+const p=[];let i=0;while(n>0){const c=n%1000;if(c)p.unshift((c===1&&i===1?'':three(c)+' ')+u[i]);n=Math.floor(n/1000);i++}return p.join(' و ').trim()}
+const luhn=s=>{let t=0;for(let i=0;i<16;i++){let n=+s[i];if(i%2===0){n*=2;if(n>9)n-=9}t+=n}return t%10===0};
+const fee=a=>a<=0?0:a<=1e6?600:600+240*Math.ceil((a-1e6)/1e6);
+const fmtCard=c=>fa(c.replace(/(.{4})(?=.)/g,'$1 '));
+const st={card:'',bank:null,name:'',cardOk:false,amt:0,amtOk:false,lookup:false};
+const cardIn=$('#card'),amtIn=$('#amt');
+function emit(){if(window.onState)onState(st);const g=$('#go');if(g)g.disabled=!(st.cardOk&&st.amtOk)}
+function setCard(v,name){st.card=en(v).replace(/\D/g,'').slice(0,16);if(cardIn&&cardIn.tagName==='INPUT')cardIn.value=fmtCard(st.card);const b=BANKS[st.card.slice(0,6)];st.bank=st.card.length>=6?(b||['نامشخص','#6c7080']):null;st.cardOk=false;st.name='';cardErr('');
+if(st.card.length===16){if(!luhn(st.card)||!b){cardErr('این شماره‌ی کارت درست نیست؛ رقم‌ها را دوباره نگاه کن.')}else{st.lookup=true;emit();clearTimeout(setCard.t);setCard.t=setTimeout(()=>{st.lookup=false;st.cardOk=true;st.name=name||NAMES[st.card]||'محمد کریمی';emit()},name?0:650)}}else st.lookup=false;
+$$('.ct').forEach(c=>c.classList.toggle('on',c.dataset.card===st.card));emit()}
+function cardErr(m){const e=$('#cardErr');if(e)e.textContent=m;const f=cardIn&&cardIn.closest('.field');if(f)f.classList.toggle('bad',!!m);st.cardErr=m}
+function setAmt(n){st.amt=Math.min(+n||0,9999999999);if(amtIn&&amtIn.tagName==='INPUT')amtIn.value=st.amt?money(st.amt):'';const w=$('#words');if(w)w.textContent=st.amt?words(st.amt)+' تومان':'مبلغ به حروف اینجا نوشته می‌شود';let m='';if(st.amt&&st.amt<MIN)m='کمترین مبلغ انتقال ۱٬۰۰۰ تومان است.';else if(st.amt>BAL)m='موجودی کافی نیست؛ موجودی: '+money(BAL)+' تومان';else if(st.amt>MAX)m='سقف هر انتقال کارت‌به‌کارت ۱۰ میلیون تومان است.';st.amtOk=st.amt>=MIN&&!m;const e=$('#amtErr');if(e)e.textContent=m;const f=amtIn&&amtIn.closest('.field');if(f)f.classList.toggle('bad',!!m);$$('.qa').forEach(q=>q.classList.toggle('on',+q.dataset.v===st.amt));emit()}
+if(cardIn&&cardIn.tagName==='INPUT')cardIn.oninput=()=>setCard(cardIn.value);
+if(cardIn&&cardIn.tagName==='INPUT')cardIn.onpaste=e=>{e.preventDefault();setCard(e.clipboardData.getData('text'))};
+if(amtIn&&amtIn.tagName==='INPUT')amtIn.oninput=()=>setAmt(en(amtIn.value).replace(/\D/g,''));
+$$('.qa').forEach(q=>q.onclick=()=>setAmt(q.dataset.v));
+$$('.ct').forEach(c=>c.onclick=()=>{setCard(c.dataset.card,c.dataset.name);if(window.onContact)onContact(c)});
+function openSheet(){if(!(st.cardOk&&st.amtOk))return;const f=fee(st.amt);$('#sAmt').textContent=money(st.amt);$('#sWords').textContent=words(st.amt)+' تومان';$('#sName').textContent=st.name;$('#sBank').textContent='بانک '+st.bank[0];$('#sCard').textContent=fmtCard(st.card);$('#sFee').textContent=money(f)+' تومان';$('#sTotal').textContent=money(st.amt+f)+' تومان';$('#sheet').classList.add('on');$('#sheet').dataset.v='confirm';setTimeout(()=>$('#confirm').focus({preventScroll:true}),300)}
+function closeSheet(){$('#sheet').classList.remove('on')}
+const go=$('#go');if(go)go.onclick=openSheet;
+$('#cancel').onclick=closeSheet;$('#scrim').onclick=()=>{if($('#sheet').dataset.v!=='busy')closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+$('#confirm').onclick=()=>{const s=$('#sheet');s.dataset.v='busy';setTimeout(()=>{s.dataset.v='done';$('#dAmt').textContent=money(st.amt);$('#trk').textContent=fa('48219307');$('#when').textContent='۱ دی ۱۴۰۵ · ساعت ۱۴:۲۲';if(window.onDone)onDone()},1300)};
+$$('.newtx').forEach(b=>b.onclick=()=>{closeSheet();reset()});
+function reset(){setCard('');setAmt(0);if(window.onReset)onReset()}
+$$('.demo [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;closeSheet();$$('.demo [data-go]').forEach(x=>x.classList.toggle('on',x===b));
+if(g==='empty')reset();
+if(g==='fill'){setCard('6037991823456714','سارا محمدی');setAmt(200000)}
+if(g==='err'){setCard('6037991823456715');setAmt(15000000)}
+if(g==='confirm'){setCard('6037991823456714','سارا محمدی');setAmt(200000);setTimeout(openSheet,30)}
+if(g==='done'){setCard('6037991823456714','سارا محمدی');setAmt(200000);setTimeout(()=>{openSheet();$('#confirm').click()},30)}
+if(window.onDemo)onDemo(g)});
+document.querySelectorAll('.pad [data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,s=String(st.amt||'');setAmt(k==='del'?s.slice(0,-1):(s+k).slice(0,10))});
+setAmt(0);setCard('');
+</script>

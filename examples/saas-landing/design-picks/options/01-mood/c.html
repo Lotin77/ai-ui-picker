@@ -1,0 +1,30 @@
+<style>
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{cursor:pointer}
+body{min-height:100vh;position:relative;display:flex;flex-direction:column}
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+nav{position:relative;z-index:5;display:flex;gap:26px;align-items:center;padding:20px 56px;font-size:14.5px}
+nav .lo{margin-inline-end:auto}.lk{display:flex;gap:26px}
+.mn{display:none;width:44px;height:44px;border-radius:12px;place-items:center;padding:0}.mn svg{width:20px;height:20px}
+main{position:relative;flex:1;padding:44px 56px 36px}
+.sw{position:relative;display:flex;gap:26px;padding:0 56px 26px;font-size:12px;line-height:1.45}.sw div{display:flex;gap:10px;align-items:center}.sw i{width:34px;height:34px;border-radius:9px;flex:none}.sw b{display:block;font-weight:600}.sw code{font:500 12px "JetBrains Mono",monospace}
+body{background:#fbf8f3;color:#1d1b18;--pop:#fff;--pl:#1d1b18}
+nav{color:#55514a}.lo{color:#1d1b18;font:700 22px Fraunces,serif}.cta{background:#1d1b18;color:#fbf8f3;height:42px;padding:0 18px;border-radius:10px;font-weight:600}
+main{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:24px}
+h1{font-family:Fraunces,serif;text-wrap:balance;font-weight:500;font-size:62px;line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}h1 em{color:#d9482a}
+p{font-size:19px;line-height:1.55;color:#55514a;margin:0 0 28px;max-width:470px}
+.b{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.b button{background:#ff6b4a;color:#1d1b18;height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:16px;box-shadow:0 3px 0 #1d1b18;border:1.5px solid #1d1b18}.b span{font-size:14px;color:#55514a}
+.note{position:relative;border-radius:24px;background:#fff;border:1.5px solid #1d1b18;box-shadow:6px 6px 0 #1d1b18;padding:30px 32px 26px;font-family:Fraunces,serif}[dir=rtl] .note{box-shadow:-6px 6px 0 #1d1b18}
+.note header{display:flex;align-items:center;gap:16px;border-bottom:1.5px solid #1d1b18;padding-bottom:20px}.note header i{font-style:normal;font-size:60px;line-height:1}.note header b{display:block;font-size:25px;font-weight:500;line-height:1.2}.note header small{font:500 14px Inter,sans-serif;color:#6a655c}
+.note ul{list-style:none;margin:0;padding:8px 0}.note li{display:flex;gap:14px;padding:13px 0;font-size:18px;line-height:1.4;border-bottom:1px dashed #d8d0c2}.note li u{text-decoration:none;background:linear-gradient(transparent 60%,#ffcfc2 60%)}
+.note footer{display:flex;justify-content:space-between;font-style:italic;color:#55514a;font-size:16px;padding-top:12px}
+.sw{color:#55514a}.sw b{color:#1d1b18}.sw i{border:1.5px solid #1d1b18}
+@media (max-width:860px){nav{padding:18px 32px;gap:20px}.lk{gap:20px}main{padding:36px 32px 32px}.sw{padding:0 32px 26px}}
+@media (max-width:560px){nav{padding:12px 20px;gap:10px}.mn{display:grid}.lk{display:none;position:absolute;inset:calc(100% + 4px) 16px auto;flex-direction:column;gap:0;padding:8px;border-radius:14px;background:var(--pop);border:1px solid var(--pl);box-shadow:0 20px 40px -16px rgba(0,0,0,.45)}.open .lk{display:flex}.lk a{padding:13px 12px;font-size:16px}main{padding:28px 20px 32px}.sw{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 20px 28px}}
+@media (max-width:860px){main{gap:36px}h1{font-size:46px}.note{padding:22px}.note li{font-size:16px}.note header i{font-size:46px}.note header b{font-size:21px}}
+@media (max-width:560px){main{grid-template-columns:1fr;gap:36px;padding-inline-end:26px}h1{font-size:42px}p{font-size:17px}.b button{width:100%}.b span{width:100%;text-align:center}}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}.ar{display:inline-block;font-style:normal}button:has(>.ar){display:inline-flex;align-items:center;justify-content:center;gap:.3em}[dir=rtl] .ar{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+</style>
+<nav><b class="lo">Orbit</b><div class="lk"><a>Product</a><a>Stories</a><a>Pricing</a></div><button class="cta">Try Orbit</button><button class="mn" aria-label="Menu" aria-expanded="false" onclick="const n=this.closest('nav');this.setAttribute('aria-expanded',n.classList.toggle('open'))"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h14M3 14h14"/></svg></button></nav>
+<main><div><h1>Your team's week, <em>written down</em> for you.</h1><p>Orbit reads your repos and writes the update nobody has time to write.</p><div class="b"><button>Get started — it's free</button><span>No card needed</span></div></div>
+<article class="note"><header><i>🪐</i><div><b>The week, in short</b><small>Monday 21 December, 9:00</small></div></header><ul><li><span>✏️</span><span>Payments shipped <u>refunds v2</u> and a kinder receipts page.</span></li><li><span>📈</span><span>318 deploys, the busiest week since May.</span></li><li><span>🩹</span><span>One hiccup on Tuesday, <u>fixed in 22 minutes</u>.</span></li></ul><footer><span>Written by Orbit</span><span>☕ 2 min read</span></footer></article></main>
+<div class="sw"><div><i style="background:#fbf8f3"></i><span><b>Paper</b><code>#fbf8f3</code></span></div><div><i style="background:#ffffff"></i><span><b>Card</b><code>#ffffff</code></span></div><div><i style="background:#1d1b18"></i><span><b>Ink</b><code>#1d1b18</code></span></div><div><i style="background:#ff6b4a"></i><span><b>Coral</b><code>#ff6b4a</code></span></div></div>

@@ -1,0 +1,151 @@
+{
+  "order": 6,
+  "section": "Controls",
+  "section_fa": "کنترل‌ها",
+  "emoji": "⌨️",
+  "title": "Inputs & forms",
+  "title_fa": "فیلدها و فرم‌ها",
+  "question": "Text, email, password, select, search, textarea — with helper, error, disabled and focus states, plus a working “Invite teammate” form. Try ⌘K / Ctrl+K, the eye button, the role menu, and submit the form empty.",
+  "question_fa": "متن، ایمیل، رمز، منوی انتخاب، جست‌وجو و متن بلند — با راهنما، خطا، غیرفعال و حالت فوکوس، به‌علاوه‌ی فرم واقعی «دعوت هم‌تیمی». ⌘K یا Ctrl+K، دکمه‌ی چشم و منوی نقش را امتحان کن و فرم را خالی بفرست.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 640,
+  "options": [
+    {
+      "id": "A",
+      "name": "Outlined",
+      "name_fa": "خط‌دار",
+      "summary": "Label above, 1px border, 40px tall, soft accent focus halo.",
+      "summary_fa": "عنوان بالای فیلد، خط ۱ پیکسلی، ارتفاع ۴۰، هاله‌ی رنگی ملایم هنگام فوکوس.",
+      "why": "The most familiar form pattern — labels stay visible while typing, so long forms are easy to check.",
+      "why_fa": "آشناترین الگوی فرم؛ عنوان هنگام تایپ هم دیده می‌شود، پس بررسی فرم‌های بلند آسان است.",
+      "file": "options/09-inputs/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Radix Themes — Text Field",
+          "url": "https://www.radix-ui.com/themes/docs/components/text-field",
+          "what": "compact 1px field with slot icons and focus ring"
+        },
+        {
+          "ref": "GitHub Primer — Text input",
+          "url": "https://primer.style/components/text-input",
+          "what": "label above, validation message with icon below"
+        }
+      ],
+      "tokens": {
+        "input.height": 40,
+        "input.radius": 8,
+        "input.border": "1px line",
+        "focusRing": "0 0 0 3px accent/22%",
+        "label": "above"
+      }
+    },
+    {
+      "id": "B",
+      "name": "M3 filled",
+      "name_fa": "پرشده‌ی M3",
+      "summary": "Tinted fill, bottom indicator line, label floats up inside the field.",
+      "summary_fa": "زمینه‌ی رنگی، خط پایین، عنوان داخل فیلد که بالا می‌رود.",
+      "why": "Clear tap areas and the same look as Android, so a future mobile app will feel like the web app.",
+      "why_fa": "محدوده‌ی لمس واضح و ظاهری مثل اندروید؛ اپ موبایل آینده هم همین حس وب را خواهد داشت.",
+      "file": "options/09-inputs/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Material 3 — Text fields",
+          "url": "https://m3.material.io/components/text-fields/overview",
+          "what": "filled variant: 56px, active indicator, floating label, supporting text"
+        }
+      ],
+      "tokens": {
+        "input.height": 56,
+        "input.radius": "6 6 0 0",
+        "input.indicator": "1px → 2px accent",
+        "label": "floating-inside"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Floating label",
+      "name_fa": "عنوان شناور",
+      "summary": "Outlined box; the label slides onto the border notch when you type.",
+      "summary_fa": "قاب خط‌دار؛ عنوان با تایپ کردن روی شکاف خط بالا می‌نشیند.",
+      "why": "Saves vertical space while keeping the label visible — good for compact sign-up and settings forms.",
+      "why_fa": "جای عمودی کمتری می‌گیرد و عنوان همچنان دیده می‌شود؛ برای فرم‌های فشرده‌ی ثبت‌نام و تنظیمات خوب است.",
+      "file": "options/09-inputs/c.html",
+      "inspiredBy": [
+        {
+          "ref": "MUI — Outlined TextField",
+          "url": "https://mui.com/material-ui/react-text-field/",
+          "what": "notched outline with floating label"
+        },
+        {
+          "ref": "Bootstrap — Floating labels",
+          "url": "https://getbootstrap.com/docs/5.3/forms/floating-labels/",
+          "what": ":placeholder-shown CSS-only float technique"
+        }
+      ],
+      "tokens": {
+        "input.height": 52,
+        "input.radius": 10,
+        "label": "floating-notch"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Inset soft",
+      "name_fa": "نرم با عنوان داخلی",
+      "summary": "Borderless grey wells with a small label inside; turns white with a ring on focus.",
+      "summary_fa": "فیلدهای خاکستری بدون خط با عنوان کوچک داخلشان؛ هنگام فوکوس سفید می‌شوند و حلقه می‌گیرند.",
+      "why": "Calm, modern and very clear about which field is active; feels at home in a polished app.",
+      "why_fa": "آرام و مدرن، و کاملاً روشن است کدام فیلد فعال است؛ در یک اپ تمیز و حرفه‌ای جا می‌افتد.",
+      "file": "options/09-inputs/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Tailwind Plus — Input groups (inset label)",
+          "url": "https://tailwindcss.com/plus/ui-blocks/application-ui/forms/input-groups",
+          "what": "label inset inside the field"
+        },
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com",
+          "what": "soft grey wells that lift to white on focus"
+        }
+      ],
+      "tokens": {
+        "input.height": 58,
+        "input.radius": 12,
+        "input.fill": "surface",
+        "label": "inset"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Large rounded",
+      "name_fa": "بزرگ و گرد",
+      "summary": "54px pill fields, bold labels, 2px border, big pill buttons.",
+      "summary_fa": "فیلدهای قرصی ۵۴ پیکسلی، عنوان پررنگ، خط ۲ پیکسلی، دکمه‌های قرصی بزرگ.",
+      "why": "Friendly and touch-ready; best for short, important forms like sign-up or inviting people.",
+      "why_fa": "دوستانه و مناسب لمس؛ برای فرم‌های کوتاه و مهم مثل ثبت‌نام یا دعوت افراد بهترین است.",
+      "file": "options/09-inputs/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Airbnb",
+          "url": "https://www.airbnb.com",
+          "what": "pill search field and large rounded inputs"
+        },
+        {
+          "ref": "Typeform",
+          "url": "https://www.typeform.com",
+          "what": "big type, generous spacing for one-thing-at-a-time forms"
+        }
+      ],
+      "tokens": {
+        "input.height": 54,
+        "input.radius": 999,
+        "textarea.radius": 26,
+        "input.border": "2px line",
+        "button.height": 50
+      }
+    }
+  ]
+}

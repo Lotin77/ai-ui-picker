@@ -1,0 +1,187 @@
+<style>
+[hidden]{display:none!important}
+.sp{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite;display:none;flex:none}
+[aria-busy=true] .sp{display:inline-block}[aria-busy=true]{cursor:progress}[aria-busy=true] .lb{opacity:.8}
+@keyframes spin{to{transform:rotate(1turn)}}
+.shake{animation:shk .38s}@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.demo{position:fixed;inset-block-start:12px;inset-inline-end:12px;z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:rgba(18,20,26,.82);backdrop-filter:blur(8px);font:500 12px/1 Inter,system-ui,sans-serif;box-shadow:0 6px 20px -8px rgba(0,0,0,.4)}
+.demo span{color:#9aa1b2;padding:0 8px 0 6px}
+.demo button{all:unset;cursor:pointer;color:#e3e6ee;padding:7px 9px;border-radius:7px}
+.demo button:hover{background:rgba(255,255,255,.12)}.demo button[aria-pressed=true]{background:#fff;color:#111}
+.demo button:focus-visible{outline:2px solid #8b7dff;outline-offset:1px}
+.otp{display:flex;gap:8px}.otp input{width:48px;height:56px;text-align:center;font-size:22px;font-weight:600;padding:0}
+.otp[aria-busy=true] input{opacity:.55}
+.meter{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:8px}
+.meter i{flex:0 0 96px;height:4px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;width:var(--w,0%);background:var(--mc,#d94848);transition:width .25s,background .25s}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.sp{animation-duration:1.6s}*{transition-duration:0s!important}}
+</style>
+<style>
+.page{min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;padding:30px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted)}
+.wm{font:700 19px "Space Grotesk",Inter,sans-serif;color:var(--fg);letter-spacing:-.02em}
+.c{align-self:center;justify-self:center;width:520px;padding-bottom:20px}
+h1{font:700 44px/1.08 "Space Grotesk",Inter,sans-serif;letter-spacing:-.035em;margin:0 0 12px}
+h2{font:700 32px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}
+.lead,.sub{font-size:17px;line-height:1.55;color:var(--muted);margin:0 0 34px}
+form{display:grid;gap:18px}
+.fld label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em}
+input{font:500 24px Inter;width:100%;height:58px;padding:0 2px;border:0;border-bottom:2px solid var(--line);background:none;color:var(--fg);outline:none;border-radius:0;transition:border-color .2s}
+input::placeholder{color:color-mix(in srgb,var(--muted) 55%,transparent)}
+input:hover{border-bottom-color:color-mix(in srgb,var(--fg) 30%,var(--line))}
+input:focus{border-bottom-color:var(--accent)}
+input:focus-visible{box-shadow:0 2px 0 0 var(--accent)}
+input[aria-invalid=true]{border-bottom-color:#d93f3f}
+.pwwrap{display:grid;gap:18px;padding:18px 0 0;border-top:1px dashed var(--line)}
+.pwb{position:relative}.rv{position:absolute;inset-block:0;inset-inline-end:0;border:0;background:none;color:var(--muted);font:600 13px Inter;cursor:pointer;padding:0 6px}
+.fe{color:#c93636;font-size:14px;margin:8px 0 0}[data-theme=dark] .fe{color:#ff8a8a}
+.ferr{font-size:14px;line-height:1.5;color:#c93636}[data-theme=dark] .ferr{color:#ff8a8a}
+.go{font:600 17px Inter;height:56px;border:0;border-radius:99px;background:var(--fg);color:var(--bg);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 10px 0 26px;cursor:pointer;transition:transform .15s}
+.go .ar{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:18px;transition:transform .2s}
+.go:hover .ar{transform:translateX(3px)}.go[aria-busy=true] .ar{display:none}
+.go[aria-busy=true]{justify-content:center}
+.go2{font:600 15px Inter;height:48px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--fg);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}.go2:hover{border-color:var(--fg)}
+.alt{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px;color:var(--muted);margin-top:26px}
+.alt>span:first-child{flex-basis:100%}
+.alt .oauth{display:flex;flex-wrap:wrap;gap:4px 18px}
+.alt .ob{border:0;background:none;color:var(--fg);font:600 14px Inter;display:inline-flex;align-items:center;gap:7px;cursor:pointer;padding:8px 0;border-bottom:1px solid transparent}.alt .ob:hover{border-bottom-color:var(--fg)}
+.lnk{border:0;background:none;padding:0;font:600 14px Inter;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--accent) 40%,transparent)}.lnk:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.mute{color:var(--muted);font:500 14px Inter;border:0;background:none;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.mute:hover{color:var(--fg)}
+.sw{font-size:14px;color:var(--muted);margin:28px 0 0}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ic{font-size:40px}.ic.ok{font-size:40px;color:#14946a;font-weight:800}
+.back{color:var(--muted);text-decoration:none}
+.otp{gap:12px}.otp input{width:56px;height:68px;font-size:28px;border:0;border-bottom:3px solid var(--line);padding:0}.otp input:focus{border-bottom-color:var(--accent)}
+.otp input[aria-invalid=true]{border-bottom-color:#d93f3f}
+.hint{font-size:13px;color:var(--muted);margin:20px 0 0}.hint code{font:500 13px "JetBrains Mono",monospace;color:var(--fg)}
+.acts{display:flex;gap:12px;color:var(--muted);font-size:14px;margin:24px 0 0}
+.foot{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.sp{border-color:currentColor;border-right-color:transparent}
+</style>
+<div class="demo" role="toolbar" aria-label="Preview a state"><span>State</span><button type="button" data-state="default" aria-pressed="true">Sign in</button><button type="button" data-state="signup">Sign up</button><button type="button" data-state="error">Error</button><button type="button" data-state="magic">Magic link</button><button type="button" data-state="2fa">2FA</button></div>
+<div class="page">
+<header class="top"><span class="wm">orbit.</span><span></span></header>
+<main class="c" data-auth>
+<section class="pn" data-panel="form">
+<h1 data-t-signin="Sign in with one link." data-t-signup="Make an account. No password.">Sign in with one link.</h1>
+<p class="lead"><span data-only="signin">Type your email and we’ll send a link that signs you in — no password to remember.</span><span data-only="signup">We’ll email you a link to confirm. Connect GitHub after, it takes a minute.</span></p>
+<form id="f" novalidate data-primary="magic">
+<div id="ferr" class="ferr" role="alert" hidden><b>That email and password don’t match.</b> Try again, or <button type="button" class="lnk" data-magic>send me a link instead</button>.</div>
+<div class="fld" data-only="signup"><label for="name">Your name</label><input id="name" autocomplete="name" placeholder="Maya Chen"><p class="fe" id="e-name" hidden></p></div>
+<div class="fld"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"><p class="fe" id="e-email" hidden></p></div>
+<button type="button" class="go" data-magic data-magic-primary><span class="sp"></span><span class="lb" data-t-signin="Email me a sign-in link" data-t-signup="Email me a sign-up link">Email me a sign-in link</span><span class="ar" aria-hidden="true"><span class="arr">→</span></span></button>
+<div class="pwwrap" hidden>
+<div class="fld"><label for="pw">Password</label><div class="pwb"><input id="pw" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="rv" data-reveal aria-pressed="false" aria-label="Show password">Show</button></div><p class="fe" id="e-pw" hidden></p></div>
+<button id="submit" class="go2" type="submit"><span class="sp"></span><span class="lb">Sign in with password</span></button>
+</div>
+</form>
+<div class="alt"><span data-only="signin"><button type="button" class="mute" data-toggle-pw aria-expanded="false" data-closed="Use a password instead" data-open="Hide password">Use a password instead</button></span><span>Or continue with</span><div class="oauth">
+<button type="button" class="ob" data-oauth="GitHub"><span class="sp"></span><svg class="mk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-4.5 3.6-10.4 7"/></svg><span class="lb">Continue with GitHub</span></button>
+<button type="button" class="ob" data-oauth="Google"><span class="sp"></span><svg class="mk" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19.5 12.2H12.4M19.5 12.2a7.5 7.5 0 1 1-2.2-5.4"/></svg><span class="lb">Continue with Google</span></button>
+</div></div>
+<p class="sw"><span data-only="signin">New to Orbit? <button type="button" class="lnk" data-mode-to="signup">Create an account</button></span><span data-only="signup">Already on Orbit? <button type="button" class="lnk" data-mode-to="signin">Sign in</button></span></p>
+</section>
+<section class="pn" data-panel="twofa" hidden aria-labelledby="h-2fa">
+<button type="button" class="back lnk" data-back><span class="arr" aria-hidden="true">←</span> Back</button>
+<div class="ic" aria-hidden="true">🔐</div>
+<h2 id="h-2fa" data-t-signin="Two-factor authentication" data-t-signup="Verify your email">Two-factor authentication</h2>
+<p class="sub"><span data-only="signin">Enter the 6-digit code from your authenticator app for <b data-email>maya@acme.dev</b>.</span><span data-only="signup">We sent a 6-digit code to <b data-email>maya@acme.dev</b>. It expires in 10 minutes.</span></p>
+<div class="otp" role="group" aria-label="6-digit code"><input inputmode="numeric" autocomplete="one-time-code" maxlength="1" aria-label="Digit 1"><input inputmode="numeric" maxlength="1" aria-label="Digit 2"><input inputmode="numeric" maxlength="1" aria-label="Digit 3"><input inputmode="numeric" maxlength="1" aria-label="Digit 4"><input inputmode="numeric" maxlength="1" aria-label="Digit 5"><input inputmode="numeric" maxlength="1" aria-label="Digit 6"></div>
+<p id="oerr" class="fe" role="alert" hidden>That code didn’t work. Check the newest code and try again.</p>
+<p class="hint">Demo code <code>482913</code> — anything else shows the error. Pasting works too.</p>
+</section>
+<section class="pn" data-panel="magic" hidden aria-labelledby="h-mg">
+<div class="ic" aria-hidden="true">✉️</div>
+<h2 id="h-mg">Check your inbox</h2>
+<p class="sub">We sent a one-click sign-in link to <b data-email>maya@acme.dev</b>. It works once and expires in 15 minutes.</p>
+<p class="acts"><button type="button" class="lnk" id="resend" disabled>Resend link in 0:30</button><span aria-hidden="true">·</span><button type="button" class="lnk" data-back>Use a different email</button></p>
+</section>
+<section class="pn" data-panel="done" hidden aria-live="polite">
+<div class="ic ok" aria-hidden="true">✓</div>
+<h2 data-done>Welcome back, Maya</h2>
+<p class="sub">Opening your weekly summary — 47 PRs merged, 12 deploys, 0 incidents.</p>
+<p class="acts"><button type="button" class="lnk" data-reset>Start over</button></p>
+</section>
+</main>
+<footer class="foot"><span>Links expire after 15 minutes and work once.</span><span>Privacy · Terms</span></footer>
+</div>
+<style>/* responsive + RTL */
+.otp{direction:ltr}
+[dir=rtl] input[type=email],[dir=rtl] input[type=password]{direction:ltr;text-align:right}
+.acts{align-items:center}.arr{display:inline-block}[dir=rtl] .arr{transform:scaleX(-1)}
+@media (max-width:560px){
+.demo{inset-inline:12px;justify-content:space-between;gap:0}.demo span{display:none}.demo button{padding:16px 8px;text-align:center}
+.otp{gap:6px}.otp input,.otp input:nth-child(3){flex:1 1 0;width:auto;min-width:0;margin-inline-end:0;height:54px}
+input{font-size:16px}
+.lnk,.mute{min-height:32px}.ferr .lnk{min-height:0}.acts{flex-wrap:wrap;gap:4px 18px}.acts>span{display:none}
+}
+input::placeholder{color:color-mix(in srgb,var(--muted) 85%,transparent);opacity:1}[dir=rtl] .go{padding:0 26px 0 10px}[dir=rtl] .go:hover .ar{transform:translateX(-3px)}
+@media (max-width:860px){
+.page{padding:28px 32px;grid-template-columns:minmax(0,1fr)}.c{width:100%;max-width:520px}
+}
+@media (max-width:560px){
+.page{padding:88px 20px 24px}.c{align-self:start;padding:36px 0 32px}
+h1{font-size:34px}h2{font-size:28px}.lead,.sub{font-size:16px;margin-bottom:26px}
+input{font-size:20px;height:54px}.otp input,.otp input:nth-child(3){height:60px;font-size:24px}
+.go .lb{white-space:nowrap}.mute,.alt .ob{min-height:44px}
+.foot{flex-wrap:wrap;gap:6px 16px}
+}
+</style>
+<script>(()=>{
+const R=document.querySelector('[data-auth]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];
+const email=$('#email'),pw=$('#pw'),nm=$('#name'),form=$('#f'),ferr=$('#ferr'),otp=$$('.otp input'),oerr=$('#oerr'),CODE='482913';let tm;
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+const swap=()=>{const m=R.dataset.mode;$$('[data-only]').forEach(e=>e.hidden=e.dataset.only!==m);$$('[data-t-'+m+']').forEach(e=>e.textContent=e.getAttribute('data-t-'+m));pw.autocomplete=m==='signup'?'new-password':'current-password'};
+const step=(s,focus=true)=>{R.dataset.step=s;$$('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==s);
+ if(s==='twofa'){otp.forEach(i=>{i.value='';i.removeAttribute('aria-invalid')});oerr.hidden=true;focus&&otp[0].focus()}
+ if(s==='form'&&focus)email.focus()};
+const fieldErr=(inp,msg)=>{const e=inp.closest('.fld').querySelector('.fe');inp.setAttribute('aria-invalid','true');inp.setAttribute('aria-describedby',e.id);e.textContent=msg;e.hidden=false};
+const clear=()=>{$$('.fe').forEach(e=>e.hidden=true);$$('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));ferr.hidden=true};
+const busy=(b,on)=>{b.setAttribute('aria-busy',on);b.disabled=on};
+const ok=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const pwHidden=()=>!!pw.closest('[hidden]');
+const setEmail=()=>$$('[data-email]').forEach(x=>x.textContent=email.value.trim()||'maya@acme.dev');
+const countdown=()=>{const b=$('#resend');let n=30;clearInterval(tm);b.disabled=true;const t=()=>{b.textContent=n>0?'Resend link in 0:'+String(n).padStart(2,'0'):'Resend link';if(n--<=0){clearInterval(tm);b.disabled=false}};t();tm=setInterval(t,1000)};
+form.addEventListener('submit',e=>{e.preventDefault();clear();const m=R.dataset.mode;
+ if(form.dataset.primary==='magic'&&pwHidden()){(R.querySelector('[data-magic-primary]')||R.querySelector('[data-magic]')).click();return}
+ let bad=null;const err=(i,t)=>{fieldErr(i,t);bad=bad||i};
+ if(m==='signup'&&nm&&!nm.closest('[hidden]')&&!nm.value.trim())err(nm,'Tell us your name so teammates recognise you');
+ if(!ok(email.value.trim()))err(email,email.value?'That doesn’t look like an email — try maya@acme.dev':'Enter your work email');
+ if(!pwHidden()){if(!pw.value)err(pw,m==='signup'?'Create a password':'Enter your password');else if(m==='signup'&&pw.value.length<8)err(pw,'Use at least 8 characters')}
+ if(bad){bad.focus();shake(form);return}
+ const b=$('#submit');busy(b,true);setTimeout(()=>{busy(b,false);
+  if(m==='signin'&&pw.value.length<8){ferr.hidden=false;pw.setAttribute('aria-invalid','true');pw.select();shake(form);return}
+  setEmail();step('twofa')},900)});
+$$('[data-magic]').forEach(b=>b.addEventListener('click',()=>{const m=R.dataset.mode;clear();
+ if(m==='signup'&&nm&&!nm.closest('[hidden]')&&!nm.value.trim()&&form.dataset.primary==='magic'){fieldErr(nm,'Tell us your name so teammates recognise you');nm.focus();shake(form);return}
+ if(!ok(email.value.trim())){fieldErr(email,email.value?'That doesn’t look like an email — try maya@acme.dev':'Enter your email first — we’ll send a one-click link');email.focus();shake(form);return}
+ busy(b,true);setTimeout(()=>{busy(b,false);setEmail();step('magic');countdown()},800)}));
+$('#resend').addEventListener('click',countdown);
+$$('[data-oauth]').forEach(b=>b.addEventListener('click',()=>{busy(b,true);setTimeout(()=>{busy(b,false);$('[data-done]').textContent='Signed in with '+b.dataset.oauth;step('done')},1000)}));
+$$('[data-back]').forEach(b=>b.addEventListener('click',()=>{clearInterval(tm);step('form')}));
+$$('[data-mode-to]').forEach(b=>b.addEventListener('click',()=>{R.dataset.mode=b.dataset.modeTo;swap();clear();step('form')}));
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const on=pw.type==='password';pw.type=on?'text':'password';b.setAttribute('aria-pressed',on);b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',on?'Hide password':'Show password');pw.focus()}));
+$$('[data-toggle-pw]').forEach(b=>b.addEventListener('click',()=>{const w=$('.pwwrap');w.hidden=!w.hidden;b.setAttribute('aria-expanded',!w.hidden);b.textContent=w.hidden?b.dataset.closed:b.dataset.open;if(!w.hidden)pw.focus();clear()}));
+pw.addEventListener('input',()=>{if(R.dataset.mode!=='signup')return;const v=pw.value;let s=0;if(v.length>=8)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^\w]/.test(v)||v.length>=12)s++;const L=['Too short','Weak','Okay','Good','Strong'],C=['#d94848','#e07a2e','#d4a514','#2f9e6b','#14946a'];const me=$('.meter');me.style.setProperty('--w',(v?Math.max(12,s*25):0)+'%');me.style.setProperty('--mc',C[s]);me.querySelector('span').textContent=v?L[s]+(s<3?' — add a number or symbol':''):'Use 8+ characters with a number'});
+[email,pw,nm].forEach(i=>i&&i.addEventListener('input',()=>{i.removeAttribute('aria-invalid');const e=i.closest('.fld').querySelector('.fe');e&&(e.hidden=true)}));
+const check=()=>{const v=otp.map(i=>i.value).join('');if(v.length<6)return;const box=$('.otp');box.setAttribute('aria-busy','true');otp.forEach(i=>i.disabled=true);
+ setTimeout(()=>{box.removeAttribute('aria-busy');otp.forEach(i=>i.disabled=false);
+  if(v===CODE){$('[data-done]').textContent=R.dataset.mode==='signup'?'You’re in — welcome to Orbit':'Welcome back, Maya';step('done')}
+  else{otp.forEach(i=>{i.setAttribute('aria-invalid','true');i.value=''});oerr.hidden=false;shake(box);otp[0].focus()}},700)};
+otp.forEach((i,k)=>{
+ i.addEventListener('input',()=>{i.value=i.value.replace(/\D/g,'').slice(-1);otp.forEach(x=>x.removeAttribute('aria-invalid'));if(i.value){oerr.hidden=true;if(k<5)otp[k+1].focus()}check()});
+ i.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!i.value&&k>0){e.preventDefault();otp[k-1].value='';otp[k-1].focus()}else if(e.key==='ArrowLeft'&&k>0){e.preventDefault();otp[k-1].focus()}else if(e.key==='ArrowRight'&&k<5){e.preventDefault();otp[k+1].focus()}});
+ i.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();d.split('').forEach((c,j)=>otp[j].value=c);otp[Math.min(d.length,5)].focus();check()});
+ i.addEventListener('focus',()=>i.select())});
+const D=document.querySelector('.demo');
+const demo=s=>{clearInterval(tm);R.dataset.mode=s==='signup'?'signup':'signin';swap();clear();pw.type='password';
+ const w=$('.pwwrap');
+ if(s==='default'||s==='signup'){email.value='';pw.value='';if(nm)nm.value='';step('form',false)}
+ if(s==='error'){step('form',false);if(w&&w.hidden){email.value='maya@acme';fieldErr(email,'That doesn’t look like an email — try maya@acme.dev')}else{email.value='maya@acme.dev';pw.value='hunter2';ferr.hidden=false;pw.setAttribute('aria-invalid','true')}}
+ if(s==='magic'){email.value='maya@acme.dev';setEmail();step('magic',false);countdown()}
+ if(s==='2fa'){email.value='maya@acme.dev';setEmail();step('twofa',false)}
+ D&&D.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.state===s))};
+D&&D.addEventListener('click',e=>{const b=e.target.closest('button');b&&demo(b.dataset.state)});
+$$('[data-reset]').forEach(b=>b.addEventListener('click',()=>demo('default')));
+R.dataset.mode='signin';swap();step('form',false);
+})()</script>

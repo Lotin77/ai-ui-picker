@@ -1,0 +1,61 @@
+<style>
+body{background:#1b2a8f;overflow:hidden}
+.sb{color:#fff;position:relative;z-index:2}
+.hero{position:fixed;inset:0 0 auto;height:56vh;background:radial-gradient(120% 90% at 80% 0,#7b8cff 0,#3b5bfd 45%,#1b2a8f 100%);overflow:hidden}
+.phone{position:absolute;inset-inline:0;top:64px;width:200px;height:330px;margin-inline:auto;border-radius:30px;background:#f4f5f9;border:7px solid #0d0e12;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.scr{position:absolute;inset:0;padding:14px 12px;opacity:0;transform:translateY(16px);transition:all .45s;color:#14151a}
+.scr.on{opacity:1;transform:none}
+.mc{border-radius:14px;height:82px;color:#fff;padding:10px;font-size:10px;margin-bottom:8px;background:linear-gradient(135deg,#3b5bfd,#1b2a8f)}
+.mc b{display:block;font-size:15px;margin-top:4px}
+.mc.g{background:linear-gradient(135deg,#10a36e,#05603f)}.mc.o{background:linear-gradient(135deg,#ff8a3d,#c2410c)}
+.ln{height:9px;border-radius:5px;background:#e6e8ef;margin:8px 0}
+.fld{border:1.5px solid #3b5bfd;border-radius:10px;padding:8px;font-size:11px;margin-bottom:8px;background:#fff}
+.fld small{display:block;color:#6c7080;font-size:9px}
+.btnm{background:#3b5bfd;color:#fff;border-radius:10px;text-align:center;padding:8px;font-size:11px;font-weight:700;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:7px;height:110px;margin-top:10px}.bars i{flex:1;border-radius:5px 5px 2px 2px;background:#c9d3ff}.bars i.h{background:#3b5bfd}
+.float{position:absolute;background:#fff;color:#14151a;border-radius:14px;padding:8px 12px;font-size:12px;font-weight:700;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);transition:all .5s}
+.f1{top:110px;inset-inline-end:20px}.f2{top:300px;inset-inline-start:18px}
+.sheet{position:fixed;inset:auto 0 0;background:var(--card);border-radius:30px 30px 0 0;padding:12px 24px 26px;box-shadow:0 -20px 40px -20px rgba(0,0,0,.4);min-height:46vh;display:flex;flex-direction:column}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 18px}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots button{height:8px;width:8px;border-radius:9px;border:0;padding:0;background:var(--line);cursor:pointer;transition:all .3s}.dots button.on{width:24px;background:var(--accent)}
+.cnt{min-height:150px}
+.cnt h2{margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.5}
+.cnt p{margin:0;color:var(--muted);line-height:1.9;font-size:15px}
+.cnt.sw{animation:sw .4s}
+@keyframes sw{from{opacity:0;transform:translateX(-18px)}}
+.act{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:18px}
+.skip{min-height:48px;padding:0 14px;border:0;background:none;color:var(--muted);font:600 15px Vazirmatn;cursor:pointer;border-radius:12px}
+.skip:hover{color:var(--fg)}
+.next{margin-inline-start:auto;min-height:54px;padding:0 26px;border-radius:16px;border:0;background:var(--accent);color:var(--on-accent);font:700 16px Vazirmatn;cursor:pointer;transition:transform .15s}
+.next:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cnt ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.cnt li{display:flex;gap:8px;align-items:center;font-size:14px}.cnt li::before{content:'✓';width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.cnt .ok{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;color:var(--ok);font-weight:600}
+</style>
+<div class="hero">
+  <div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+  <div class="phone" id="ph">
+    <div class="scr on"><div style="font-size:11px;font-weight:700;margin-bottom:8px">کارت‌های من</div><div class="mc"><span>ملی</span><b>۴٬۲۰۰٬۰۰۰</b></div><div class="mc g"><span>ملت</span><b>۶٬۰۸۰٬۰۰۰</b></div><div class="mc o"><span>سامان</span><b>۲٬۲۰۰٬۰۰۰</b></div></div>
+    <div class="scr"><div style="font-size:11px;font-weight:700;margin-bottom:8px">انتقال وجه</div><div class="fld"><small>کارت مقصد</small><bdi dir="ltr">۶۲۱۹ ۸۶۱۰ ۴۸۲۱ ۰۰۳۵</bdi></div><div class="fld"><small>مبلغ</small>۲۰۰٬۰۰۰ تومان</div><div style="font-size:10px;color:#6c7080">دویست هزار تومان</div><div class="btnm">ادامه</div></div>
+    <div class="scr"><div style="font-size:11px;font-weight:700">خرج‌های آذر</div><div style="font-size:18px;font-weight:800;margin-top:4px">۸٬۹۴۰٬۰۰۰</div><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i class="h" style="height:92%"></i><i style="height:54%"></i><i style="height:30%"></i></div><div class="ln"></div><div class="ln" style="width:70%"></div></div>
+  </div>
+  <div class="float f1" id="f1">🏦 ۳ بانک</div><div class="float f2" id="f2">✓ همگام شد</div>
+</div>
+<div class="sheet" role="region" aria-label="معرفی سکه">
+  <div class="grab"></div>
+  <div class="dots" id="dots"><button class="on" aria-label="۱ از ۳"></button><button aria-label="۲ از ۳"></button><button aria-label="۳ از ۳"></button></div>
+  <div class="cnt" id="cnt" aria-live="polite"></div>
+  <div class="act"><button class="skip" id="skip">رد شدن</button><button class="next" id="next">بعدی</button></div>
+</div>
+<script>
+const C=[['همه‌ی کارت‌هایت در یک جا','کارت‌های بانکی را اضافه کن و موجودی همه را یک‌جا ببین.','🏦 ۳ بانک','✓ همگام شد',['همه‌ی بانک‌های عضو شتاب','موجودی هر کارت با یک لمس']],['کارت‌به‌کارت در چند ثانیه','شماره‌ی کارت و مبلغ را بزن؛ مبلغ به حروف هم نوشته می‌شود.','⚡ ۸ ثانیه','🔒 رمز پویا',['کارمزد فقط ۶۰۰ تومان','نام صاحب کارت پیش از تأیید']],['خرج‌هایت را بشناس','هر خرید خودکار دسته‌بندی می‌شود و آخر ماه گزارش می‌گیری.','📉 ۱۲٪ کمتر','🍕 خوراک ۳۸٪',['مقایسه با ماه قبل','سقف خرج برای هر دسته']]];
+const $=id=>document.getElementById(id),sc=[...document.querySelectorAll('.scr')],ds=[...$('dots').children];let i=0;
+function go(n,anim=true){i=Math.max(0,Math.min(2,n));const c=$('cnt');c.className='cnt';if(anim){void c.offsetWidth;c.className='cnt sw'}
+c.innerHTML=`<h2>${C[i][0]}</h2><p>${C[i][1]}</p><ul>${C[i][4].map(x=>`<li>${x}</li>`).join('')}</ul>`;$('f1').textContent=C[i][2];$('f2').textContent=C[i][3];
+sc.forEach((s,k)=>s.classList.toggle('on',k===i));ds.forEach((d,k)=>d.classList.toggle('on',k===i));$('ph').style.transform=`rotate(${[0,-4,3][i]}deg)`;
+$('next').textContent=i===2?'شروع کنیم':'بعدی';$('skip').textContent=i===0?'رد شدن':'قبلی'}
+function finish(){const c=$('cnt');c.className='cnt sw';c.innerHTML='<h2>همه‌چیز آماده است 🎉</h2><p>برای شروع، شماره‌ی موبایلت را وارد کن.</p><span class="ok">✓ معرفی تمام شد</span>';ds.forEach(d=>d.classList.add('on'));$('next').textContent='ورود';$('skip').textContent='دیدن دوباره';i=3}
+$('next').onclick=()=>i===3?go(0):i===2?finish():go(i+1);
+$('skip').onclick=()=>i===0?finish():i===3?go(0):go(i-1);
+ds.forEach((d,k)=>d.onclick=()=>go(k));go(0,false);
+</script>

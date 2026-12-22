@@ -1,0 +1,77 @@
+<style>
+body{overflow:hidden;height:560px}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+[hidden]{display:none!important}
+#err:not([data-s=error]) .s-error,#err:not([data-s=loading]) .s-loading,#err:not([data-s=ok]) .s-ok,#off:not([data-s=waiting]) .o-wait,#off:not([data-s=retrying]) .o-retry{display:none!important}
+[dir=rtl] .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.np{position:absolute;top:0;inset-inline:0;height:2px}.np i{display:block;height:100%;width:var(--p,10%);background:var(--accent);box-shadow:0 0 8px var(--accent)}
+#prog.done .np i{background:#10b981;box-shadow:none}
+.page{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;padding:34px 56px 0;height:520px}
+.sec{border-top:1px solid var(--line);padding:14px 0 18px}
+.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.sh h2{margin:0;font:600 13px Inter;margin-inline-end:auto}
+.tg{display:flex;gap:12px;font:500 12.5px Inter}
+.tg button,.lk{border:0;background:none;padding:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px}
+.tg button[aria-pressed=true]{color:var(--fg);text-decoration-color:currentColor}.tg button:hover,.lk:hover{color:var(--fg);text-decoration-color:currentColor}
+.lk{color:var(--accent);font:500 13px Inter}
+.row{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;height:38px;font:400 13.5px Inter;border-bottom:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.row code{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}.row .m{font:400 12.5px Inter;color:var(--muted)}
+.ln{display:block;height:9px;border-radius:3px;background:var(--line);animation:fd 1.2s ease-in-out infinite alternate}
+@keyframes fd{to{opacity:.4}}
+.txt{margin:0;font:400 13.5px/1.6 Inter;color:var(--muted)}.txt b{color:var(--fg);font-weight:600}
+.big{font:500 15px/1.5 Inter;color:var(--fg);margin:0 0 4px}
+.sp{display:inline-block;width:11px;height:11px;border:1.5px solid var(--line);border-top-color:var(--fg);border-radius:50%;animation:spn .7s linear infinite;vertical-align:-1px;margin-inline-end:6px}@keyframes spn{to{transform:rotate(1turn)}}
+.e{color:#c5221f}[data-theme=dark] .e{color:#ff7b72}.okc{color:#0b7d46}[data-theme=dark] .okc{color:#3ddc97}
+.status{position:absolute;bottom:0;inset-inline:0;height:34px;display:flex;align-items:center;gap:8px;padding-inline:56px;border-top:1px solid var(--line);font:400 12px Inter;color:var(--muted)}
+.dot{width:6px;height:6px;border-radius:50%;background:#f59e0b}
+.status .lk{font-size:12px}
+.status .r{margin-inline-start:auto}
+@media (max-width:860px){.page{gap:0 32px;padding:34px 32px 0}.status{padding-inline:32px}}
+@media (max-width:560px){body{overflow:visible;height:auto;min-height:100vh;display:flex;flex-direction:column}.page{grid-template-columns:minmax(0,1fr);height:auto;padding:20px 20px 12px;flex:1;align-content:start}.sec{padding:16px 0 20px}.sh{align-items:center;margin-bottom:6px}.sh h2{font-size:15px}.tg{gap:2px;font-size:13.5px}.tg button{min-height:44px;padding-inline:7px}.tg button:last-child{padding-inline-end:0}
+.row{grid-template-columns:48px 1fr auto;height:auto;min-height:48px;padding-block:8px;line-height:1.4;font-size:14px}.txt{font-size:14.5px}.lk{font-size:14px;min-height:40px}
+.status{position:sticky;background:var(--bg);height:auto;min-height:52px;padding:4px 20px;font-size:12.5px}.status .o-wait{flex:1}.status .lk{font-size:13px;min-height:44px;margin-inline-start:auto;flex:none}.status .r{display:none}}
+.ar{display:inline-block}[dir=rtl] .ar{transform:scaleX(-1)}
+@media (max-width:560px){.txt .lk{min-height:0;padding-block:12px;margin-block:-12px}}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100"><div class="np"><i></i></div></div>
+<div class="page">
+<div><section class="sec"><div class="sh"><h2>Pull requests</h2><div class="tg" role="group" aria-label="Preview state"><button data-mode="loading">loading</button><button data-mode="loaded">loaded</button><button id="reload">reload</button></div></div><div id="prs" aria-live="polite"></div></section></div>
+<div>
+<section class="sec" aria-live="polite"><div class="sh"><h2>Digest</h2></div><p class="txt"><span class="sp"></span><span class="ps">Reading 128 pull requests…</span> <b class="pv">12%</b></p></section>
+<section class="sec"><div class="sh"><h2>Deploys</h2></div><p class="big">No deploys yet.</p><p class="txt">Connect your CI to see deploy frequency and lead time. <button class="lk">Connect CI <span class="ar">→</span></button></p></section>
+<section class="sec" id="err" data-s="error"><div class="sh"><h2>Incidents</h2></div><p class="txt s-error" role="alert"><span class="e">Couldn’t load incidents — PagerDuty returned 503.</span> <button class="lk retry">Retry</button></p><p class="txt s-loading"><span class="sp"></span>Retrying…</p><p class="txt s-ok"><span class="okc">3 incidents loaded.</span> <button class="lk again">Show error</button></p></section>
+</div></div>
+<div class="status" id="off" data-s="waiting" role="status"><span class="dot"></span><span class="o-wait">Offline · last synced 9:41 · retrying in <span class="cd">5</span>s</span><span class="o-retry"><span class="sp"></span>Reconnecting…</span><button class="lk trynow">Retry now</button><span class="r">Orbit · platform-team</span></div>
+<script>
+const SK='<div class="row"><span class="ln" style="width:44px"></span><span class="ln" style="width:70%"></span><span class="ln" style="width:56px"></span></div>';
+const ROW=r=>`<div class="row"><code>${r[0]}</code><span>${r[1]}</span><span class="m">${r[5]} · ${r[6]}</span></div>`;
+
+
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const PRS=[['#4127','Cache digest queries per team','Mina Karimi','MK','#635bff','merged','2h'],['#4119','Retry flaky GitHub webhooks','Jon Okafor','JO','#0ea5e9','review','1d'],['#4102','Dark mode for the weekly email','Sara Lind','SL','#ec4899','stuck','4d'],['#4098','Bump Go to 1.23 in api','Diego Pérez','DP','#f59e0b','merged','5d'],['#4091','Add DORA lead-time chart','Mina Karimi','MK','#635bff','open','6d']];
+const $=id=>document.getElementById(id);
+const prs=$('prs');let lt;
+function showPR(mode){clearTimeout(lt);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ if(mode==='loading'){prs.setAttribute('aria-busy','true');prs.innerHTML=SK.repeat(5);if(window.onSkel)onSkel()}else{prs.setAttribute('aria-busy','false');prs.innerHTML=PRS.map(ROW).join('')}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showPR(b.dataset.mode));
+if($('reload'))$('reload').onclick=()=>{showPR('loading');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==='loading'));lt=setTimeout(()=>showPR('loaded'),1800)};
+showPR('loading');
+// progress
+let p=12,pt;const STEPS=window.STEPS||['Reading 128 pull requests…','Matching 42 deploys…','Summarising 3 incidents…','Writing your digest…'];
+function tick(){p=Math.min(100,p+Math.random()*9+3);const el=$('prog');el.style.setProperty('--p',p.toFixed(0)+'%');el.querySelectorAll('.pv').forEach(x=>x.textContent=p.toFixed(0)+'%');el.setAttribute('aria-valuenow',p.toFixed(0));
+ el.querySelectorAll('.ps').forEach(x=>x.textContent=p>=100?'Digest ready — opening…':STEPS[Math.min(3,Math.floor(p/25))]);el.classList.toggle('done',p>=100);if(window.onTick)onTick(p);
+ pt=setTimeout(()=>{if(p>=100){p=8}tick()},p>=100?2200:700)}
+tick();
+// error + retry
+const err=$('err');
+document.querySelectorAll('.retry').forEach(b=>b.onclick=()=>{err.dataset.s='loading';setTimeout(()=>{err.dataset.s='ok'},1500)});
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{err.dataset.s='error'});
+// offline countdown
+let c=5;const cd=()=>{const off=$('off');if(off.dataset.s==='retrying')return;c--;if(c<=0){off.dataset.s='retrying';setTimeout(()=>{off.dataset.s='waiting';c=5;document.querySelectorAll('.cd').forEach(x=>x.textContent=c)},1300)}document.querySelectorAll('.cd').forEach(x=>x.textContent=Math.max(c,0))};
+setInterval(cd,1000);
+document.querySelectorAll('.trynow').forEach(b=>b.onclick=()=>{c=1;cd()});
+</script>

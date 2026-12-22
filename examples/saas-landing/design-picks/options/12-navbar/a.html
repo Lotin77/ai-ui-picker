@@ -1,0 +1,134 @@
+<style>
+body{overflow:hidden}
+.cv{display:flex;gap:20px;padding:14px 20px 20px;height:760px;background:color-mix(in srgb,var(--fg) 5%,var(--bg))}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}.col.d{flex:1}.col.m{width:406px;flex:none}
+.cap{font:600 12px Inter;color:var(--muted);display:flex;gap:8px;align-items:center}.cap b{color:var(--fg)}
+.fr{flex:1;position:relative;overflow:hidden;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px -30px rgba(20,20,60,.35)}
+.bro{height:34px;display:flex;align-items:center;gap:6px;padding-inline:12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.bro i{width:10px;height:10px;border-radius:50%;background:var(--line)}.bro span{margin-inline:auto;font:500 12px "JetBrains Mono",monospace;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 40px}
+.ph{border:8px solid #15161b;border-radius:44px}.ph .fr{border:0;border-radius:36px}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font:800 17px Inter;color:var(--fg);text-decoration:none}.logo svg{width:24px;height:24px;color:var(--accent)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.site{position:absolute;inset:34px 0 0;background:radial-gradient(60% 50% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg)}
+/* pill nav */
+.pill{position:absolute;top:16px;inset-inline:24px;z-index:5;display:flex;align-items:center;gap:4px;height:56px;padding-inline:18px 8px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 32px -14px rgba(30,25,90,.35)}
+.links{display:flex;gap:2px;margin-inline-start:14px}
+.lk{font:500 14px Inter;color:var(--muted);height:36px;padding-inline:12px;border-radius:999px;display:inline-flex;align-items:center;gap:4px;border:0;background:none;cursor:pointer}
+.lk:hover,.lk[aria-expanded=true]{color:var(--fg);background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.lk svg{width:14px;height:14px;transition:transform .2s}.lk[aria-expanded=true] svg{transform:rotate(180deg)}
+.end{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+.si{font:600 14px Inter;color:var(--fg);height:40px;padding-inline:14px;border-radius:999px;display:inline-flex;align-items:center}.si:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}
+.cta{font:600 14px Inter;height:40px;padding-inline:18px;border-radius:999px;background:var(--accent);color:var(--accent-fg);display:inline-flex;align-items:center;gap:6px;border:0;cursor:pointer;transition:box-shadow .2s}
+.cta:hover{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.dd{position:absolute;top:80px;inset-inline-start:90px;z-index:6;width:560px;display:grid;grid-template-columns:1fr 190px;gap:8px;padding:8px;border-radius:22px;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 60px -20px rgba(30,25,90,.35);opacity:0;transform:translateY(-6px) scale(.98);pointer-events:none;transition:.18s}
+.dd.open{opacity:1;transform:none;pointer-events:auto}
+.it{display:flex;gap:12px;padding:10px 12px;border-radius:14px}.it:hover,.it:focus-visible{background:var(--surface)}
+.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.it b{display:block;font:600 14px Inter}.it small{font:400 12.5px/1.4 Inter;color:var(--muted)}
+.feat{border-radius:16px;padding:16px;color:#fff;background:linear-gradient(150deg,#635bff,#a855f7 60%,#ec4899);display:flex;flex-direction:column;gap:6px}
+.feat em{font:600 11px Inter;font-style:normal;background:rgba(255,255,255,.22);border-radius:99px;padding:2px 8px;align-self:flex-start}
+.feat b{font:700 16px/1.25 Inter}.feat small{font:400 12.5px/1.4 Inter;opacity:.9}.feat a{margin-top:auto;font:600 13px Inter;display:flex;gap:4px;align-items:center}.feat svg{width:14px;height:14px}
+.hero{position:absolute;inset:300px 40px 0;text-align:center}.kp{display:flex;gap:12px;justify-content:center;margin-top:28px}.kp div{width:170px;text-align:start;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;font:500 12px Inter;color:var(--muted)}.kp b{display:block;font:700 22px Inter;color:var(--fg);margin-top:2px}
+.hero h1{font:800 44px/1.05 Inter;letter-spacing:-.035em;margin:0 auto 12px;max-width:560px}.hero p{color:var(--muted);font-size:16px;margin:0}
+/* mobile */
+.mp{position:absolute;inset:0;background:radial-gradient(80% 40% at 50% 0%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),var(--bg)}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding-inline:28px;font:600 14px Inter}
+.mpill{position:absolute;top:50px;inset-inline:12px;z-index:5;height:56px;border-radius:999px;display:flex;align-items:center;padding-inline:18px 6px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 30px -16px rgba(30,25,90,.4)}
+.burger{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--fg) 7%,transparent);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.burger .x{display:none}.mpill.open .burger .x{display:block}.mpill.open .burger .h{display:none}
+.mm{position:absolute;top:116px;inset-inline:12px;z-index:5;border-radius:26px;border:1px solid var(--line);background:var(--bg);box-shadow:0 30px 60px -24px rgba(30,25,90,.45);padding:8px;display:none}
+.mm.open{display:block;animation:pop .2s ease-out}@keyframes pop{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.row{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:48px;padding-inline:14px;border-radius:14px;border:0;background:none;color:var(--fg);font:600 16px Inter;cursor:pointer;text-align:start}
+.row:hover{background:var(--surface)}.row svg{width:16px;height:16px;transition:.2s}.row[aria-expanded=true] svg{transform:rotate(180deg)}
+.sub{display:grid;gap:2px;padding:2px 0 6px;margin-inline-start:14px;border-inline-start:2px solid var(--line);padding-inline-start:8px}
+.sub[hidden]{display:none}
+.sub a{display:flex;gap:10px;align-items:center;min-height:44px;padding-inline:8px;border-radius:12px;font:500 14px Inter;color:var(--muted)}.sub a:hover{background:var(--surface);color:var(--fg)}
+.sub .ic{width:28px;height:28px;border-radius:8px}.sub .ic svg{width:15px;height:15px}
+.mb{display:grid;gap:8px;padding:10px 6px 6px;border-top:1px solid var(--line);margin-top:6px}
+.mb a{height:48px;border-radius:999px;display:grid;place-items:center;font:600 15px Inter;border:1px solid var(--line)}.mb a.cta{border:0;display:grid}
+.mhero{position:absolute;top:150px;inset-inline:24px;text-align:center}.mhero h1{font:800 30px/1.08 Inter;letter-spacing:-.03em;margin:0 0 8px}.mhero p{color:var(--muted);margin:0;font-size:14px}
+
+/* contrast + phone / tablet */
+.cnt,kbd,.kbd{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(.it small,.panel small,.log p,.dd small,.ti small,.hero h1,.hero p){unicode-bidi:plaintext;text-align:right}
+.swipe{display:none}[data-theme=dark] .ph{border-color:#2e313b}[dir=rtl] .rar{display:inline-block;transform:scaleX(-1)}[dir=rtl] .cap{unicode-bidi:plaintext;text-align:right}
+@media (max-width:860px){
+body{overflow:visible}
+.cv{flex-direction:column;height:auto;min-height:100vh;gap:28px;padding:20px 20px 32px}
+.col.d,.col.m{flex:none;width:100%}.col.m{width:406px;max-width:100%;margin-inline:auto}
+.fr{flex:none;height:640px}.col.m .fr{height:712px}
+}
+@media (max-width:560px){
+.cv{padding:14px 12px 28px;gap:26px}
+.col.m{order:-1;width:100%}.ph,.ph.fr{border-width:5px;border-radius:38px}
+.cap{font-size:12.5px;line-height:1.45;display:block}.swipe{display:inline}
+.col.d{overflow-x:auto;padding-bottom:10px}.col.d .cap{position:sticky;inset-inline-start:0;width:calc(100vw - 24px)}
+.col.d .fr{width:790px}
+}
+[data-theme=dark] .cta{background-color:#635bff;border-color:#635bff;color:#fff}
+.hero{top:372px}[dir=rtl] .hero :is(h1,p){text-align:center}.feat{background:linear-gradient(150deg,#5b52f0,#9333ea 60%,#be185d)}.feat small{opacity:1}.feat em{background:rgba(0,0,0,.22)}
+@media (max-width:560px){.ph .fr,.ph{border-radius:38px}.mm{border-radius:24px}}
+</style>
+<div class="cv">
+  <div class="col d"><div class="cap"><b>Desktop</b> · hover or click “Product”<span class="swipe"> · swipe sideways to see all of it</span></div>
+    <div class="fr"><div class="bro"><i></i><i></i><i></i><span>orbit.dev</span></div>
+      <div class="site">
+        <nav class="pill" aria-label="Main">
+          <a class="logo" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbit</a>
+          <div class="links">
+            <button class="lk" id="pt" aria-expanded="true" aria-controls="dd">Product<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+            <a class="lk" href="#">Integrations</a><a class="lk" href="#">Pricing</a><a class="lk" href="#">Changelog</a>
+          </div>
+          <div class="end"><a class="si" href="#">Sign in</a><a class="cta" href="#">Start free<svg class="flip" viewBox="0 0 24 24" style="width:15px;height:15px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </nav>
+        <div class="dd open" id="dd" role="region" aria-label="Product">
+          <div>
+            <a class="it" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span><span><b>Weekly digest</b><small>PRs, deploys and incidents in one Monday email</small></span></a>
+            <a class="it" href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M18 16V9a2 2 0 0 0-2-2h-4"/></svg></span><span><b>PR insights</b><small>Cycle time, review load, stuck PRs</small></span></a>
+            <a class="it" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></span><span><b>Deploy tracking</b><small>DORA metrics straight from your CI</small></span></a>
+            <a class="it" href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg></span><span><b>Incident timeline</b><small>From first alert to postmortem</small></span></a>
+          </div>
+          <div class="feat"><em>New</em><b>AI summaries in Slack</b><small>Your digest, posted to #eng every Monday at 9:00.</small><a href="#">See what’s new<svg class="flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+        <div class="hero"><h1>Know what your team shipped this week</h1><p>Every PR, deploy and incident — summarized on Monday.</p><div class="kp"><div>PRs merged<b>2,481</b></div><div>Deploys<b>318</b></div><div>Median review<b>3.2h</b></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="col m"><div class="cap"><b>Mobile</b> · 390 px · tap ☰</div>
+    <div class="fr ph"><div class="mp">
+      <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+      <div class="mpill open" id="mh">
+        <a class="logo" href="#"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-25 12 12)"/></svg>Orbit</a>
+        <button class="burger" id="bg" aria-label="Close menu" aria-expanded="true" aria-controls="mm"><svg class="h" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg><svg class="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="mm open" id="mm">
+        <button class="row" id="mp" aria-expanded="true" aria-controls="ms">Product<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="sub" id="ms">
+          <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></span>Weekly digest</a>
+          <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M6 8v8M18 16V9a2 2 0 0 0-2-2h-4"/></svg></span>PR insights</a>
+          <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></span>Deploy tracking</a>
+          <a href="#"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3zM12 10v4M12 17h.01"/></svg></span>Incident timeline</a>
+        </div>
+        <a class="row" href="#">Integrations</a><a class="row" href="#">Pricing</a><a class="row" href="#">Changelog</a>
+        <div class="mb"><a href="#">Sign in</a><a class="cta" href="#">Start free</a></div>
+      </div>
+      <div class="mhero"><h1>Know what your team shipped</h1><p>Summarized every Monday.</p></div>
+    </div></div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const pt=document.getElementById('pt'),dd=document.getElementById('dd');let tm;
+const set=o=>{dd.classList.toggle('open',o);pt.setAttribute('aria-expanded',o)};
+pt.onclick=()=>set(pt.getAttribute('aria-expanded')!=='true');
+[pt,dd].forEach(el=>{el.addEventListener('mouseenter',()=>{clearTimeout(tm);set(true)});el.addEventListener('mouseleave',()=>{tm=setTimeout(()=>set(false),220)})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);pt.focus()}});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)&&!pt.contains(e.target))set(false)});
+const bg=document.getElementById('bg'),mh=document.getElementById('mh'),mm=document.getElementById('mm');
+bg.onclick=()=>{const o=!mm.classList.contains('open');mm.classList.toggle('open',o);mh.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close menu':'Open menu')};
+const mp=document.getElementById('mp'),ms=document.getElementById('ms');
+mp.onclick=()=>{const o=ms.hidden;ms.hidden=!o;mp.setAttribute('aria-expanded',o)};
+</script>

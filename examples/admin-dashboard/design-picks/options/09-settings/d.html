@@ -1,0 +1,108 @@
+<style>
+.pg{min-height:100vh;background:var(--bg)}
+.hd{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hi{max-width:1120px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;gap:12px}
+.hi h1{font-size:18px;margin:0}.hi .sp{flex:1}
+.st{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.st i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.pg.any .st i{background:var(--warn)}.pg.any .st{color:var(--fg);font-weight:500}
+.hi [data-save-all],.hi [data-discard-all]{display:none}.pg.any .hi [data-save-all],.pg.any .hi [data-discard-all]{display:inline-flex}
+.wr{max-width:1120px;margin:0 auto;padding:24px 32px 60vh;display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px}
+.toc{position:sticky;top:84px;align-self:start}
+.toc small{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600;margin-bottom:8px}
+.toc ol{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line)}
+.toc button{display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:none;padding:7px 12px;margin-inline-start:-2px;border-inline-start:2px solid transparent;color:var(--muted);font-weight:500;font-size:13.5px}
+.toc button:hover{color:var(--fg)}
+.toc button[aria-current=true]{color:var(--accent);border-inline-start-color:var(--accent);font-weight:600}
+.toc button .d{width:6px;height:6px;border-radius:50%;background:var(--warn);margin-inline-start:auto;display:none}
+.toc button.dirty .d{display:block}
+.toc button.dz{color:var(--bad)}
+.toc .pr{margin-top:18px;padding:12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.toc .pr b{display:block;color:var(--fg);font-size:13px;margin-bottom:6px}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:80%;background:var(--ok);border-radius:9px}
+.sec{scroll-margin-top:80px;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.sec h2 .n{width:26px;height:26px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:13px;display:grid;place-items:center}
+.sec>p{color:var(--muted);margin:0 0 14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+.sec.dirty .box{border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.sec.danger .box{border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.sec.danger h2 .n{background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--bad)}
+/* responsive */
+@media (max-width:860px){.toc small{font-size:12px}}
+@media (max-width:860px){.hi{padding-inline:24px}.wr{padding:24px 24px 40vh;grid-template-columns:170px minmax(0,1fr);gap:28px}}
+@media (max-width:640px){.hi{padding:10px 16px;min-height:60px;flex-wrap:wrap;gap:8px}.pg.any .hi h1{flex:1}.pg.any .hi .sp{display:none}.hi .btn{flex:1}.pg.any .hi .btn{order:3}.pg.any .hi::after{content:"";order:2;flex:1 0 100%;height:0;margin-top:-8px}.wr{grid-template-columns:minmax(0,1fr);gap:16px;padding:0 12px 30vh}.toc{position:sticky;top:60px;z-index:30;margin-inline:-12px;background:var(--bg);border-bottom:1px solid var(--line)}.pg.any .toc{top:112px}.toc small,.toc .pr{display:none}.toc ol{display:flex;overflow-x:auto;scrollbar-width:none;border:0;padding:0 6px}.toc li{flex:none}.toc button{height:46px;margin:0;padding:0 10px;border-inline-start:0;border-bottom:2px solid transparent;white-space:nowrap}.toc button[aria-current=true]{border-bottom-color:var(--accent)}.sec{scroll-margin-top:170px;padding-bottom:24px;margin-bottom:24px}.sec h2,.sec>p{padding-inline:4px}.box{padding:4px 16px}}
+</style>
+<div class="pg" data-set>
+ <header class="hd"><div class="hi"><h1>Store settings</h1><span class="sp"></span><span class="st" role="status"><i></i><span data-total>All changes saved</span></span><button class="btn sm" type="button" data-discard-all>Discard</button><button class="btn sm pri" type="button" data-save-all><span>Save all</span></button></div><div class="pz" data-paused hidden>⏸ Your store is paused — visitors see “Back soon”.</div></header>
+ <div class="wr">
+  <nav class="toc" aria-label="On this page"><small>On this page</small><ol>
+   <li><button type="button" data-to="store" aria-current="true">Store details<span class="d"></span></button></li>
+   <li><button type="button" data-to="pay">Payments<span class="d"></span></button></li>
+   <li><button type="button" data-to="ship">Shipping<span class="d"></span></button></li>
+   <li><button type="button" data-to="notif">Notifications<span class="d"></span></button></li>
+   <li><button type="button" data-to="danger" class="dz">Danger zone</button></li></ol>
+   <div class="pr"><b>Setup 4 of 5 done</b><div class="bar"><i></i></div><p style="margin:8px 0 0">Connect PayPal to finish setting up payments.</p></div></nav>
+  <main>
+   <section class="sec" id="st-store" data-sec="store" data-title="Store details"><h2><span class="n">1</span>Store details</h2><p>Name, contact and regional formats.</p><div class="box"><div class="it" data-item data-k="store name brand title"><div class="tx"><label for="st-n">Store name</label><small>Shown on your storefront, invoices and emails.</small></div><div class="ct"><input class="fi" id="st-n" name="sname" value="Northwind Goods" autocomplete="organization"><div class="er" data-err="sname" hidden></div></div></div>
+<div class="it" data-item data-k="contact email support"><div class="tx"><label for="st-e">Contact email</label><small>Customers reply to this address.</small></div><div class="ct"><input class="fi" id="st-e" name="email" type="email" value="hello@northwind.example"><div class="er" data-err="email" hidden></div></div></div>
+<div class="it" data-item data-k="phone number"><div class="tx"><label for="st-p">Phone</label><small>Optional. Printed on packing slips.</small></div><div class="ct"><input class="fi" id="st-p" name="phone" type="tel" value="+45 8 555 012 34"><div class="er" data-err="phone" hidden></div></div></div>
+<div class="it" data-item data-k="currency money usd eur sek"><div class="tx"><label for="st-c">Store currency</label><small>Changing it affects new orders only.</small></div><div class="ct"><select class="fi" id="st-c"><option>USD — US dollar</option><option>EUR — Euro</option><option>SEK — Swedish krona</option></select></div></div>
+<div class="it" data-item data-k="time zone timezone clock"><div class="tx"><label for="st-t">Time zone</label><small>Used for reports and order times.</small></div><div class="ct"><select class="fi" id="st-t"><option>(GMT+01:00) Copenhagen</option><option>(GMT+00:00) London</option><option>(GMT−05:00) New York</option></select></div></div></div></section>
+   <section class="sec" id="st-pay" data-sec="pay" data-title="Payments"><h2><span class="n">2</span>Payments</h2><p>Providers, payouts and statements.</p><div class="box"><div class="it pv" data-item data-k="stripe card payments provider"><div class="tx"><span class="lg" style="background:#635bff">S</span><span><b>Stripe</b><small>Cards, Apple Pay, Google Pay · payouts to •••• 4821</small></span></div><div class="ct"><span class="pill ok">Connected</span><button class="btn sm" type="button">Manage</button></div></div>
+<div class="it pv" data-item data-k="paypal provider wallet"><div class="tx"><span class="lg" style="background:#003087">P</span><span><b>PayPal</b><small>Let customers pay with their PayPal balance.</small></span></div><div class="ct"><button class="btn sm" type="button" data-connect><span>Connect</span></button></div></div>
+<div class="it" data-item data-k="bank transfer manual payments"><div class="tx"><label for="pm-b">Bank transfer</label><small>Orders stay unpaid until you mark them paid.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="pm-b"></div></div>
+<div class="it" data-item data-k="test mode sandbox"><div class="tx"><label for="pm-t">Test mode</label><small>Take fake payments to try checkout. Real cards are declined.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="pm-t"></div></div>
+<div class="it" data-item data-k="statement descriptor bank statement"><div class="tx"><label for="pm-d">Statement descriptor</label><small>What customers see on their card statement.</small></div><div class="ct"><input class="fi mono" id="pm-d" name="desc" value="NORTHWIND GOODS" maxlength="22"><div class="cnt"><span data-count-for="pm-d">15</span>/22</div><div class="er" data-err="desc" hidden></div></div></div>
+<div class="it" data-item data-k="payout schedule daily weekly"><div class="tx"><label for="pm-s">Payout schedule</label><small>Next payout: Dec 23 · $4,812.40</small></div><div class="ct"><select class="fi" id="pm-s"><option>Daily</option><option>Weekly · Mondays</option><option>Monthly · 1st</option></select></div></div></div></section>
+   <section class="sec" id="st-ship" data-sec="ship" data-title="Shipping"><h2><span class="n">3</span>Shipping</h2><p>Zones, free shipping and pickup.</p><div class="box"><div class="it zn" data-item data-k="zones sweden europe rates"><div class="tx"><b>Shipping zones</b><small>Rates customers see at checkout.</small></div><div class="ct"><ul class="zl"><li><span class="cc">SE</span><b>Sweden</b><em>Standard $5.90 · Express $12.00</em></li><li><span class="cc">EU</span><b>European Union</b><em>Standard $9.50 · 26 countries</em></li><li><span class="cc">🌐</span><b>Rest of world</b><em>Standard $19.00</em></li></ul><button class="btn sm" type="button">+ Add zone</button></div></div>
+<div class="it" data-item data-k="free shipping threshold"><div class="tx"><label for="sh-f">Free shipping</label><small>Orders over a set amount ship free.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="sh-f" checked data-reveals="sh-th"></div></div>
+<div class="it sub" data-item data-k="free shipping minimum amount" id="sh-th"><div class="tx"><label for="sh-a">Minimum order</label><small>Customers see “Add $X for free shipping”.</small></div><div class="ct"><div class="pre"><span>$</span><input class="fi num" id="sh-a" name="threshold" value="75.00" inputmode="decimal"></div><div class="er" data-err="threshold" hidden></div></div></div>
+<div class="it" data-item data-k="local pickup store collect"><div class="tx"><label for="sh-l">Local pickup</label><small>Södermalm store, Götgatan 14 · ready in 2 hours.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="sh-l" checked></div></div></div></section>
+   <section class="sec" id="st-notif" data-sec="notif" data-title="Notifications"><h2><span class="n">4</span>Notifications</h2><p>What we email you and your customers.</p><div class="box"><div class="it" data-item data-k="new order email alert"><div class="tx"><label for="nt-o">New order</label><small>Email + push for every paid order.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="nt-o" checked></div></div>
+<div class="it" data-item data-k="low stock inventory alert"><div class="tx"><label for="nt-l">Low stock</label><small>When any variant drops below 5 units.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="nt-l" checked></div></div>
+<div class="it" data-item data-k="refund request return"><div class="tx"><label for="nt-r">Refund requested</label><small>A customer asked for money back.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="nt-r" checked></div></div>
+<div class="it" data-item data-k="weekly summary digest report"><div class="tx"><label for="nt-w">Weekly summary</label><small>Mondays at 08:00 · sales, top products, stock.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="nt-w"></div></div>
+<div class="it" data-item data-k="order confirmation customer email receipt"><div class="tx"><label for="nt-c">Order confirmation to customers</label><small>Required by law in the EU — can’t be turned off.</small></div><div class="ct"><input class="sw" type="checkbox" role="switch" id="nt-c" checked disabled></div></div></div></section>
+   <section class="sec danger" id="st-danger" data-sec="danger" data-title="Danger zone"><h2><span class="n">!</span>Danger zone</h2><p>Owner-only actions for the whole store.</p><div class="box"><div class="it dz" data-item data-k="pause store vacation maintenance"><div class="tx"><label for="dz-p">Pause store</label><small>Checkout closes and visitors see a “Back soon” page. Orders already placed are not affected.</small></div><div class="ct"><input class="sw warn nodirty" type="checkbox" role="switch" id="dz-p" data-pause></div></div>
+<div class="it dz" data-item data-k="transfer ownership owner"><div class="tx"><b>Transfer ownership</b><small>Make another Admin the owner. You become an Admin.</small></div><div class="ct"><button class="btn sm" type="button">Transfer…</button></div></div>
+<div class="it dz del" data-item data-k="delete store close remove"><div class="tx"><b>Delete store</b><small>Removes products, orders and customers after 14 days. Type <code>northwind-goods</code> to confirm.</small></div><div class="ct"><input class="fi mono nodirty" data-confirm-in data-expect="northwind-goods" placeholder="northwind-goods" aria-label="Type northwind-goods to confirm" autocomplete="off"><button class="btn sm danger" type="button" data-delete disabled>Delete store</button></div></div></div></section>
+  </main>
+ </div>
+ <script>(()=>{const R=document.currentScript.closest('[data-set]'),n=R.querySelector('.toc ol');const go=()=>{const b=n.querySelector('[aria-current=page],[aria-current=true],[aria-selected=true]');if(!b||n.scrollWidth<=n.clientWidth)return;const a=n.getBoundingClientRect(),c=b.getBoundingClientRect();n.scrollBy({left:c.left+c.width/2-a.left-a.width/2})};new MutationObserver(go).observe(n,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-selected']})})()</script><div class="toast" data-toast role="status"></div>
+<script>(()=>{const R=document.currentScript.closest('[data-set]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];const auto=R.hasAttribute('data-autosave');
+const v=e=>e.type==='checkbox'?e.checked:e.value;
+const rules={sname:x=>x.trim()?'':'Your store needs a name.',email:x=>/^\S+@\S+\.\S+$/.test(x)?'':'Enter an email like hello@yourstore.com.',phone:x=>!x||/^\+?[\d\s()-]{7,}$/.test(x)?'':'Use digits, spaces and an optional + only.',desc:x=>/^[A-Za-z0-9 .*-]{5,22}$/.test(x)?'':'5–22 letters or numbers; no < > \\ \' or ".',threshold:x=>x!==''&&+x>=0?'':'Enter an amount, like 75.00.'};
+const check=e=>{const r=rules[e.name];if(!r)return true;const m=r(e.value);m?e.setAttribute('aria-invalid','true'):e.removeAttribute('aria-invalid');const b=R.querySelector('[data-err="'+e.name+'"]');if(b){b.textContent=m;b.hidden=!m}e.closest('[data-item]')?.classList.toggle('inv',!!m);return !m};
+const toast=(h,undo)=>{const t=$('[data-toast]');if(!t)return;t.innerHTML='<span>'+h+'</span>'+(undo?'<button type="button">Undo</button>':'');t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3200);if(undo)t.querySelector('button').onclick=()=>{undo();t.classList.remove('show')}};R.toast=toast;
+const secs=$$('[data-sec]');
+secs.forEach(S=>{const f=()=>[...S.querySelectorAll('input,select,textarea')].filter(e=>!e.closest('.nodirty'));let init=new Map(f().map(e=>[e,v(e)]));const title=S.dataset.title||'Settings';
+ const upd=()=>{if(auto)return;const n=f().filter(e=>init.get(e)!==v(e)).length;S.classList.toggle('dirty',n>0);if(n)S.classList.remove('saved');S.querySelectorAll('[data-sstat]').forEach(x=>x.textContent=n?(n===1?'1 unsaved change':n+' unsaved changes'):(S.classList.contains('saved')?'Saved just now':''));R.dispatchEvent(new Event('sstate'))};
+ S.addEventListener('input',upd);S.addEventListener('change',upd);
+ S._save=(quiet)=>{const bad=f().map(check).filter(x=>!x).length;if(bad){S.querySelector('[aria-invalid=true]')?.focus();toast(title+': fix '+(bad>1?bad+' fields':'1 field')+' first');return false}
+  const bs=S.querySelectorAll('[data-ssave]');bs.forEach(b=>{b.disabled=true;b.classList.add('loading')});
+  setTimeout(()=>{bs.forEach(b=>{b.disabled=false;b.classList.remove('loading')});init=new Map(f().map(e=>[e,v(e)]));S.classList.remove('dirty');S.classList.add('saved');upd();setTimeout(()=>{S.classList.remove('saved');upd()},2600);quiet||toast('<b>'+title+'</b> saved')},800);return true};
+ S._discard=()=>{init.forEach((x,e)=>{e.type==='checkbox'?e.checked=x:e.value=x;e.removeAttribute('aria-invalid')});S.querySelectorAll('[data-err]').forEach(b=>b.hidden=true);S.querySelectorAll('.inv').forEach(i=>i.classList.remove('inv'));reveal();count();upd()};
+ S._dirty=()=>S.classList.contains('dirty')});
+R.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const S=b.closest('[data-sec]');
+ if(b.hasAttribute('data-ssave')&&S)S._save();if(b.hasAttribute('data-sdiscard')&&S)S._discard();
+ if(b.hasAttribute('data-save-all')){const d=secs.filter(s=>s._dirty());let ok=true;d.forEach(s=>ok=s._save(true)&&ok);if(d.length&&ok)setTimeout(()=>toast('Saved '+d.length+(d.length>1?' sections':' section')),850)}
+ if(b.hasAttribute('data-discard-all'))secs.forEach(s=>s._dirty()&&s._discard());
+ if(b.hasAttribute('data-connect')){b.classList.add('loading');b.disabled=true;setTimeout(()=>{b.outerHTML='<span class="pill ok">Connected</span>';toast('PayPal connected · payouts every 2 days')},1100)}
+ if(b.hasAttribute('data-delete')){const i=$('[data-confirm-in]');i.value='';b.disabled=true;toast('Northwind Goods will be deleted on <b>Jan 5, 2027</b>. Undo anytime before then.',()=>toast('Deletion cancelled'))}});
+R.addEventListener('focusout',e=>{const t=e.target;if(t.name&&rules[t.name]&&(t.value!==t.defaultValue||t.getAttribute('aria-invalid')))check(t)});
+R.addEventListener('input',e=>{const t=e.target;if(t.getAttribute('aria-invalid'))check(t);if(t.matches('[data-confirm-in]'))$('[data-delete]').disabled=t.value.trim()!==t.dataset.expect;count()});
+const count=()=>$$('[data-count-for]').forEach(c=>{const i=R.querySelector('#'+c.dataset.countFor);c.textContent=i.value.length;c.parentElement.classList.toggle('near',i.value.length>=20)});
+const reveal=()=>$$('[data-reveals]').forEach(s=>{const t=R.querySelector('#'+s.dataset.reveals);if(t)t.hidden=!s.checked});
+R.addEventListener('change',e=>{const t=e.target;if(t.dataset.reveals!=null)reveal();if(t.hasAttribute('data-pause')){R.classList.toggle('paused',t.checked);$$('[data-paused]').forEach(x=>x.hidden=!t.checked);toast(t.checked?'Store paused — checkout is closed':'Store is live again',()=>{t.checked=!t.checked;t.dispatchEvent(new Event('change',{bubbles:true}))})}
+ if(auto&&!t.closest('.nodirty')){if(!check(t))return;const it=t.closest('[data-item]');if(it){it.classList.remove('flash');void it.offsetWidth;it.classList.add('flash')}const l=it?.querySelector('label,b');toast('<b>'+(l?l.textContent:'Setting')+'</b> '+(t.type==='checkbox'?(t.checked?'turned on':'turned off'):'saved'),t.type==='checkbox'?()=>{t.checked=!t.checked;t.dispatchEvent(new Event('change',{bubbles:true}))}:null)}});
+R.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();const S=e.target.closest('[data-sec]');S?S._save():$('[data-save-all]')?.click()}});
+
+R.S={secs,check};reveal();count();$$('[data-then]').forEach(e=>{if(e.type==='checkbox')e.checked=e.dataset.then==='1';else e.value=e.dataset.then;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));check(e)})})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-set]'),bs=[...R.querySelectorAll('[data-to]')],ss=[...R.querySelectorAll('.sec')];
+const cur=k=>bs.forEach(b=>b.setAttribute('aria-current',b.dataset.to===k));let lock=0;
+bs.forEach(b=>b.onclick=()=>{const s=R.querySelector('#st-'+b.dataset.to);s.scrollIntoView({behavior:'smooth',block:'start'});cur(b.dataset.to);lock=Date.now();const f=s.querySelector('input:not([disabled]),select,button');setTimeout(()=>f&&f.focus({preventScroll:true}),450)});
+const spy=()=>{if(Date.now()-lock<700)return;let k=ss[0].dataset.sec;ss.forEach(s=>{if(s.getBoundingClientRect().top<160)k=s.dataset.sec});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=ss[ss.length-1].dataset.sec;cur(k)};addEventListener('scroll',spy,{passive:true});
+R.addEventListener('sstate',()=>{const d=ss.filter(s=>s.classList.contains('dirty'));bs.forEach(b=>b.classList.toggle('dirty',d.some(s=>s.dataset.sec===b.dataset.to)));R.classList.toggle('any',d.length>0);R.querySelector('[data-total]').textContent=d.length?'Unsaved changes in '+d.map(s=>s.dataset.title).join(', '):'All changes saved'})})()</script>
+</div>

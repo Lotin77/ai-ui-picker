@@ -1,0 +1,57 @@
+<style>.w{padding:36px 44px;display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:start;min-height:100vh}
+.l{font:600 11.5px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+.spec section+section{margin-top:26px}
+.rad{display:flex;gap:12px}.rad div{display:grid;justify-items:center;gap:7px;font:500 11.5px Inter,sans-serif;color:var(--muted)}.rad i{width:50px;height:50px;display:block}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.lv div{height:64px;display:grid;place-items:end start;padding:10px 12px;font:600 12px Inter,sans-serif}
+.fr{display:flex;gap:12px;align-items:center}.fr .in{flex:1}
+.card{display:grid;gap:18px}
+.hd{display:flex;align-items:center;gap:12px}.hd h3{margin:0;font:700 17px Inter,sans-serif}.hd p{margin:2px 0 0;font-size:13px;color:var(--muted)}.hd .chip{margin-inline-start:auto}
+.ico{width:40px;height:40px;display:grid;place-items:center;flex:none}.ico svg{width:20px;height:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stats div{padding:12px 14px}.stats b{display:block;font:800 24px Inter,sans-serif;font-variant-numeric:tabular-nums}.stats span{font-size:12.5px;color:var(--muted)}
+.fl{display:grid;gap:7px;font:600 13px Inter,sans-serif}
+.in{font:500 14.5px Inter,sans-serif;height:42px;padding:0 14px;width:100%;color:var(--fg);outline:none;transition:all .15s}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:600 13px Inter,sans-serif;height:32px;padding:0 13px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:all .15s;color:var(--fg)}
+.chip[aria-pressed=true]::before{content:"";width:12px;height:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 5 9l5-6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.chip:disabled{cursor:not-allowed;opacity:.5}
+.acts{display:flex;gap:10px;justify-content:flex-end;align-items:center}.acts small{margin-inline-end:auto;color:var(--muted);font-size:12.5px}
+.btn{font:600 14px Inter,sans-serif;height:42px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:all .15s;color:var(--fg)}
+.btn:disabled{cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible{outline:none}
+.sent{font-size:12.5px;color:var(--muted)}
+.w{--s1:color-mix(in srgb,var(--accent) 5%,var(--bg));--s2:color-mix(in srgb,var(--accent) 10%,var(--bg));--s3:color-mix(in srgb,var(--accent) 17%,var(--bg));--sc:color-mix(in srgb,var(--accent) 24%,var(--bg));--onsc:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+.rad i{background:var(--sc)}
+.lv div{border-radius:16px}.t0{background:var(--s1)}.t1{background:var(--s2)}.t2{background:var(--s3)}
+.card{background:var(--s1);border-radius:28px;padding:26px}
+.ico{border-radius:999px;background:var(--sc);color:var(--onsc);width:44px;height:44px}
+.stats div{background:var(--s3);border-radius:16px}
+.fl{font-weight:500;color:var(--muted)}
+.in{border:0;border-radius:12px 12px 0 0;background:var(--s3);height:48px;box-shadow:inset 0 -1px 0 var(--muted)}.in:hover{background:color-mix(in srgb,var(--fg) 6%,var(--s3))}.in:focus,.in.f{box-shadow:inset 0 -2px 0 var(--accent)}
+.chip{border-radius:8px;border:1px solid color-mix(in srgb,var(--fg) 28%,transparent);background:transparent;font-weight:500}.chip:hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}.chip[aria-pressed=true]{background:var(--sc);border-color:transparent;color:var(--onsc)}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{border:0;border-radius:999px;height:40px;padding:0 24px;font-weight:600}.pri{background:var(--accent);color:#fff}.pri:hover{box-shadow:0 1px 3px rgba(0,0,0,.25);filter:brightness(1.06)}.pri:active{filter:brightness(.94)}
+.ghost{background:var(--sc);color:var(--onsc)}.ghost:hover{filter:brightness(.97)}
+.btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:2px}.btn:disabled{background:color-mix(in srgb,var(--fg) 12%,transparent);color:color-mix(in srgb,var(--fg) 40%,transparent)}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}
+[data-theme=dark] .pri:not(:disabled){background:#6d5dfc}
+
+@media (max-width:860px){.w{padding:36px 28px;grid-template-columns:264px minmax(0,1fr);gap:30px}.rad{gap:8px;justify-content:space-between}.rad i{width:44px;height:44px}.lv{gap:9px}.lv div{padding:9px 10px}.card{min-width:0}.acts{flex-wrap:wrap}}
+@media (max-width:560px){.w{padding:28px 20px 36px;grid-template-columns:minmax(0,1fr);gap:34px;min-height:0}.l,.rad div{font-size:12px}.rad i{width:52px;height:52px}.lv{gap:12px}.lv div{height:72px;font-size:13px}.in{height:48px;font-size:16px}.btn{height:48px;font-size:15px}
+.card{padding:20px;gap:20px}.stats div{padding:12px}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px}.hd p{font-size:13px;line-height:1.45}.hd .chip{grid-column:2;justify-self:start;margin:0}.stats{gap:8px}.stats span{white-space:nowrap}.chip{height:42px;font-size:14px;padding:0 14px}
+.acts{gap:12px}.acts small{width:100%;font-size:13.5px}.acts .btn{flex:1;justify-content:center;padding:0 10px}}
+</style>
+<div class="w">
+<div class="spec">
+<section><div class="l">Radius scale</div><div class="rad"><div><i style="border-radius:8px"></i><span>sm 8</span></div><div><i style="border-radius:12px"></i><span>md 12</span></div><div><i style="border-radius:16px"></i><span>lg 16</span></div><div><i style="border-radius:28px"></i><span>xl 28</span></div><div><i style="border-radius:999px"></i><span>full</span></div></div></section>
+<section><div class="l">Depth</div><div class="lv"><div class="t0">Lowest</div><div class="t1">Container</div><div class="t2">Highest</div></div></section>
+<section><div class="l">Focus &amp; disabled</div><div class="fr"><input class="in f" aria-label="Focused field example" value="Focused"><button class="btn pri" disabled>Disabled</button></div></section>
+</div>
+<article class="card" aria-label="Weekly digest">
+<div class="hd"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 16v-4M13 16V7M18 16v-7"/></svg></div><div><h3>Weekly digest</h3><p>Dec 15 – 21 · 3 teams · 18 engineers</p></div><button class="chip" aria-pressed="true">Auto-send</button></div>
+<div class="stats"><div><b>42</b><span>PRs merged</span></div><div><b>6</b><span>Deploys</span></div><div><b>1</b><span>Incident</span></div></div>
+<label class="fl">Send to<input class="in" type="email" value="eng-leads@orbit.dev"></label>
+<div class="chips" role="group" aria-label="Teams"><button class="chip" aria-pressed="true">Platform</button><button class="chip" aria-pressed="true">Web</button><button class="chip" aria-pressed="false">Mobile</button><button class="chip" aria-pressed="false" disabled>Data · soon</button></div>
+<div class="acts"><small class="sent">Next send: Monday 09:00</small><button class="btn ghost">Preview</button><button class="btn pri">Send digest</button></div>
+</article>
+</div>
+<script>document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true')));const b=document.querySelector('.acts .pri'),s=document.querySelector('.sent');b.addEventListener('click',()=>{b.textContent='Sending…';b.disabled=true;setTimeout(()=>{b.textContent='Sent ✓';s.textContent='Delivered to 1 list just now';setTimeout(()=>{b.textContent='Send digest';b.disabled=false},1600)},900)});</script>

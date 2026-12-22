@@ -1,0 +1,137 @@
+{
+  "order": 1,
+  "section": "Foundations",
+  "section_fa": "پایه‌ها",
+  "emoji": "🎨",
+  "title": "Color & mood",
+  "title_fa": "رنگ و حال‌وهوا",
+  "question": "Which overall mood fits Orbit? Everything after this round is built on the palette you pick.",
+  "question_fa": "کدام حال‌وهوا به اوربیت می‌خورد؟ همه‌ی مرحله‌های بعد روی همین پالت ساخته می‌شوند.",
+  "viewport": "desktop",
+  "height": 780,
+  "options": [
+    {
+      "id": "A",
+      "name": "Midnight focus",
+      "name_fa": "تمرکز نیمه‌شب",
+      "summary": "Near-black, one violet accent, hairline borders.",
+      "summary_fa": "تقریباً سیاه، یک رنگ تأکید بنفش، خط‌های نازک.",
+      "why": "Calm for a tool people stare at all day; accent only on the one action.",
+      "why_fa": "برای ابزاری که تمام روز جلوی چشم است آرام است؛ رنگ فقط روی اقدام اصلی.",
+      "file": "options/01-mood/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "dark canvas + soft violet glow"
+        }
+      ],
+      "tokens": {
+        "bg": "#08090c",
+        "surface": "#111318",
+        "text": "#eceef3",
+        "accent": "#7c6cff",
+        "radius": 10
+      }
+    },
+    {
+      "id": "B",
+      "name": "Gradient daylight",
+      "name_fa": "روز گرادیانی",
+      "summary": "Bright white, a bold multi-color gradient, deep navy text.",
+      "summary_fa": "سفید روشن، گرادیان چندرنگ پررنگ، متن سرمه‌ای.",
+      "why": "Feels confident and commercial; the gradient carries the brand.",
+      "why_fa": "حس اعتمادبه‌نفس و تجاری دارد؛ گرادیان هویت برند را می‌سازد.",
+      "file": "options/01-mood/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "animated mesh gradient header"
+        }
+      ],
+      "tokens": {
+        "bg": "#ffffff",
+        "surface": "#f6f9fc",
+        "text": "#0a2540",
+        "accent": "#635bff",
+        "radius": 8
+      }
+    },
+    {
+      "id": "C",
+      "name": "Warm paper",
+      "name_fa": "کاغذ گرم",
+      "summary": "Off-white paper, ink black, a single coral highlight.",
+      "summary_fa": "کاغذ شیری، مشکی جوهری، یک رنگ مرجانی.",
+      "why": "Friendly and editorial; stands out from the sea of dark SaaS sites.",
+      "why_fa": "دوستانه و مجله‌ای؛ بین این همه سایت تیره متمایز است.",
+      "file": "options/01-mood/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "paper tone + hand-drawn feel"
+        }
+      ],
+      "tokens": {
+        "bg": "#fbf8f3",
+        "surface": "#ffffff",
+        "text": "#1d1b18",
+        "accent": "#ff6b4a",
+        "radius": 14
+      }
+    },
+    {
+      "id": "D",
+      "name": "Neon terminal",
+      "name_fa": "ترمینال نئونی",
+      "summary": "Black, lime green, mono font, blinking cursor.",
+      "summary_fa": "مشکی، سبز لیمویی، فونت مونو، مکان‌نمای چشمک‌زن.",
+      "why": "Instantly says 'developer tool'; very memorable.",
+      "why_fa": "فوراً می‌گوید «ابزار برنامه‌نویس»؛ خیلی به‌یادماندنی.",
+      "file": "options/01-mood/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Warp",
+          "url": "https://www.warp.dev",
+          "what": "terminal aesthetic"
+        },
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "grid glow background"
+        }
+      ],
+      "tokens": {
+        "bg": "#050605",
+        "text": "#f7fee7",
+        "accent": "#a3e635",
+        "font": "JetBrains Mono"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Pastel glass",
+      "name_fa": "شیشه‌ی پاستلی",
+      "summary": "Soft lavender/pink/blue blur with frosted panels.",
+      "summary_fa": "تاری نرم یاسی/صورتی/آبی با پنل‌های شیشه‌ای مات.",
+      "why": "Gentle and premium; feels like a 2026 OS.",
+      "why_fa": "لطیف و لوکس؛ حس یک سیستم‌عامل ۲۰۲۶ را دارد.",
+      "file": "options/01-mood/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple visionOS",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/materials",
+          "what": "glass materials"
+        }
+      ],
+      "tokens": {
+        "bg": "#f5f3ff",
+        "text": "#1e1b3a",
+        "accent": "#1e1b3a",
+        "radius": 24
+      }
+    }
+  ]
+}

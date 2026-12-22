@@ -1,0 +1,166 @@
+<style>
+body{overflow:hidden}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit;text-decoration:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kpis div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 12px Inter;color:var(--muted);background:var(--bg)}
+.kpis b{display:block;font:700 20px Inter;color:var(--fg);margin:2px 0}
+.kpis em{font:600 11.5px Inter;font-style:normal}.up{color:#0f9d58}.dn{color:#0f9d58}[data-theme=dark] .up,[data-theme=dark] .dn{color:#3ddc97}
+.rows{list-style:none;margin:0;padding:0;display:grid}
+.rows li{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--line);font:500 13.5px Inter}
+.rows li:last-child{border-bottom:0}
+.rows code{font:500 12px "JetBrains Mono",monospace;color:var(--muted)}
+.rows .m{margin-inline-start:auto;font:400 12.5px Inter;color:var(--muted);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:#10b981}.dot.w{background:#f59e0b}.dot.e{background:#ef4444}.dot.i{background:var(--accent)}
+.lead{margin:0 0 10px;font:400 14px/1.5 Inter;color:var(--muted)}.lead b{color:var(--fg)}
+.okb{display:inline-flex;gap:6px;align-items:center;font:600 12.5px Inter;color:#0f9d58;background:color-mix(in srgb,#10b981 12%,transparent);border-radius:99px;padding:4px 10px}
+[data-theme=dark] .okb{color:#3ddc97}
+.repos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.repos label{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;font:600 13px Inter;cursor:pointer;background:var(--bg)}
+.repos label:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.repos input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.repos small{margin-inline-start:auto;font:400 11.5px Inter;color:var(--muted)}
+.err{font:500 12.5px Inter;color:#d93025;margin-top:8px;display:none}[data-theme=dark] .err{color:#ff7b72}
+.inv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.inv:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding-inline:10px 6px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font:500 12.5px Inter}
+.chip button{border:0;background:none;color:var(--muted);cursor:pointer;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;padding:0}.chip button:hover{background:var(--line);color:var(--fg)}
+.inv input{flex:1;min-width:140px;border:0;outline:0;background:none;color:var(--fg);font:400 13.5px Inter;height:30px}
+.btn{height:40px;padding-inline:16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 14px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover:not(:disabled){border-color:var(--muted)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.btn.p:hover:not(:disabled){filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+[dir=rtl] .flip{transform:scaleX(-1)}
+
+.wrap{padding:22px 34px;display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:start;background:color-mix(in srgb,var(--fg) 3%,var(--bg));min-height:720px}
+.left{display:grid;gap:14px;min-width:0}
+.bk{display:inline-flex;align-items:center;gap:2px;height:32px;padding-inline:4px 10px;margin-inline-start:-6px;border-radius:8px;color:var(--accent);font:500 14px Inter;width:max-content}
+.bk:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}.bk svg{width:20px;height:20px}
+[dir=rtl] .bk svg{transform:scaleX(-1)}
+.trail{list-style:none;padding:0;margin:4px 0 0;display:flex;gap:6px;font:400 12.5px Inter;color:var(--muted)}.trail li+li::before{content:"·";margin-inline-end:6px}.trail [aria-current]{color:var(--fg)}.trail a:hover{color:var(--fg);text-decoration:underline}
+h1{margin:0;font:700 28px Inter;letter-spacing:-.025em}
+.seg{position:relative;display:grid;grid-template-columns:repeat(5,auto);width:max-content;max-width:100%;padding:3px;border-radius:10px;background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.thumb{position:absolute;top:3px;bottom:3px;border-radius:8px;background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.06);transition:left .25s cubic-bezier(.3,.7,.2,1),width .25s}
+[data-theme=dark] .thumb{background:#2b2e38}
+.seg [role=tab]{position:relative;z-index:1;height:32px;padding-inline:14px;border:0;background:none;color:var(--fg);font:500 13px Inter;cursor:pointer;border-radius:8px;display:inline-flex;align-items:center;gap:6px;opacity:.75}
+.seg [role=tab][aria-selected=true]{opacity:1;font-weight:600}
+.seg [role=tab]:hover:not([aria-disabled=true]):not([aria-selected=true]){opacity:1}
+.seg [role=tab]:not(:first-of-type)::before{content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:1px;background:color-mix(in srgb,var(--fg) 15%,transparent)}
+.seg [role=tab][aria-selected=true]::before,.seg [role=tab][aria-selected=true]+[role=tab]::before{opacity:0}
+.seg [role=tab][aria-disabled=true]{opacity:.35;cursor:not-allowed}
+.n{font:500 11.5px Inter;color:var(--muted)}.pro{font:700 9.5px Inter;color:var(--muted)}
+.pn{background:var(--bg);border-radius:14px;padding:14px 16px;min-height:150px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 0 0 1px var(--line)}
+.pn .kpis{grid-template-columns:1fr 1fr}
+.pn .kpis div{border:0;background:var(--surface)}
+.st{background:var(--bg);border-radius:20px;padding:22px;box-shadow:0 30px 60px -30px rgba(30,25,90,.35),0 0 0 1px var(--line)}
+.bars{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bars button{width:100%;height:20px;border:0;padding:0;background:none;display:grid;align-items:center;cursor:default}
+.bars button:not(:disabled){cursor:pointer}
+.bars i{display:block;height:4px;border-radius:99px;background:var(--line);overflow:hidden;position:relative}
+.bars i::after{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:0;background:var(--accent);border-radius:inherit;transition:width .35s}
+.bars .done i::after{width:100%}.bars .cur i::after{width:45%}
+.bars button:not(:disabled):hover i{background:color-mix(in srgb,var(--accent) 40%,var(--line))}
+.st .k{font:600 12px Inter;color:var(--accent)}
+.st h2{margin:4px 0 6px;font:700 22px Inter;letter-spacing:-.02em}
+.sbody{min-height:150px}
+.sbody .repos{grid-template-columns:1fr}.sbody .repos label{border-radius:12px}
+.st footer{display:flex;flex-direction:column;gap:8px;margin-top:16px}.st footer .btn{height:46px;justify-content:center;border-radius:12px;width:100%}
+.st footer .back{border:0;background:none;color:var(--muted);height:36px!important}.st footer .back:hover:not(:disabled){color:var(--fg)}
+.hint{font:400 12px Inter;color:var(--muted);text-align:center}.hint kbd{font:600 11px Inter;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+
+/* contrast + phone / tablet */
+.cnt,kbd,.kbd{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(.repos small,.lead,.steps small,.st header+p,.hl,.inner p.s,.kpis em){unicode-bidi:plaintext;text-align:right}
+.up,.dn,.okb{color:#0b7d46}
+.rows code,code,.chip{unicode-bidi:isolate}.rows code{direction:ltr}
+@media (max-width:860px){
+body{overflow:visible}
+.wrap{padding:26px 28px 36px}#tb{min-width:0}
+}
+@media (max-width:560px){
+.wrap,.left{grid-template-columns:minmax(0,1fr)}.wrap{padding:20px 16px 32px;gap:18px}
+.kpis{grid-template-columns:1fr 1fr}
+.kpis em,.n{font-size:12px}.pro{font-size:11px}
+.rows li{flex-wrap:wrap;padding:11px 0;gap:2px 8px;line-height:1.4;font-size:14px}.rows .m{flex-basis:100%;margin-inline-start:16px}
+.repos{grid-template-columns:minmax(0,1fr)}.repos label{font-size:14px;min-height:46px}.repos input{width:18px;height:18px}.repos small{font-size:12.5px}
+.inv input{font-size:16px;min-width:100%;height:40px}.chip{height:36px;font-size:13px}.chip button{width:28px;height:28px}
+.btn{height:46px;justify-content:center}
+.tl{overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none}.tl::-webkit-scrollbar{display:none}.tl [role=tab]{flex:none;min-height:44px}
+}
+[data-theme=dark] .btn.p{background-color:#635bff;border-color:#635bff;color:#fff}
+.bk,.st .k{color:color-mix(in srgb,var(--accent) 80%,var(--fg))}.pro{font-size:11px}.seg [role=tab]{opacity:1}.seg [role=tab]:not([aria-selected=true]):not([aria-disabled=true]){color:color-mix(in srgb,var(--fg) 82%,transparent)}.seg [role=tab][aria-disabled=true]{opacity:.45}
+@media (max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);min-height:100vh;align-content:start}.pn .kpis{grid-template-columns:repeat(4,1fr)}.sbody .repos{grid-template-columns:1fr 1fr}.sbody{min-height:0}}
+@media (max-width:560px){.pn .kpis{grid-template-columns:1fr 1fr}.sbody .repos{grid-template-columns:minmax(0,1fr)}.bk{height:40px}.trail{flex-wrap:wrap;font-size:13px}h1{font-size:26px}
+.seg{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}.seg [role=tab]{flex:none;height:40px;font-size:14px}
+.st{padding:18px 16px}.st footer .btn{height:48px}.st footer .back{height:44px!important}.hint{display:none}.bars button{height:28px}}
+</style>
+<div class="wrap">
+<div class="left">
+<nav aria-label="Breadcrumb"><a class="bk" href="#"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>platform-team</a><ol class="trail"><li><a href="#">Acme</a></li><li><a href="#">Workspaces</a></li><li><a href="#">platform-team</a></li><li aria-current="page">Weekly digest</li></ol></nav>
+<h1>Weekly digest</h1>
+<div id="tb"><div role="tablist" aria-label="Digest sections" class="seg"><span class="thumb" aria-hidden="true"></span><button role="tab" id="t1" data-k="overview" aria-selected="true">Overview</button><button role="tab" id="t2" data-k="prs">Pull requests <span class="n">128</span></button><button role="tab" id="t3" data-k="deploys">Deploys <span class="n">42</span></button><button role="tab" id="t4" data-k="incidents">Incidents <span class="n">3</span></button><button role="tab" id="t5" data-k="overview" aria-disabled="true" title="Available on Pro">Goals <span class="pro">Pro</span></button></div><div role="tabpanel" class="pn" tabindex="0" style="margin-top:14px"></div></div>
+</div>
+<section class="st" id="st" aria-label="Onboarding">
+<ol class="bars" aria-label="Setup progress"><li data-step data-title="Connect GitHub"><button aria-label="Step 1: Connect GitHub"><i></i></button></li><li data-step data-title="Pick repos"><button aria-label="Step 2: Pick repos"><i></i></button></li><li data-step data-title="Invite team"><button aria-label="Step 3: Invite team"><i></i></button></li><li data-step data-title="Done"><button aria-label="Step 4: Done"><i></i></button></li></ol>
+<span class="k">Step <span class="cnt">2</span> of 4</span><h2 class="stitle">Pick repos</h2>
+<div class="sbody"></div>
+<footer><button class="btn p next">Continue</button><button class="btn back">Back</button><div class="hint">Press <kbd>⏎</kbd> to continue</div></footer></section>
+</div>
+<script>
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const D={
+ overview:'<div class="kpis"><div>PRs merged<b>128</b><em class="up">▲ 12% vs last week</em></div><div>Median review<b>3.2h</b><em class="dn">▼ 18% faster</em></div><div>Deploys<b>42</b><em class="up">▲ 6</em></div><div>Incidents<b>3</b><em style="color:var(--muted)">1 open</em></div></div>',
+ prs:'<ul class="rows"><li><span class="dot"></span><code>#4127</code>Cache digest queries per team<span class="m">Mina · merged 2h ago</span></li><li><span class="dot i"></span><code>#4119</code>Retry flaky GitHub webhooks<span class="m">Jon · in review 1d</span></li><li><span class="dot w"></span><code>#4102</code>Dark mode for the weekly email<span class="m">Sara · stuck 4d</span></li></ul>',
+ deploys:'<ul class="rows"><li><span class="dot"></span><code>api</code>v2.41.0 → production<span class="m">4m 12s · 18 min ago</span></li><li><span class="dot"></span><code>web</code>v1.88.3 → production<span class="m">2m 48s · 1h ago</span></li><li><span class="dot e"></span><code>worker</code>v0.97.1 → staging failed<span class="m">tests · 3h ago</span></li></ul>',
+ incidents:'<ul class="rows"><li><span class="dot w"></span><code>SEV-2</code>Digest emails delayed for EU teams<span class="m">open · 38 min</span></li><li><span class="dot"></span><code>SEV-3</code>GitHub API rate limit hit<span class="m">resolved in 12 min</span></li><li><span class="dot"></span><code>SEV-3</code>Slack post failed for #eng<span class="m">resolved in 6 min</span></li></ul>'
+};
+function tabs(root,vertical){
+ const ts=[...root.querySelectorAll('[role=tab]')],pn=root.querySelector('[role=tabpanel]');
+ const en=()=>ts.filter(x=>x.getAttribute('aria-disabled')!=='true');
+ const sel=t=>{ts.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});pn.innerHTML=D[t.dataset.k];pn.setAttribute('aria-labelledby',t.id);if(root.onTab)root.onTab(t)};
+ ts.forEach(t=>{t.addEventListener('click',()=>{if(t.getAttribute('aria-disabled')!=='true')sel(t)});
+  t.addEventListener('keydown',e=>{const l=en(),i=l.indexOf(t),rtl=document.dir==='rtl';
+   const nx=vertical?'ArrowDown':(rtl?'ArrowLeft':'ArrowRight'),pv=vertical?'ArrowUp':(rtl?'ArrowRight':'ArrowLeft');let n=null;
+   if(e.key===nx)n=l[(i+1)%l.length];else if(e.key===pv)n=l[(i-1+l.length)%l.length];else if(e.key==='Home')n=l[0];else if(e.key==='End')n=l[l.length-1];
+   if(n){e.preventDefault();n.focus();sel(n)}})});
+ sel(ts.find(t=>t.getAttribute('aria-selected')==='true')||ts[0]);
+ return sel;
+}
+const BODY=[
+ '<p class="lead">Connected as <b>acme-inc</b>. Orbit can read 46 repositories.</p><span class="okb">✓ GitHub App installed</span>',
+ '<p class="lead">Which repos should the weekly digest cover?</p><div class="repos"><label><input type="checkbox" checked>acme/api<small>1.2k PRs</small></label><label><input type="checkbox" checked>acme/web<small>860 PRs</small></label><label><input type="checkbox">acme/worker<small>310 PRs</small></label><label><input type="checkbox">acme/infra<small>95 PRs</small></label></div><div class="err" role="alert">Pick at least one repository to continue.</div>',
+ '<p class="lead">Teammates get the Monday digest and can open every report.</p><div class="inv"><span class="chip">mina@acme.dev<button aria-label="Remove mina@acme.dev">✕</button></span><span class="chip">jon@acme.dev<button aria-label="Remove jon@acme.dev">✕</button></span><input placeholder="Add an email and press Enter" aria-label="Teammate email"></div>',
+ '<p class="lead">🎉 All set. Your first digest lands <b>Monday at 9:00</b> in your inbox and #eng.</p><span class="okb">✓ 2 repos · 2 teammates invited</span>'
+];
+function stepper(root,opt){
+ opt=opt||{};let cur=1;const st=[...root.querySelectorAll('[data-step]')],body=root.querySelector('.sbody'),back=root.querySelector('.back'),next=root.querySelector('.next');
+ const wire=()=>{
+  const ch=[...body.querySelectorAll('.repos input')];
+  if(ch.length){const v=()=>{const ok=ch.some(c=>c.checked);next.disabled=!ok;body.querySelector('.err').style.display=ok?'none':'block'};ch.forEach(c=>c.onchange=v);v()}
+  const inp=body.querySelector('.inv input');
+  if(inp){inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.includes('@')){const c=document.createElement('span');c.className='chip';c.innerHTML=inp.value.replace(/[<>&"]/g,'')+'<button aria-label="Remove">✕</button>';inp.before(c);inp.value='';wire()}};
+   body.querySelectorAll('.chip button').forEach(b=>b.onclick=()=>b.parentElement.remove())}
+ };
+ const go=i=>{cur=i;const done=cur===st.length-1;
+  st.forEach((s,k)=>{s.classList.toggle('done',k<cur||done);s.classList.toggle('cur',k===cur&&!done);s.classList.toggle('last',done&&k===cur);
+   if(k===cur)s.setAttribute('aria-current','step');else s.removeAttribute('aria-current');
+   const b=s.querySelector('button')||s;if(b.tagName==='BUTTON')b.disabled=!(k<cur);});
+  if(opt.inline){const slot=st[cur].querySelector('.slot');slot.appendChild(body)}
+  body.innerHTML=BODY[cur];next.disabled=false;wire();
+  back.disabled=cur===0;next.innerHTML=done?'Open dashboard':(cur===st.length-2?'Finish setup':'Continue')+' <svg class="flip" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  root.querySelectorAll('.cnt').forEach(e=>e.textContent=(cur+1));root.querySelectorAll('.stitle').forEach(e=>e.textContent=st[cur].dataset.title);
+  root.querySelectorAll('.pct').forEach(e=>e.style.setProperty('--p',(done?100:(cur/(st.length-1))*100)+'%'));
+  if(opt.onGo)opt.onGo(cur,done);
+ };
+ st.forEach((s,k)=>{const b=s.querySelector('button')||s;b.addEventListener('click',()=>{if(k<cur)go(k)})});
+ back.onclick=()=>cur>0&&go(cur-1);next.onclick=()=>{if(cur<st.length-1)go(cur+1);else go(1)};
+ go(1);
+}
+
+const tb=document.getElementById('tb'),th=tb.querySelector('.thumb');
+tb.onTab=t=>{th.style.left=t.offsetLeft+'px';th.style.width=t.offsetWidth+'px'};
+tabs(tb);stepper(document.getElementById('st'));
+document.fonts&&document.fonts.ready.then(()=>tb.onTab(tb.querySelector('[aria-selected=true]')));
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.closest('input,button,a')){const n=document.querySelector('#st .next');if(!n.disabled)n.click()}});
+</script>

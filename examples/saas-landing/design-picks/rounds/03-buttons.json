@@ -1,0 +1,120 @@
+{
+  "order": 5,
+  "section": "Controls",
+  "section_fa": "کنترل‌ها",
+  "emoji": "🔘",
+  "title": "Buttons",
+  "title_fa": "دکمه‌ها",
+  "question": "Primary, secondary, ghost, loading and disabled — every state, one family. Hover them!",
+  "question_fa": "اصلی، ثانویه، شفاف، در حال بارگذاری و غیرفعال — همه‌ی حالت‌ها در یک خانواده. نشانگر را رویشان ببر!",
+  "viewport": "desktop",
+  "height": 460,
+  "options": [
+    {
+      "id": "A",
+      "name": "Soft pill",
+      "name_fa": "قرصی نرم",
+      "summary": "Fully rounded, soft glow on hover.",
+      "summary_fa": "کاملاً گرد، درخشش ملایم هنگام hover.",
+      "why": "Friendly, thumb-sized, reads as modern SaaS.",
+      "why_fa": "دوستانه و هم‌اندازه‌ی انگشت، حس SaaS مدرن.",
+      "file": "options/03-buttons/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "pill CTA + subtle glow"
+        }
+      ],
+      "tokens": {
+        "radius": 999,
+        "height": 44
+      }
+    },
+    {
+      "id": "B",
+      "name": "Arrow nudge",
+      "name_fa": "فلش متحرک",
+      "summary": "8px radius, arrow slides on hover.",
+      "summary_fa": "گوشه‌ی ۸ پیکسل، فلش هنگام hover جلو می‌رود.",
+      "why": "Motion hints at 'go'; works great in long marketing pages.",
+      "why_fa": "حرکت فلش یعنی «برو»؛ برای صفحه‌های بلند فروش عالی است.",
+      "file": "options/03-buttons/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "hover-arrow buttons"
+        }
+      ],
+      "tokens": {
+        "radius": 8,
+        "height": 42
+      }
+    },
+    {
+      "id": "C",
+      "name": "Offset shadow",
+      "name_fa": "سایه‌ی جابه‌جا",
+      "summary": "Hard 3px shadow, presses down on click.",
+      "summary_fa": "سایه‌ی سخت ۳ پیکسلی، با کلیک پایین می‌رود.",
+      "why": "Tactile and playful; pairs with the Warm paper mood.",
+      "why_fa": "لمسی و بازیگوش؛ با حال‌وهوای «کاغذ گرم» جور است.",
+      "file": "options/03-buttons/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Gumroad",
+          "url": "https://gumroad.com",
+          "what": "neo-brutalist buttons"
+        }
+      ],
+      "tokens": {
+        "radius": 12,
+        "shadow": "3px 3px 0 ink"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Animated gradient border",
+      "name_fa": "حاشیه‌ی گرادیان متحرک",
+      "summary": "Spinning rainbow border + shimmer upgrade button.",
+      "summary_fa": "حاشیه‌ی رنگین‌کمانی چرخان + دکمه‌ی ارتقای براق.",
+      "why": "Draws the eye to one premium action; best on dark.",
+      "why_fa": "چشم را به یک کار ویژه می‌کشد؛ روی تیره بهترین است.",
+      "file": "options/03-buttons/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Magic UI",
+          "url": "https://magicui.design/docs/components/shiny-button",
+          "what": "shiny / border beam buttons"
+        }
+      ],
+      "tokens": {
+        "radius": 12,
+        "border": "conic gradient 1.5px"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Frosted glass",
+      "name_fa": "شیشه‌ی مات",
+      "summary": "Translucent buttons with blur, dark solid primary.",
+      "summary_fa": "دکمه‌های نیمه‌شفاف با تاری، دکمه‌ی اصلی تیره و توپر.",
+      "why": "Pairs with the Pastel glass mood; soft and tactile.",
+      "why_fa": "با حال‌وهوای شیشه‌ی پاستلی جور است؛ نرم و لمسی.",
+      "file": "options/03-buttons/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple visionOS",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+          "what": "glass buttons"
+        }
+      ],
+      "tokens": {
+        "radius": 16,
+        "blur": 14
+      }
+    }
+  ],
+  "width": 760
+}

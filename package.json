@@ -1,0 +1,62 @@
+{
+  "name": "pickui",
+  "version": "0.1.0",
+  "description": "Pick your UI one piece at a time from real reference sites: 5 live options per piece in a local picker, for any AI coding agent (Claude Code, Cursor, Codex, Gemini, Copilot…). Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "pickui": "bin/pickui.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "picker",
+    "workflow",
+    "skills",
+    ".claude-plugin",
+    "examples",
+    "!examples/*/design-picks/choices.json",
+    "README.md",
+    "README.fa.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/pickui.mjs",
+    "demo": "node bin/pickui.mjs --dir examples/saas-landing/design-picks --open"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ai",
+    "ai-agents",
+    "mcp",
+    "mcp-server",
+    "claude-code",
+    "cursor",
+    "codex",
+    "gemini-cli",
+    "copilot",
+    "design",
+    "ui",
+    "ux",
+    "design-system",
+    "design-tokens",
+    "picker",
+    "rtl",
+    "persian",
+    "i18n",
+    "tailwind",
+    "flutter"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lotin77/pickui.git"
+  },
+  "homepage": "https://github.com/Lotin77/pickui#readme",
+  "bugs": {
+    "url": "https://github.com/Lotin77/pickui/issues"
+  },
+  "author": "pickui contributors"
+}

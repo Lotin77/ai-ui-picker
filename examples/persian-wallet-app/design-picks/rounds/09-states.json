@@ -1,0 +1,154 @@
+{
+  "order": 9,
+  "section": "Screens",
+  "section_fa": "صفحه‌ها",
+  "emoji": "📭",
+  "title": "Empty, error and offline states",
+  "title_fa": "حالت‌های خالی، خطا و آفلاین",
+  "question": "Five screens people meet when things are empty or go wrong: no transactions, no internet (try «retry» twice), server error, maintenance and the success receipt. Use the strip at the bottom to switch.",
+  "question_fa": "پنج صفحه‌ای که کاربر وقتی چیزی خالی است یا خراب می‌شود می‌بیند: بدون تراکنش، بدون اینترنت («تلاش دوباره» را دو بار بزن)، خطای سرور، تعمیرات و رسید موفق. با نوار پایین جابه‌جا شو.",
+  "viewport": "mobile",
+  "height": 820,
+  "options": [
+    {
+      "id": "A",
+      "name": "Emoji art",
+      "name_fa": "هنر ایموجی",
+      "summary": "A big emoji in a soft circle with two floating satellite emoji; centred copy and stacked buttons.",
+      "summary_fa": "یک ایموجی بزرگ در دایره‌ی نرم با دو ایموجی شناور کنارش؛ متن وسط‌چین و دکمه‌های زیر هم.",
+      "why": "Cheap to make for every new state and instantly readable, even for people who skim.",
+      "why_fa": "برای هر حالت تازه ساختنش ارزان است و حتی کسی که سرسری نگاه می‌کند فوراً می‌فهمد.",
+      "file": "options/09-states/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Notion",
+          "url": "https://www.notion.so",
+          "what": "emoji as lightweight illustration",
+          "what_fa": "ایموجی به‌جای تصویرسازی سنگین"
+        },
+        {
+          "ref": "Material Design — Empty states",
+          "url": "https://m2.material.io/design/communication/empty-states.html",
+          "what": "image + headline + one clear action",
+          "what_fa": "تصویر، تیتر و یک کار روشن"
+        }
+      ],
+      "tokens": {
+        "illustration": "emoji",
+        "circle": 200
+      }
+    },
+    {
+      "id": "B",
+      "name": "Line illustrations (SVG)",
+      "name_fa": "طراحی خطی (SVG)",
+      "summary": "Hand-drawn-looking stroke illustrations that draw themselves in, with brand-blue accents; buttons anchored at the bottom.",
+      "summary_fa": "تصویرهای خطی که خودشان کشیده می‌شوند با رنگ آبی برند؛ دکمه‌ها پایین صفحه ثابت‌اند.",
+      "why": "Looks custom and on-brand, scales sharply on every screen, and works in light and dark.",
+      "why_fa": "اختصاصی و هم‌رنگ برند به نظر می‌رسد، در هر صفحه‌ای تیز می‌ماند و در روشن و تیره کار می‌کند.",
+      "file": "options/09-states/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com",
+          "what": "thin-stroke product illustrations",
+          "what_fa": "تصویر محصول با خط نازک"
+        },
+        {
+          "ref": "unDraw",
+          "url": "https://undraw.co",
+          "what": "single accent colour line art",
+          "what_fa": "طرح خطی با یک رنگ تأکید"
+        }
+      ],
+      "tokens": {
+        "stroke": 2.5,
+        "illustration": "svg-line"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Minimal text",
+      "name_fa": "فقط متن",
+      "summary": "No pictures: a large faded number or sign, a big start-aligned headline, underlined secondary links, everything near the thumb.",
+      "summary_fa": "بدون تصویر: عدد یا علامت درشت کم‌رنگ، عنوان بزرگ راست‌چین، پیوندهای زیرخط‌دار و همه‌چیز نزدیک شست.",
+      "why": "Fastest to load on weak connections and feels serious, like a bank should in an error.",
+      "why_fa": "روی اینترنت ضعیف سریع‌ترین است و جدی به نظر می‌رسد؛ همان حسی که بانک هنگام خطا باید بدهد.",
+      "file": "options/09-states/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/design",
+          "what": "typographic error pages with big status code",
+          "what_fa": "صفحه‌ی خطای متنی با کد بزرگ"
+        },
+        {
+          "ref": "GOV.UK Design System — Service unavailable",
+          "url": "https://design-system.service.gov.uk/patterns/service-unavailable-pages/",
+          "what": "plain, honest maintenance copy",
+          "what_fa": "متن ساده و صادقانه‌ی تعمیرات"
+        }
+      ],
+      "tokens": {
+        "illustration": "none",
+        "headline": 30
+      }
+    },
+    {
+      "id": "D",
+      "name": "Playful coin mascot",
+      "name_fa": "سکه‌ی بازیگوش",
+      "summary": "A coin character whose face changes per state (curious, dizzy, sweating, asleep), morphing blob, chunky 3D buttons, confetti on the receipt.",
+      "summary_fa": "یک سکه‌ی شخصیت‌دار که چهره‌اش در هر حالت عوض می‌شود (کنجکاو، گیج، عرق‌کرده، خواب)، لکه‌ی متحرک، دکمه‌های برجسته و کاغذرنگی روی رسید.",
+      "why": "Turns annoying moments into a smile and makes the brand memorable; best for a younger audience.",
+      "why_fa": "لحظه‌های آزاردهنده را به لبخند تبدیل می‌کند و برند را به یاد ماندنی می‌کند؛ برای مخاطب جوان‌تر بهترین است.",
+      "file": "options/09-states/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Duolingo",
+          "url": "https://design.duolingo.com",
+          "what": "mascot with emotional states and chunky buttons",
+          "what_fa": "شخصیت با حالت‌های احساسی و دکمه‌های برجسته"
+        },
+        {
+          "ref": "Headspace",
+          "url": "https://www.headspace.com",
+          "what": "soft blob shapes and warm palette",
+          "what_fa": "شکل‌های نرم و رنگ‌های گرم"
+        }
+      ],
+      "tokens": {
+        "mascot": "coin",
+        "buttonDepth": 6
+      }
+    },
+    {
+      "id": "E",
+      "name": "Dark neon",
+      "name_fa": "نئون تیره",
+      "summary": "Fixed dark screen with a glowing, pulsing ring icon whose colour says the mood (blue, red, amber, teal, green).",
+      "summary_fa": "صفحه‌ی تیره‌ی ثابت با آیکن حلقه‌ای درخشان و تپنده که رنگش حال را می‌گوید (آبی، قرمز، کهربایی، فیروزه‌ای، سبز).",
+      "why": "Matches a dark app and the colour alone tells the user how serious the problem is.",
+      "why_fa": "با اپ تیره جور است و فقط رنگ به کاربر می‌گوید مشکل چقدر جدی است.",
+      "file": "options/09-states/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Revolut",
+          "url": "https://www.revolut.com",
+          "what": "dark status screens with glow",
+          "what_fa": "صفحه‌های وضعیت تیره با هاله‌ی نور"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "radial glow backgrounds and neon accents",
+          "what_fa": "نور شعاعی پس‌زمینه و رنگ نئون"
+        }
+      ],
+      "tokens": {
+        "bg": "#07080d",
+        "glowRing": 150
+      }
+    }
+  ]
+}

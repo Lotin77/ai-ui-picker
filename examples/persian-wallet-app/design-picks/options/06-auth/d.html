@@ -1,0 +1,118 @@
+<style>
+body{background:#07080d;color:#f1f2f6;padding-bottom:60px;min-height:100vh;overflow:hidden}
+.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 40% at 80% 8%,rgba(111,134,255,.45),transparent 70%),radial-gradient(50% 35% at 10% 70%,rgba(16,163,110,.25),transparent 70%)}
+.grid{position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:linear-gradient(#000,transparent 60%);mask:linear-gradient(#000,transparent 60%)}
+.sb{position:relative}
+main{position:relative;padding:8px 22px}
+.scr{display:none;flex-direction:column;animation:in .4s ease}.scr.on{display:flex}
+@keyframes in{from{opacity:0;filter:blur(6px)}}
+.mark{width:58px;height:58px;border-radius:18px;margin:26px 0 24px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#0b0d1a;background:linear-gradient(135deg,#a9b6ff,#6f86ff);box-shadow:0 0 40px rgba(111,134,255,.6)}
+h1{font-size:28px;font-weight:800;margin:0 0 8px;line-height:1.5}
+h1 em{font-style:normal;background:linear-gradient(90deg,#a9b6ff,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#a3a8ba;margin:0 0 28px;line-height:1.9;font-size:15px}
+.field{display:flex;align-items:center;gap:12px;border-radius:18px;padding:6px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);transition:all .2s}
+.field:focus-within{border-color:#6f86ff;box-shadow:0 0 0 4px rgba(111,134,255,.2),0 0 30px rgba(111,134,255,.25)}
+.field.bad{border-color:#ff6b6f;box-shadow:0 0 0 4px rgba(255,107,111,.18)}
+.field svg{flex:none;color:#a3a8ba}
+#ph{flex:1;border:0;outline:0;background:none;color:#fff;font:600 22px Vazirmatn;min-height:50px;text-align:left;font-variant-numeric:tabular-nums}
+#ph::placeholder{color:#a3a8ba;opacity:.5}
+.err{color:#ff8a8d;font-size:13.5px;margin:10px 4px 0;min-height:22px}
+.btn{min-height:56px;border:0;border-radius:18px;background:linear-gradient(135deg,#8ea0ff,#5b72ff);color:#fff;font:700 16px Vazirmatn;cursor:pointer;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 30px -8px rgba(111,134,255,.7);transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn.loading span{display:none}.btn.loading::after{content:"";width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+button:focus-visible{outline:3px solid #a9b6ff;outline-offset:3px}
+.sec{display:flex;gap:8px;align-items:center;justify-content:center;color:#a3a8ba;font-size:12.5px;margin-top:22px}
+.lnk{border:0;background:none;color:#a9b6ff;font:600 14px Vazirmatn;cursor:pointer;padding:6px 2px;min-height:40px}
+.back{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;margin:8px 0 20px}
+.otp{display:flex;gap:8px;justify-content:center}
+.otp input{width:48px;height:60px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;text-align:center;font:700 25px Vazirmatn;outline:0;caret-color:#a9b6ff;transition:all .2s}
+.otp input:focus{border-color:#6f86ff;box-shadow:0 0 22px rgba(111,134,255,.5);background:rgba(111,134,255,.12)}
+.otp input.fill{border-color:rgba(169,182,255,.5)}
+.otp input.bad{border-color:#ff6b6f;color:#ff8a8d;box-shadow:0 0 18px rgba(255,107,111,.35)}
+.otp input.ok{border-color:#34d399;color:#5eead4;box-shadow:0 0 18px rgba(52,211,153,.4)}
+.otp.busy input{opacity:.5}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.tm{display:flex;justify-content:center;align-items:center;margin-top:12px;min-height:44px;font-size:14px;color:#a3a8ba}
+#timer{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+#timer bdi{color:#fff;font-weight:700}
+.hint{text-align:center;font-size:12.5px;color:#a3a8ba;margin-top:12px}
+.okw{align-items:center;text-align:center;padding-top:60px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(52,211,153,.3),transparent 70%);margin-bottom:24px}
+.ring div{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#5eead4,#10a36e);display:grid;place-items:center;box-shadow:0 0 40px rgba(52,211,153,.6);animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.2)}}
+.okw .btn{align-self:stretch;margin-top:30px}
+.toast{position:fixed;bottom:72px;inset-inline:16px;background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;transform:translateY(20px);opacity:0;transition:all .3s;pointer-events:none}.toast.on{transform:none;opacity:1}
+.demo{position:fixed;bottom:0;inset-inline:0;z-index:50;display:flex;align-items:center;gap:6px;padding:8px 10px;background:rgba(7,8,13,.85);backdrop-filter:blur(10px);border-top:1px dashed rgba(255,255,255,.15);font:500 12px Vazirmatn;color:#a3a8ba}
+.demo span{margin-inline-end:auto}.demo button{min-height:34px;padding:0 10px;border-radius:99px;border:1px solid rgba(255,255,255,.15);background:transparent;color:#f1f2f6;font:500 12px Vazirmatn;cursor:pointer}.demo button.on{background:#f1f2f6;color:#07080d}
+</style>
+<div class="glow"></div><div class="grid"></div>
+<div class="sb"><span>۹:۴۱</span><span>📶 🔋</span></div>
+<main>
+  <section class="scr" data-s="phone">
+    <div class="mark">س</div>
+    <h1>ورود امن به<br><em>کیف پول سکه</em></h1>
+    <p class="sub">شماره‌ای که به نام خودت است را بزن.</p>
+    <label class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2" stroke-linecap="round"/></svg><input id="ph" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" placeholder="۰۹۱۲ ۳۴۵ ۶۷۸۹" aria-label="شماره‌ی موبایل" aria-describedby="pherr"></label>
+    <p id="pherr" class="err" role="alert"></p>
+    <button id="send" class="btn"><span>ارسال کد</span></button>
+    <div class="sec">🔒 رمزگذاری سرتاسری · بدون ذخیره‌ی رمز کارت</div>
+  </section>
+  <section class="scr" data-s="otp">
+    <button class="edit back" aria-label="بازگشت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <h1>کد <em>۶ رقمی</em></h1>
+    <p class="sub" style="margin-bottom:24px">پیامک‌شده به <bdi dir="ltr" class="shownum num" style="color:#fff;font-weight:700"></bdi> · <button class="edit lnk">ویرایش</button></p>
+    <div id="otp" class="otp" dir="ltr" role="group" aria-label="کد ۶ رقمی"><input aria-label="رقم ۱" inputmode="numeric" autocomplete="one-time-code" maxlength="6"><input aria-label="رقم ۲" inputmode="numeric" maxlength="6"><input aria-label="رقم ۳" inputmode="numeric" maxlength="6"><input aria-label="رقم ۴" inputmode="numeric" maxlength="6"><input aria-label="رقم ۵" inputmode="numeric" maxlength="6"><input aria-label="رقم ۶" inputmode="numeric" maxlength="6"></div>
+    <p id="otperr" class="err" role="alert" style="text-align:center"></p>
+    <div class="tm"><span id="timer" aria-live="polite"></span><button id="resend" class="lnk" hidden>ارسال دوباره‌ی کد</button></div>
+    <p class="hint">کد آزمایشی: ۱۲۳۴۵۶</p>
+  </section>
+  <section class="scr okw" data-s="ok">
+    <div class="ring"><div><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#04241a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div></div>
+    <h1>تأیید شد</h1>
+    <p class="sub" style="margin:0"><bdi dir="ltr" class="shownum num"></bdi><br>این دستگاه به‌عنوان دستگاه مطمئن ذخیره شد.</p>
+    <button class="btn">ورود به سکه</button>
+    <button class="again lnk" style="margin-top:8px">ورود با شماره‌ی دیگر</button>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<div class="demo"><span>پیش‌نمایش حالت:</span><button data-go="phone">شماره</button><button data-go="otp">کد</button><button data-go="err">کد اشتباه</button><button data-go="ok">موفق</button></div>
+<script>const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fa=s=>String(s).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const ph=$('#ph'),boxes=$$('#otp input'),PAD=!!$('#pad');let raw='',timer,left=45,tries=3,scr='phone';
+function show(s){scr=s;$$('.scr').forEach(x=>x.classList.toggle('on',x.dataset.s===s));document.body.dataset.s=s;if(window.onShow)onShow(s)}
+function mark(k){$$('.demo [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===k))}
+const fmt=d=>fa([d.slice(0,4),d.slice(4,7),d.slice(7,11)].filter(Boolean).join(' '));
+function setPhone(d){raw=d.replace(/\D/g,'').slice(0,11);ph.value=fmt(raw);$('#send').disabled=raw.length<2;phErr('');if(window.onPhone)onPhone(raw)}
+function phErr(m){$('#pherr').textContent=m;ph.closest('.field').classList.toggle('bad',!!m)}
+if(!PAD)ph.oninput=()=>setPhone(en(ph.value));
+ph.onkeydown=e=>{if(e.key==='Enter')submitPhone()};
+function submitPhone(){if(raw.length<11){phErr('شماره‌ی موبایل باید ۱۱ رقم باشد؛ مثل ۰۹۱۲ ۳۴۵ ۶۷۸۹');return}if(!raw.startsWith('09')){phErr('شماره‌ی موبایل باید با ۰۹ شروع شود');return}const b=$('#send');b.classList.add('loading');b.disabled=true;setTimeout(()=>{b.classList.remove('loading');b.disabled=false;goOtp()},900)}
+$('#send').onclick=submitPhone;
+function goOtp(){$$('.shownum').forEach(x=>x.textContent=fmt(raw));clearOtp();tries=3;startTimer();show('otp');mark('otp');if(!PAD)setTimeout(()=>boxes[0].focus({preventScroll:true}),350)}
+function startTimer(){left=45;clearInterval(timer);tick();timer=setInterval(()=>{left--;tick();if(left<=0)clearInterval(timer)},1000)}
+function tick(){const t=$('#timer');if(left>0){t.innerHTML=`ارسال دوباره تا <bdi dir="ltr" class="num">${fa('0:'+String(left).padStart(2,'0'))}</bdi>`;t.hidden=false;$('#resend').hidden=true;t.style.setProperty('--p',left/45)}else{t.hidden=true;$('#resend').hidden=false}}
+$('#resend').onclick=()=>{startTimer();clearOtp();toast('کد تازه به '+fmt(raw)+' فرستاده شد');if(!PAD)boxes[0].focus()};
+$$('.edit').forEach(b=>b.onclick=()=>{clearInterval(timer);show('phone');mark('phone');if(!PAD)ph.focus()});
+function clearOtp(){boxes.forEach(b=>{b.value='';b.classList.remove('bad','ok','fill')});otpErr('')}
+function otpErr(m){$('#otperr').textContent=m;const o=$('#otp');o.classList.toggle('bad',!!m);if(m){o.classList.remove('shake');void o.offsetWidth;o.classList.add('shake')}}
+function paint(){boxes.forEach(b=>b.classList.toggle('fill',!!b.value))}
+boxes.forEach((b,i)=>{if(PAD){b.readOnly=true;b.inputMode='none'}
+b.oninput=()=>{const v=en(b.value).replace(/\D/g,'');if(v.length>1){fill(v,i);return}b.value=fa(v);boxes.forEach(x=>x.classList.remove('bad'));otpErr('');paint();if(v&&i<5)boxes[i+1].focus();check()};
+b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&i>0){e.preventDefault();boxes[i-1].value='';boxes[i-1].focus();paint()}if(e.key==='ArrowLeft'&&i<5)boxes[i+1].focus();if(e.key==='ArrowRight'&&i>0)boxes[i-1].focus()};
+b.onpaste=e=>{e.preventDefault();fill(en(e.clipboardData.getData('text')).replace(/\D/g,''),0)};b.onfocus=()=>b.select()});
+function fill(v,from=0){boxes.forEach(x=>x.classList.remove('bad'));otpErr('');v.split('').slice(0,6-from).forEach((c,k)=>boxes[from+k].value=fa(c));paint();if(!PAD)boxes[Math.min(5,from+v.length)].focus();check()}
+const code=()=>boxes.map(b=>en(b.value)).join('');
+function check(){const c=code();if(c.length<6)return;const o=$('#otp');o.classList.add('busy');setTimeout(()=>{o.classList.remove('busy');if(c==='123456'){boxes.forEach(b=>b.classList.add('ok'));setTimeout(()=>{clearInterval(timer);show('ok');mark('ok')},550)}else{tries--;boxes.forEach(b=>b.classList.add('bad'));mark('err');otpErr(tries>0?`کد اشتباه است. ${fa(tries)} تلاش دیگر داری.`:'تلاش‌ها تمام شد؛ کد تازه بگیر.');if(tries<=0){left=0;tick()}}},700)}
+function key(k){if(scr==='phone'){if(k==='del')setPhone(raw.slice(0,-1));else setPhone(raw+k)}else if(scr==='otp'){if(k==='del'){const f=boxes.filter(b=>b.value);if(f.length){f[f.length-1].value='';boxes.forEach(x=>x.classList.remove('bad'));otpErr('');paint()}}else{const e=boxes.find(b=>!b.value);if(e){e.value=fa(k);paint();check()}}}if(window.onKey)onKey()}
+$$('#pad [data-k]').forEach(b=>b.onclick=()=>key(b.dataset.k));
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+$$('.again').forEach(b=>b.onclick=()=>{setPhone('');show('phone');mark('phone')});
+$$('.demo [data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(raw.length<11)setPhone('09123456789');
+if(g==='phone'){clearInterval(timer);show('phone');phErr('')}
+if(g==='otp')goOtp();
+if(g==='err'){goOtp();fill('123457')}
+if(g==='ok'){clearInterval(timer);$$('.shownum').forEach(x=>x.textContent=fmt(raw));show('ok')}
+mark(g)});
+setPhone('');show('phone');mark('phone');</script>

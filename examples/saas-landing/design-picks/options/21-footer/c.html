@@ -1,0 +1,76 @@
+<style>
+.lw{position:relative}
+.lb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--ln,var(--line));background:transparent;color:inherit;font:500 14px Inter;cursor:pointer}
+.lb:hover{background:var(--hv,var(--surface))}
+.lb:focus-visible,.lm button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lb svg{width:16px;height:16px}
+.lb .cv{width:12px;height:12px;transition:transform .2s}
+.lb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.lm{position:absolute;bottom:calc(100% + 8px);inset-inline-end:0;min-width:190px;padding:6px;border-radius:12px;background:var(--bg);color:var(--fg);border:1px solid var(--line);box-shadow:0 20px 40px -16px rgba(0,0,0,.35);display:none;z-index:5}
+.lm.on{display:block}
+.lm button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;height:40px;padding:0 10px;border:0;border-radius:8px;background:none;color:inherit;font:500 14px Inter;cursor:pointer;text-align:start}
+.lm button:hover{background:var(--surface)}
+.lm button[aria-checked=true]{font-weight:700}
+.lm button[aria-checked=true]::after{content:"✓";color:var(--accent)}
+.lm .fa{font-family:Vazirmatn,Tahoma,sans-serif}
+.st{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font-size:13.5px;font-weight:500;padding:6px 10px;border-radius:99px;border:1px solid var(--ln,var(--line))}
+.st:hover{background:var(--hv,var(--surface))}
+.st:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.st i{position:relative;width:8px;height:8px;border-radius:50%;background:#22c55e}
+.st i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;animation:pl 2s infinite}
+@keyframes pl{to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.st i::after{animation:none}}
+.so{display:flex;gap:4px}
+.so a{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:inherit;opacity:.75;transition:opacity .15s,background .15s}
+.so a:hover{opacity:1;background:var(--hv,var(--surface))}
+.so a:focus-visible{outline:2px solid var(--accent);opacity:1}
+.so svg{width:19px;height:19px}
+[lang=fa] *{font-family:Vazirmatn,Tahoma,sans-serif!important;letter-spacing:0!important}
+[lang=fa] .ltr{direction:ltr;unicode-bidi:isolate}
+.pg{min-height:640px;display:flex;flex-direction:column}
+.end{flex:1;display:grid;place-items:center;text-align:center;padding:40px;background:radial-gradient(600px 260px at 50% 100%,color-mix(in srgb,var(--accent) 10%,transparent),transparent)}
+.end h2{margin:0 0 10px;font-size:40px;letter-spacing:-.03em}
+.end p{margin:0;color:var(--muted)}
+.end small{display:block;margin-top:20px;font:500 12px 'JetBrains Mono';color:var(--muted)}
+footer{display:flex;align-items:center;gap:22px;padding:14px 40px;border-top:1px solid var(--line);font-size:14px;flex-wrap:nowrap}
+.logo{display:inline-flex;align-items:center;gap:8px;color:var(--fg);text-decoration:none;font-size:16px;border-radius:8px}
+.logo svg{width:24px;height:24px}
+.logo:focus-visible,.links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.links{display:flex;gap:4px;margin-inline-end:auto}
+.links a{color:var(--muted);text-decoration:none;padding:10px 10px;border-radius:8px}
+.links a:hover{color:var(--fg);background:var(--surface)}
+.cp{color:var(--muted);font-size:13px;white-space:nowrap}
+.sep{width:1px;height:22px;background:var(--line)}
+.so a{width:36px;height:36px}
+.so a:nth-child(n+4){display:none}
+.ltr{direction:ltr;unicode-bidi:isolate}[dir=rtl] .ltr{text-align:right}
+@media (max-width:860px){footer{flex-wrap:wrap;gap:10px 18px;padding:16px 32px}.links{flex:1 1 55%;margin:0}.lw{order:1}.st{order:2;margin-inline-end:auto}.so{order:3}.cp{order:4}.sep{display:none}.links a{white-space:nowrap}}
+@media (max-width:560px){.pg{min-height:100vh}.end{padding:40px 20px}.end h2{font-size:34px}.end p{line-height:1.55}footer{padding:14px 20px 20px;gap:10px}.logo{margin-inline-end:auto;min-height:44px}.lw{order:0}.links{order:1;flex:1 0 100%;flex-wrap:wrap;gap:2px;margin-inline:-7px}.links a{padding:12px 7px}.st{min-height:40px}.lb{height:44px}.lm button{height:44px}.so a{width:44px;height:44px}.cp{flex:1 0 100%}}
+
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div class="pg">
+  <section class="end"><div><h2>That's Orbit.</h2><p>Connect GitHub and your first summary lands Monday at 9:00.</p><small>— end of page —</small></div></section>
+  <footer data-foot lang="en">
+    <a href="#" class="logo" aria-label="Orbit home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="var(--accent)"/><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 16 16)"/></svg><b data-fa="اوربیت">Orbit</b></a>
+    <nav class="links" aria-label="Footer"><a href="#" data-fa="قیمت‌ها">Pricing</a><a href="#" data-fa="مستندات">Docs</a><a href="#" data-fa="تغییرات تازه">Changelog</a><a href="#" data-fa="حریم خصوصی">Privacy</a><a href="#" data-fa="شرایط">Terms</a></nav>
+    <a class="st" href="#" title="99.98% uptime, last 90 days"><i aria-hidden="true"></i><span data-fa="همه‌ی سیستم‌ها عادی است">All systems normal</span></a>
+    <div class="lw"><button class="lb" aria-haspopup="menu" aria-expanded="false" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span class="lcur">English</span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg></button><div class="lm" role="menu" aria-label="Choose language"><button role="menuitemradio" aria-checked="true" data-l="en" lang="en">English</button><button role="menuitemradio" aria-checked="false" data-l="fa" lang="fa" dir="rtl" class="fa">فارسی</button></div></div>
+    <span class="sep" aria-hidden="true"></span>
+    <div class="so"><a href="#" aria-label="Orbit on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></a><a href="#" aria-label="Orbit on LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" stroke-linecap="round"/></svg></a><a href="#" aria-label="Orbit community chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></a><a href="#" aria-label="Orbit videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg></a><a href="#" aria-label="Orbit blog RSS feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5a14 14 0 0 1 14 14M5 11a8 8 0 0 1 8 8"/><circle cx="6" cy="18" r="1.5" fill="currentColor"/></svg></a></div>
+    <span class="cp" data-fa="© ۲۰۲۶ اوربیت">© 2026 Orbit</span>
+  </footer>
+</div>
+<script>
+(function(){const R=document.querySelector('[data-foot]');const b=R.querySelector('.lb'),m=R.querySelector('.lm'),cur=R.querySelector('.lcur');
+const els=[...R.querySelectorAll('[data-fa]')];els.forEach(e=>e.dataset.en=e.textContent);
+const ph=[...R.querySelectorAll('[data-fa-ph]')];ph.forEach(e=>e.dataset.enPh=e.placeholder);
+const open=o=>{m.classList.toggle('on',o);b.setAttribute('aria-expanded',o);if(o)m.querySelector('[aria-checked=true]').focus()};
+b.onclick=e=>{e.stopPropagation();open(!m.classList.contains('on'))};
+document.addEventListener('click',e=>{if(!m.contains(e.target))open(false)});
+m.addEventListener('keydown',e=>{const it=[...m.querySelectorAll('button')],i=it.indexOf(document.activeElement);if(e.key==='Escape'){open(false);b.focus()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}});
+m.querySelectorAll('button').forEach(x=>x.onclick=()=>{const fa=x.dataset.l==='fa';m.querySelectorAll('button').forEach(y=>y.setAttribute('aria-checked',y===x));R.setAttribute('dir',fa?'rtl':'ltr');R.setAttribute('lang',fa?'fa':'en');els.forEach(e=>e.textContent=fa?e.dataset.fa:e.dataset.en);ph.forEach(e=>e.placeholder=fa?e.dataset.faPh:e.dataset.enPh);cur.textContent=fa?'فارسی':'English';open(false);b.focus()});
+R.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const nf=R.querySelector('.nl');if(nf){const i=nf.querySelector('input'),s=nf.querySelector('.nm');nf.onsubmit=e=>{e.preventDefault();const fa=R.lang==='fa',v=i.value.trim();if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)){i.setAttribute('aria-invalid','true');s.className='nm er';s.textContent=fa?'یک ایمیل درست وارد کنید، مثلاً maya@globex.com':'Enter a valid email, e.g. maya@globex.com';i.focus();return}i.removeAttribute('aria-invalid');s.className='nm ok';s.textContent=fa?'عضو شدید. اولین یادداشت اول ماه می‌رسد.':'You’re in. First notes arrive on the 1st.';i.value=''};i.oninput=()=>{i.removeAttribute('aria-invalid');s.className='nm';s.textContent=''}}
+})();
+</script>

@@ -1,0 +1,19 @@
+<style>
+:root{--btn:#635bff;--link:#574ff0;--ok:#0b7a5a}[data-theme=dark]{--btn:#6d5dfc;--link:#a99fff;--ok:#34d399}
+.w{padding:32px 44px;display:grid;gap:0}
+section{display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:center;padding:19px 0;border-bottom:1px solid var(--sep,var(--line))}section:first-child{padding-top:0}section:last-child{border:0;padding-bottom:0}
+.l{font-size:13px;color:var(--lab,var(--muted));font-weight:600}.r{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}button svg{width:17px;height:17px;flex:none}
+.sp{width:15px;height:15px;border:2px solid color-mix(in srgb,currentColor 35%,transparent);border-top-color:currentColor;border-radius:50%;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(1turn)}}
+.cx{display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:14.5px;width:100%}.cx div{margin-inline-end:auto;line-height:1.45}.cx b{display:block;font-size:15px}.cx small{font-size:13.5px;color:var(--lab,var(--muted))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+button{height:42px;padding:0 18px;border-radius:8px;border:0;transition:background .2s}button .a{display:inline-block;font-style:normal;transition:transform .2s}button:hover .a{transform:translateX(4px)}[dir=rtl] button .a{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}[dir=rtl] button:hover .a{transform:translateX(-4px) scaleX(-1)}
+.p{background:var(--btn);color:#fff}.p:hover{background:color-mix(in srgb,var(--btn) 85%,#000)}.s{background:color-mix(in srgb,var(--accent) 12%,var(--bg));color:var(--link)}.s:hover{background:color-mix(in srgb,var(--accent) 20%,var(--bg))}.g{background:none;color:var(--link);padding:0 6px}
+.f,button:focus-visible{outline:2px solid var(--link);outline-offset:3px}button:disabled{background:var(--line);color:var(--muted);cursor:not-allowed}
+.sm{height:34px;font-size:13.5px;padding:0 13px}.lg{height:52px;font-size:17px;padding:0 24px}
+.cx{border-radius:12px;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 12px 30px -14px rgba(10,37,64,.3)}
+@media (max-width:560px){.w{padding:28px 20px}section{grid-template-columns:1fr;gap:14px;padding:22px 0}.r{gap:12px}.sm{height:40px!important}.cx{flex-wrap:wrap;padding:16px}.cx div{width:100%}.cx button{flex:1;height:46px;padding:0 12px}}
+[dir=rtl] body{text-align:right}[dir=rtl] body :not(em,u,i,svg,svg *){unicode-bidi:plaintext}.ar{display:inline-block;font-style:normal}button:has(>.ar){display:inline-flex;align-items:center;justify-content:center;gap:.3em}[dir=rtl] .ar{direction:ltr;unicode-bidi:isolate;transform:scaleX(-1)}
+</style>
+<div class="w"><section><div class="l">Variants</div><div class="r"><button class="p">Start now <i class="a">›</i></button><button class="s">Contact sales <i class="a">›</i></button><button class="g">Read the docs <i class="a">→</i></button></div></section><section><div class="l">States</div><div class="r"><button class="p"><i class="sp"></i>Saving…</button><button class="p f">Focused <i class="a">›</i></button><button class="p" disabled>Disabled</button><button class="s" disabled>Disabled</button></div></section><section><div class="l">Sizes</div><div class="r"><button class="p sm">Small <i class="a">›</i></button><button class="p">Medium <i class="a">›</i></button><button class="p lg">Large <i class="a">›</i></button></div></section><section><div class="l">In use</div><div class="cx"><div><b>Orbit wants to join #eng-weekly</b><small>It will post one summary every Monday.</small></div><button class="s">Not now</button><button class="p">Allow <i class="a">›</i></button></div></section></div>

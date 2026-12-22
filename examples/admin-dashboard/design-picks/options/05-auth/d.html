@@ -1,0 +1,139 @@
+<style>
+.au{--bg:#09090b;--card:#121214;--fg:#fafafa;--muted:#a1a1aa;--line:#27272a;--accent:#a78bfa;--on:#140b2e;--bad:#f87171;--ok:#4ade80;--warn:#fbbf24;--soft:#1c1730;--ring:0 0 0 3px rgb(167 139 250/.35);color:var(--fg);min-height:100vh;display:grid;place-items:center;padding:40px 20px 90px;position:relative;overflow:hidden;
+ background:radial-gradient(600px 300px at 50% -40px,rgb(139 92 246/.35),transparent 70%),linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px) 0 0/40px 40px,#09090b}
+.col{width:380px;position:relative}
+.mk{width:44px;height:44px;border-radius:12px;margin:0 auto 20px;display:grid;place-items:center;background:linear-gradient(145deg,#27272a,#18181b);border:1px solid #3f3f46;box-shadow:0 0 0 6px rgb(167 139 250/.08),0 10px 30px rgb(139 92 246/.35);color:#ddd6fe}
+h1{text-align:center;font-size:21px;margin:0 0 6px;font-weight:600}
+.sub{text-align:center;color:var(--muted);margin:0 0 26px;font-size:13.5px}
+.kb{font:500 11px ui-monospace,Consolas,monospace;color:var(--muted);border:1px solid #3f3f46;border-bottom-width:2px;border-radius:5px;padding:1px 5px;margin-inline-start:auto}
+.ob{display:flex;align-items:center;gap:10px;width:100%;height:42px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:10px;font-weight:500;--spin:var(--fg);transition:border-color .15s,background .15s}
+.ob:hover{border-color:#52525b;background:#18181b}
+.ob+.ob{margin-top:8px}
+.or{display:flex;align-items:center;gap:12px;color:#71717a;font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:22px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.grp label{display:block;padding:9px 14px 0;font-size:11.5px;color:var(--muted);font-weight:500}
+.grp input{width:100%;border:0;background:none;padding:2px 14px 10px;height:34px;outline:none;font-size:14px}
+.grp .f{position:relative;transition:background .15s}
+.grp .f+.f{border-top:1px solid var(--line)}
+.grp .f:focus-within{background:#18181b;box-shadow:inset 3px 0 0 var(--accent)}
+.grp .f:has([aria-invalid=true]){box-shadow:inset 3px 0 0 var(--bad)}
+.rv{position:absolute;inset-inline-end:10px;top:14px;border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:600;padding:4px 6px;border-radius:6px}
+.rv:hover{color:var(--fg);background:#27272a}
+.fe{color:var(--bad);font-size:12.5px;margin-top:8px}
+.pb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:44px;margin-top:14px;border:0;border-radius:10px;background:#fafafa;color:#09090b;font-weight:600;--spin:#09090b}
+.pb:hover{background:#e4e4e7}.pb:disabled{opacity:.35;cursor:not-allowed}
+.pb .kb{margin:0;color:#52525b;border-color:#d4d4d8}
+.ln{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:12.5px}
+.ln a,.ln button{color:var(--muted);text-decoration:none;background:none;border:0;padding:4px 0}
+.ln a:hover,.ln button:hover{color:var(--fg)}
+.ln button:disabled{opacity:.6}
+.otp{position:relative;width:312px;height:60px;margin:0 auto 10px}
+.otp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:text;z-index:2}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;height:100%}
+.cells span{display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);font:600 24px ui-monospace,Consolas,monospace;transition:border-color .15s}
+.otp:focus-within .cells span.cur{border-color:var(--accent);box-shadow:var(--ring)}
+.otp:focus-within .cells span.cur:empty::after{content:"";width:2px;height:24px;background:var(--accent);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.otp.bad .cells span{border-color:var(--bad)}
+.tm{text-align:center;font:12px ui-monospace,Consolas,monospace;color:var(--muted);margin:14px 0 0}
+.nm{display:flex;justify-content:center;gap:10px;margin:6px 0 22px}
+.nm span{width:76px;height:76px;display:grid;place-items:center;border-radius:16px;border:1px solid var(--line);background:var(--card);font:600 32px ui-monospace,Consolas,monospace;color:#71717a}
+.nm span.on{color:#fff;border-color:var(--accent);background:var(--soft);box-shadow:0 0 30px rgb(167 139 250/.3)}
+.lg{border:1px solid var(--line);border-radius:12px;background:#0d0d0f;padding:12px 14px;font:12px/1.8 ui-monospace,Consolas,monospace;color:var(--muted);margin-bottom:16px}
+.lg b{color:var(--fg);font-weight:500}.lg .w{color:var(--warn)}.lg .r{color:var(--bad)}
+.ct{text-align:center;font:600 44px ui-monospace,Consolas,monospace;color:var(--bad);margin:-6px 0 18px;text-shadow:0 0 30px rgb(248 113 113/.35)}
+.bad-b{border-color:rgb(248 113 113/.4)}
+/* responsive */
+@media (max-width:860px){.kb,.or,.grp label,.rv{font-size:12px}}
+.or{color:var(--muted)}.lg{direction:ltr;text-align:left}
+@media (max-width:560px){.au{padding:28px 20px 104px}.col{width:100%;max-width:400px}.ob,.pb{height:48px}.grp input{font-size:16px;height:38px}.rv{min-height:44px;top:9px;padding:4px 10px}.otp{width:100%;max-width:330px}.ln{flex-wrap:wrap;gap:2px 20px}.ln a,.ln button{min-height:44px;display:inline-flex;align-items:center;gap:6px}.lg{overflow-wrap:anywhere}}
+</style>
+<div class="au" data-auth>
+ <div class="col">
+  <div class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div>
+
+  <section data-step="signin">
+   <h1>Log in to Shopdesk</h1>
+   <p class="sub">Northwind Goods · admin.shopdesk.io</p>
+   <button class="ob" type="button"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.9-6.9C35.9 2.4 30.5 0 24 0 14.6 0 6.5 5.4 2.6 13.2l8 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M47 24.6c0-1.6-.2-3.1-.4-4.6H24v9h12.9c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 7.2-10.4 7.2-17.6z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.5-.8-3-.8-4.6s.3-3.1.8-4.6l-8-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-4.9 2.3-8.2 2.3-6.3 0-11.6-4.2-13.5-9.9l-8 6.2C6.5 42.6 14.6 48 24 48z"/></svg>Continue with Google<span class="kb">G</span></button>
+   <button class="ob" type="button" data-sso><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M14 9l2 2"/></svg>Continue with SAML SSO<span class="kb">S</span></button>
+   <div class="or">or</div>
+   <form class="signin" novalidate>
+    <div class="grp">
+     <div class="f"><label for="d-em">Email</label><input id="d-em" name="email" type="email" autocomplete="username" value="mara@shopdesk.io"></div>
+     <div class="f"><label for="d-pw">Password</label><input id="d-pw" name="password" type="password" autocomplete="current-password" value="northwind-2026"><button type="button" class="rv" data-reveal="d-pw" aria-pressed="false">Show</button></div>
+    </div>
+    <div class="fe" role="alert" data-err="email" hidden></div><div class="fe" role="alert" data-err="pw" hidden></div><div class="fe" role="alert" data-err="form" hidden></div>
+    <button class="pb" type="submit"><span>Continue</span><span class="kb">↵</span></button>
+   </form>
+   <div class="ln"><a href="#" onclick="return false">Forgot password</a><a href="#" onclick="return false">Status</a></div>
+  </section>
+
+  <section data-step="totp" hidden>
+   <h1>Two-factor authentication</h1>
+   <p class="sub">Enter the code from your authenticator app.</p>
+   <div class="otp"><input inputmode="numeric" autocomplete="one-time-code" aria-label="6-digit code" maxlength="6"><div class="cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+   <div class="fe" role="alert" data-err="otp" hidden style="text-align:center"></div>
+   <p class="tm">code refreshes in <span data-tick>00:24</span></p>
+   <div class="ln"><button type="button">Use recovery code</button><button type="button" data-resend>Send code by SMS</button><button type="button" data-go="signin">Back <span class="kb">Esc</span></button></div>
+  </section>
+
+  <section data-step="device" hidden>
+   <h1>Match the number</h1>
+   <p class="sub">New device. Open Shopdesk on your phone and tap the number shown here.</p>
+   <div class="nm" aria-label="Number to tap: 47"><span>12</span><span class="on">47</span><span>83</span></div>
+   <div class="lg"><b>device</b>   Chrome 131 · Windows 11<br><b>ip</b>       203.0.113.24 · Copenhagen, SE<br><span class="w">● waiting for phone…</span></div>
+   <button class="pb" type="button" data-approve><span>I tapped 47</span><span class="kb">↵</span></button>
+  </section>
+
+  <section data-step="locked" hidden>
+   <h1>Account locked</h1>
+   <p class="sub">Too many failed attempts. Sign-in reopens in</p>
+   <div class="ct num" data-count>15:00</div>
+   <div class="lg bad-b"><span class="r">✕</span> 09:38  wrong password<br><span class="r">✕</span> 09:39  wrong password<br><span class="r">✕</span> 09:41  wrong 2FA code ×3<br><span class="w">!</span> 09:41  owner notified · sam@shopdesk.io</div>
+   <button class="pb" type="button" disabled>Continue</button>
+   <div class="ln"><a href="#" onclick="return false">Reset password</a><a href="#" onclick="return false">Contact owner</a></div>
+  </section>
+
+  <section data-step="done" hidden>
+   <h1>Signed in</h1>
+   <p class="sub">Redirecting to /orders…</p>
+   <button class="ob" type="button" data-go="signin" style="justify-content:center">Start over</button>
+  </section>
+ </div>
+ <nav class="demo" aria-label="Preview states"><b>Preview</b><button data-go="signin">Sign in</button><button data-go="totp">2FA code</button><button data-go="device">New device</button><button data-go="locked">Locked</button><small>Try password “wrong” or code 000000</small></nav>
+<script>(()=>{const R=document.currentScript.closest('[data-auth]'),$=s=>R.querySelector(s),$$=s=>[...R.querySelectorAll(s)];let tries=0,bad=0,timer;
+const err=(k,m)=>{const e=$('[data-err="'+k+'"]');if(e){e.textContent=m;e.hidden=!m}};
+const busy=(b,on)=>{if(!b)return;b.disabled=on;b.classList.toggle('loading',on);b.setAttribute('aria-busy',on)};
+function go(n,init){$$('[data-step]').forEach(s=>s.hidden=s.dataset.step!==n);$$('[data-go]').forEach(b=>b.matches('.demo *')&&b.setAttribute('aria-pressed',b.dataset.go===n));R.dataset.state=n;
+ if(n==='totp'){$$('.otp input').forEach(i=>{i.value='';i.disabled=false});const o=$('.otp');o&&o.classList.remove('bad','checking');err('otp','')}
+ if(n==='locked')lock();else clearInterval(timer);
+ if(n==='signin'){tries=0;bad=0;R.dataset.fails=0;err('form','');err('otp','')}
+ const f=$('[data-step="'+n+'"] input:not([disabled])');!init&&f&&setTimeout(()=>f.focus({preventScroll:true}),40)}
+R.go=go;R.err=err;R.busy=busy;
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();go(b.dataset.go)}));
+$$('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const i=$('#'+b.dataset.reveal);const show=i.type==='password';i.type=show?'text':'password';b.setAttribute('aria-pressed',show);b.textContent=show?'Hide':'Show'}));
+const f=$('form.signin');f&&f.addEventListener('submit',e=>{e.preventDefault();const em=f.elements.email,pw=f.elements.password;let ok=true;
+ [em,pw].forEach(i=>i&&i.removeAttribute('aria-invalid'));err('email','');err('pw','');err('form','');
+ if(!/^\S+@\S+\.\S+$/.test(em.value)){em.setAttribute('aria-invalid','true');err('email','Enter your work email, like name@shopdesk.io.');ok=false}
+ if(pw&&pw.value.length<8){pw.setAttribute('aria-invalid','true');err('pw','Passwords are at least 8 characters.');ok=false}
+ if(!ok)return;const b=f.querySelector('[type=submit]');busy(b,true);
+ setTimeout(()=>{busy(b,false);if(pw&&/wrong/i.test(pw.value)){tries++;R.dataset.fails=tries+bad;if(tries>=5){go('locked');return}err('form','Email or password is incorrect. '+(5-tries)+' attempts left before a 15-minute lock.');pw.setAttribute('aria-invalid','true');pw.focus()}else go(R.dataset.after||'totp')},900)});
+$$('[data-sso]').forEach(b=>b.addEventListener('click',()=>{busy(b,true);setTimeout(()=>{busy(b,false);go('device')},1100)}));
+const ins=$$('.otp input'),val=()=>ins.map(x=>x.value).join('');
+if(ins.length>1)ins.forEach((el,i)=>{el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);el.closest('.otp').classList.remove('bad');if(el.value&&ins[i+1])ins[i+1].focus();chk()});
+ el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1]){ins[i-1].focus();ins[i-1].value=''}if(e.key==='ArrowLeft'&&ins[i-1])ins[i-1].focus();if(e.key==='ArrowRight'&&ins[i+1])ins[i+1].focus()});
+ el.addEventListener('paste',e=>{e.preventDefault();const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);[...d].forEach((c,j)=>ins[j].value=c);(ins[d.length]||ins[5]).focus();chk()})});
+else if(ins.length===1)ins[0].addEventListener('input',()=>{ins[0].value=ins[0].value.replace(/\D/g,'').slice(0,6);ins[0].closest('.otp').classList.remove('bad');chk()});
+function chk(){const v=val();if(v.length<6)return;const o=$('.otp');o.classList.add('checking');ins.forEach(i=>i.disabled=true);err('otp','');
+ setTimeout(()=>{o.classList.remove('checking');ins.forEach(i=>i.disabled=false);if(v==='000000'){bad++;R.dataset.fails=tries+bad;if(bad>=3){go('locked');return}o.classList.add('bad');err('otp','That code didn’t match. '+(3-bad)+(3-bad===1?' try':' tries')+' left before your account locks.');ins.forEach(i=>i.value='');ins[0].focus()}else go('device')},850)}
+$$('[data-resend]').forEach(b=>b.addEventListener('click',()=>{let s=30;b.disabled=true;const t=()=>{b.textContent='Resend in 0:'+String(s).padStart(2,'0');if(s--<=0){clearInterval(i);b.disabled=false;b.textContent='Send code by SMS'}};t();const i=setInterval(t,1000)}));
+$$('[data-approve]').forEach(b=>b.addEventListener('click',()=>{busy(b,true);setTimeout(()=>{busy(b,false);go('done')},900)}));
+function lock(){clearInterval(timer);let s=14*60+59;const ts=$$('[data-count]');const t=()=>{const m=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');ts.forEach(x=>x.textContent=m);s>0&&s--};t();timer=setInterval(t,1000)}
+go(R.dataset.start||'signin',1)})()</script>
+<script>(()=>{const R=document.currentScript.closest('[data-auth]'),i=R.querySelector('.otp input'),c=[...R.querySelectorAll('.cells span')],tk=R.querySelector('[data-tick]');let s=24;
+const draw=()=>{const v=i.value;c.forEach((x,j)=>{x.textContent=v[j]||'';x.classList.toggle('cur',j===Math.min(v.length,5))})};['input','focus','keyup'].forEach(e=>i.addEventListener(e,draw));setInterval(draw,200);
+setInterval(()=>{s=s<=0?30:s-1;tk.textContent='00:'+String(s).padStart(2,'0')},1000);
+R.addEventListener('keydown',e=>{if(e.key==='Escape'&&R.dataset.state==='totp')R.go('signin')})})()</script>
+</div>

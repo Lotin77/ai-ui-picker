@@ -1,0 +1,96 @@
+<style>.w{padding:26px 36px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 28px;align-items:start;font-family:Inter,sans-serif}
+.s-seg{grid-column:1}.s-ch{grid-column:2/4}
+.l{font:600 11.5px Inter,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.list{display:grid}
+.item{position:relative;display:flex;align-items:center;gap:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.item input,.seg input,.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.tx{display:grid;gap:1px;flex:1;min-width:0}.tx b{font:600 14px Inter,sans-serif}.tx small{font-size:12.5px;color:var(--muted)}
+.ctl{flex:none;position:relative;transition:all .2s}
+.ctl::after,.ctl::before{content:"";position:absolute;transition:all .2s}
+.item:has(input:disabled),.chip:has(input:disabled),.seg label:has(input:disabled){cursor:not-allowed;opacity:.5}
+.item input:focus-visible~.ctl,.chip:has(input:focus-visible),.seg label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.kids{display:grid}
+.seg{position:relative;display:inline-flex;isolation:isolate}.seg label{position:relative;cursor:pointer;display:grid;justify-items:center;align-content:center;font:600 13px Inter,sans-serif;transition:color .2s}.seg small{display:none}
+.thumb{position:absolute;top:0;left:0;z-index:-1;transition:transform .25s cubic-bezier(.3,.9,.4,1),width .25s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font:600 13px Inter,sans-serif;transition:all .15s;user-select:none}.chip em{font-style:normal;font-variant-numeric:tabular-nums;opacity:.7;font-weight:500}
+.ck{display:none}
+.out{margin:10px 0 0;font-size:12.5px;color:var(--muted)}.w{--pri:var(--accent);--sc:color-mix(in srgb,var(--accent) 18%,var(--bg));--onsc:color-mix(in srgb,var(--accent) 75%,var(--fg));--ol:color-mix(in srgb,var(--fg) 45%,transparent)}
+.l{text-transform:none;letter-spacing:0;font:600 14px Inter,sans-serif;color:var(--accent)}
+.item{padding:8px 0;min-height:52px}
+.sw .ctl{order:2;width:52px;height:32px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--ol);background:color-mix(in srgb,var(--fg) 7%,var(--bg))}
+.sw .ctl::after{width:16px;height:16px;border-radius:50%;background:var(--ol);top:8px;left:8px}
+.sw input:checked~.ctl{background:var(--pri);box-shadow:none}.sw input:checked~.ctl::after{width:24px;height:24px;top:4px;left:24px;background:#fff}
+.sw input:checked~.ctl::before{z-index:1;width:16px;height:16px;top:8px;left:28px;background:var(--pri);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.sw:active .ctl::after{width:28px;height:28px;top:2px;left:2px}.sw:active input:checked~.ctl::after{left:22px}
+.cb .ctl,.rd .ctl{width:40px;height:40px;border-radius:50%;margin:-8px -8px -8px -10px}
+.item:hover .ctl{background:color-mix(in srgb,var(--fg) 8%,transparent)}.item:has(input:checked):hover .ctl{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.sw:hover .ctl{background:color-mix(in srgb,var(--fg) 10%,var(--bg))}.sw:has(input:checked):hover .ctl{background:var(--pri)}
+.cb .ctl::before{width:18px;height:18px;inset:11px;border-radius:2px;box-shadow:inset 0 0 0 2px var(--ol)}
+.cb .ctl::after{width:14px;height:14px;top:13px;left:13px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0}
+.cb input:checked~.ctl::before,.cb input:indeterminate~.ctl::before{background:var(--pri);box-shadow:none}.cb input:checked~.ctl::after{opacity:1}
+.cb input:indeterminate~.ctl::after{opacity:1;-webkit-mask:none;mask:none;height:2px;width:10px;top:19px;left:15px;border-radius:1px}
+.rd .ctl::before{width:20px;height:20px;inset:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ol)}
+.rd .ctl::after{width:10px;height:10px;top:15px;left:15px;border-radius:50%;background:var(--pri);transform:scale(0)}
+.rd input:checked~.ctl::before{box-shadow:inset 0 0 0 2px var(--pri)}.rd input:checked~.ctl::after{transform:none}
+.kids{padding-inline-start:30px}
+.seg{border:1px solid var(--ol);border-radius:99px;width:100%;overflow:hidden}.seg label{flex:1;height:40px;color:var(--fg);grid-auto-flow:column;gap:6px}.seg label+label{border-inline-start:1px solid var(--ol)}
+.seg label:has(input:checked){background:var(--sc);color:var(--onsc)}.seg label:has(input:checked) .st::before{content:"✓ "}.thumb{display:none}
+.chip{height:32px;padding:0 14px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--ol);color:var(--fg)}.chip:hover{background:color-mix(in srgb,var(--fg) 6%,transparent)}
+.chip .ck{display:block;width:0;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transition:width .15s;margin-inline-end:-7px}
+.chip:has(input:checked){background:var(--sc);color:var(--onsc);box-shadow:none;padding-inline-start:10px}.chip:has(input:checked) .ck{width:16px;margin-inline-end:0}
+/* contrast + phone / tablet */
+.cnt,kbd,.kbd{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(.tx b,.tx small,.out,.seg small){unicode-bidi:plaintext;text-align:right}
+.chip em{opacity:1}
+[dir=rtl] .sw .ctl,[dir=rtl] .sw .ctl::before{transform:scaleX(-1)}
+@media (max-width:860px){
+.w{grid-template-columns:repeat(2,minmax(0,1fr));padding:28px 32px;gap:30px 28px}
+.s-seg{grid-column:auto}.s-ch{grid-column:1/-1}
+}
+@media (max-width:560px){
+.w{grid-template-columns:minmax(0,1fr);padding:24px 16px 32px;gap:28px}
+.item{min-height:52px}.tx b{font-size:15px}.tx small,.out{font-size:13px}
+.seg label{min-height:44px;font-size:14px}.chip{height:42px;font-size:14px}
+}
+.l{color:color-mix(in srgb,var(--accent) 80%,var(--fg))}[dir=rtl] :is(.cb,.rd) .ctl{margin:-8px -10px -8px -8px}
+</style>
+<div class="w">
+<section class="sec s-sw"><div class="l">Notifications</div><div class="list">
+<label class="item sw "><input type="checkbox" role="switch"    checked ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Weekly digest email</b><small >Mondays at 09:00</small></span></label>
+<label class="item sw "><input type="checkbox" role="switch"    checked ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Incident alerts in Slack</b><small >#eng-oncall</small></span></label>
+<label class="item sw "><input type="checkbox" role="switch"     ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Deploy summaries</b><small >After each production deploy</small></span></label>
+<label class="item sw "><input type="checkbox" role="switch"     disabled><span class="ctl" aria-hidden="true"></span><span class="tx"><b>SMS alerts</b><small >Enterprise plan only</small></span></label>
+</div></section>
+<section class="sec s-cb"><div class="l">Tracked repositories</div><div class="list">
+<label class="item cb parent"><input type="checkbox"  id="all"    ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>All repositories</b><small id="alln">3 of 4 tracked</small></span></label>
+<div class="kids">
+<label class="item cb repo"><input type="checkbox"     checked ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>orbit/api</b></span></label>
+<label class="item cb repo"><input type="checkbox"     checked ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>orbit/web</b></span></label>
+<label class="item cb repo"><input type="checkbox"      ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>orbit/mobile</b></span></label>
+<label class="item cb repo"><input type="checkbox"     checked disabled><span class="ctl" aria-hidden="true"></span><span class="tx"><b>orbit/infra</b><small >Read-only — owner locked</small></span></label>
+</div></div></section>
+<section class="sec s-rd"><div class="l">Digest frequency</div><div class="list" role="radiogroup" aria-label="Digest frequency">
+<label class="item rd "><input type="radio"   name="freq" value="d"  ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Daily</b><small >Every weekday at 09:00</small></span></label>
+<label class="item rd "><input type="radio"   name="freq" value="w" checked ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Weekly</b><small >Mondays — recommended</small></span></label>
+<label class="item rd "><input type="radio"   name="freq" value="m"  ><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Monthly</b><small >First Monday of the month</small></span></label>
+<label class="item rd "><input type="radio"   name="freq" value="r"  disabled><span class="ctl" aria-hidden="true"></span><span class="tx"><b>Real-time</b><small >Enterprise plan only</small></span></label>
+</div></section>
+<section class="sec s-seg"><div class="l">Date range</div>
+<div class="seg" role="radiogroup" aria-label="Date range"><span class="thumb" aria-hidden="true"></span><label><input type="radio" name="rng" value="7" ><span class="st">7D</span><small>34 PRs</small></label><label><input type="radio" name="rng" value="30" checked><span class="st">30D</span><small>128 PRs</small></label><label><input type="radio" name="rng" value="90" ><span class="st">90D</span><small>371 PRs</small></label><label><input type="radio" name="rng" value="365" ><span class="st">12M</span><small>1,482 PRs</small></label></div>
+<p class="out" aria-live="polite">Last 30 days · 128 PRs · 24 deploys</p></section>
+<section class="sec s-ch"><div class="l">Show in activity feed</div>
+<div class="chips"><label class="chip c-pr"><input type="checkbox" checked ><span class="ck" aria-hidden="true"></span>Pull requests<em>128</em></label><label class="chip c-dp"><input type="checkbox" checked ><span class="ck" aria-hidden="true"></span>Deploys<em>24</em></label><label class="chip c-in"><input type="checkbox"  ><span class="ck" aria-hidden="true"></span>Incidents<em>3</em></label><label class="chip c-rv"><input type="checkbox"  ><span class="ck" aria-hidden="true"></span>Reviews<em>412</em></label><label class="chip c-bt"><input type="checkbox"  disabled><span class="ck" aria-hidden="true"></span>Bot commits<em>—</em></label></div>
+<p class="out" id="cho" aria-live="polite">2 filters on · 152 events</p></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const all=$('#all'),kids=$$('.repo input'),en=kids.filter(k=>!k.disabled);
+function sync(){const n=kids.filter(k=>k.checked).length,e=en.filter(k=>k.checked).length;all.checked=e===en.length;all.indeterminate=e>0&&e<en.length;$('#alln').textContent=n+' of '+kids.length+' tracked'}
+all.addEventListener('change',()=>{en.forEach(k=>k.checked=all.checked);sync()});kids.forEach(k=>k.addEventListener('change',sync));sync();
+const R={7:'Last 7 days · 34 PRs · 5 deploys',30:'Last 30 days · 128 PRs · 24 deploys',90:'Last 90 days · 371 PRs · 66 deploys',365:'Last 12 months · 1,482 PRs · 251 deploys'};
+const th=$('.thumb');function mv(){const c=$('input[name=rng]:checked'),l=c.closest('label');th.style.width=l.offsetWidth+'px';th.style.height=l.offsetHeight+'px';th.style.transform='translate('+l.offsetLeft+'px,'+l.offsetTop+'px)';$('.s-seg .out').textContent=R[c.value]}
+$$('input[name=rng]').forEach(r=>r.addEventListener('change',mv));requestAnimationFrame(()=>{th.style.transition='none';mv();requestAnimationFrame(()=>th.style.transition='')});addEventListener('resize',mv);
+const N=[128,24,3,412,0];function ch(){const c=$$('.chip input');const on=c.filter(x=>x.checked);const ev=c.reduce((s,x,i)=>s+(x.checked?N[i]:0),0);$('#cho').textContent=on.length?on.length+(on.length>1?' filters on · ':' filter on · ')+ev.toLocaleString('en-US')+' events':'No filters — showing nothing'}
+$$('.chip input').forEach(x=>x.addEventListener('change',ch));
+</script>

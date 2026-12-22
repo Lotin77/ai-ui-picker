@@ -1,0 +1,150 @@
+{
+  "order": 16,
+  "section": "Data",
+  "section_fa": "داده",
+  "emoji": "📈",
+  "title": "Charts",
+  "title_fa": "نمودارها",
+  "question": "Same 12 weeks of data (PRs merged + deploys), five chart styles. Hover the area, bars, line, donut slices and sparklines — every chart has a working tooltip.",
+  "question_fa": "همان داده‌ی ۱۲ هفته (PRهای ادغام‌شده + دیپلوی‌ها)، پنج سبک نمودار. نشانگر را روی ناحیه، میله‌ها، خط، تکه‌های دونات و نمودارهای کوچک ببر — همه راهنمای شناور دارند.",
+  "viewport": "desktop",
+  "height": 900,
+  "options": [
+    {
+      "id": "A",
+      "name": "Minimal",
+      "name_fa": "مینیمال",
+      "summary": "One accent hue, no gridlines, big numbers above each chart, numbered pins for events.",
+      "summary_fa": "یک رنگ اصلی، بدون خطوط شبکه، عدد بزرگ بالای هر نمودار، سنجاق شماره‌دار برای رویدادها.",
+      "why": "Tufte’s data-ink rule: nothing on screen that isn’t data, so the trend reads in one second.",
+      "why_fa": "قاعده‌ی «جوهر داده»ی تافتی: روی صفحه چیزی جز داده نیست، پس روند در یک ثانیه خوانده می‌شود.",
+      "file": "options/24-charts/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear Insights",
+          "url": "https://linear.app/docs/insights",
+          "what": "quiet single-hue charts with headline number"
+        },
+        {
+          "ref": "Tremor",
+          "url": "https://www.tremor.so/docs/visualizations/area-chart",
+          "what": "KPI + sparkline cards"
+        }
+      ],
+      "tokens": {
+        "grid": "none",
+        "stroke": 2,
+        "palette": "accent tints 100/78/56/36/18%"
+      }
+    },
+    {
+      "id": "B",
+      "name": "Gridded dashboard",
+      "name_fa": "داشبورد شبکه‌ای",
+      "summary": "Panels with header bars and legends, full grid, straight lines, monospace axes, time-range pickers.",
+      "summary_fa": "پنل‌هایی با نوار عنوان و راهنما، شبکه‌ی کامل، خطوط صاف، محورهای تک‌عرض، انتخاب بازه‌ی زمانی.",
+      "why": "Built for reading exact values and comparing panels — the choice if engineers will stare at it on call.",
+      "why_fa": "برای خواندن عدد دقیق و مقایسه‌ی پنل‌ها ساخته شده — انتخاب درست اگر مهندس‌ها هنگام کشیک به آن خیره می‌شوند.",
+      "file": "options/24-charts/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Grafana",
+          "url": "https://grafana.com/docs/grafana/latest/panels-visualizations/visualizations/time-series/",
+          "what": "panel chrome, full grid, legend in header"
+        },
+        {
+          "ref": "Datadog",
+          "url": "https://docs.datadoghq.com/dashboards/widgets/timeseries/",
+          "what": "dense widget grid, monospace numbers"
+        }
+      ],
+      "tokens": {
+        "grid": "full",
+        "radius": 4,
+        "palette": "#2f6fed / #e8890c categorical"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Gradient",
+      "name_fa": "گرادیانی",
+      "summary": "Soft glass cards, blue→violet→pink gradient strokes and bars, a big hero chart with two series.",
+      "summary_fa": "کارت‌های شیشه‌ای نرم، خط و میله با گرادیان آبی ← بنفش ← صورتی، نمودار قهرمان بزرگ با دو سری.",
+      "why": "Looks great in a marketing screenshot and still stays readable — the most ‘brand’ of the five.",
+      "why_fa": "در تصویر تبلیغاتی عالی دیده می‌شود و هنوز خواناست — برندترینِ این پنج.",
+      "file": "options/24-charts/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Stripe",
+          "url": "https://stripe.com/payments",
+          "what": "gradient strokes and glassy dashboard cards"
+        },
+        {
+          "ref": "Vercel Analytics",
+          "url": "https://vercel.com/docs/analytics",
+          "what": "hero metric + area chart layout"
+        }
+      ],
+      "tokens": {
+        "grid": "horizontal",
+        "radius": 18,
+        "gradient": "#00c2ff → #7a5cff → #ff5f9e"
+      }
+    },
+    {
+      "id": "D",
+      "name": "Dark neon",
+      "name_fa": "نئون تیره",
+      "summary": "Always-dark ‘mission control’: glowing cyan/magenta lines, KPI column on the side, radial rings.",
+      "summary_fa": "«اتاق کنترل» همیشه تیره: خطوط درخشان فیروزه‌ای/سرخابی، ستون KPI کنار صفحه، حلقه‌های شعاعی.",
+      "why": "Feels live and technical — good for a TV wall or a status screen; dark on purpose, so it ignores the theme switch.",
+      "why_fa": "حس زنده و فنی دارد — برای تلویزیون دیواری یا صفحه‌ی وضعیت خوب است؛ عمداً تیره است و به سوییچ تم واکنش نمی‌دهد.",
+      "file": "options/24-charts/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel Observability",
+          "url": "https://vercel.com/docs/observability",
+          "what": "dark charts with luminous strokes"
+        },
+        {
+          "ref": "Apple Fitness rings",
+          "url": "https://www.apple.com/apple-fitness-plus/",
+          "what": "concentric radial breakdown"
+        }
+      ],
+      "tokens": {
+        "bg": "#06060c",
+        "c1": "#22e4ff",
+        "c2": "#ff3dcf",
+        "glow": "drop-shadow 5px"
+      }
+    },
+    {
+      "id": "E",
+      "name": "Editorial",
+      "name_fa": "روزنامه‌ای",
+      "summary": "Newspaper page: serif headline that states the finding, labels written on the chart, source line.",
+      "summary_fa": "صفحه‌ی روزنامه: تیتر سریف که یافته را می‌گوید، برچسب‌ها روی خود نمودار، خط منبع.",
+      "why": "The headline tells the story so nobody has to interpret the chart — best for the weekly summary email.",
+      "why_fa": "تیتر داستان را می‌گوید تا کسی مجبور به تفسیر نمودار نباشد — برای ایمیل خلاصه‌ی هفتگی بهترین است.",
+      "file": "options/24-charts/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Financial Times",
+          "url": "https://www.ft.com/chart-doctor",
+          "what": "paper colour, ink + red palette, direct labels, source line"
+        },
+        {
+          "ref": "The Economist",
+          "url": "https://www.economist.com/graphic-detail",
+          "what": "headline-as-finding chart titles"
+        }
+      ],
+      "tokens": {
+        "font": "Fraunces + Instrument Serif",
+        "paper": "#fff6ee",
+        "accent": "#cc0d3d"
+      }
+    }
+  ]
+}

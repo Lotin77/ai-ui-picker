@@ -1,0 +1,47 @@
+<style>
+.w{padding:36px 72px;display:grid;gap:14px}
+.hd{display:flex;justify-content:space-between;align-items:end;margin-bottom:8px}
+.hd h2{margin:0;font-size:34px;letter-spacing:-.03em}
+.hd p{margin:0;color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:280px 1fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:border-color .2s}
+.row:nth-child(odd){grid-template-columns:1fr 280px}
+.row:nth-child(odd) .met{order:2}
+.row:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.met{padding:20px 24px;background:var(--c);color:#fff;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.met b{font-size:48px;font-weight:800;letter-spacing:-.05em;line-height:.95}
+.met span{display:block;margin-top:6px;font-size:14px;opacity:.9;line-height:1.4}
+.met small{font:600 12px Inter;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.q{padding:20px 32px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--bg)}
+.q p{margin:0;font-size:18px;line-height:1.5;font-weight:500;letter-spacing:-.005em}
+.who{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+.who i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 13px Inter;font-style:normal;background:var(--c)}
+.who b{color:var(--fg)}
+.who a{margin-inline-start:auto;color:var(--accent);font-weight:600;text-decoration:none;padding:10px 4px;border-radius:6px}
+.who a:hover{text-decoration:underline}
+.who a:focus-visible{outline:2px solid var(--accent)}
+.bar{display:flex;align-items:end;gap:4px;height:30px}
+.bar i{flex:1;border-radius:3px 3px 0 0;background:rgba(255,255,255,.35)}
+.bar i:last-child{background:#fff}
+.met small,.met span{opacity:1}
+@media (max-width:860px){.w{padding:36px 32px}.row,.row:nth-child(odd){grid-template-columns:minmax(0,240px) minmax(0,1fr)}.row:nth-child(odd){grid-template-columns:minmax(0,1fr) minmax(0,240px)}.hd{gap:24px}.hd p{text-align:end}.q{padding:20px 24px}.q p{font-size:17px}}
+@media (max-width:560px){.w{padding:36px 20px;gap:16px}.hd{flex-direction:column;align-items:start;gap:10px}.hd h2{font-size:29px;line-height:1.15}.hd p{text-align:start;line-height:1.5}.row,.row:nth-child(odd){grid-template-columns:minmax(0,1fr)}.row:nth-child(odd) .met{order:0}.met{padding:20px}.q{padding:20px 20px 12px;gap:14px}.who{flex-wrap:wrap}.who>span{flex:1;line-height:1.4}.who a{flex:1 0 100%;padding:12px 0;border-top:1px solid var(--line);border-radius:0}}
+.ar{display:inline-block}[dir=rtl] .ar{transform:scaleX(-1)}
+[dir=rtl] .met b{direction:ltr;unicode-bidi:isolate}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" aria-labelledby="te-h">
+  <div class="hd"><h2 id="te-h">Every quote comes with a number</h2><p>Measured in Orbit, first 90 days after setup.</p></div>
+  <article class="row" style="--c:#635bff">
+    <div class="met"><small>Globex · PR review time</small><div class="bar" aria-hidden="true"><i style="height:100%"></i><i style="height:92%"></i><i style="height:80%"></i><i style="height:71%"></i><i style="height:62%"></i></div><div><b>−38%</b><span> in 90 days, 212 engineers</span></div></div>
+    <div class="q"><p>“Our Monday standup used to be a status read-out. Now everyone has read the Orbit summary before coffee, and we only discuss the PRs that are actually stuck.”</p><div class="who"><i>MR</i><span><b>Maya Reyes</b> · VP Engineering</span><a href="#">Full story <span class="ar">→</span></a></div></div>
+  </article>
+  <article class="row" style="--c:#0b7568">
+    <div class="met"><small>Initech · Incidents after deploys</small><div class="bar" aria-hidden="true"><i style="height:100%"></i><i style="height:84%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:46%"></i></div><div><b>−54%</b><span> after moving the Friday freeze</span></div></div>
+    <div class="q"><p>“Orbit flagged that half our incidents came from Friday deploys. We moved the freeze window and the pager went quiet within a month.”</p><div class="who"><i>JK</i><span><b>Jonas Kuehn</b> · Head of Platform</span><a href="#">Full story <span class="ar">→</span></a></div></div>
+  </article>
+  <article class="row" style="--c:#c73d63">
+    <div class="met"><small>Umbrella · Security review</small><div class="bar" aria-hidden="true"><i style="height:100%"></i><i style="height:40%"></i><i style="height:22%"></i><i style="height:12%"></i><i style="height:8%"></i></div><div><b>1 day</b><span> vendor approval, usually 6 weeks</span></div></div>
+    <div class="q"><p>“Read-only GitHub scopes, SOC 2 Type II and EU data residency. Our security team signed off in a single meeting.”</p><div class="who"><i>AO</i><span><b>Ada Okafor</b> · CTO</span><a href="#">Full story <span class="ar">→</span></a></div></div>
+  </article>
+</section>
+<script>document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if(a)e.preventDefault()})</script>

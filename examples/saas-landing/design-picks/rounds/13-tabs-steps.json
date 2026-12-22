@@ -1,0 +1,147 @@
+{
+  "order": 10,
+  "section": "Navigation",
+  "section_fa": "ناوبری",
+  "emoji": "📍",
+  "title": "Tabs, breadcrumbs & steps",
+  "title_fa": "زبانه‌ها، مسیر صفحه و مراحل",
+  "question": "How people move around inside Orbit: a breadcrumb, tabs that switch (try ← → keys) and the 4-step setup. Click Continue / Back and the finished steps.",
+  "question_fa": "مردم چطور داخل اوربیت جابه‌جا می‌شوند: مسیر صفحه (breadcrumb)، زبانه‌هایی که عوض می‌شوند (کلیدهای ← → را امتحان کن) و راه‌اندازی ۴ مرحله‌ای. «Continue» و «Back» و مرحله‌های تمام‌شده را بزن.",
+  "viewport": "desktop",
+  "width": 1000,
+  "height": 720,
+  "options": [
+    {
+      "id": "A",
+      "name": "Underline tabs + numbered stepper",
+      "name_fa": "زبانه‌ی خط‌زیر + مراحل شماره‌دار",
+      "summary": "Slash breadcrumb, underline tabs with a sliding indicator and count badges, and a classic numbered stepper with filled connector lines.",
+      "summary_fa": "مسیر صفحه با «/»، زبانه‌های خط‌زیر با نشانگر لغزان و شمارنده، و مراحل شماره‌دار کلاسیک با خط اتصال پرشده.",
+      "why": "The most familiar pattern on the web — nobody has to learn it, so it is the safest default.",
+      "why_fa": "آشناترین الگوی وب است — کسی لازم نیست یادش بگیرد، پس امن‌ترین انتخاب پیش‌فرض است.",
+      "file": "options/13-tabs-steps/a.html",
+      "inspiredBy": [
+        {
+          "ref": "GitHub Primer — UnderlineNav",
+          "url": "https://primer.style/components/underline-nav",
+          "what": "underline tabs with counters"
+        },
+        {
+          "ref": "Material Design — Steppers",
+          "url": "https://m2.material.io/components/steppers",
+          "what": "numbered horizontal stepper with check on completed steps"
+        }
+      ],
+      "tokens": {
+        "tabHeight": 44,
+        "indicator": 2,
+        "stepDot": 36
+      }
+    },
+    {
+      "id": "B",
+      "name": "Pill tabs + progress bar",
+      "name_fa": "زبانه‌ی قرصی + نوار پیشرفت",
+      "summary": "Chevron breadcrumb with a workspace switcher, pill-shaped tabs, and a compact stepper: one progress bar with dot labels and “Step 2 of 4”.",
+      "summary_fa": "مسیر صفحه با فلش و انتخابگر فضای کاری، زبانه‌های قرصی و مراحل فشرده: یک نوار پیشرفت با نقطه‌ها و «مرحله‌ی ۲ از ۴».",
+      "why": "Feels light and app-like; the progress bar tells people how much is left at a glance (goal-gradient effect).",
+      "why_fa": "سبک و اپ‌مانند است؛ نوار پیشرفت در یک نگاه می‌گوید چقدر مانده (اثر نزدیکی به هدف).",
+      "file": "options/13-tabs-steps/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Vercel",
+          "url": "https://vercel.com/geist/tabs",
+          "what": "pill tabs and breadcrumb with project switcher"
+        },
+        {
+          "ref": "Linear",
+          "url": "https://linear.app",
+          "what": "compact onboarding progress"
+        }
+      ],
+      "tokens": {
+        "tabRadius": 999,
+        "progressHeight": 6
+      }
+    },
+    {
+      "id": "C",
+      "name": "Folder tabs + vertical stepper",
+      "name_fa": "زبانه‌ی پوشه‌ای + مراحل عمودی",
+      "summary": "Breadcrumb that hides middle levels behind “…”, boxed folder-style tabs joined to the panel, and a vertical stepper where the current step opens in place.",
+      "summary_fa": "مسیر صفحه که سطح‌های میانی را پشت «…» پنهان می‌کند، زبانه‌های جعبه‌ای پوشه‌مانند چسبیده به پنل، و مراحل عمودی که مرحله‌ی فعلی همان‌جا باز می‌شود.",
+      "why": "Each step has room to explain itself, so it is best when setup needs reading, not just clicking.",
+      "why_fa": "هر مرحله جا دارد خودش را توضیح دهد؛ برای راه‌اندازی‌ای که خواندن لازم دارد بهترین است.",
+      "file": "options/13-tabs-steps/c.html",
+      "inspiredBy": [
+        {
+          "ref": "Atlassian — Progress tracker",
+          "url": "https://atlassian.design/components/progress-tracker",
+          "what": "completed / current / upcoming step styling"
+        },
+        {
+          "ref": "Material Design — Vertical stepper",
+          "url": "https://m2.material.io/components/steppers",
+          "what": "content expands inside the current step"
+        }
+      ],
+      "tokens": {
+        "tabRadius": "10 10 0 0",
+        "stepRail": 2
+      }
+    },
+    {
+      "id": "D",
+      "name": "Vertical tabs + chevron path",
+      "name_fa": "زبانه‌ی عمودی + مسیر فلشی",
+      "summary": "Breadcrumb as soft chips with icons, a side list of tabs with icons and counts, and an arrow-shaped “path” stepper across the top of the setup card.",
+      "summary_fa": "مسیر صفحه به شکل تراشه‌های نرم با آیکون، فهرست کناری زبانه‌ها با آیکون و شمارنده، و مراحل فلشی‌شکل بالای کارت راه‌اندازی.",
+      "why": "Side tabs scale to many sections, and the arrow path reads as a journey — good for settings-heavy screens.",
+      "why_fa": "زبانه‌های کناری برای بخش‌های زیاد جا دارند و مسیر فلشی حس سفر می‌دهد — برای صفحه‌های پرتنظیمات خوب است.",
+      "file": "options/13-tabs-steps/d.html",
+      "inspiredBy": [
+        {
+          "ref": "Radix Tabs (vertical)",
+          "url": "https://www.radix-ui.com/primitives/docs/components/tabs",
+          "what": "vertical orientation with ↑ ↓ keyboard"
+        },
+        {
+          "ref": "Salesforce Lightning — Path",
+          "url": "https://www.lightningdesignsystem.com/components/path/",
+          "what": "chevron-shaped step path"
+        }
+      ],
+      "tokens": {
+        "sideTabWidth": 210,
+        "pathHeight": 44
+      }
+    },
+    {
+      "id": "E",
+      "name": "Segmented control + split bars",
+      "name_fa": "کنترل بخش‌بخش + نوارهای جدا",
+      "summary": "A back-link breadcrumb (‹ platform-team), a segmented control with a sliding thumb, and a focused onboarding card with four split progress bars.",
+      "summary_fa": "مسیر صفحه به شکل پیوند برگشت (‹ platform-team)، کنترل بخش‌بخش با دستگیره‌ی لغزان، و کارت راه‌اندازی متمرکز با چهار نوار پیشرفت جدا.",
+      "why": "Very calm and focused — one decision per screen, like a native Apple app.",
+      "why_fa": "بسیار آرام و متمرکز — هر صفحه یک تصمیم، مثل اپ‌های بومی اپل.",
+      "file": "options/13-tabs-steps/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Apple HIG — Segmented controls",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
+          "what": "segmented control with sliding thumb"
+        },
+        {
+          "ref": "Stripe Checkout",
+          "url": "https://stripe.com/payments/checkout",
+          "what": "split progress bars and focused single card"
+        }
+      ],
+      "tokens": {
+        "segmentHeight": 36,
+        "segmentRadius": 10,
+        "barGap": 6
+      }
+    }
+  ]
+}

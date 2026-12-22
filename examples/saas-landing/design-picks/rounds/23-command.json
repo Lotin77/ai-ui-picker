@@ -1,0 +1,139 @@
+{
+  "order": 11,
+  "section": "Navigation",
+  "section_fa": "ناوبری",
+  "emoji": "⌘",
+  "title": "Search & command palette",
+  "title_fa": "جست‌وجو و پالت فرمان",
+  "question": "Which ⌘K palette fits Orbit? Each one works: type to filter (try “api”, “maya”, “zzz”), ↑↓ to move, Enter to run, Esc to close, ⌘K / Ctrl+K to reopen.",
+  "question_fa": "کدام پالت ⌘K به اوربیت می‌خورد؟ همه کار می‌کنند: تایپ کن تا فیلتر شود («api»، «maya»، «zzz» را امتحان کن)، با ↑↓ جابه‌جا شو، Enter اجرا، Esc بستن، ⌘K یا Ctrl+K باز کردن دوباره.",
+  "viewport": "desktop",
+  "height": 720,
+  "options": [
+    {
+      "id": "A",
+      "name": "Raycast",
+      "name_fa": "به سبک Raycast",
+      "summary": "Wide frosted panel, colourful icon tiles, type label on the right, action bar at the bottom.",
+      "summary_fa": "پنل پهن و مات، کاشی‌های آیکون رنگی، نوع نتیجه سمت راست، نوار کارها پایین.",
+      "why": "Every row says what it is (repo, member, command) so people learn the palette can do everything; feels like a native app.",
+      "why_fa": "هر ردیف می‌گوید چیست (مخزن، عضو، فرمان) تا آدم‌ها یاد بگیرند پالت همه‌کاره است؛ حس اپ بومی دارد.",
+      "file": "options/23-command/a.html",
+      "inspiredBy": [
+        {
+          "ref": "Raycast",
+          "url": "https://www.raycast.com",
+          "what": "root search layout, icon tiles, type accessory, bottom action bar with ↵ / ⌘K"
+        }
+      ],
+      "tokens": {
+        "width": 760,
+        "radius": 14,
+        "row": 44,
+        "blur": 28
+      }
+    },
+    {
+      "id": "B",
+      "name": "Linear",
+      "name_fa": "به سبک Linear",
+      "summary": "Calm solid modal with a context chip, shortcuts on every command, and nested steps (Invite teammate → type an email).",
+      "summary_fa": "مودال ساده با برچسب محل، میان‌بر کنار هر فرمان، و مرحله‌ی تودرتو (دعوت هم‌تیمی ← نوشتن ایمیل).",
+      "why": "Teaches keyboard shortcuts while you use it and keeps multi-step commands inside the palette — power users never touch the mouse.",
+      "why_fa": "هنگام استفاده میان‌برها را یاد می‌دهد و فرمان‌های چندمرحله‌ای را داخل پالت نگه می‌دارد — کاربر حرفه‌ای به موس دست نمی‌زند.",
+      "file": "options/23-command/b.html",
+      "inspiredBy": [
+        {
+          "ref": "Linear",
+          "url": "https://linear.app/docs/conceptual-model",
+          "what": "⌘K command menu with breadcrumb chip, inline shortcuts and nested pages"
+        },
+        {
+          "ref": "cmdk",
+          "url": "https://cmdk.paco.me",
+          "what": "nested pages + Backspace to go back"
+        }
+      ],
+      "tokens": {
+        "width": 640,
+        "radius": 12,
+        "row": 42,
+        "activeBar": "2px accent"
+      }
+    },
+    {
+      "id": "C",
+      "name": "Spotlight with preview",
+      "name_fa": "اسپات‌لایت با پیش‌نمایش",
+      "summary": "Huge light search field; results on the left, a live preview (stats, sparkline, profile) on the right.",
+      "summary_fa": "فیلد جست‌وجوی بزرگ؛ نتایج سمت چپ، پیش‌نمایش زنده (آمار، نمودار کوچک، پروفایل) سمت راست.",
+      "why": "Answers the question before you open anything — arrow through repos and see their numbers instantly.",
+      "why_fa": "قبل از باز کردن چیزی جواب را می‌دهد — با فلش بین مخزن‌ها برو و آمارشان را فوراً ببین.",
+      "file": "options/23-command/c.html",
+      "inspiredBy": [
+        {
+          "ref": "macOS Spotlight",
+          "url": "https://support.apple.com/guide/mac-help/search-with-spotlight-mchlp1008/mac",
+          "what": "large field, two-pane results with preview"
+        },
+        {
+          "ref": "Alfred",
+          "url": "https://www.alfredapp.com",
+          "what": "solid selected row in accent colour"
+        }
+      ],
+      "tokens": {
+        "width": 820,
+        "radius": 24,
+        "input": "300 28px",
+        "panes": "330px / 1fr"
+      }
+    },
+    {
+      "id": "D",
+      "name": "VS Code quick open",
+      "name_fa": "به سبک VS Code",
+      "summary": "Compact, top-anchored, monospace; prefixes switch scope: > commands, @ people, # repos.",
+      "summary_fa": "جمع‌وجور، چسبیده به بالا، فونت ثابت؛ پیشوند دامنه را عوض می‌کند: > فرمان، @ آدم، # مخزن.",
+      "why": "Dense and instantly familiar to engineers; prefixes let experts jump straight to one kind of result.",
+      "why_fa": "فشرده و برای برنامه‌نویس‌ها آشنا؛ با پیشوندها حرفه‌ای‌ها مستقیم سراغ یک نوع نتیجه می‌روند.",
+      "file": "options/23-command/d.html",
+      "inspiredBy": [
+        {
+          "ref": "VS Code",
+          "url": "https://code.visualstudio.com/docs/getstarted/userinterface#_command-palette",
+          "what": "Quick Open prefixes (>, @, #), 24px rows, keybinding chips"
+        }
+      ],
+      "tokens": {
+        "width": 620,
+        "radius": 7,
+        "row": 24,
+        "font": "JetBrains Mono input"
+      }
+    },
+    {
+      "id": "E",
+      "name": "DocSearch",
+      "name_fa": "به سبک DocSearch",
+      "summary": "Modal with breadcrumb hits as cards, highlighted matches, star/remove on recent searches, key-hint footer.",
+      "summary_fa": "مودال با نتایج کارتی و مسیر، تطابق‌های هایلایت‌شده، ستاره/حذف روی جست‌وجوهای اخیر، راهنمای کلیدها در پایین.",
+      "why": "The clearest for first-timers: every hit shows where it lives, and the empty state suggests what to try next.",
+      "why_fa": "برای تازه‌واردها واضح‌ترین است: هر نتیجه نشان می‌دهد کجاست و حالت خالی پیشنهاد می‌دهد چه چیزی را امتحان کنند.",
+      "file": "options/23-command/e.html",
+      "inspiredBy": [
+        {
+          "ref": "Algolia DocSearch",
+          "url": "https://docsearch.algolia.com",
+          "what": "modal, hit cards with hierarchy, recent/favourite searches, footer key hints"
+        }
+      ],
+      "tokens": {
+        "width": 640,
+        "radius": 8,
+        "hit": 56,
+        "highlight": "accent 12% bg"
+      }
+    }
+  ]
+}

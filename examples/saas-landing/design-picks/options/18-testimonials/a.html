@@ -1,0 +1,49 @@
+<style>
+.w{padding:48px 72px 32px}
+.hd{text-align:center;margin-bottom:30px}
+.hd h2{margin:0;font-size:36px;letter-spacing:-.03em}
+.hd p{margin:8px 0 0;color:var(--muted)}
+.wall{columns:3;column-gap:16px;max-height:430px;overflow:hidden;position:relative;transition:max-height .5s ease}
+.wall::after{content:"";position:absolute;inset-inline:0;bottom:0;height:140px;background:linear-gradient(transparent,var(--bg));pointer-events:none;transition:opacity .3s}
+.w.open .wall{max-height:1400px}
+.w.open .wall::after{opacity:0}
+.c{break-inside:avoid;margin:0 0 16px;padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--surface);transition:border-color .2s,transform .2s}
+.c:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));transform:translateY(-2px)}
+.c p{margin:0 0 16px;font-size:15px;line-height:1.6}
+.c p mark{background:color-mix(in srgb,var(--accent) 16%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.c.big p{font-size:18px;line-height:1.5;font-weight:500}
+.p{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+.p i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 13px Inter;font-style:normal;color:#fff}
+.p b{display:block;color:var(--fg);font-size:14px}
+.more{display:flex;justify-content:center;margin-top:6px}
+.more button{height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 14px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.more button:hover{background:var(--surface)}
+.more button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.more svg{width:16px;height:16px;transition:transform .3s}
+.w.open .more svg{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.wall,.c{transition:none}}
+.wall{columns:auto}.cols{columns:3;column-gap:16px}
+@media (max-width:860px){.w{padding:44px 32px 32px}.cols{columns:2}.wall{max-height:560px}.w.open .wall{max-height:2000px}}
+@media (max-width:560px){.w{padding:36px 20px 28px}.hd{margin-bottom:22px}.hd h2{font-size:29px;line-height:1.15}.hd p{line-height:1.5}.cols{columns:1}.wall{max-height:640px}.w.open .wall{max-height:3000px}.more button{height:48px}}
+[dir=rtl] .hd p{direction:ltr}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<section class="w" id="ta" aria-labelledby="ta-h">
+  <div class="hd"><h2 id="ta-h">Engineering leads, in their own words</h2><p>48 reviews from teams on Orbit. Unedited, just trimmed.</p></div>
+  <div class="wall" id="wall"><div class="cols">
+    <figure class="c big"><p>“The Monday summary is the <mark>first email my whole team actually opens</mark>. It replaced our status meeting.”</p><figcaption class="p"><i style="background:#635bff">MR</i><span><b>Maya Reyes</b>VP Engineering · Globex</span></figcaption></figure>
+    <figure class="c"><p>“Setup was four clicks in GitHub. Read-only scopes made security happy.”</p><figcaption class="p"><i style="background:#0f766e">JK</i><span><b>Jonas Kuehn</b>Head of Platform · Initech</span></figcaption></figure>
+    <figure class="c"><p>“We found that PRs over 400 lines sat <mark>3× longer in review</mark>. One rule change later, cycle time dropped by a third.”</p><figcaption class="p"><i style="background:#c0365c">AO</i><span><b>Ada Okafor</b>CTO · Umbrella</span></figcaption></figure>
+    <figure class="c"><p>“Finally a metrics tool that doesn't feel like surveillance. It talks about the work, not the people.”</p><figcaption class="p"><i style="background:#b45309">LT</i><span><b>Leo Tanaka</b>Staff Engineer · Hooli</span></figcaption></figure>
+    <figure class="c big"><p>“Incident write-ups link straight to the deploy that caused them. Our postmortems went from <mark>two days to two hours</mark>.”</p><figcaption class="p"><i style="background:#2563eb">SN</i><span><b>Sara Nilsson</b>SRE Lead · Stark</span></figcaption></figure>
+    <figure class="c"><p>“I paste the summary into our board update every month. Zero editing.”</p><figcaption class="p"><i style="background:#7c3aed">DP</i><span><b>Dev Patel</b>Co-founder · Vandelay</span></figcaption></figure>
+    <figure class="c"><p>“Slack digest at 9:00 every Monday. The team argues about it in the thread, which is exactly the point.”</p><figcaption class="p"><i style="background:#0f766e">RB</i><span><b>Rosa Bianchi</b>Eng Manager · Acme</span></figcaption></figure>
+    <figure class="c"><p>“We compared four tools. Orbit was the only one our engineers asked to keep after the trial.”</p><figcaption class="p"><i style="background:#dc2626">TW</i><span><b>Tom Whitaker</b>Director of Eng · Cyberdyne</span></figcaption></figure>
+    <figure class="c"><p>“Self-hosted on our own cluster in an afternoon. The Helm chart just worked.”</p><figcaption class="p"><i style="background:#64748b">KL</i><span><b>Kim Lee</b>Infra Engineer · Massive Dynamic</span></figcaption></figure>
+  </div></div>
+  <div class="more"><button id="mb" aria-expanded="false" aria-controls="wall"><span id="ml">Show all 48 reviews</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+</section>
+<script>
+const w=document.getElementById('ta'),b=document.getElementById('mb');
+b.onclick=()=>{const o=!w.classList.contains('open');w.classList.toggle('open',o);b.setAttribute('aria-expanded',o);document.getElementById('ml').textContent=o?'Show fewer':'Show all 48 reviews'};
+</script>

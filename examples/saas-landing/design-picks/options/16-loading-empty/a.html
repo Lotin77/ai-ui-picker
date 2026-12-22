@@ -1,0 +1,91 @@
+<style>
+body{overflow:hidden;height:560px}
+*:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+a{color:inherit}
+[hidden]{display:none!important}
+#err:not([data-s=error]) .s-error,#err:not([data-s=loading]) .s-loading,#err:not([data-s=ok]) .s-ok,#off:not([data-s=waiting]) .o-wait,#off:not([data-s=retrying]) .o-retry{display:none!important}
+[dir=rtl] .flip{transform:scaleX(-1)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+.off{display:flex;align-items:center;gap:10px;height:42px;padding-inline:28px;background:color-mix(in srgb,#f59e0b 16%,var(--bg));border-bottom:1px solid color-mix(in srgb,#f59e0b 40%,var(--line));font:500 13px Inter}
+.off .d{width:8px;height:8px;border-radius:50%;background:#d97706;box-shadow:0 0 0 4px color-mix(in srgb,#f59e0b 25%,transparent)}
+.off button{margin-inline-start:auto;height:30px;padding-inline:12px;border-radius:8px;border:1px solid color-mix(in srgb,#f59e0b 50%,var(--line));background:var(--bg);color:var(--fg);font:600 12.5px Inter;cursor:pointer}
+.sp{width:14px;height:14px;border:2px solid color-mix(in srgb,currentColor 25%,transparent);border-top-color:currentColor;border-radius:50%;animation:spn .7s linear infinite;display:inline-block;flex:none}@keyframes spn{to{transform:rotate(1turn)}}
+.main{padding:20px 28px;display:grid;grid-template-columns:1fr 400px;gap:18px;align-items:start}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.ch{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line)}.ch h2{margin:0;font:700 15px Inter;margin-inline-end:auto}
+.seg{display:flex;padding:3px;border-radius:9px;background:var(--surface);border:1px solid var(--line)}
+.seg button{height:28px;padding-inline:10px;border:0;border-radius:6px;background:none;color:var(--muted);font:600 12px Inter;cursor:pointer}.seg button[aria-pressed=true]{background:var(--bg);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ib{height:34px;padding-inline:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:600 12.5px Inter;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.ib:hover{border-color:var(--muted)}
+.row{display:flex;align-items:center;gap:12px;height:62px;padding-inline:16px;border-bottom:1px solid var(--line);font:500 14px Inter}.row:last-child{border-bottom:0}
+.av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 11.5px Inter;flex:none}
+.row .t small{display:block;font:400 12.5px Inter;color:var(--muted);margin-top:2px}.row code{font:500 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.st{margin-inline-start:auto;font:600 11.5px Inter;border-radius:99px;padding:3px 9px}
+.st.merged{background:color-mix(in srgb,#8b5cf6 14%,transparent);color:#6d28d9}.st.review{background:color-mix(in srgb,#0ea5e9 14%,transparent);color:#0369a1}.st.stuck{background:color-mix(in srgb,#f59e0b 18%,transparent);color:#a35a00}.st.open{background:color-mix(in srgb,#10b981 14%,transparent);color:#0b7d46}
+[data-theme=dark] .st.merged{color:#c4b5fd}[data-theme=dark] .st.review{color:#7dd3fc}[data-theme=dark] .st.stuck{color:#fcd34d}[data-theme=dark] .st.open{color:#6ee7b7}
+.sk{display:block;border-radius:6px;background:linear-gradient(90deg,var(--surface) 0%,color-mix(in srgb,var(--fg) 9%,var(--surface)) 40%,var(--surface) 80%) 0 0/300% 100%;animation:sh 1.4s ease-in-out infinite}
+[dir=rtl] .sk{animation-direction:reverse}
+@keyframes sh{from{background-position:100% 0}to{background-position:0 0}}
+.skr .t{flex:1;display:grid;gap:7px}
+.side{display:grid;gap:14px}
+.pb{padding:16px;display:grid;gap:10px}.pb .l{display:flex;align-items:center;gap:8px;font:600 13.5px Inter}.pb .l .pv{margin-inline-start:auto;font:600 12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.bar{height:6px;border-radius:99px;background:var(--surface);overflow:hidden}.bar i{display:block;height:100%;width:var(--p,10%);background:var(--accent);border-radius:inherit}
+.pb .ps{font:400 12.5px Inter;color:var(--muted)}.done .bar i{background:#10b981}
+.emp{padding:22px 18px;text-align:center;display:grid;justify-items:center;gap:6px}
+.emp .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);color:var(--muted);margin-bottom:4px}.emp .ico svg{width:22px;height:22px}
+.emp h3{margin:0;font:700 15px Inter}.emp p{margin:0;font:400 13px/1.5 Inter;color:var(--muted);max-width:290px}
+.emp .acts{display:flex;gap:8px;margin-top:8px}.pr{background:var(--accent);border-color:var(--accent);color:#fff}.pr:hover{filter:brightness(1.08)}
+.er{padding:14px 16px;display:flex;gap:12px;align-items:flex-start;border-inline-start:3px solid #d93025;background:color-mix(in srgb,#d93025 6%,var(--bg))}
+.er .ic{color:#c5221f;margin-top:1px}[data-theme=dark] .er .ic{color:#ff7b72}
+.er b{display:block;font:600 13.5px Inter}.er p{margin:2px 0 10px;font:400 12.5px/1.45 Inter;color:var(--muted)}.er code{font:500 11.5px "JetBrains Mono",monospace}
+.er.ok{border-color:#10b981;background:color-mix(in srgb,#10b981 6%,var(--bg))}.er.ok .ic{color:#0b7d46}
+.lnk{border:0;background:none;color:var(--accent);font:600 12.5px Inter;cursor:pointer;padding:0}
+[data-theme=dark] .pr{background:#6d5ef5}
+[data-theme=dark] .er.ok .ic{color:#3ddc97}
+@media (max-width:860px){body{overflow:visible;height:auto}.main{grid-template-columns:minmax(0,1fr);padding:20px 24px 28px}.side{grid-template-columns:1fr 1fr;align-items:start}.side .emp{grid-column:2;grid-row:1/3;align-self:stretch;align-content:center}.off{padding-inline:24px}}
+@media (max-width:560px){.off{height:auto;min-height:56px;padding:8px 16px;line-height:1.4}.off button{height:44px;flex:none}.main{padding:16px 16px 24px;gap:14px}.side{grid-template-columns:minmax(0,1fr)}.side .emp{grid-column:auto;grid-row:auto}
+.ch{flex-wrap:wrap;padding:14px 16px 12px}.ch h2{flex:1 0 100%}.seg{margin-inline-end:auto}.seg button{height:38px;padding-inline:14px;font-size:13px}.ib{height:44px;padding-inline:14px;font-size:13px}
+.row{height:auto;min-height:66px;padding-block:10px}.row .t{min-width:0;line-height:1.35}.st{flex:none;font-size:12px}.er code{font-size:12px}.emp .acts{flex-wrap:wrap;justify-content:center}.lnk{min-height:44px}}
+.off .d{flex:none}.er code{white-space:nowrap}
+@media (max-width:860px){h1,h2,.lbl,.more{text-wrap:balance}p,blockquote,q{text-wrap:pretty}}
+</style>
+<div class="off" id="off" data-s="waiting" role="status"><span class="d"></span><span class="o-wait">You’re offline — showing data from 9:41. Reconnecting in <b class="cd">5</b>s…</span><span class="o-retry" style="display:inline-flex;gap:8px;align-items:center"><span class="sp"></span>Reconnecting…</span><button class="trynow">Try now</button></div>
+<div class="main">
+<section class="card"><div class="ch"><h2>Pull requests</h2><div class="seg" role="group" aria-label="Preview state"><button data-mode="loading">Loading</button><button data-mode="loaded">Loaded</button></div><button class="ib" id="reload"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Reload</button></div><div id="prs" aria-live="polite"></div></section>
+<div class="side">
+<section class="card pb" id="prog" role="progressbar" aria-label="Building your digest" aria-valuemin="0" aria-valuemax="100"><div class="l"><span class="sp" style="color:var(--accent)"></span>Building this week’s digest<span class="pv">12%</span></div><div class="bar"><i></i></div><div class="ps">Reading 128 pull requests…</div></section>
+<section class="card emp"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 21h14"/></svg></span><h3>No deploys yet</h3><p>Connect your CI and every deploy to production shows up here with its lead time.</p><div class="acts"><button class="ib pr">Connect your CI</button><button class="ib">Read the guide</button></div></section>
+<section class="card" id="err" data-s="error"><div class="er s-error" role="alert"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg></span><div><b>Couldn’t load incidents</b><p>PagerDuty didn’t respond in time. <code>503 · req 8f2c</code></p><button class="ib retry"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Try again</button></div></div>
+<div class="er s-loading" style="border-color:var(--accent);background:var(--bg)"><span class="sp" style="color:var(--accent);margin-top:2px"></span><div><b>Retrying…</b><p style="margin-bottom:0">Asking PagerDuty again.</p></div></div>
+<div class="er ok s-ok"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><div><b>3 incidents loaded</b><p style="margin-bottom:4px">Back to normal.</p><button class="lnk again">Show the error again</button></div></div></section>
+</div></div>
+<script>
+const SK='<div class="row skr"><span class="av sk"></span><span class="t"><span class="sk" style="height:12px;width:58%"></span><span class="sk" style="height:10px;width:34%"></span></span><span class="sk" style="height:22px;width:64px;border-radius:99px"></span></div>';
+const ROW=r=>`<div class="row"><span class="av" style="background:${r[4]}">${r[3]}</span><span class="t">${r[1]}<small><code>${r[0]}</code> · ${r[2]} · ${r[6]} ago</small></span><span class="st ${r[5]}">${r[5]}</span></div>`;
+
+
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+const PRS=[['#4127','Cache digest queries per team','Mina Karimi','MK','#635bff','merged','2h'],['#4119','Retry flaky GitHub webhooks','Jon Okafor','JO','#0369a1','review','1d'],['#4102','Dark mode for the weekly email','Sara Lind','SL','#be185d','stuck','4d'],['#4098','Bump Go to 1.23 in api','Diego Pérez','DP','#b45309','merged','5d'],['#4091','Add DORA lead-time chart','Mina Karimi','MK','#635bff','open','6d']];
+const $=id=>document.getElementById(id);
+const prs=$('prs');let lt;
+function showPR(mode){clearTimeout(lt);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ if(mode==='loading'){prs.setAttribute('aria-busy','true');prs.innerHTML=SK.repeat(5);if(window.onSkel)onSkel()}else{prs.setAttribute('aria-busy','false');prs.innerHTML=PRS.map(ROW).join('')}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>showPR(b.dataset.mode));
+if($('reload'))$('reload').onclick=()=>{showPR('loading');document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode==='loading'));lt=setTimeout(()=>showPR('loaded'),1800)};
+showPR('loading');
+// progress
+let p=12,pt;const STEPS=window.STEPS||['Reading 128 pull requests…','Matching 42 deploys…','Summarising 3 incidents…','Writing your digest…'];
+function tick(){p=Math.min(100,p+Math.random()*9+3);const el=$('prog');el.style.setProperty('--p',p.toFixed(0)+'%');el.querySelectorAll('.pv').forEach(x=>x.textContent=p.toFixed(0)+'%');el.setAttribute('aria-valuenow',p.toFixed(0));
+ el.querySelectorAll('.ps').forEach(x=>x.textContent=p>=100?'Digest ready — opening…':STEPS[Math.min(3,Math.floor(p/25))]);el.classList.toggle('done',p>=100);if(window.onTick)onTick(p);
+ pt=setTimeout(()=>{if(p>=100){p=8}tick()},p>=100?2200:700)}
+tick();
+// error + retry
+const err=$('err');
+document.querySelectorAll('.retry').forEach(b=>b.onclick=()=>{err.dataset.s='loading';setTimeout(()=>{err.dataset.s='ok'},1500)});
+document.querySelectorAll('.again').forEach(b=>b.onclick=()=>{err.dataset.s='error'});
+// offline countdown
+let c=5;const cd=()=>{const off=$('off');if(off.dataset.s==='retrying')return;c--;if(c<=0){off.dataset.s='retrying';setTimeout(()=>{off.dataset.s='waiting';c=5;document.querySelectorAll('.cd').forEach(x=>x.textContent=c)},1300)}document.querySelectorAll('.cd').forEach(x=>x.textContent=Math.max(c,0))};
+setInterval(cd,1000);
+document.querySelectorAll('.trynow').forEach(b=>b.onclick=()=>{c=1;cd()});
+</script>
