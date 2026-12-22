@@ -1,12 +1,23 @@
 name: test
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+    paths-ignore: [README.md, README.fa.md, 'docs/**']
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: test-${{ github.ref }}
 jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         node: [18, 20, 22]
+        include:
+          # GitHub's macOS machines have long queues, so macOS only runs when started by hand.
+          - { os: "${{ github.event_name == 'workflow_dispatch' && 'macos-latest' || 'ubuntu-latest' }}", node: 24 }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

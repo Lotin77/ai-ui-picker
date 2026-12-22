@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { request } from 'node:http';
+import { createServer, request } from 'node:http';
 import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -16,7 +16,7 @@ async function start() {
   }));
   await writeFile(join(dir, 'secret.txt'), 'nope');
   const server = createPickerServer(dir);
-  const port = await listen(server, 40000 + Math.floor(Math.random() * 20000));
+  const port = await listen(server, 0);
   return { server, base: `http://127.0.0.1:${port}`, dir };
 }
 
@@ -127,4 +127,21 @@ test('serves the maker and credits it in the summary', async (t) => {
   }
   assert.ok(donateText().includes(brand.repo));
   assert.ok((await summary('examples/persian-wallet-app/design-picks')).trimEnd().endsWith(`made by [${brand.team}](${brand.url})._`));
+});
+
+test('listen moves on when ports are taken or reserved', async () => {
+  // Windows refuses whole blocks of ports, so every fixed port fails here.
+  const server = createServer();
+  const real = server.listen.bind(server);
+  const tried = [];
+  server.listen = (p, host) => {
+    tried.push(p);
+    if (p === 0) return real(p, host);
+    queueMicrotask(() => server.emit('error', Object.assign(new Error('reserved'), { code: 'EACCES' })));
+  };
+  const port = await listen(server, 5000);
+  assert.ok(port > 0);
+  assert.equal(tried.at(-1), 0);
+  assert.equal(server.listenerCount('error'), 0);
+  server.close();
 });

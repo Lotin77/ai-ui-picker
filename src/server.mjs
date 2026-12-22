@@ -141,15 +141,24 @@ export function createPickerServer(dir) {
   return server;
 }
 
+/** Listens on `port`, or the next free one; when ten in a row are taken, on any port the system offers. */
 export function listen(server, port = 4477, host = '127.0.0.1') {
   return new Promise((ok, fail) => {
     const tryPort = (p, attempts) => {
-      server.once('error', (err) => {
-        // EACCES: Windows reserves port ranges for Hyper-V and WSL.
-        if (['EADDRINUSE', 'EACCES'].includes(err.code) && attempts > 0) tryPort(p + 1, attempts - 1);
-        else fail(err);
-      });
-      server.listen(p, host, () => ok(server.address().port));
+      const onListening = () => {
+        server.off('error', onError);
+        ok(server.address().port);
+      };
+      const onError = (err) => {
+        server.off('listening', onListening);
+        // EACCES: Windows reserves whole blocks of ports for Hyper-V and WSL.
+        if (p === 0 || !['EADDRINUSE', 'EACCES'].includes(err.code)) return fail(err);
+        const next = attempts > 0 && p < 65535 ? p + 1 : 0;
+        tryPort(next, attempts - 1);
+      };
+      server.once('error', onError);
+      server.once('listening', onListening);
+      server.listen(p, host);
     };
     tryPort(port, 10);
   });
