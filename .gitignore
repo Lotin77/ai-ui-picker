@@ -8,3 +8,5 @@ Thumbs.db
 examples/*/design-picks/choices.json
 /design-picks/
 /.ai-ui-picker/
+# online demo build
+/_site/

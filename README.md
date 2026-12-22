@@ -1,10 +1,11 @@
 <div align="center">
 
-<a href="#-try-it-in-30-seconds"><img src="docs/img/banner.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/banner.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
 
 <br>
 
-<a href="#-try-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="123" alt="Try it"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/ui/en-demo.png" width="165" alt="Live demo"></a>
+<a href="#-run-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="127" alt="Run it"></a>
 <a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="139" alt="Gallery"></a>
 <a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="230" alt="Use it with your AI"></a>
 <a href="#-support-ai-ui-picker"><img src="docs/img/ui/en-support.png" width="147" alt="Support"></a>
@@ -17,14 +18,14 @@
 ---
 
 > **You:** "Make my app look like Linear and Stripe."<br>
-> **Your AI:** *one guess, a purple gradient, and a card inside a card.*
+> **Your AI:** *makes one guess. It looks like every other AI-made page.*
 
-You can't say what's wrong with it, because you never saw the alternatives. **AI UI Picker shows you the alternatives.**
+It is hard to say what is wrong when you only see one version. **AI UI Picker shows you five.**
 
-Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and it codes exactly what you picked.
+Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and your AI writes the code for what you picked.
 
 <div align="center">
-<img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900">
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></a>
 </div>
 
 <img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%">
@@ -39,14 +40,18 @@ Your AI studies the sites you love, then walks you through your UI one piece at 
 | **Phone, dark mode, RTL** | found out later | switch and check before you pick |
 | **What you keep** | a chat log | `DESIGN.md`, `tokens.json` and code |
 
-## 🚀 Try it in 30 seconds
+## 🚀 Run it in 30 seconds
+
+**No install:** open the live demo of the [landing page](https://lotin77.github.io/ai-ui-picker/), the [admin panel](https://lotin77.github.io/ai-ui-picker/admin/) or the [Persian wallet app](https://lotin77.github.io/ai-ui-picker/wallet/).
+
+**On your computer:**
 
 ```bash
 git clone https://github.com/Lotin77/ai-ui-picker && cd ai-ui-picker
 npm run demo
 ```
 
-No install step, no account, no API key. You only need Node 18 or newer.
+No packages to install, no account, no API key. You only need Node 18 or newer.
 
 **Three complete examples are included: 45 rounds, 225 working options.** Each one is made for phone, tablet and desktop, light and dark, LTR and RTL.
 
@@ -56,6 +61,7 @@ No install step, no account, no API key. You only need Node 18 or newer.
 | 🧱 `admin-dashboard` | 9 | shell, KPIs, tables, feedback, sign-in + 2FA, edit forms, analytics, team & roles, settings |
 | 📱 `persian-wallet-app` | 9 | bottom nav, onboarding, sign-in, home, transactions, transfer, notifications, settings, empty and error states |
 
+To open the other two:
 
 ```bash
 node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 admin panel
@@ -73,7 +79,7 @@ node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open 
 | <img src="docs/img/picker-charts.png" alt="Five chart styles"> | <img src="docs/img/picker-final.png" alt="Five finished landing pages"> |
 | **Admin shell & navigation 🧱** | **Admin analytics 📊** |
 | <img src="docs/img/admin-shell.png" alt="Five admin layouts"> | <img src="docs/img/admin-analytics.png" alt="Five analytics pages"> |
-| **Persian RTL app 🇮🇷** | **Your picks, ready for your AI 📋** |
+| **Persian RTL app 🌍** | **Your picks, ready for your AI 📋** |
 | <img src="docs/img/persian-rtl.png" alt="Persian right-to-left wallet home screens"> | <img src="docs/img/summary.png" alt="Summary of all picks"> |
 
 ## ✨ What you get
@@ -85,11 +91,11 @@ node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open 
 - ⚡ **Live reload**: new rounds appear the moment your AI writes them.
 - 🌍 **English and فارسی**, with real RTL and Persian digits.
 - 🔒 **Runs on your machine**: `127.0.0.1` only, no telemetry.
-- 🛠️ **Ends in code** for CSS, Tailwind, React, Vue, Flutter, SwiftUI, Compose and React Native.
+- 🛠️ **Ends in code**: your AI applies your picks in CSS, Tailwind, React, Vue, Flutter, SwiftUI, Compose or React Native.
 
 ## 🤖 Use it with your AI
 
-### Option A — instruction files (any agent)
+### Option A: instruction files (any agent)
 
 Run this in **your** project. It copies the workflow to `.ai-ui-picker/` and adds a tiny pointer where your
 agent looks for instructions:
@@ -115,7 +121,7 @@ Then just ask:
 
 > **"Use AI UI Picker to redesign our settings and pricing pages. I like linear.app, stripe.com and raycast.com."**
 
-### Option B — MCP server (every MCP client)
+### Option B: MCP server (any MCP client)
 
 AI UI Picker is also a zero-dependency MCP server with these tools: `ui_picker_guide`, `ui_picker_open`,
 `ui_picker_add_round`, `ui_picker_wait_for_pick`, `ui_picker_status`, `ui_picker_summary`.
@@ -168,21 +174,18 @@ startup_timeout_sec = 60   # the first run downloads ai-ui-picker; the default i
 
 ## 🧭 How it works
 
-```
- you: "make it feel like linear + stripe"            your AI                         you
- ───────────────────────────────────────    ───────────────────────────    ──────────────────────
- 1. 🔗 reference sites + product      ──▶  2. 🔍 studies each site
-                                            3. 🗺️ plans the rounds
-                                            4. 🎨 writes 5 options (A–E)  ──▶  5. 👀 compare in the picker
-                                                                                 ✓ pick + ✍️ note
-                                            6. ⏳ `ai-ui-picker wait` returns   ◀──
-                                               ↻ next round uses your picks
-                                            7. ✅ final composition       ──▶  8. 👍 approve
-                                            9. 🛠️ DESIGN.md + tokens.json → code, batch by batch, with screenshots
-```
+| | Who | What happens |
+|---|---|---|
+| 1 | 🧑 You | name the sites you like and describe your product |
+| 2 | 🤖 Your AI | studies each site and plans the rounds |
+| 3 | 🤖 Your AI | builds five options (A to E) for one piece |
+| 4 | 🧑 You | compare them in the picker, pick one, add a note if you like |
+| 5 | 🤖 Your AI | reads your pick and builds the next round on top of it |
+| 6 | 🧑 You | approve the final page |
+| 7 | 🤖 Your AI | writes `DESIGN.md` and `tokens.json`, then the code, checking screenshots as it goes |
 
-The whole protocol is one readable file: [`workflow/AI-UI-PICKER.md`](workflow/AI-UI-PICKER.md). The references
-your AI uses are in [`workflow/references/`](workflow/references):
+The full instructions your AI follows are in one file: [`workflow/AI-UI-PICKER.md`](workflow/AI-UI-PICKER.md). It also
+uses the references in [`workflow/references/`](workflow/references):
 
 | File | What's inside |
 |---|---|
@@ -245,13 +248,13 @@ Every command takes `--dir <folder>` (default `design-picks`), except `install`,
 **Picker shortcuts:** <kbd>1</kbd>–<kbd>9</kbd> pick · <kbd>←</kbd> <kbd>→</kbd> rounds · <kbd>Space</kbd> enlarge · <kbd>Esc</kbd> close.
 **Shareable views:** `?lang=fa&theme=dark&dir=rtl&viewport=mobile&summary=1`.
 
-## 🌍 RTL and Persian, first-class
+## 🌍 Built for RTL and Persian too
 
-AI UI Picker started life redesigning a Persian-language product, so right-to-left isn't an afterthought:
+We made AI UI Picker while redesigning a Persian product, so right-to-left works everywhere:
 
 - the picker UI itself switches between **English and فارسی**, with Vazirmatn and Persian digits;
 - every preview can flip **LTR ↔ RTL**, and round files carry translated titles, names and reasons;
-- the workflow enforces logical CSS, `letter-spacing: 0` on Arabic script, ZWNJ, «تومان» after the number, and LTR islands for URLs, emails and card numbers.
+- the workflow tells your AI to use logical CSS, no letter-spacing on Persian and Arabic text, correct joining, and left-to-right URLs, emails and card numbers.
 
 ## 🔒 Privacy & safety
 
@@ -279,7 +282,7 @@ Project layout: `bin/` CLI · `src/` server, store, MCP, installer · `picker/` 
 
 ## 💜 Support AI UI Picker
 
-AI UI Picker is free and always will be. If it saved you an evening of "no, not like that":
+AI UI Picker is free and always will be. If it helped you, here is how to help back:
 
 - ⭐ **Star the repo.** It is the biggest help, and it takes one second.
 - 🗣️ **Show what you picked** in an issue or on social media.
@@ -304,14 +307,15 @@ AI UI Picker is free and always will be. If it saved you an evening of "no, not 
 <table><tr>
 <td width="110"><a href="https://irnebula.com"><img src="picker/nebula.webp" width="90" alt="NebulaVPN"></a></td>
 <td><b>AI UI Picker is made by the Nebula team.</b><br>
-We also build <a href="https://irnebula.com"><b>NebulaVPN</b></a>: a static Iranian IP from anywhere in the world, for Iranians abroad who need their bank and government apps.<br>
+We also build <a href="https://irnebula.com"><b>NebulaVPN</b></a>: a static Iranian IP from anywhere in the world, for Iranians abroad whose bank apps and Iranian websites do not open.<br>
 <a href="https://irnebula.com">irnebula.com</a> · <a href="https://t.me/irnebulavpn">Telegram</a></td>
 </tr></table>
 
 ## 🤝 Contributing
 
-Issues and PRs welcome, especially **new example rounds**, **translations of the picker UI**, and
-adapters for more agents. Keep it dependency-free.
+Found a problem or have an idea? [Open an issue](https://github.com/Lotin77/ai-ui-picker/issues). Pull requests are welcome too, especially
+**new example rounds**, **translations of the picker** and **support for more agents**. Please add no dependencies.
+Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 📜 License
 

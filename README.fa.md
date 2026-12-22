@@ -4,7 +4,8 @@
 
 <img src="docs/img/banner-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%">
 
-<a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/ui/fa-try.png" width="152" alt="امتحان کن"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/?lang=fa"><img src="docs/img/ui/fa-demo.png" width="160" alt="دموی آنلاین"></a>
+<a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/ui/fa-try.png" width="130" alt="اجرا کن"></a>
 <a href="#️-تصویرها"><img src="docs/img/ui/fa-gallery.png" width="136" alt="تصویرها"></a>
 <a href="#-استفاده-با-هوش-مصنوعی-خودت"><img src="docs/img/ui/fa-ai.png" width="254" alt="استفاده با هوش مصنوعی"></a>
 <a href="#-حمایت-از-ai-ui-picker"><img src="docs/img/ui/fa-support.png" width="127" alt="حمایت"></a>
@@ -60,6 +61,10 @@
 
 ## 🚀 امتحان در ۳۰ ثانیه
 
+**بدون نصب:** دموی آنلاین [صفحه‌ی فرود](https://lotin77.github.io/ai-ui-picker/?lang=fa)، [پنل ادمین](https://lotin77.github.io/ai-ui-picker/admin/?lang=fa) یا [اپ کیف پول فارسی](https://lotin77.github.io/ai-ui-picker/wallet/?lang=fa) را باز کن.
+
+**روی کامپیوتر خودت:**
+
 سه نمونه‌ی کامل همراه پروژه است: **۴۵ مرحله و ۲۲۵ گزینه‌ی قابل‌استفاده** (لندینگ ۲۷، پنل ادمین ۹، اپ کیف پول فارسی ۹)، همه برای موبایل، تبلت و دسکتاپ، روشن و تیره، راست‌به‌چپ و چپ‌به‌راست.
 
 </div>
@@ -109,7 +114,7 @@ npx -y github:Lotin77/ai-ui-picker install cursor      # یا: claude codex gemi
 
 ### روش دوم: سرور MCP (برای هر کلاینت MCP)
 
-این ابزار را می‌توانی به‌عنوان سرور MCP هم وصل کنی. دستورهایش: <code dir="ltr">ui_picker_guide</code>، <code dir="ltr">ui_picker_open</code>، <code dir="ltr">ui_picker_add_round</code>، <code dir="ltr">ui_picker_wait_for_pick</code>، <code dir="ltr">ui_picker_status</code>، <code dir="ltr">ui_picker_summary</code>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b--mcp-server-every-mcp-client) آمده است. نمونه برای Claude Code:
+این ابزار را می‌توانی به‌عنوان سرور MCP هم وصل کنی. دستورهایش: <code dir="ltr">ui_picker_guide</code>، <code dir="ltr">ui_picker_open</code>، <code dir="ltr">ui_picker_add_round</code>، <code dir="ltr">ui_picker_wait_for_pick</code>، <code dir="ltr">ui_picker_status</code>، <code dir="ltr">ui_picker_summary</code>. تنظیمات هر ابزار در [README انگلیسی](README.md#option-b-mcp-server-any-mcp-client) آمده است. نمونه برای Claude Code:
 
 </div>
 

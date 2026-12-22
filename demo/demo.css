@@ -1,0 +1,6 @@
+.demo-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 18px; padding: 9px 16px; background: #1d1b18; color: #f8f2e7; font: 500 14px/1.5 Inter, system-ui, sans-serif; }
+.demo-strip nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.demo-strip a { color: inherit; text-underline-offset: 4px; }
+.demo-strip a[aria-current] { color: #ff9a80; text-decoration: none; font-weight: 700; }
+.demo-strip a.get { padding: 3px 14px; border-radius: 99px; background: #ff6b4a; color: #1d1b18; font-weight: 700; text-decoration: none; }
+.demo-strip a:focus-visible { outline: 2px solid #ff9a80; outline-offset: 3px; }
