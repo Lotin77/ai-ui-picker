@@ -16,6 +16,7 @@
   <div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="name">AI UI Picker</span><a class="by" id="by" target="_blank" rel="noopener" hidden></a><span class="proj" id="proj"></span></div>
   <div class="progress" id="progress" aria-live="polite"><div class="meter"><i id="meter"></i></div><span id="progress-text"></span></div>
   <div class="spacer"></div>
+  <div class="tools" id="tools">
   <div class="seg" role="group" id="seg-viewport" data-i18n-aria="seg.viewport">
     <button data-v="auto" data-i18n="vp.auto" data-i18n-title="vp.autoTip"></button>
     <button data-v="desktop" data-i18n-title="vp.desktop" data-i18n-aria="vp.desktop"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
@@ -30,11 +31,13 @@
     <button data-v="ltr" data-i18n-title="dir.ltr">LTR</button>
     <button data-v="rtl" data-i18n-title="dir.rtl">RTL</button>
   </div>
+  </div>
   <div class="seg" role="group" id="seg-lang" aria-label="Language / زبان">
     <button data-v="en" lang="en">EN</button>
     <button data-v="fa" lang="fa">فا</button>
   </div>
-  <button class="ghost" id="btn-summary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-i18n="summary.btn"></span></button>
+  <button class="ghost" id="btn-summary" data-i18n-aria="summary.btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-i18n="summary.btn"></span></button>
+  <button class="ghost" id="btn-tools" aria-expanded="false" aria-controls="tools" data-i18n-aria="tools.btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>
 </header>
 
 <div class="layout">

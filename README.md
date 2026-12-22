@@ -1,15 +1,15 @@
 <div align="center">
 
-<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/header-en.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-header.webp"><img src="docs/img/header-en.png" alt="AI UI Picker: stop prompting, start picking. Five real options for every piece of your UI." width="100%"></picture></a>
 
 <br>
 
-<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/ui/en-demo.png" width="138" alt="Live demo"></a>
-<a href="#-run-it-in-30-seconds"><img src="docs/img/ui/en-try.png" width="106" alt="Run it"></a>
-<a href="#️-gallery"><img src="docs/img/ui/en-gallery.png" width="116" alt="Gallery"></a>
-<a href="#-use-it-with-your-ai"><img src="docs/img/ui/en-ai.png" width="192" alt="Use it with your AI"></a>
-<a href="#-support-ai-ui-picker"><img src="docs/img/ui/en-support.png" width="123" alt="Support"></a>
-<a href="README.fa.md"><img src="docs/img/ui/en-fa.png" width="102" alt="فارسی"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/img/btn/en-demo.png" width="130" alt="Live demo"></a>
+<a href="#-run-it-in-30-seconds"><img src="docs/img/btn/en-try.png" width="130" alt="Run it"></a>
+<a href="#️-gallery"><img src="docs/img/btn/en-gallery.png" width="130" alt="Gallery"></a>
+<a href="#-use-it-with-your-ai"><img src="docs/img/btn/en-ai.png" width="130" alt="Set it up with your AI"></a>
+<a href="#-support-ai-ui-picker"><img src="docs/img/btn/en-support.png" width="130" alt="Support"></a>
+<a href="README.fa.md"><img src="docs/img/btn/en-fa.png" width="130" alt="فارسی"></a>
 
 <sub>Works with any AI agent · MCP server included · zero dependencies · <a href="LICENSE">MIT</a></sub>
 
@@ -25,10 +25,10 @@ It is hard to say what is wrong when you only see one version. **AI UI Picker sh
 Your AI studies the sites you love, then walks you through your UI one piece at a time. For every piece it builds **five different, working options**. You pick with your eyes, and your AI writes the code for what you picked.
 
 <div align="center">
-<a href="https://lotin77.github.io/ai-ui-picker/"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></a>
+<a href="https://lotin77.github.io/ai-ui-picker/"><picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-demo.gif"><img src="docs/demo.gif" alt="AI UI Picker demo: picking mood, type, buttons, hero, cards, charts, pricing and the final page, then the summary" width="900"></picture></a>
 </div>
 
-<img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%">
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-steps.webp"><img src="docs/img/steps.png" alt="1. Paste sites you love. 2. See five options. 3. Pick with your eyes. 4. Get the code." width="100%"></picture>
 
 ## ⚡ One guess vs. five options
 
@@ -47,7 +47,8 @@ Your AI studies the sites you love, then walks you through your UI one piece at 
 **On your computer:**
 
 ```bash
-git clone https://github.com/Lotin77/ai-ui-picker && cd ai-ui-picker
+git clone https://github.com/Lotin77/ai-ui-picker
+cd ai-ui-picker
 npm run demo
 ```
 
@@ -70,17 +71,31 @@ node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open 
 
 ## 🖼️ Gallery
 
-| Pick a hero section 🦸 | Buttons in dark mode 🌙 |
-|---|---|
-| <img src="docs/img/picker-hero.png" alt="Five hero layouts side by side"> | <img src="docs/img/picker-buttons-dark.png" alt="Five button families in dark mode"> |
-| **Every option at phone size 📱** | **Enlarge and really use it 🔍** |
-| <img src="docs/img/picker-phone.png" alt="Five toggle styles at 390 px"> | <img src="docs/img/picker-enlarge.png" alt="A working pricing slider in the enlarged view"> |
-| **Charts 📈** | **Whole-page approval ✅** |
-| <img src="docs/img/picker-charts.png" alt="Five chart styles"> | <img src="docs/img/picker-final.png" alt="Five finished landing pages"> |
-| **Admin shell & navigation 🧱** | **Admin analytics 📊** |
-| <img src="docs/img/admin-shell.png" alt="Five admin layouts"> | <img src="docs/img/admin-analytics.png" alt="Five analytics pages"> |
-| **Persian RTL app 🌍** | **Your picks, ready for your AI 📋** |
-| <img src="docs/img/persian-rtl.png" alt="Persian right-to-left wallet home screens"> | <img src="docs/img/summary.png" alt="Summary of all picks"> |
+Hero sections, buttons in dark mode, toggles at phone size, and a pricing slider you can really drag:
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-hero.webp"><img src="docs/img/picker-hero.png" width="400" alt="Five hero layouts side by side"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-buttons.webp"><img src="docs/img/picker-buttons-dark.png" width="400" alt="Five button families in dark mode"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-toggles.webp"><img src="docs/img/picker-phone.png" width="400" alt="Five toggle styles at phone size"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-pricing.webp"><img src="docs/img/picker-enlarge.png" width="400" alt="A working pricing slider in the enlarged view"></picture>
+
+</div>
+
+<details>
+<summary><b>More screens: charts, full pages, admin panel, Persian app, your picks</b></summary>
+<br>
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-charts.webp"><img src="docs/img/picker-charts.png" width="400" alt="Five chart styles"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-final.webp"><img src="docs/img/picker-final.png" width="400" alt="Five finished landing pages"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-shell.webp"><img src="docs/img/admin-shell.png" width="400" alt="Five admin layouts"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-admin-analytics.webp"><img src="docs/img/admin-analytics.png" width="400" alt="Five analytics pages"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-persian.webp"><img src="docs/img/persian-rtl.png" width="400" alt="Persian right-to-left wallet home screens"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/en-summary.webp"><img src="docs/img/summary.png" width="400" alt="Summary of all picks"></picture>
+
+</div>
+</details>
 
 ## ✨ What you get
 
@@ -101,8 +116,10 @@ Run this in **your** project. It copies the workflow to `.ai-ui-picker/` and add
 agent looks for instructions:
 
 ```bash
-npx -y github:Lotin77/ai-ui-picker install cursor      # or: claude codex gemini copilot windsurf cline all
+npx -y github:Lotin77/ai-ui-picker install cursor
 ```
+
+Instead of `cursor` you can write `claude`, `codex`, `gemini`, `copilot`, `windsurf`, `cline` or `all`.
 
 | Agent | File it adds |
 |---|---|
@@ -288,11 +305,21 @@ AI UI Picker is free and always will be. If it helped you, here is how to help b
 - 🗣️ **Show what you picked** in an issue or on social media.
 - 💸 **Donate in USDT** (or press **Support AI UI Picker** in the picker):
 
-| Network | Address | QR |
-|---|---|---|
-| USDT · TRC20 (Tron) | `TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc` | <img src="picker/qr-trc20.svg" width="130" alt="QR code: USDT · TRC20 (Tron)"> |
-| USDT · BEP20 (BNB Smart Chain) | `0x4a3b6719365aee7e408923d3b2e252ae07efc06a` | <img src="picker/qr-bep20.svg" width="130" alt="QR code: USDT · BEP20 (BNB Smart Chain)"> |
+**USDT · TRC20 (Tron)**
 
+<img src="picker/qr-trc20.svg" width="160" height="160" alt="QR code: USDT · TRC20 (Tron)">
+
+```text
+TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc
+```
+
+**USDT · BEP20 (BNB Smart Chain)**
+
+<img src="picker/qr-bep20.svg" width="160" height="160" alt="QR code: USDT · BEP20 (BNB Smart Chain)">
+
+```text
+0x4a3b6719365aee7e408923d3b2e252ae07efc06a
+```
 
 **Built something with it?** Add the badge to your README:
 

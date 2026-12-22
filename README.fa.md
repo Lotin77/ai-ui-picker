@@ -2,18 +2,20 @@
 
 <div align="center">
 
-<img src="docs/img/header-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%">
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-header.webp"><img src="docs/img/header-fa.png" alt="AI UI Picker: توضیح نده، انتخاب کن" width="100%"></picture>
 
-<a href="https://lotin77.github.io/ai-ui-picker/?lang=fa"><img src="docs/img/ui/fa-demo.png" width="132" alt="دموی آنلاین"></a>
-<a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/ui/fa-try.png" width="107" alt="اجرا کن"></a>
-<a href="#️-تصویرها"><img src="docs/img/ui/fa-gallery.png" width="112" alt="تصویرها"></a>
-<a href="#-استفاده-با-هوش-مصنوعی-خودت"><img src="docs/img/ui/fa-ai.png" width="210" alt="استفاده با هوش مصنوعی"></a>
-<a href="#-حمایت-از-ai-ui-picker"><img src="docs/img/ui/fa-support.png" width="105" alt="حمایت"></a>
-<a href="README.md"><img src="docs/img/ui/fa-en.png" width="112" alt="English"></a>
+<br>
 
-<img src="docs/img/how-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%">
+<a href="https://lotin77.github.io/ai-ui-picker/?lang=fa"><img src="docs/img/btn/fa-demo.png" width="130" alt="دموی آنلاین"></a>
+<a href="#-امتحان-در-۳۰-ثانیه"><img src="docs/img/btn/fa-try.png" width="130" alt="اجرا کن"></a>
+<a href="#️-تصویرها"><img src="docs/img/btn/fa-gallery.png" width="130" alt="تصویرها"></a>
+<a href="#-استفاده-با-هوش-مصنوعی-خودت"><img src="docs/img/btn/fa-ai.png" width="130" alt="نصب روی هوش مصنوعی"></a>
+<a href="#-حمایت-از-ai-ui-picker"><img src="docs/img/btn/fa-support.png" width="130" alt="حمایت"></a>
+<a href="README.md"><img src="docs/img/btn/fa-en.png" width="130" alt="English"></a>
 
-<img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900">
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-steps.webp"><img src="docs/img/how-fa.png" alt="۱. سایت‌های محبوبت را بده ۲. پنج گزینه ببین ۳. با چشم انتخاب کن ۴. کدش را بگیر" width="100%"></picture>
+
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-demo.gif"><img src="docs/img/persian-rtl.png" alt="انتخاب صفحه‌ی خانه‌ی یک اپ کیف پول فارسی راست‌به‌چپ" width="900"></picture>
 
 </div>
 
@@ -49,15 +51,29 @@
 
 ## 🖼️ تصویرها
 
-| انتقال وجه در اپ فارسی 💸 | خلاصه‌ی انتخاب‌ها 📋 |
-|---|---|
-| <img src="docs/img/persian-transfer.png" alt="پنج مدل صفحه‌ی انتقال وجه"> | <img src="docs/img/summary-fa.png" alt="خلاصه‌ی انتخاب‌ها به فارسی"> |
-| **بخش هیرو سایت 🦸** | **هر گزینه در اندازه‌ی موبایل 📱** |
-| <img src="docs/img/picker-hero.png" alt="پنج مدل هیرو"> | <img src="docs/img/picker-phone.png" alt="پنج مدل کلید در عرض موبایل"> |
-| **پنل ادمین 🧱** | **صفحه‌ی تحلیل فروش 📊** |
-| <img src="docs/img/admin-shell.png" alt="پنج چیدمان پنل ادمین"> | <img src="docs/img/admin-analytics.png" alt="پنج مدل صفحه‌ی تحلیل"> |
-| **نمودارها 📈** | **تأیید صفحه‌ی نهایی ✅** |
-| <img src="docs/img/picker-charts.png" alt="پنج سبک نمودار"> | <img src="docs/img/picker-final.png" alt="پنج صفحه‌ی فرود کامل"> |
+انتقال وجه در اپ فارسی، خلاصه‌ی انتخاب‌ها، بخش هیرو سایت و کلیدها در اندازه‌ی موبایل:
+
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-wallet-transfer.webp"><img src="docs/img/persian-transfer.png" width="400" alt="پنج مدل صفحه‌ی انتقال وجه"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-summary.webp"><img src="docs/img/summary-fa.png" width="400" alt="خلاصه‌ی انتخاب‌ها به فارسی"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-hero.webp"><img src="docs/img/picker-hero.png" width="400" alt="پنج مدل هیرو"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-toggles.webp"><img src="docs/img/picker-phone.png" width="400" alt="پنج مدل کلید در اندازه‌ی موبایل"></picture>
+
+</div>
+
+<details>
+<summary><b>تصویرهای بیشتر: پنل ادمین، تحلیل فروش، نمودارها، صفحه‌ی نهایی</b></summary>
+<br>
+<div align="center">
+
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-shell.webp"><img src="docs/img/admin-shell.png" width="400" alt="پنج چیدمان پنل ادمین"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-admin-analytics.webp"><img src="docs/img/admin-analytics.png" width="400" alt="پنج مدل صفحه‌ی تحلیل"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-charts.webp"><img src="docs/img/picker-charts.png" width="400" alt="پنج سبک نمودار"></picture>
+<picture><source media="(max-width: 600px)" srcset="docs/img/phone/fa-final.webp"><img src="docs/img/picker-final.png" width="400" alt="پنج صفحه‌ی فرود کامل"></picture>
+
+</div>
+</details>
 
 ## 🚀 امتحان در ۳۰ ثانیه
 
@@ -70,10 +86,20 @@
 </div>
 
 ```bash
-git clone https://github.com/Lotin77/ai-ui-picker && cd ai-ui-picker
-node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open   # 📱 اپ کیف پول فارسی
-npm run demo                                                       # 🌐 لندینگ SaaS
-node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open      # 🧱 پنل ادمین
+git clone https://github.com/Lotin77/ai-ui-picker
+cd ai-ui-picker
+npm run demo
+```
+
+<div dir="rtl" align="right">
+
+این دستور لندینگ را باز می‌کند. برای اپ کیف پول فارسی و پنل ادمین:
+
+</div>
+
+```bash
+node bin/ai-ui-picker.mjs --dir examples/persian-wallet-app/design-picks --open
+node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open
 ```
 
 <div dir="rtl" align="right">
@@ -91,10 +117,12 @@ node bin/ai-ui-picker.mjs --dir examples/admin-dashboard/design-picks --open    
 </div>
 
 ```bash
-npx -y github:Lotin77/ai-ui-picker install cursor      # یا: claude codex gemini copilot windsurf cline all
+npx -y github:Lotin77/ai-ui-picker install cursor
 ```
 
 <div dir="rtl" align="right">
+
+به‌جای <code dir="ltr">cursor</code> می‌توانی <code dir="ltr">claude</code>، <code dir="ltr">codex</code>، <code dir="ltr">gemini</code>، <code dir="ltr">copilot</code>، <code dir="ltr">windsurf</code>، <code dir="ltr">cline</code> یا <code dir="ltr">all</code> بنویسی.
 
 | ایجنت | فایلی که اضافه می‌شود |
 |---|---|
@@ -160,11 +188,29 @@ claude mcp add ai-ui-picker -- npx -y github:Lotin77/ai-ui-picker mcp
 - 🗣️ **نشان بده چه ساختی**، در یک issue یا شبکه‌های اجتماعی.
 - 💸 **دونیت با تتر** (یا دکمه‌ی «حمایت از AI UI Picker» در صفحه‌ی انتخاب):
 
-| شبکه | آدرس | بارکد |
-|---|---|---|
-| <bdi>USDT · TRC20 (Tron)</bdi> | <code dir="ltr">TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc</code> | <img src="picker/qr-trc20.svg" width="130" alt="بارکد USDT · TRC20 (Tron)"> |
-| <bdi>USDT · BEP20 (BNB Smart Chain)</bdi> | <code dir="ltr">0x4a3b6719365aee7e408923d3b2e252ae07efc06a</code> | <img src="picker/qr-bep20.svg" width="130" alt="بارکد USDT · BEP20 (BNB Smart Chain)"> |
+<b><bdi>USDT · TRC20 (Tron)</bdi></b>
 
+<img src="picker/qr-trc20.svg" width="160" height="160" alt="بارکد USDT · TRC20 (Tron)">
+
+</div>
+
+```text
+TCxuYndyjAjAPBDXawv5GKEEAhkQ2HV2dc
+```
+
+<div dir="rtl" align="right">
+
+<b><bdi>USDT · BEP20 (BNB Smart Chain)</bdi></b>
+
+<img src="picker/qr-bep20.svg" width="160" height="160" alt="بارکد USDT · BEP20 (BNB Smart Chain)">
+
+</div>
+
+```text
+0x4a3b6719365aee7e408923d3b2e252ae07efc06a
+```
+
+<div dir="rtl" align="right">
 
 ## 🪐 سازنده
 

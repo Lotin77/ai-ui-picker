@@ -43,7 +43,9 @@
   const savePrefs = () => localStorage.setItem('ai-ui-picker:prefs', JSON.stringify(ui));
   const roundIndex = (id) => data.rounds.findIndex((r) => r.id === id);
   const curRound = () => data.rounds.find((r) => r.id === current);
-  const vpOf = (round) => (ui.viewport === 'auto' ? round?.viewport || 'desktop' : ui.viewport);
+  // On a phone, "Auto" shows every piece at phone size: a shrunken desktop page is unreadable there.
+  const phone = matchMedia('(max-width: 640px)');
+  const vpOf = (round) => (ui.viewport !== 'auto' ? ui.viewport : phone.matches ? 'mobile' : round?.viewport || 'desktop');
   const themeNow = () => ui.theme || data.project.theme || 'light';
   const dirNow = () => ui.dir || data.project.direction || 'ltr';
 
@@ -100,7 +102,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
   /** A scaled, sandboxed iframe that renders an option at its real viewport width. */
   function stage(round, opt, { fit = 'width', maxScale = 1 } = {}) {
     const vp = vpOf(round);
-    const w = (ui.viewport === 'auto' && round.width) || VIEWPORTS[vp];
+    const w = (ui.viewport === 'auto' && vp === (round.viewport || 'desktop') && round.width) || VIEWPORTS[vp];
     // At another size than the one it was designed for, a piece reflows: grow the frame to fit it.
     const own = vp === (round.viewport || 'desktop');
     let h = own ? round.height || HEIGHTS[vp] : Math.min(round.height || HEIGHTS[vp], HEIGHTS[vp]);
@@ -127,6 +129,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
       frame.style.transform = `scale(${s})`;
       frame.style.left = fit === 'screen' ? '0' : Math.max(0, (cw - w * s) / 2) + 'px';
       box.style.height = h * s + 'px';
+      box.classList.toggle('cut', !room && phone.matches && h * s > 541); // more below: Enlarge shows the rest
       if (fit === 'screen') box.style.width = w * s + 'px';
     };
     const ro = new ResizeObserver(resize);
@@ -253,7 +256,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
       ol.appendChild(li);
     });
     const on = ol.querySelector('a.on');
-    if (on) on.scrollIntoView({ block: 'nearest' });
+    if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
 
   function renderEmpty(main) {
@@ -293,7 +296,7 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
     head.innerHTML = `<div class="step">${t('round.step', { n: idx + 1, total: data.rounds.length })}</div>
       <h1><span class="emoji">${esc(round.emoji || '🎯')}</span> ${esc(L(round, 'title'))}</h1>
       ${L(round, 'question') ? `<p class="question">${esc(L(round, 'question'))}</p>` : ''}
-      ${round.mix !== false && round.options.length > 2 ? `<p class="hint">${t('round.mix')}</p>` : ''}${L(data.project, 'notice') ? `<p class="hint">🎭 ${esc(L(data.project, 'notice'))}</p>` : ''}`;
+      ${round.mix !== false && round.options.length > 2 ? `<p class="hint mix">${t('round.mix')}</p>` : ''}${L(data.project, 'notice') ? `<p class="hint">🎭 ${esc(L(data.project, 'notice'))}</p>` : ''}`;
     main.appendChild(head);
 
     const grid = document.createElement('div');
@@ -483,6 +486,11 @@ ${p.head || ''}${round.head || ''}<style>${p.baseCss || ''}\n${round.css || ''}\
   seg('seg-theme', 'theme');
   seg('seg-dir', 'dir');
   seg('seg-lang', 'lang');
+  phone.addEventListener('change', () => render());
+  $('#btn-tools').addEventListener('click', (e) => {
+    const open = $('.bar').classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
   $('#btn-summary').addEventListener('click', () => {
     showSummary = !showSummary;
     render();

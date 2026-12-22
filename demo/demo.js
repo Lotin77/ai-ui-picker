@@ -43,6 +43,11 @@
     }
     return json({ error: 'not found' }, 404);
   };
+  // The other examples open in the language you are reading now.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('.demo-strip nav a');
+    if (a) a.search = '?lang=' + document.documentElement.lang;
+  });
   // Nothing changes on disk here, so there is nothing to live-reload.
   window.EventSource = class {};
 })();

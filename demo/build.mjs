@@ -10,12 +10,15 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = join(root, '_site');
 const SITE = 'https://lotin77.github.io/ai-ui-picker/';
 const PAGES = [
-  { path: '', example: 'saas-landing', label: 'Landing page' },
-  { path: 'admin/', example: 'admin-dashboard', label: 'Admin panel' },
-  { path: 'wallet/', example: 'persian-wallet-app', label: 'Persian wallet app' },
+  { path: '', example: 'saas-landing', label: 'Landing page', short: 'Landing', fa: 'لندینگ' },
+  { path: 'admin/', example: 'admin-dashboard', label: 'Admin panel', short: 'Admin', fa: 'پنل ادمین' },
+  { path: 'wallet/', example: 'persian-wallet-app', label: 'Persian wallet app', short: 'Wallet', fa: 'کیف پول' },
 ];
 const TITLE = 'AI UI Picker: pick your UI from five live options';
 const TEXT = 'Your AI builds five working options for every piece of your UI. You pick with your eyes, it writes the code. Try it in your browser.';
+
+// The strip follows the page language: demo.css shows one of the two.
+const both = (en, fa) => `<span class="en" lang="en">${en}</span><span class="fa" lang="fa">${fa}</span>`;
 
 await rm(out, { recursive: true, force: true });
 const page = await readFile(join(root, 'picker/index.html'), 'utf8');
@@ -30,8 +33,8 @@ for (const { path, example, label } of PAGES) {
   await writeFile(join(to, 'data.json'), JSON.stringify({ brand, project: await loadProject(dir), rounds }));
 
   const up = path ? '../' : './';
-  const nav = PAGES.map((p) => `<a href="${up}${p.path}"${p.path === path ? ' aria-current="page"' : ''}>${p.label}</a>`).join('');
-  const strip = `<div class="demo-strip" lang="en" dir="ltr"><span>Live demo. Your picks stay in this browser.</span><nav aria-label="Examples">${nav}</nav><a class="get" href="${brand.repo}">Get it on GitHub</a></div>`;
+  const nav = PAGES.map((p) => `<a href="${up}${p.path}"${p.path === path ? ' aria-current="page"' : ''}>${both(p.short, p.fa)}</a>`).join('');
+  const strip = `<div class="demo-strip"><span class="say">${both('Live demo. Your picks stay in this browser.', 'دموی آنلاین؛ انتخاب‌هایت فقط در همین مرورگر می‌ماند.')}</span><nav aria-label="Examples">${nav}</nav><a class="get" href="${brand.repo}">${both('GitHub', 'گیت‌هاب')}</a></div>`;
   const title = path ? `${label} · AI UI Picker demo` : TITLE;
   const meta = `<title>${title}</title>
 <meta name="description" content="${TEXT}">
